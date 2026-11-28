@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-28T22:52:45Z",
+  "checked_at": "2026-11-28T23:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,13 +13,6 @@
       "channel": "dirkneuenfels",
       "name": "DirkNeuenfels",
       "title": "🩷 PINK PARTY - Die maximale Extase 🩷 !EMP !Baum !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "ailenax",
-      "name": "Ailenax",
-      "title": "🔴🟠🟡🟢🔵CRAZY SAMSTAG?! | !kugel | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     },
     {
@@ -41,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "SCHRANZ IS BACK | FELIX KRÖCHER",
       "game": "DJs"
     }
   ]
