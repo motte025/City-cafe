@@ -681,6 +681,52 @@ def bt_senke(adresse):
     return None
 
 
+# 28.11.2026 (Betreiber: "nur die Fernbedienung entscheidet, der W1 darf niemals
+# vollstaendig getrennt werden"): "Trennen" trennt nicht mehr, sondern schickt den
+# Screen-Ton in einen stillen Null-Ausgang. Der B03 hat 2 Plaetze - der W1 bleibt
+# auf seinem verbunden, das Handy spielt ueber den zweiten. "Verbinden" holt den
+# Ton zurueck zum B03.
+BT_STILL = "citycafe_still"
+
+
+def ton_umleiten(zum_b03):
+    """Standard-Ausgang + alle laufenden Toene zum B03 (True) oder in den stillen
+    Null-Ausgang (False). Aendert nur, was nicht schon stimmt. -> True wenn erledigt."""
+    env = {**os.environ, **session_env()}
+    try:
+        def pa(*a):
+            return subprocess.run(["pactl", *a], capture_output=True, text=True, timeout=10, env=env).stdout
+        senken = {}
+        for z in pa("list", "short", "sinks").splitlines():
+            f = z.split("\t")
+            if len(f) > 1:
+                senken[f[1]] = f[0]
+        if zum_b03:
+            ziel = next((n for n in senken if n.startswith("bluez_output.")), None)
+        else:
+            if BT_STILL not in senken:
+                pa("load-module", "module-null-sink", f"sink_name={BT_STILL}",
+                   "sink_properties=device.description=Screen-still")
+                for z in pa("list", "short", "sinks").splitlines():
+                    f = z.split("\t")
+                    if len(f) > 1:
+                        senken[f[1]] = f[0]
+            ziel = BT_STILL if BT_STILL in senken else None
+        if not ziel:
+            return False
+        if pa("get-default-sink").strip() != ziel:
+            pa("set-default-sink", ziel)
+            log(f"Bluetooth: Screen-Ton {'zum B03' if zum_b03 else 'still (Handy an der Anlage)'}")
+        for z in pa("list", "short", "sink-inputs").splitlines():
+            f = z.split("\t")
+            if len(f) > 1 and f[1] != senken[ziel]:
+                pa("move-sink-input", f[0], ziel)
+        return True
+    except (OSError, subprocess.TimeoutExpired, KeyError) as e:
+        log(f"Bluetooth: Ton nicht umgeleitet ({type(e).__name__})")
+        return False
+
+
 def bluetooth(was):
     """verbinden / trennen / status -> {verbunden, text}"""
     geraete = bt_geraete()
@@ -726,13 +772,11 @@ def bluetooth(was):
                     break
                 time.sleep(2)
     elif was == "trennen":
-        # Nur trennen reicht nicht: der Empfaenger meldet sich nach ~30 s von
-        # selbst wieder (letztes Geraet, "trusted"). Blockiert lehnt der W1
-        # das ab; die Kopplung bleibt, "Verbinden" hebt die Sperre auf.
-        # Alle sperren - sonst verbaende sich der andere Empfaenger.
+        # Seit 28.11.2026 nicht mehr trennen/sperren (siehe BT_STILL): Verbindung
+        # bleibt, nur der Screen-Ton geht still. Alte Sperren aufheben.
         for a, _ in geraete:
-            bt_cmd("disconnect", a)
-            bt_cmd("block", a)
+            bt_cmd("unblock", a)
+        ton_umleiten(False)
     verbunden = bt_verbunden(adresse)
     senke = None
     if verbunden:
@@ -743,12 +787,11 @@ def bluetooth(was):
                 break
             time.sleep(1)
     if senke and was == "verbinden":
-        try:
-            env = {**os.environ, **session_env()}
-            subprocess.run(["pactl", "set-default-sink", senke], timeout=10, env=env)
-        except (OSError, subprocess.TimeoutExpired) as e:
-            log(f"Bluetooth: Ton nicht umgeleitet ({type(e).__name__})")
-    if senke:
+        ton_umleiten(True)
+    if was == "trennen":
+        text = (f"{name}: Anlage frei fuers Handy - Screen bleibt verbunden, sein Ton ist still"
+                if verbunden else f"{name}: Anlage frei fuers Handy")
+    elif senke:
         text = f"{name}: verbunden, Ton geht zur Anlage"
     elif verbunden:
         text = (f"{name}: verbunden, aber kein Tonkanal - Empfaenger ist vermutlich "
@@ -879,32 +922,45 @@ def bt_waechter(seite_holen):
                             f"{bt_signal(adresse) if verbunden else ''};{wlan_kbs:.0f};{int(gewollt_aus)}\n")
             except OSError:
                 pass
+            if not geraete:
+                war_ok, versuche, heilen = False, 0, False
+                bt_melden(seite_holen, True, "")
+                continue
+            if gewollt_aus:
+                # Fernbedienung: Handy an der Anlage. Der W1 bleibt trotzdem verbunden
+                # (nie ganz trennen), sein Ton geht nur still.
+                war_ok, versuche, heilen = False, 0, False
+                if senke:
+                    ton_umleiten(False)
+                elif not verbunden and time.time() - letzter_versuch >= 60:
+                    letzter_versuch = time.time()
+                    bt_cmd("unblock", adresse)
+                    bt_cmd("connect", adresse, timeout=30)
+                bt_melden(seite_holen, True, "Anlage fuers Handy freigegeben (Screen bleibt verbunden)")
+                continue
             if senke:
                 if not war_ok and versuche:
                     log(f"Bluetooth-Waechter: wieder verbunden nach {versuche} Versuch(en)")
                 war_ok, versuche, heilen = True, 0, False
+                ton_umleiten(True)
                 bt_melden(seite_holen, True, "Ton geht zur Anlage")
-                continue
-            if gewollt_aus or not geraete:
-                war_ok, versuche, heilen = False, 0, False
-                bt_melden(seite_holen, True, "Anlage fuers Handy freigegeben" if gewollt_aus else "")
                 continue
             # Ton sollte zur Anlage gehen, tut es aber nicht.
             if war_ok:
                 log(f"Bluetooth-Waechter: Verbindung weg (verbunden={verbunden}, Tonkanal fehlt)")
                 war_ok, heilen = False, True
-            if not heilen:
-                bt_melden(seite_holen, True, "Bluetooth nicht verbunden")
-                continue
-            # Im Cafe spielt auch das Handy auf den B03 (Wunsch 05.10.2026): hoechstens
-            # 3 Versuche in ~2 Minuten, ohne Adapter-Neustart - dann Ruhe und Hinweis.
-            # Hat das Handy den Empfaenger, holt ihn "Screen an die Anlage" zurueck.
+            # 28.11.2026: auch ohne vorherigen Abbruch selbst verbinden (z. B. nach
+            # "Screen an die Anlage", wenn der Empfaenger erst spaeter frei wird).
+            # 28.11.2026 (Betreiber: "er darf die Verbindung niemals verlieren"): nie mehr
+            # aufgeben. Die ersten 3 Versuche alle 40 s, danach jede Minute weiter, bis
+            # der Empfaenger wieder Ton nimmt. Der B03 hat 2 Plaetze: der W1 fix, der
+            # zweite fuer Handys. Nur "Trennen" am Handy (BT_AUS_DATEI) haelt ihn fern.
             if versuche >= 3:
-                bt_melden(seite_holen, False, "Bluetooth zur Anlage getrennt - Handy an der Anlage? "
-                          "Zurueck: 'Screen an die Anlage'")
-                continue
-            bt_melden(seite_holen, False, "Bluetooth zur Anlage getrennt - verbinde neu")
-            if time.time() - letzter_versuch < 40:
+                bt_melden(seite_holen, False, "Bluetooth zur Anlage getrennt - versuche es jede Minute "
+                          "weiter (Handy an der Anlage? Dort kurz Bluetooth aus)")
+            else:
+                bt_melden(seite_holen, False, "Bluetooth zur Anlage getrennt - verbinde neu")
+            if time.time() - letzter_versuch < (40 if versuche < 3 else 60):
                 continue
             letzter_versuch = time.time()
             versuche += 1
