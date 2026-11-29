@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T08:02:45Z",
+  "checked_at": "2026-11-29T08:07:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "juliaonair",
       "name": "JULIAONAIR",
       "title": "♥ 1. ADVENT'S RAVE ♥ !socials !kofi ♥ (🇩🇪/🇬🇧)",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "l4uchm3ld3r",
+      "name": "L4uchm3ld3r",
+      "title": "Moinzeen! Just-Mixing! Come in and enjoy! @l4uchsw0rld Zweitkanal für gaming, just chatting etc.",
       "game": "DJs"
     }
   ]
