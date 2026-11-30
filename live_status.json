@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-30T18:22:45Z",
+  "checked_at": "2026-11-30T18:32:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -41,6 +41,13 @@
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "⭐️ 1 JAHR MUTE MONDAY - Nur eure Musikwünsche ⭐️ !EMP !Baum !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     }
   ]
