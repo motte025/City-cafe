@@ -3597,6 +3597,42 @@ def pages_erreichbar():
         return False
 
 
+FERN = {"fehlt": 0, "neu": []}
+FERN_EXPR = ("JSON.stringify({da: !!(window.DJ_REMOTE_NET && window.YT_REMOTE_NET && window.firebase"
+             " && firebase.apps && firebase.apps.length), sek: Math.round(performance.now() / 1000)})")
+
+
+def fern_pruefen(page_id):
+    """Hat die TV-Seite ihre Verbindung zur Fernbedienung? Am 30.11.2026 kamen nach dem Neustart um 8:30
+    die Fernbedienungs-Skripte nicht an (Netz richtete sich noch ein, Status 0). Die Seite lief weiter,
+    ohne Fehler - aber bis zum Nachmittag taub fuer die Fernbedienung. Fehlt die Verbindung 2 Minuten
+    lang, laedt der Supervisor die Seite neu (hoechstens 3x je Stunde) und meldet es dem Chef."""
+    try:
+        z = json.loads(cdp_eval(page_id, FERN_EXPR) or "{}")
+    except (OSError, ValueError, ConnectionError):
+        return
+    if z.get("da") or z.get("sek", 0) < 90:          # frisch geladene Seite: erst einrichten lassen
+        FERN["fehlt"] = 0
+        return
+    FERN["fehlt"] += 1
+    if FERN["fehlt"] < 2:
+        return
+    jetzt = time.time()
+    FERN["neu"] = [t for t in FERN["neu"] if jetzt - t < 3600]
+    if len(FERN["neu"]) >= 3:
+        if FERN["fehlt"] == 2:
+            log("Fernbedienung: TV-Seite weiter ohne Verbindung, 3x neu geladen - gebe fuer diese Stunde auf")
+            problem("Fernbedienung", "TV-Seite ohne Verbindung, Neuladen hilft nicht", True)
+        return
+    if not pages_erreichbar():
+        return
+    FERN["neu"].append(jetzt)
+    FERN["fehlt"] = 0
+    log("Fernbedienung: TV-Seite hatte keine Verbindung (Skripte fehlten) - lade sie neu")
+    problem("Fernbedienung", "TV-Seite hatte keine Verbindung - automatisch neu geladen", True)
+    cdp_eval(page_id, "location.reload(); 1")
+
+
 def seite_zurueck(page_id):
     """Laeuft die Notfall-Kopie und ist GitHub Pages wieder da: auf die normale Seite wechseln."""
     try:
@@ -4313,6 +4349,10 @@ def main():
             ueberw_zeit["tv"] = time.time()
             if page_id:
                 tv_fehler_holen(page_id)
+        # Verbindung der TV-Seite zur Fernbedienung jede Minute pruefen (seit 30.11.2026)
+        if page_id and time.time() - ueberw_zeit.get("fern", 0) >= 60:
+            ueberw_zeit["fern"] = time.time()
+            fern_pruefen(page_id)
         if time.time() - ueberw_zeit["system"] >= 60:
             ueberw_zeit["system"] = time.time()
             system_pruefen()
