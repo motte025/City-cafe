@@ -3674,6 +3674,36 @@
     <script src="hosn-obe-net.js"></script>
     <script src="dj-fernbedienung-net.js"></script>
     <script src="yt-fernbedienung-net.js"></script>
+    <script>
+        /* Selbstheilung nach dem Neustart (30.11.2026): Startet der Kiosk, bevor das
+           Netz da ist, kommen die Fernbedienungs-Dateien nicht an (Status 0). Die Seite
+           laeuft dann weiter, hoert aber den ganzen Tag nicht auf die Fernbedienung.
+           Fehlen sie, prueft die Seite alle 30 s, ob GitHub wieder antwortet, und laedt
+           sich dann einmal neu. Hoechstens 3 Mal in 15 Minuten, damit nie eine Schleife
+           entsteht. */
+        (function () {
+            function fehlt() { return !window.DJ_REMOTE_CONFIG || !window.DJ_REMOTE_NET || !window.YT_REMOTE_NET; }
+            if (!fehlt()) return;
+            var KEY = 'ccSkripteNachladen';
+            function versuche() {
+                var liste = [];
+                try { liste = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) {}
+                liste = liste.filter(function (t) { return Date.now() - t < 15 * 60000; });
+                if (liste.length >= 3) { console.warn('[Selbstheilung] Fernbedienung fehlt, 3 Neuladeversuche verbraucht'); return; }
+                fetch('dj-fernbedienung-config.js?nachladen=' + Date.now(), { cache: 'no-store' })
+                    .then(function (r) {
+                        if (!r.ok) throw new Error('HTTP ' + r.status);
+                        liste.push(Date.now());
+                        try { sessionStorage.setItem(KEY, JSON.stringify(liste)); } catch (e) {}
+                        console.warn('[Selbstheilung] Fernbedienungs-Dateien fehlten, Netz ist da - lade neu');
+                        location.reload();
+                    })
+                    .catch(function () { setTimeout(versuche, 30000); });
+            }
+            console.warn('[Selbstheilung] Fernbedienungs-Dateien fehlen - pruefe in 30 s');
+            setTimeout(versuche, 30000);
+        })();
+    </script>
 
     <script>
         function autoScaleDashboard() {
