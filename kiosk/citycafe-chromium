@@ -59,6 +59,13 @@ if [ -z "${CITYCAFE_URL:-}" ] && [ -f /home/citycafe/.cache/citycafe/seite/index
     sleep 3
   done
 fi
+# Netz nach dem Hochfahren zur Ruhe kommen lassen (30.11.2026): Kurz nach dem ersten Kontakt
+# stellen Tailscale und IPv6 das Netz noch um. Chromium bricht dabei laufende Downloads ab -
+# um 8:30 kam die Seite an, ihre Fernbedienungs-Skripte nicht. Nur in den ersten 3 Minuten
+# nach dem Hochfahren, ein Neustart von Chromium allein wartet nicht.
+if [ "$BASIS" != "http://127.0.0.1:8090/" ] && [ "$(cut -d. -f1 /proc/uptime)" -lt 180 ]; then
+  sleep 10
+fi
 # Ein 4K-Desktop macht Browser-Video ohne Hardware-Decoder unnoetig teuer.
 wlr-randr --output "$OUTPUT" --mode 1920x1080@60Hz || true
 # shellcheck disable=SC2086
