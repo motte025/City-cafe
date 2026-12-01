@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T18:17:45Z",
+  "checked_at": "2026-12-01T18:32:56Z",
   "live": [
     {
       "platform": "twitch",
@@ -38,6 +38,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵Ruhiger Mittwoch?! | !kugel | !bier | !zug | !holy | #werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "Harderstyles Quicky! <3  !xmas !Pchm !Socials  #Werbung",
@@ -48,13 +55,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "ailenax",
-      "name": "Ailenax",
-      "title": "🔴🟠🟡🟢🔵Ruhiger Mittwoch?! | !kugel | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     },
     {
