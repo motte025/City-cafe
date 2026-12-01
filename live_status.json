@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T16:02:48Z",
+  "checked_at": "2026-12-01T16:18:05Z",
   "live": [
     {
       "platform": "twitch",
@@ -10,9 +10,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "2000s vs. 2010s - All In One - Live aus Studio 2",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "✨ MUTE MARATHON TAG 128 ✨ | Dance Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     },
     {
@@ -20,6 +20,13 @@
       "channel": "colaway",
       "name": "Colaway",
       "title": "TUENESDAY - Hardstyle + Hardtechno   🎄 !Kugel 🎄 !naturtreu  🎄",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "2000s vs. 2010s - All In One - Live aus Studio 2",
       "game": "DJs"
     },
     {
@@ -41,13 +48,6 @@
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sintica",
-      "name": "Sintica",
-      "title": "✨ MUTE MARATHON TAG 128 ✨ | Dance Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     }
   ]
