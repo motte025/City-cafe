@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T17:02:50Z",
+  "checked_at": "2026-12-01T17:07:49Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "2000s vs. 2010s - All In One - Live aus Studio 2",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "wittie_bln",
       "name": "Wittie_BLN",
       "title": "🍒✨💋🌈 🎄 After Work Stream on Tuesday from the Cherry Corner 🍒✨💞💋 !care",
@@ -31,9 +38,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "2000s vs. 2010s - All In One - Live aus Studio 2",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "Back 2 the 90s - Mit @Chris_Nitro und Super Solli - Eure Whatsapp ins Studio: 030- 20 19 16 16",
       "game": "DJs"
     },
     {
@@ -52,9 +59,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "Back 2 the 90s - Mit @Chris_Nitro und Super Solli - Eure Whatsapp ins Studio: 030- 20 19 16 16",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "Harderstyles Quicky! <3  !prep !Pchm !Socials  #Werbung",
       "game": "DJs"
     }
   ]
