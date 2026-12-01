@@ -1,18 +1,11 @@
 {
-  "checked_at": "2026-12-01T17:27:45Z",
+  "checked_at": "2026-12-01T17:37:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sintica",
       "name": "Sintica",
       "title": "✨ MUTE MARATHON TAG 128 ✨ | Dance Styles | !insta !holy !SF #Werbung",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "linaaarr",
-      "name": "Linaaarr",
-      "title": "Wilder Dienstag <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     },
     {
@@ -45,13 +38,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "Harderstyles Quicky! <3  !xmas !Pchm !Socials  #Werbung",
@@ -62,6 +48,13 @@
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
       "game": "DJs"
     }
   ]
