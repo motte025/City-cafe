@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01T18:07:47Z",
+  "checked_at": "2026-12-01T18:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -48,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵Ruhiger Mittwoch?! | !kugel | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     },
     {
