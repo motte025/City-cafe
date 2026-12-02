@@ -1,13 +1,6 @@
 {
-  "checked_at": "2026-12-02T18:17:46Z",
+  "checked_at": "2026-12-02T18:37:47Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "tschessy",
-      "name": "Tschessy",
-      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Freitag 10h Musik | !holy",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "djmissshelton",
@@ -41,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Kugel !Baum !EMP !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     }
   ]
