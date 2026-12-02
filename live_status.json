@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-02T00:57:45Z",
+  "checked_at": "2026-12-02T01:02:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "🪐🌚 Deep n Chill 🌝🪐  | PP MONTH 1 3/300  | !tier3 !tip !youtube !patreon",
       "game": "DJs"
     }
   ]
