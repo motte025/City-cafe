@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-02T18:37:47Z",
+  "checked_at": "2026-12-02T18:57:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "djmissshelton",
       "name": "DJMissShelton",
       "title": "UNBOXING",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Kugel !Baum !EMP !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     },
     {
@@ -24,23 +31,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ RAVE ON - Neo Rave, Hyper Techno & more | HOLY GIVEAWAY | !tip ✨",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Kugel !Baum !EMP !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     }
   ]
