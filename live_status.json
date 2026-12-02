@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-02T18:02:45Z",
+  "checked_at": "2026-12-02T18:17:46Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "tschessy",
       "name": "Tschessy",
       "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Freitag 10h Musik | !holy",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "UNBOXING",
       "game": "DJs"
     },
     {
@@ -19,7 +26,7 @@
       "platform": "twitch",
       "channel": "colaway",
       "name": "Colaway",
-      "title": "BERGFEST- Hardstyle + Hardtechno   🎄 !Kugel 🎄 !naturtreu  🎄",
+      "title": "BERGFEST- Hardstyle + Hardtechno   🎄 !Kugel 🎄",
       "game": "DJs"
     },
     {
@@ -34,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "UNBOXING",
       "game": "DJs"
     }
   ]
