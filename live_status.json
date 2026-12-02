@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T17:07:45Z",
+  "checked_at": "2026-12-02T17:22:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,6 +17,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Abfahrt... let´s go.. wer hat Bock?! <3  !release @just_jenny_official @two_crazy_girls",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "dj_maaho",
       "name": "DJ_Maaho",
       "title": "✨ RAVE ON - Neo Rave, Hyper Techno & more | HOLY GIVEAWAY | !tip ✨",
@@ -27,13 +34,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "anastasia_rose_official",
-      "name": "Anastasia_Rose_Official",
-      "title": "Auf in die neue Woche! Mit ganz viel Motivation! <3  !release @just_jenny_official @two_crazy_girls",
       "game": "DJs"
     }
   ]
