@@ -1,6 +1,13 @@
 {
-  "checked_at": "2026-12-02T15:07:45Z",
+  "checked_at": "2026-12-02T15:22:45Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Freitag 10h Musik | !holy",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "linaaarr",
@@ -10,9 +17,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "tschessy",
-      "name": "Tschessy",
-      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Freitag 10h Musik | !holy",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ RAVE ON - Neo Rave, Hyper Techno & more | HOLY GIVEAWAY | !tip ✨",
       "game": "DJs"
     },
     {
@@ -27,13 +34,6 @@
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ RAVE ON - Neo Rave, Hyper Techno & more | GIVEAWAYS | !tip ✨",
       "game": "DJs"
     }
   ]
