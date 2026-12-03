@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-11-23T00:00:45Z",
+  "aktualisiert": "2026-12-03T00:13:44Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1386,16 +1386,6 @@
         },
         {
           "rang": 42,
-          "spieler": "HUDMAST Manuel",
-          "spiele": 1,
-          "siege": 1,
-          "niederlagen": 0,
-          "legs_plus": 3,
-          "legs_minus": 0,
-          "punkte": 3
-        },
-        {
-          "rang": 43,
           "spieler": "SCHMID Thomas",
           "spiele": 3,
           "siege": 1,
@@ -1405,7 +1395,7 @@
           "punkte": 3
         },
         {
-          "rang": 44,
+          "rang": 43,
           "spieler": "KÜHWEIDER Thomas",
           "spiele": 6,
           "siege": 0,
@@ -1413,6 +1403,16 @@
           "legs_plus": 3,
           "legs_minus": 16,
           "punkte": 3
+        },
+        {
+          "rang": 44,
+          "spieler": "OBERLERCHNER Melanie",
+          "spiele": 1,
+          "siege": 0,
+          "niederlagen": 1,
+          "legs_plus": 0,
+          "legs_minus": 3,
+          "punkte": 0
         },
         {
           "rang": 45,
@@ -1426,16 +1426,6 @@
         },
         {
           "rang": 46,
-          "spieler": "OBERLERCHNER Melanie",
-          "spiele": 1,
-          "siege": 0,
-          "niederlagen": 1,
-          "legs_plus": 0,
-          "legs_minus": 3,
-          "punkte": 0
-        },
-        {
-          "rang": 47,
           "spieler": "LEUTSCHACHER Martin",
           "spiele": 4,
           "siege": 0,
