@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T15:52:45Z",
+  "checked_at": "2026-12-03T16:02:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,16 +17,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "jenniferleedj",
-      "name": "JenniferLeeDj",
-      "title": "🔥TECH HOUSE VIBES🔥!DECORATING THE CHRISTMAS TREE WITH CHAT! !huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "Donnerstag wird laut! 🔥 | Mixed Styles – Von Techno bis Harderstyles !xmas !Pchm !Socials  #Werbung",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "bruebie",
-      "name": "Bruebie",
-      "title": "Donnerstag wird laut! 🔥 | Mixed Styles – Von Techno bis Harderstyles !xmas !Pchm !Socials  #Werbung",
+      "channel": "jenniferleedj",
+      "name": "JenniferLeeDj",
+      "title": "🔥TECH HOUSE VIBES🔥!DECORATING THE CHRISTMAS TREE WITH CHAT! !huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
       "game": "DJs"
     },
     {
@@ -35,6 +35,13 @@
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
       "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anjuna",
+      "name": "Anjuna",
+      "title": "The Anjunadeep Edition #622 with Parallel Voices",
+      "game": "Music"
     }
   ]
 }
