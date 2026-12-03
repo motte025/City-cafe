@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T13:52:45Z",
+  "checked_at": "2026-12-03T13:57:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "Donnerstag wird laut! 🔥 | Mixed Styles – Von Techno bis Harderstyles !xmas !Pchm !Socials  #Werbung",
       "game": "DJs"
     }
   ]
