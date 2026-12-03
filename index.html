@@ -2719,18 +2719,38 @@
         #ytm-dj iframe { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; }
         #yt-dj-video { position: absolute; left: 639.6px; top: 97.6px; width: 639.6px; height: 342.2px; background: #000; }
 
-        /* Vollbild-Ansicht */
-        #ytm-vollbild { display: none; }
+        /* Vollbild-Ansicht - "Lack-Kollektion" (03.12.2026, ersetzt das alte Lila-Design):
+           4K-Hochglanzlack-Hintergruende (musik-vollbild/l-*.webp, Real-ESRGAN auf dem W1), wechseln alle
+           15 Minuten mit Ueberblendung (ytvHgTakt). Farben der Schrift/Rahmen kommen aus der Palette des
+           jeweiligen Bildes (YTV_PALETTEN, CSS-Variablen am #ytm-vollbild). Glas ohne backdrop-filter
+           (W1-Last neben mpv). */
+        #ytm-vollbild { display: none;
+            --akzent: #5aa9ff; --akzent2: #a9cdf2; --leise: rgba(255, 255, 255, 0.62);
+            --metall: linear-gradient(180deg, #ffffff 0%, #a9cdf2 45%, #2f7dff 58%, #ffffff 100%);
+            --rand: linear-gradient(135deg, #a9cdf2, #2f7dff 35%, #ffffff 50%, #3a1a7a 70%, #2a0d4a);
+            --balken: linear-gradient(90deg, #a9cdf2, #5aa9ff, #2f7dff, #2433a8, #3a1a7a, #2a0d4a);
+            --glas: rgba(6, 6, 9, 0.70); --tint1: rgba(90, 169, 255, 0.20); --tint2: rgba(58, 26, 122, 0.14);
+            --s1: #a9cdf2; --s2: #5aa9ff; --s3: #2f7dff; --s4: #7c85c9; --s5: #8b77b4; --s6: #8b6fa3; }
         body.ytm-an.ytm-vollbild #ytm-vollbild {
-            display: block; position: absolute; inset: 0; z-index: 520; overflow: hidden;
-            background: linear-gradient(160deg, #2a0a2e 0%, #120b26 50%, #0a1430 100%);
+            display: block; position: absolute; inset: 0; z-index: 520; overflow: hidden; background: #040406;
         }
-        .ytv-kopf { position: absolute; left: 40px; right: 40px; top: 28px; height: 80px; display: flex; align-items: flex-start; gap: 24px; }
+        /* zwei Bild-Ebenen fuer die Ueberblendung; Vignette darueber */
+        .ytv-hg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0;
+            transition: opacity 2.5s ease-in-out; pointer-events: none; }
+        .ytv-hg.an { opacity: 1; }
+        .ytv-vignette { position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(130% 90% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55)); }
+        .ytv-kopf { position: absolute; left: 40px; right: 40px; top: 28px; height: 80px; display: flex; align-items: flex-start; gap: 24px; z-index: 1; }
+        /* dunkler Schleier hinter der Kopfzeile: Titel bleibt auf dem Lack lesbar */
+        .ytv-kopf::before { content: ''; position: absolute; left: -40px; right: -40px; top: -28px; height: 134px; z-index: -1;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.38) 70%, transparent); }
         .ytv-titelblock { min-width: 0; flex: 1 1 auto; }
-        .ytv-titelblock h2 { margin: 0; font-family: 'Orbitron', sans-serif; font-size: 48px; font-weight: 900; color: #ffffff;
-            text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ytv-titelblock p { margin: 6px 0 0; font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: #94a3b8; text-transform: uppercase;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ytv-titelblock h2 { margin: 0; font-family: 'Orbitron', sans-serif; font-size: 48px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            background: var(--metall); -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 3px #000); }
+        .ytv-titelblock p { margin: 6px 0 0; font-size: 20px; font-weight: 700; letter-spacing: 3px; color: var(--leise); text-transform: uppercase;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 8px #000, 0 1px 3px #000; }
         .ytv-banner { display: none; flex-shrink: 0; align-self: center; padding: 10px 18px; border-radius: 12px;
             font-size: 22px; font-weight: 800; color: #ffffff; background: rgba(192, 38, 211, 0.9); white-space: nowrap; max-width: 560px; overflow: hidden; text-overflow: ellipsis; }
         .ytv-banner.an { display: block; }
@@ -2739,48 +2759,85 @@
            Logo je nach Uhrzeit (Ziffernbreite) und Titellaenge hin und her */
         .ytv-marke { position: absolute; right: 0; top: 4px; display: flex; align-items: center; gap: 22px; }
         .ytv-titelblock { margin-right: 560px; }
-        .ytv-marke .ytm-citycafe { display: block; font-size: 52px; }
-        .ytv-marke i { width: 1px; height: 46px; background: rgba(255, 255, 255, 0.25); }
+        .ytv-marke .ytm-citycafe { display: block; font-size: 52px; letter-spacing: 2px;
+            background: var(--metall); -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.95)) drop-shadow(0 2px 3px #000); }
+        .ytv-marke .ytm-citycafe span { background: linear-gradient(180deg, var(--akzent2), var(--akzent));
+            -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .ytv-marke i { width: 1px; height: 46px; background: linear-gradient(180deg, transparent, var(--akzent), transparent); }
         .ytv-marke b { font-family: 'Orbitron', sans-serif; font-size: 40px; font-weight: 900; color: #ffffff; font-variant-numeric: tabular-nums;
-            width: 140px; text-align: right; }   /* feste Breite: Ziffern sind verschieden breit */
+            width: 140px; text-align: right; text-shadow: 0 0 10px #000, 0 2px 3px #000; }   /* feste Breite: Ziffern sind verschieden breit */
+        /* Rahmen im Paletten-Verlauf (mpv liegt passgenau innen drauf) */
         .ytv-video { position: absolute; left: 40px; top: 127px; width: 1280px; height: 720px; border-radius: 16px; overflow: hidden;
-            background: #000; border: 1px solid rgba(255, 255, 255, 0.12); }
+            box-sizing: border-box; border: 2px solid transparent;
+            background: linear-gradient(#000, #000) padding-box, var(--rand) border-box;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 24px 60px rgba(0, 0, 0, 0.7); }
         .ytv-qr { right: 20px; bottom: 20px; }
         .ytv-qr img { width: 160px; height: 160px; }
         body.ytm-an.ytm-vollbild.ytm-browser .ytv-qr { display: flex; }
         .ytv-fortschritt { position: absolute; left: 40px; top: 858px; width: 1280px; display: flex; align-items: center; gap: 16px;
-            font-size: 18px; font-weight: 800; color: #cbd5e1; font-variant-numeric: tabular-nums; }
-        .ytv-fortschritt div { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+            font-size: 18px; font-weight: 800; color: var(--akzent2); font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #000; }
+        .ytv-fortschritt div { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); position: relative; }
+        #ytm-vollbild .ytv-fortschritt i { position: relative; background: var(--balken); }
+        #ytm-vollbild .ytv-fortschritt i::after { content: ''; position: absolute; right: -5px; top: -4px; width: 14px; height: 14px; border-radius: 50%;
+            background: #ffffff; box-shadow: 0 0 12px 3px var(--akzent); }
         .ytv-rechts { position: absolute; left: 1350px; right: 40px; top: 127px; height: 720px; display: flex; flex-direction: column; }
-        .ytv-gleich { border-radius: 16px; padding: 18px 22px; background: rgba(192, 38, 211, 0.16); border: 1px solid rgba(243, 85, 218, 0.55); }
+        /* Glasflaechen: Klarlack-Glanz oben, Hauch der Palette, Verlaufsrand per Maske */
+        .ytv-gleich, .ytv-radio .ytm-kachelzeile, .ytv-zeile {
+            position: relative; background-color: var(--glas);
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 38%, transparent 60%),
+                              linear-gradient(160deg, var(--tint1), var(--tint2));
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+        .ytv-gleich::before, .ytv-radio .ytm-kachelzeile::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+            background: var(--rand); pointer-events: none;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+        .ytv-gleich { border-radius: 16px; padding: 18px 22px; }
         /* "Naechster Titel" (Vollbild, frueher "Gleich dran"): oben Kennzeile mit Countdown rechts, darunter
            Titel und darunter Interpret ueber die volle Kartenbreite - gross, je eine Zeile. */
         .ytv-gleich-kopf { display: flex; align-items: center; justify-content: space-between;
-            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 25px; letter-spacing: 1.5px; color: #f9a8e8; }
+            font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 23px; letter-spacing: 3px; color: var(--akzent); }
         /* Countdown rechtsbuendig in eigener Zeile: wechselnde Ziffernbreite schiebt nichts mehr */
         .ytv-gleich-kopf b { font-size: 40px; color: #ffffff; letter-spacing: 1px; text-align: right; }
-        .ytv-gleich-kuenstler { margin-top: 4px; font-size: 30px; font-weight: 800; color: #00f2fe; line-height: 1.15;
+        .ytv-gleich-kuenstler { margin-top: 4px; font-size: 29px; font-weight: 700; color: var(--akzent2); line-height: 1.15;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ytv-gleich-titel { margin-top: 10px; font-size: 36px; font-weight: 900; color: #ffffff; line-height: 1.12;
+        .ytv-gleich-titel { margin-top: 10px; font-size: 36px; font-weight: 800; color: #ffffff; line-height: 1.12;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* einzeilig, lange Titel mit ... */
-        .ytv-danach-kopf { margin: 22px 0 12px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 22px; color: #00f2fe; letter-spacing: 1px; }
-        .ytv-danach-kopf small { font-size: 16px; color: #f9a8e8; margin-left: 8px; }
+        .ytv-danach-kopf { margin: 22px 0 12px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 21px; color: var(--akzent);
+            letter-spacing: 3px; text-shadow: 0 1px 4px #000; display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+        .ytv-danach-kopf::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--akzent), transparent); }
+        .ytv-danach-kopf small { font-size: 16px; color: var(--akzent2); letter-spacing: 1px; }
         .ytv-liste { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
-        .ytv-zeile { display: flex; align-items: center; gap: 16px; flex: 1 1 0; min-height: 0; padding: 0 20px; border-radius: 12px;
-            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
-        .ytv-zeile > b { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 26px; color: #00f2fe; width: 26px; flex-shrink: 0; }
-        .ytv-zeile > img { width: 112px; height: 63px; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: #000; }
+        /* Zeilen: Nummer und linker Rand in den Mischstufen der Palette (--s1 ... --s6) */
+        .ytv-zeile { display: flex; align-items: center; gap: 16px; flex: 1 1 0; min-height: 0; padding: 0 18px; border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08); border-left: 4px solid var(--s1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+        .ytv-zeile > b { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 26px; width: 26px; flex-shrink: 0;
+            background: var(--s1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .ytv-zeile:nth-child(2) { border-left-color: var(--s2); } .ytv-zeile:nth-child(2) > b { background: var(--s2); -webkit-background-clip: text; background-clip: text; }
+        .ytv-zeile:nth-child(3) { border-left-color: var(--s3); } .ytv-zeile:nth-child(3) > b { background: var(--s3); -webkit-background-clip: text; background-clip: text; }
+        .ytv-zeile:nth-child(4) { border-left-color: var(--s4); } .ytv-zeile:nth-child(4) > b { background: var(--s4); -webkit-background-clip: text; background-clip: text; }
+        .ytv-zeile:nth-child(5) { border-left-color: var(--s5); } .ytv-zeile:nth-child(5) > b { background: var(--s5); -webkit-background-clip: text; background-clip: text; }
+        .ytv-zeile:nth-child(6) { border-left-color: var(--s6); } .ytv-zeile:nth-child(6) > b { background: var(--s6); -webkit-background-clip: text; background-clip: text; }
+        .ytv-zeile > img { width: 112px; height: 63px; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
         .ytv-zeile > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-        .ytv-zeile strong { font-size: 27px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ytv-zeile small { font-size: 19px; font-weight: 600; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ytv-zeile small .wunsch { color: #f355da; }
-        .ytv-zeile > span { font-size: 19px; font-weight: 700; color: #94a3b8; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-        .ytv-radio-kopf { position: absolute; left: 40px; top: 893px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 24px; color: #f355da; letter-spacing: 1px; }
+        .ytv-zeile strong { font-size: 26px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ytv-zeile small { font-size: 19px; font-weight: 600; color: var(--leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ytv-zeile small .wunsch { color: var(--akzent2); }
+        .ytv-zeile > span { font-size: 19px; font-weight: 700; color: var(--leise); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+        .ytv-radio-kopf { position: absolute; left: 40px; top: 893px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 22px;
+            color: var(--akzent); letter-spacing: 3px; text-shadow: 0 1px 4px #000, 0 0 10px rgba(0, 0, 0, 0.8); }
         .ytv-radio { position: absolute; left: 40px; right: 40px; top: 935px; bottom: 26px; display: flex; gap: 18px; }
-        .ytv-radio .ytm-kachelzeile { flex: 1 1 0; min-width: 0; padding: 12px; }
-        .ytv-radio .ytm-kachel { width: 92px; height: 92px; font-size: 36px; }
+        .ytv-radio .ytm-kachelzeile { flex: 1 1 0; min-width: 0; padding: 12px; border: 0; }
+        .ytv-radio .ytm-kachel { width: 92px; height: 92px; font-size: 36px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
         .ytv-radio .ytm-kachel-text b { font-size: 24px; }
-        .ytv-radio .ytm-kachel-text small { font-size: 22px; font-weight: 700; color: #cbd5e1; }   /* Interpret groesser */
+        .ytv-radio .ytm-kachel-text small { font-size: 21px; font-weight: 700; color: var(--leise); }   /* Interpret groesser */
+        /* Werbung im Vollbild (Aktionen rechts, Termine unten) im Lack-Look statt Cyan */
+        #ytm-vollbild.wb-rechts .ytv-aktionen { background: var(--glas); border-color: var(--akzent); }
+        #ytm-vollbild .ytv-aktionen .wb-kopf, #ytm-vollbild .ytv-termine .wb-kopf { color: var(--akzent); letter-spacing: 3px; text-shadow: 0 1px 4px #000; }
+        #ytm-vollbild .ytv-aktionen .wb-preis b, #ytm-vollbild .ytv-termine .wb-datum small { color: var(--akzent2); }
+        #ytm-vollbild .ytv-termine .wb-termin { background: var(--glas); border-color: rgba(255, 255, 255, 0.14); }
+        #ytm-vollbild .ytv-termine .wb-termin.wb-heute { border-color: var(--akzent); }
+        #ytm-vollbild .ytv-termine .wb-text span { color: var(--leise); }
+        #ytm-vollbild .ytv-aufl:not(:empty) { color: var(--akzent2); border-color: var(--akzent); background: rgba(0, 0, 0, 0.55); }
         .nl-player {
             width: 1200px; height: 675px; box-sizing: border-box; position: relative;
             border-radius: 16px; overflow: hidden;
@@ -3502,6 +3559,7 @@
              Wie die CL-Tabelle direkt unter #dashboard-scaler; das Video legt der
              Supervisor (mpv) passgenau ueber #yt-vollbild-video. -->
         <div id="ytm-vollbild">
+            <img class="ytv-hg" alt=""><img class="ytv-hg" alt=""><div class="ytv-vignette"></div>
             <div class="ytv-kopf">
                 <div class="ytv-titelblock">
                     <h2 id="ytv-titel">—</h2>
@@ -8531,6 +8589,95 @@
             const s = document.body.style;
             ['l', 'r', 't', 'b'].forEach(k => { if (f[k]) s.setProperty('--ambi-' + k, f[k]); });
         }
+        // ---- Vollbild "Lack-Kollektion" (03.12.2026): Hintergrund wechselt alle 15 Minuten ----
+        // Reihenfolge abwechselnd warm/kalt; das Zeitfenster bestimmt das Bild (nach einem Neuladen
+        // kommt dasselbe Bild wieder). ?hg=<name> haelt ein Bild fest (Test).
+        // Paletten aus den Farbmisch-Bildern des Betreibers (Stufen 90/10 ... 10/90).
+        const YTV_PALETTEN = {
+            'neon-sky':    ['#2fd0ff', '#3f8cff', '#8b6cff', '#5a1a5e', '#4a0d1e', '#2a0610'],
+            'black-rose':  ['#e0306f', '#c2185b', '#9a1844', '#6d1233', '#3a0a1a', '#22070f'],
+            'midnight':    ['#a9cdf2', '#5aa9ff', '#2f7dff', '#2433a8', '#3a1a7a', '#2a0d4a'],
+            'teal-pink':   ['#ff6fae', '#c9a6f0', '#22c8f0', '#0c9aa0', '#0f6b70', '#083e44'],
+            'royal-amber': ['#e0a43a', '#c98a2a', '#b0644a', '#7a3f8f', '#6a2bb8', '#5b1fd0'],
+            'mimosa':      ['#c9f0ff', '#9fd3e6', '#7fb6f0', '#a998f2', '#b8a2f2', '#8c6be0'],
+            'olivine':     ['#c8d98f', '#6fcfb4', '#4fd3e0', '#18c4e6', '#1aa3e8', '#0b3b55']
+        };
+        const YTV_HG_FOLGE = ['neon-sky', 'mimosa', 'black-rose', 'olivine', 'royal-amber', 'teal-pink',
+                              'midnight', 'mimosa-b', 'royal-amber-b', 'olivine-b', 'teal-pink-b'];
+        const YTV_HG_TAKT_MS = 15 * 60 * 1000;
+        const YTV_HG_FEST = (() => { const h = new URLSearchParams(location.search).get('hg'); return YTV_HG_FOLGE.includes(h) ? h : null; })();
+        // Protokoll jedes Wechsels fuer die Kontrolle (per CDP lesbar): Ladezeit, Dekodierzeit,
+        // laengste Bildpause waehrend der Ueberblendung. Probleme gehen ins Problem-Protokoll.
+        window.nlHgProtokoll = [];
+        let ytvHgAktiv = null, ytvHgLaeuft = false, ytvHgEbene = 0;
+        function ytvHgFarben(key) {
+            const f = YTV_PALETTEN[key.replace(/-b$/, '')];
+            const vb = document.getElementById('ytm-vollbild');
+            if (!f || !vb) return;
+            const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`; };
+            // dunkle Mischstufen fuer Schrift aufhellen, damit sie auf Schwarz lesbar bleiben
+            const hell = h => { const n = parseInt(h.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+                const l = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255, t = l < 0.42 ? Math.min(0.55, (0.42 - l) * 1.6) : 0;
+                [r, g, b] = [r, g, b].map(x => Math.round(x + (255 - x) * t));
+                return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1); };
+            const v = { '--akzent': hell(f[1]), '--akzent2': hell(f[0]),
+                '--metall': `linear-gradient(180deg, #ffffff 0%, ${f[0]} 45%, ${f[2]} 58%, #ffffff 100%)`,
+                '--rand': `linear-gradient(135deg, ${f[0]}, ${f[2]} 35%, #ffffff 50%, ${f[4]} 70%, ${f[5]})`,
+                '--balken': `linear-gradient(90deg, ${f.join(', ')})`,
+                '--tint1': rgba(f[1], 0.20), '--tint2': rgba(f[4], 0.14) };
+            f.forEach((c, i) => { v['--s' + (i + 1)] = hell(c); });
+            Object.entries(v).forEach(([k, w]) => vb.style.setProperty(k, w));
+        }
+        function ytvHgSoll() {
+            return YTV_HG_FEST || YTV_HG_FOLGE[Math.floor(Date.now() / YTV_HG_TAKT_MS) % YTV_HG_FOLGE.length];
+        }
+        async function ytvHgTakt(erzwingen) {
+            const vb = document.getElementById('ytm-vollbild');
+            const ebenen = vb ? vb.querySelectorAll('.ytv-hg') : [];
+            if (ebenen.length < 2 || ytvHgLaeuft) return;
+            // nur laden, solange das Vollbild zu sehen ist (spart 2 x 33 MB Grafikspeicher fuer 4K)
+            if (!document.body.classList.contains('ytm-vollbild') || !document.body.classList.contains('ytm-an')) return;
+            const key = erzwingen || ytvHgSoll();
+            if (key === ytvHgAktiv) return;
+            ytvHgLaeuft = true;
+            const eintrag = { zeit: new Date().toTimeString().slice(0, 8), bild: key, vorher: ytvHgAktiv };
+            try {
+                const neu = ebenen[1 - ytvHgEbene], alt = ebenen[ytvHgEbene];
+                const t0 = performance.now();
+                neu.src = 'musik-vollbild/l-' + key + '.webp';
+                await neu.decode();   // erst fertig dekodiert zeigen, sonst ruckelt die Ueberblendung
+                eintrag.ladenMs = Math.round(performance.now() - t0);
+                // laengste Pause zwischen zwei Bildern waehrend der Ueberblendung messen
+                let letzte = performance.now(), maxPause = 0, laeuft = true;
+                const messen = () => { const j = performance.now(); maxPause = Math.max(maxPause, j - letzte); letzte = j; if (laeuft) requestAnimationFrame(messen); };
+                requestAnimationFrame(messen);
+                ytvHgFarben(key);
+                neu.classList.add('an'); alt.classList.remove('an');
+                await new Promise(r => setTimeout(r, 2800));
+                laeuft = false;
+                eintrag.maxPauseMs = Math.round(maxPause);
+                ytvHgEbene = 1 - ytvHgEbene; ytvHgAktiv = key;
+                alt.removeAttribute('src');   // altes 4K-Bild freigeben
+                eintrag.ok = true;
+                if (eintrag.ladenMs > 3000) window.nlFehlerMelden('Hintergrund', `Vollbild-Hintergrund ${key}: Laden/Dekodieren dauerte ${eintrag.ladenMs} ms`);
+                if (eintrag.maxPauseMs > 250 && ytvHgAktiv && eintrag.vorher) window.nlFehlerMelden('Hintergrund', `Ruckler beim Hintergrundwechsel (${key}): ${eintrag.maxPauseMs} ms Bildpause`);
+            } catch (e) {
+                eintrag.ok = false; eintrag.fehler = String(e && e.message || e);
+                window.nlFehlerMelden('Hintergrund', `Vollbild-Hintergrund ${key} nicht geladen: ${eintrag.fehler}`);
+            } finally {
+                window.nlHgProtokoll.push(eintrag);
+                if (window.nlHgProtokoll.length > 40) window.nlHgProtokoll.shift();
+                console.log('[Hintergrund]', JSON.stringify(eintrag));
+                ytvHgLaeuft = false;
+            }
+        }
+        // Vollbild zu: beide 4K-Bilder freigeben, beim naechsten Oeffnen wird neu geladen
+        function ytvHgFreigeben() {
+            if (!ytvHgAktiv || ytvHgLaeuft) return;
+            document.querySelectorAll('#ytm-vollbild .ytv-hg').forEach(i => { i.classList.remove('an'); i.removeAttribute('src'); });
+            ytvHgAktiv = null;
+        }
+        setInterval(() => ytvHgTakt(), 20000);
         let ytmFotoListe = [], ytmFotoIdx = 0, ytmFotoNaechste = 0;
         function ytmFotoWeiter() {
             const box = document.querySelector('#ytm-seite .ytm-fotos');
@@ -9835,6 +9982,7 @@
             window.nlMpvFlaeche = an && ytmDj ? 'yt-dj-video' : an && ytmVollbild ? 'yt-vollbild-video' : 'nl-player-frame';
             const vb = document.getElementById('ytm-vollbild');
             if (vb) vb.classList.toggle('active', an && ytmVollbild);
+            if (an && ytmVollbild) ytvHgTakt(); else ytvHgFreigeben();
             ytmDjRahmen(an && ytmDj);
             if (an !== ytmWarAktiv) {
                 ytmWarAktiv = an;
