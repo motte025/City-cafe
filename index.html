@@ -558,7 +558,8 @@
         }
         .ytv-aktionen .wb-kopf { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 24px; color: #00f2fe;
             letter-spacing: 1px; padding: 16px 22px 12px; }
-        .ytv-aktionen img { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; object-position: center; display: block; }
+        /* nur das Aktionsbild (direktes Kind) - nicht die Weihnachts-Emoji-Bilder in der Ueberschrift (js/weihnacht.js) */
+        .ytv-aktionen > img { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: cover; object-position: center; display: block; }
         .ytv-aktionen .wb-preise { padding: 10px 22px 16px; display: flex; flex-direction: column; gap: 8px; }
         .ytv-aktionen .wb-preis { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
         .ytv-aktionen .wb-preis span { font-size: 28px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -603,7 +604,7 @@
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .ytm-werbung .wb-text span { font-size: 20px; font-weight: 600; color: #b8c8e8; line-height: 1.25;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .ytm-werbung img { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: contain; display: block; background: #02060f; }
+        .ytm-werbung > img { width: 100%; flex: 1 1 auto; min-height: 0; object-fit: contain; display: block; background: #02060f; }
         .ytm-werbung .wb-preise { padding: 16px 24px 22px; display: flex; flex-direction: column; gap: 10px; }
         .ytm-werbung .wb-preis { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
         .ytm-werbung .wb-preis span { font-size: 28px; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
