@@ -631,6 +631,10 @@
         #bilderraetsel-fullscreen iframe { opacity: 0; transition: opacity 0.6s ease; }
         #bilderraetsel-fullscreen.sichtbar iframe { opacity: 1; }
         #bilderraetsel-fullscreen iframe { width: 100%; height: 100%; border: 0; display: block; }
+        #fehlersuche-fullscreen { display: none; position: absolute; inset: 0; z-index: 600; background: #000; }
+        #fehlersuche-fullscreen.active { display: block; }
+        #fehlersuche-fullscreen iframe { width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity 0.6s ease; }
+        #fehlersuche-fullscreen.sichtbar iframe { opacity: 1; }
         #mittagsteller-fullscreen img {
             width: 100%; height: 100%; object-fit: contain; display: block;
         }
@@ -3631,6 +3635,9 @@
         <!-- Emoji-Bilderraetsel im Vollbild (siehe runBilderraetselState). Liegt wie das Quiz NUR auf dem W1
              (127.0.0.1:8766/bilderraetsel/emoji.html, Dienst citycafe-raetsel). -->
         <div id="bilderraetsel-fullscreen"></div>
+        <!-- "Finde die 5 Fehler" (Kreidetafel) im Vollbild, siehe runFehlersucheState. Liegt NUR auf dem W1
+             (127.0.0.1:8766/fehlersuche/index.html, Dienst citycafe-raetsel). -->
+        <div id="fehlersuche-fullscreen"></div>
 
         <!-- Champions-League-Tabelle im Vollbild: eigenes Element direkt unter
              #dashboard-scaler (nicht unter .media-zone), damit sie per z-index
@@ -7357,6 +7364,63 @@
             const pruefen = () => {
                 if (!bilderBereitTs && Date.now() - start > 20000) { bilderStop(); runMasterSequence(); return; }   // Seite nicht erreichbar
                 if (bilderFertigTs > start || Date.now() - start > BILDER_MAX_MS) { runMasterSequence(); return; }
+                globalMasterTimer = later(pruefen, 2000);
+            };
+            globalMasterTimer = later(pruefen, 5000);
+        }
+
+        /* ---------- "Finde die 5 Fehler" (Wunsch Betreiber 03.12.2026) ----------
+         * In jedem Durchlauf 2 Bilder am Stueck (je ca. 90 s), im Vollbild, nach der Wetter-Uebersicht
+         * (weit weg von Bilderraetsel und Quiz, nie direkt nach einem anderen Spiel). Gleiche Zeiten wie das Quiz (8:30-20:00), nur im Cafe.
+         * Die Seite laedt sich nach dem 1. Bild selbst mit dem 2. neu und meldet erst danach "fertig".
+         * Meldet sie nicht binnen 20 s "bereit", wird der Slot uebersprungen; Notausgang nach FEHLER_MAX_MS.
+         * Abschalten: FEHLER_AN = false oder ?fehler=0.
+         */
+        const FEHLER_SLOT_INDEX = 8.5;
+        const FEHLER_AN = true;
+        const FEHLER_URL = 'http://127.0.0.1:8766/fehlersuche/index.html?anzahl=2';
+        const FEHLER_MAX_MS = 5 * 60000;
+        let fehlerBereitTs = 0, fehlerFertigTs = 0;
+        window.addEventListener('message', e => {
+            const d = e && e.data;
+            if (!d || typeof d !== 'object' || String(e.origin) !== 'http://127.0.0.1:8766') return;
+            if (d.typ === 'fehlersuche-bereit') { fehlerBereitTs = Date.now(); const h = document.getElementById('fehlersuche-fullscreen'); if (h) h.classList.add('sichtbar'); }
+            if (d.typ === 'fehlersuche-fertig') { fehlerFertigTs = Date.now(); fertigSofortWeiter('fehlersuche-fullscreen'); }
+        });
+        function fehlerAn() {
+            try {
+                if (!FEHLER_AN || !RAETSEL_RAEUME.includes(NL_FERN_RAUM)) return false;
+                if (/(?:^|[?&])fehler=0(?:&|$)/.test(location.search)) return false;
+                const j = new Date(), min = j.getHours() * 60 + j.getMinutes();
+                return min >= RAETSEL_VON_MIN && min < RAETSEL_BIS_MIN;
+            } catch (e) { return false; }
+        }
+        function fehlerStop() {
+            const halter = document.getElementById('fehlersuche-fullscreen');
+            if (!halter) return;
+            halter.classList.remove('active', 'sichtbar');
+            if (halter.firstChild) halter.innerHTML = '';
+        }
+        function runFehlersucheState(nextStateIndex) {
+            const halter = document.getElementById('fehlersuche-fullscreen');
+            // nie direkt nach einem anderen Spiel (Betreiber 03.12.2026): normal liegen Wetter/Fussball dazwischen;
+            // fallen die aus und ist gerade ein Spiel zu Ende gegangen, setzt die Fehlersuche diesmal aus
+            const spielEben = Math.max(bilderFertigTs, raetselFertigTs, schnapsFertigTs) > Date.now() - 45000;
+            if (!fehlerAn() || !halter || spielEben) { mediaStateIndex = nextStateIndex; runMasterSequence(); return; }
+            halter.innerHTML = '';
+            halter.classList.remove('sichtbar');
+            halter.classList.add('active');
+            const start = Date.now();
+            fehlerBereitTs = 0;
+            const rahmen = document.createElement('iframe');
+            rahmen.setAttribute('title', 'Finde die 5 Fehler');
+            rahmen.src = FEHLER_URL + '&v=' + start;
+            halter.appendChild(rahmen);
+            videoRuheModus(true);
+            mediaStateIndex = nextStateIndex;
+            const pruefen = () => {
+                if (!fehlerBereitTs && Date.now() - start > 20000) { fehlerStop(); runMasterSequence(); return; }   // Seite nicht erreichbar
+                if (fehlerFertigTs > start || Date.now() - start > FEHLER_MAX_MS) { runMasterSequence(); return; }
                 globalMasterTimer = later(pruefen, 2000);
             };
             globalMasterTimer = later(pruefen, 5000);
@@ -16025,6 +16089,7 @@
             if (mediaStateIndex !== ROULETTE_SLOT_INDEX) rouletteStop();
             if (mediaStateIndex !== RAETSEL_SLOT_INDEX) raetselStop();
             if (mediaStateIndex !== BILDER_SLOT_INDEX) bilderStop();
+            if (mediaStateIndex !== FEHLER_SLOT_INDEX) fehlerStop();
             if (mediaStateIndex !== SCHNAPS_SLOT_INDEX) schnapsStop();
             if (mediaStateIndex !== NL_SLOT_INDEX) nlStopPlayer();
             if (mediaStateIndex !== QR_SLOT_INDEX) qrCountdownStoppen();
@@ -16261,11 +16326,14 @@
 
             } else if (mediaStateIndex === 8) {
                 if (isWeatherWidgetHour()) {
-                    runWeatherOverviewState(9); // -> Musik-Slides
+                    runWeatherOverviewState(FEHLER_SLOT_INDEX); // -> Finde die 5 Fehler
                 } else {
-                    mediaStateIndex = 9;
-                    runMasterSequence(); // Wetter pausiert (20-8 Uhr) -> direkt zu Musik-Slides
+                    mediaStateIndex = FEHLER_SLOT_INDEX;
+                    runMasterSequence(); // Wetter pausiert (20-8 Uhr) -> weiter (Fehlersuche setzt dann auch aus)
                 }
+
+            } else if (mediaStateIndex === FEHLER_SLOT_INDEX) {
+                runFehlersucheState(9); // -> Musik-Slides
 
             } else if (mediaStateIndex === 9) {
                 // Roulette in der Rotation (05.10.2026 kurz nur per Handy, seit 07.10.2026
