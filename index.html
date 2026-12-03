@@ -2734,16 +2734,11 @@
         body.ytm-an.ytm-vollbild #ytm-vollbild {
             display: block; position: absolute; inset: 0; z-index: 520; overflow: hidden; background: #040406;
         }
-        /* zwei Bild-Ebenen fuer die Ueberblendung; Vignette darueber */
+        /* zwei Bild-Ebenen fuer die Ueberblendung; Lackbild im Original (ohne Vignette/Schleier, Betreiber 03.12.) */
         .ytv-hg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0;
             transition: opacity 2.5s ease-in-out; pointer-events: none; }
         .ytv-hg.an { opacity: 1; }
-        .ytv-vignette { position: absolute; inset: 0; pointer-events: none;
-            background: radial-gradient(130% 90% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.55)); }
         .ytv-kopf { position: absolute; left: 40px; right: 40px; top: 28px; height: 80px; display: flex; align-items: flex-start; gap: 24px; z-index: 1; }
-        /* dunkler Schleier hinter der Kopfzeile: Titel bleibt auf dem Lack lesbar */
-        .ytv-kopf::before { content: ''; position: absolute; left: -40px; right: -40px; top: -28px; height: 134px; z-index: -1;
-            background: linear-gradient(180deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.38) 70%, transparent); }
         .ytv-titelblock { min-width: 0; flex: 1 1 auto; }
         .ytv-titelblock h2 { margin: 0; font-family: 'Orbitron', sans-serif; font-size: 48px; font-weight: 900;
             text-transform: uppercase; letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -3559,7 +3554,7 @@
              Wie die CL-Tabelle direkt unter #dashboard-scaler; das Video legt der
              Supervisor (mpv) passgenau ueber #yt-vollbild-video. -->
         <div id="ytm-vollbild">
-            <img class="ytv-hg" alt=""><img class="ytv-hg" alt=""><div class="ytv-vignette"></div>
+            <img class="ytv-hg" alt=""><img class="ytv-hg" alt="">
             <div class="ytv-kopf">
                 <div class="ytv-titelblock">
                     <h2 id="ytv-titel">—</h2>
