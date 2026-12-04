@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T17:07:47Z",
+  "checked_at": "2026-12-04T17:27:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "deejayfamily",
       "name": "DEEJAYFAMILY",
       "title": "Retro Day - Best of 80s/70s/60s - Live aus Studio 2",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Freshe Beats, Zero Zucker! Musik Session mit Krombacher Spezi !krombacherspezi #Werbung",
       "game": "DJs"
     },
     {
@@ -48,13 +55,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "anastasia_rose_official",
-      "name": "Anastasia_Rose_Official",
-      "title": "Freshe Beats, Zero Zucker! Musik Session mit Krombacher Spezi !krombacherspezi #Werbung",
       "game": "DJs"
     }
   ]
