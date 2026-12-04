@@ -1,6 +1,13 @@
 {
-  "checked_at": "2026-12-04T17:57:46Z",
+  "checked_at": "2026-12-04T18:07:47Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Freshe Beats, Zero Zucker! Musik Session mit Krombacher Spezi !krombacherspezi #Werbung",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "sintica",
@@ -13,13 +20,6 @@
       "channel": "tschessy",
       "name": "Tschessy",
       "title": "10 STUNDEN RAVE | !holy",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "anastasia_rose_official",
-      "name": "Anastasia_Rose_Official",
-      "title": "Freshe Beats, Zero Zucker! Musik Session mit Krombacher Spezi !krombacherspezi #Werbung",
       "game": "DJs"
     },
     {
@@ -55,6 +55,13 @@
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION TV | DAVYBOI",
       "game": "DJs"
     }
   ]
