@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T01:22:46Z",
+  "checked_at": "2026-12-04T01:32:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "❤️‍🔥👉🏼 PRE WEEKEND ENERGY DRUMS & BASSES 👈🏼❤️‍🔥  | !PP MONTH 1 23/300  | !tier3 !tip !bonus !bitsbonus !subs !youtube !patreon",
       "game": "DJs"
     }
   ]
