@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T18:47:47Z",
+  "checked_at": "2026-12-04T19:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,16 +24,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "ailenax",
-      "name": "Ailenax",
-      "title": "🔴🟠🟡🟢🔵HYPE CHALLENGE | !hype | !bier | !zug | !holy | #werbung",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Baum !Emp !Winter !Wolt !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Baum !Emp !Winter !Wolt !Shakes !Holy !Moumint !Shop !Socials",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵HYPE CHALLENGE | !hype | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     },
     {
@@ -56,6 +56,13 @@
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
       "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anjuna",
+      "name": "Anjuna",
+      "title": "Above & Beyond Group Therapy (ID Show) #706 with station2station",
+      "game": "Music"
     }
   ]
 }
