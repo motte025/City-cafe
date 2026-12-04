@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T13:02:46Z",
+  "checked_at": "2026-12-04T13:07:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "deejayfamily",
       "name": "DEEJAYFAMILY",
       "title": "Retro Day - Best of 80s/70s/60s - Live aus Studio 2",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "10 STUNDEN RAVE | !holy",
       "game": "DJs"
     }
   ]
