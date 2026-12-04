@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T19:47:45Z",
+  "checked_at": "2026-12-04T20:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,16 +17,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "tschessy",
-      "name": "Tschessy",
-      "title": "10 STUNDEN RAVE | !holy",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Baum !Emp !Winter !Wolt !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Baum !Emp !Winter !Wolt !Shakes !Holy !Moumint !Shop !Socials",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "10 STUNDEN RAVE | !holy",
       "game": "DJs"
     },
     {
@@ -62,6 +62,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "DEFROSTING",
       "game": "DJs"
     }
   ]
