@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T19:02:45Z",
+  "checked_at": "2026-12-04T19:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -52,17 +52,17 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "anjuna",
       "name": "Anjuna",
       "title": "Above & Beyond Group Therapy (ID Show) #706 with station2station",
       "game": "Music"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
     }
   ]
 }
