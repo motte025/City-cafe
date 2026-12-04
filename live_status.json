@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-04T23:37:45Z",
+  "checked_at": "2026-12-04T23:52:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,16 +24,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧪 Outbreak in Progress",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "🎶MAKIN’ IT FESTIVAL 🎶 🌟✨ STARLIGHT CHILDREN’S CHARITY STREAM 🌟✨ !donate",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "chazz",
-      "name": "CHAZZ",
-      "title": "🎶MAKIN’ IT FESTIVAL 🎶 🌟✨ STARLIGHT CHILDREN’S CHARITY STREAM 🌟✨ !donate",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
       "game": "DJs"
     }
   ]
