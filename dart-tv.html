@@ -138,10 +138,10 @@
   body[class^="stil-"] .stand { font-size: 118px; font-weight: 800; letter-spacing: 2px; }
   body[class^="stil-"] .paar { font-size: 42px; font-weight: 600; }
   body[class^="stil-"] .paar .l { font-size: 52px; }
-  body[class^="stil-"] table { font-size: 72px; }
+  body[class^="stil-"] table { font-size: 62px; }
   body[class^="stil-"] th { font-size: 32px; }
   body[class^="stil-"] td.team { font-weight: 700; }
-  body[class^="stil-"] .rang { font-size: 50px; }
+  body[class^="stil-"] .rang { font-size: 44px; }
   body[class^="stil-"] .vorschau .paarung { font-size: 88px; }
   body[class^="stil-"] .vorschau .count { font-size: 170px; }
 
@@ -558,7 +558,7 @@ skalieren();
 // einmal am Tag um 05:00 neu laden, damit Aenderungen an dieser Seite ankommen
 setInterval(() => { const w = wien(); if (w.h === 5 && w.m === 0) location.reload(); }, 60000);
 // Lumify haelt die Seite im Zwischenspeicher. Alle 30 Minuten pruefen, ob eine neuere Fassung online ist.
-const FASSUNG = "2026-12-05j";
+const FASSUNG = "2026-12-05k";
 setInterval(async () => {
   try { const t = await (await fetch("dart-tv.html?t=" + Date.now(), { cache: "no-store" })).text();
         const m = t.match(/const FASSUNG = "([^"]+)"/); if (m && m[1] !== FASSUNG) location.reload(); } catch (e) {}
