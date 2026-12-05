@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T18:08:37Z",
+  "aktualisiert": "2026-12-05T18:13:36Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -145,12 +145,12 @@
         {
           "rang": 1,
           "spieler": "DOUJAK Siegfried",
-          "spiele": 14,
-          "siege": 14,
+          "spiele": 15,
+          "siege": 15,
           "niederlagen": 0,
-          "legs_plus": 37,
+          "legs_plus": 40,
           "legs_minus": 5,
-          "punkte": 37
+          "punkte": 40
         },
         {
           "rang": 2,
@@ -165,12 +165,12 @@
         {
           "rang": 3,
           "spieler": "KLEINHAPPEL Ernestine",
-          "spiele": 15,
-          "siege": 11,
+          "spiele": 16,
+          "siege": 12,
           "niederlagen": 4,
-          "legs_plus": 33,
+          "legs_plus": 36,
           "legs_minus": 18,
-          "punkte": 33
+          "punkte": 36
         },
         {
           "rang": 4,
@@ -475,21 +475,21 @@
         {
           "rang": 34,
           "spieler": "JESENKO Julia",
-          "spiele": 4,
+          "spiele": 5,
           "siege": 2,
-          "niederlagen": 2,
+          "niederlagen": 3,
           "legs_plus": 7,
-          "legs_minus": 5,
+          "legs_minus": 8,
           "punkte": 7
         },
         {
           "rang": 35,
           "spieler": "SCHNEIDER Hermann",
-          "spiele": 4,
+          "spiele": 5,
           "siege": 1,
-          "niederlagen": 3,
+          "niederlagen": 4,
           "legs_plus": 7,
-          "legs_minus": 9,
+          "legs_minus": 12,
           "punkte": 7
         },
         {
@@ -504,9 +504,9 @@
         },
         {
           "rang": 37,
-          "spieler": "SIMONITSCH Christopher",
-          "spiele": 6,
-          "siege": 1,
+          "spieler": "BRANDSTÄTTER Manuel",
+          "spiele": 7,
+          "siege": 2,
           "niederlagen": 5,
           "legs_plus": 6,
           "legs_minus": 15,
@@ -514,9 +514,9 @@
         },
         {
           "rang": 38,
-          "spieler": "BRANDSTÄTTER Manuel",
-          "spiele": 7,
-          "siege": 2,
+          "spieler": "SIMONITSCH Christopher",
+          "spiele": 6,
+          "siege": 1,
           "niederlagen": 5,
           "legs_plus": 6,
           "legs_minus": 15,
@@ -728,7 +728,7 @@
             "heim": "DC Fighting Penguins „Waddling Arrows“",
             "auswaerts": "Askö DC Sonne 2",
             "erg_heim": 0,
-            "erg_auswaerts": 0,
+            "erg_auswaerts": 2,
             "id": 109697,
             "paarungen": [
               {
@@ -736,14 +736,14 @@
                 "spieler1": "JESENKO Julia",
                 "spieler2": "KLEINHAPPEL Ernestine",
                 "legs1": 0,
-                "legs2": 0
+                "legs2": 3
               },
               {
                 "art": "HE",
                 "spieler1": "SCHNEIDER Hermann",
                 "spieler2": "DOUJAK Siegfried",
                 "legs1": 0,
-                "legs2": 0
+                "legs2": 3
               },
               {
                 "art": "OE",
