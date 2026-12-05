@@ -14,7 +14,7 @@
     - die Tabelle der Klasse
   Datenquelle: dart_liga.json (schreibt das Apps-Script google-apps-script/dart-liga-scraper.gs,
   am Spieltag ab 18:30 jede Minute). Die Seite holt die Datei am Spieltag von 18:30 bis 01:00
-  alle 2 Minuten, sonst alle 6 Stunden.
+  jede Minute, sonst alle 6 Stunden.
   ?demo=1 zeigt erfundene Spielstaende zum Ansehen der Gestaltung.
 -->
 <style>
@@ -225,8 +225,8 @@ const CFG = {
   ersatzUrl: 'dart_liga.json',
   // GitHub-API: nur ~60 s zwischengespeichert (raw.githubusercontent bis 5 min) - zur Spielzeit zuerst diesen Weg
   apiUrl: 'https://api.github.com/repos/motte025/City-cafe/contents/dart_liga.json?ref=main',
-  // Betreiber 05.12.2026: am Spieltag zur Spielzeit (18:30-01:00) alle 2 Minuten, sonst alle 6 Stunden
-  abrufLiveSek: 120,
+  // Betreiber 05.12.2026: am Spieltag zur Spielzeit (18:30-01:00) jede Minute, sonst alle 6 Stunden
+  abrufLiveSek: 61,   // Betreiber 05.12.2026: jede Minute (61 s, damit die GitHub-API mit 60 Abrufen/Stunde nie ans Limit stoesst)
   abrufRuheSek: 6 * 3600,
   dauer: { spieltag: 22, paare: 26, tabelle: 18, vorschau: 16 },
   anwurf: '19:00',
@@ -580,7 +580,7 @@ skalieren();
 // einmal am Tag um 05:00 neu laden, damit Aenderungen an dieser Seite ankommen
 setInterval(() => { const w = wien(); if (w.h === 5 && w.m === 0) location.reload(); }, 60000);
 // Lumify haelt die Seite im Zwischenspeicher. Alle 30 Minuten pruefen, ob eine neuere Fassung online ist.
-const FASSUNG = "2026-12-05l";
+const FASSUNG = "2026-12-05m";
 setInterval(async () => {
   try { const t = await (await fetch("dart-tv.html?t=" + Date.now(), { cache: "no-store" })).text();
         const m = t.match(/const FASSUNG = "([^"]+)"/); if (m && m[1] !== FASSUNG) location.reload(); } catch (e) {}
