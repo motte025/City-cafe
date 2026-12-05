@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T20:10:50Z",
+  "aktualisiert": "2026-12-05T20:13:39Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -205,12 +205,12 @@
         {
           "rang": 7,
           "spieler": "REINISCH Jessica",
-          "spiele": 16,
-          "siege": 10,
+          "spiele": 17,
+          "siege": 11,
           "niederlagen": 6,
-          "legs_plus": 31,
+          "legs_plus": 33,
           "legs_minus": 26,
-          "punkte": 31
+          "punkte": 33
         },
         {
           "rang": 8,
@@ -335,11 +335,11 @@
         {
           "rang": 20,
           "spieler": "HOCHEGGER Martin",
-          "spiele": 12,
+          "spiele": 13,
           "siege": 6,
-          "niederlagen": 6,
+          "niederlagen": 7,
           "legs_plus": 19,
-          "legs_minus": 19,
+          "legs_minus": 21,
           "punkte": 19
         },
         {
@@ -385,12 +385,12 @@
         {
           "rang": 25,
           "spieler": "BRUNNER Jürgen",
-          "spiele": 10,
-          "siege": 2,
+          "spiele": 11,
+          "siege": 3,
           "niederlagen": 8,
-          "legs_plus": 13,
+          "legs_plus": 15,
           "legs_minus": 24,
-          "punkte": 13
+          "punkte": 15
         },
         {
           "rang": 26,
@@ -405,11 +405,11 @@
         {
           "rang": 27,
           "spieler": "HOCHEGGER Andrea",
-          "spiele": 9,
+          "spiele": 10,
           "siege": 3,
-          "niederlagen": 6,
+          "niederlagen": 7,
           "legs_plus": 12,
-          "legs_minus": 16,
+          "legs_minus": 18,
           "punkte": 12
         },
         {
@@ -780,7 +780,7 @@
             "datum": "2026-12-05",
             "heim": "DC Cafe Seven",
             "auswaerts": "PBC DC Skorpions Reichenfels",
-            "erg_heim": 1,
+            "erg_heim": 2,
             "erg_auswaerts": 3,
             "id": 109719,
             "paarungen": [
@@ -816,7 +816,7 @@
                 "art": "MD",
                 "spieler1": "BRUNNER Jürgen / REINISCH Jessica",
                 "spieler2": "HOCHEGGER Andrea / HOCHEGGER Martin",
-                "legs1": 0,
+                "legs1": 2,
                 "legs2": 0
               },
               {
