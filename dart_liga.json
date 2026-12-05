@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T20:01:47Z",
+  "aktualisiert": "2026-12-05T20:10:50Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1103,7 +1103,7 @@
         },
         "7": {
           "heim": 2,
-          "auswaerts": 2,
+          "auswaerts": 3,
           "id": 109092
         },
         "8": {
@@ -1250,6 +1250,16 @@
         },
         {
           "rang": 12,
+          "spieler": "WIMMER Leon",
+          "spiele": 10,
+          "siege": 9,
+          "niederlagen": 1,
+          "legs_plus": 24,
+          "legs_minus": 9,
+          "punkte": 24
+        },
+        {
+          "rang": 13,
           "spieler": "LANG Melanie",
           "spiele": 14,
           "siege": 6,
@@ -1257,16 +1267,6 @@
           "legs_plus": 23,
           "legs_minus": 27,
           "punkte": 23
-        },
-        {
-          "rang": 13,
-          "spieler": "WIMMER Leon",
-          "spiele": 9,
-          "siege": 8,
-          "niederlagen": 1,
-          "legs_plus": 22,
-          "legs_minus": 9,
-          "punkte": 22
         },
         {
           "rang": 14,
@@ -1300,16 +1300,26 @@
         },
         {
           "rang": 17,
-          "spieler": "KRENN Klaus",
-          "spiele": 11,
-          "siege": 5,
-          "niederlagen": 6,
+          "spieler": "ETTL Theresa",
+          "spiele": 10,
+          "siege": 7,
+          "niederlagen": 3,
           "legs_plus": 19,
-          "legs_minus": 22,
+          "legs_minus": 16,
           "punkte": 19
         },
         {
           "rang": 18,
+          "spieler": "KRENN Klaus",
+          "spiele": 12,
+          "siege": 5,
+          "niederlagen": 7,
+          "legs_plus": 19,
+          "legs_minus": 24,
+          "punkte": 19
+        },
+        {
+          "rang": 19,
           "spieler": "GRAF Franz",
           "spiele": 11,
           "siege": 6,
@@ -1319,7 +1329,7 @@
           "punkte": 18
         },
         {
-          "rang": 19,
+          "rang": 20,
           "spieler": "FRADL Ingemar",
           "spiele": 12,
           "siege": 6,
@@ -1329,7 +1339,7 @@
           "punkte": 18
         },
         {
-          "rang": 20,
+          "rang": 21,
           "spieler": "STÜCKLER Heidemarie",
           "spiele": 14,
           "siege": 6,
@@ -1339,23 +1349,13 @@
           "punkte": 18
         },
         {
-          "rang": 21,
+          "rang": 22,
           "spieler": "DANIEL Utta",
           "spiele": 9,
           "siege": 5,
           "niederlagen": 4,
           "legs_plus": 17,
           "legs_minus": 14,
-          "punkte": 17
-        },
-        {
-          "rang": 22,
-          "spieler": "ETTL Theresa",
-          "spiele": 9,
-          "siege": 6,
-          "niederlagen": 3,
-          "legs_plus": 17,
-          "legs_minus": 16,
           "punkte": 17
         },
         {
@@ -1401,11 +1401,11 @@
         {
           "rang": 27,
           "spieler": "FRÜSTÜCK Kerstin",
-          "spiele": 15,
+          "spiele": 16,
           "siege": 2,
-          "niederlagen": 13,
+          "niederlagen": 14,
           "legs_plus": 13,
-          "legs_minus": 35,
+          "legs_minus": 37,
           "punkte": 13
         },
         {
@@ -1620,7 +1620,7 @@
       "letztes_spiel": {
         "runde": 7,
         "heim": 2,
-        "auswaerts": 2,
+        "auswaerts": 3,
         "paarungen": [
           {
             "art": "DE",
@@ -1655,7 +1655,7 @@
             "spieler1": "KRENN Klaus / FRÜSTÜCK Kerstin",
             "spieler2": "ETTL Theresa / WIMMER Leon",
             "legs1": 0,
-            "legs2": 0
+            "legs2": 2
           },
           {
             "art": "OD",
@@ -1676,7 +1676,7 @@
             "heim": "City-Flyers \"Fraggles\"",
             "auswaerts": "DC Drautal Dart Vipers",
             "erg_heim": 2,
-            "erg_auswaerts": 2,
+            "erg_auswaerts": 3,
             "id": 109092,
             "paarungen": [
               {
@@ -1712,7 +1712,7 @@
                 "spieler1": "KRENN Klaus / FRÜSTÜCK Kerstin",
                 "spieler2": "ETTL Theresa / WIMMER Leon",
                 "legs1": 0,
-                "legs2": 0
+                "legs2": 2
               },
               {
                 "art": "OD",
