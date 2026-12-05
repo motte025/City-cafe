@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T20:02:45Z",
+  "checked_at": "2026-12-05T20:17:47Z",
   "live": [
     {
       "platform": "twitch",
@@ -10,9 +10,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "ailenax",
-      "name": "Ailenax",
-      "title": "🔴🟠🟡🟢🔵HYPE CHALLENGE | !hype | !bier | !zug | !holy | #werbung",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "I LOVE NEON",
       "game": "DJs"
     },
     {
@@ -20,6 +20,13 @@
       "channel": "anastasia_rose_official",
       "name": "Anastasia_Rose_Official",
       "title": "Hoch die Hände, Wochenende! Wir reißen ab!! <3 !weak !party @just_jenny_official",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵HYPE CHALLENGE | !hype | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     },
     {
@@ -41,13 +48,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "I LOVE NEON",
       "game": "DJs"
     }
   ]
