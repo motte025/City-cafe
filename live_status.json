@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T23:32:45Z",
+  "checked_at": "2026-12-05T23:37:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -34,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "🎡❤️‍🔥 🌈GENRE WHEEL STREAM ✨❤️‍🔥🎡 Control the music prepare for chaos  |  ! PP PUSHIN 39/300  | !tip !bonus !tier3 !patreon !youtube",
       "game": "DJs"
     }
   ]
