@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T20:23:36Z",
+  "aktualisiert": "2026-12-05T20:26:39Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -106,7 +106,7 @@
           "id": 109664
         },
         "7": {
-          "heim": 5,
+          "heim": 6,
           "auswaerts": 0,
           "id": 109730
         },
@@ -264,6 +264,16 @@
         },
         {
           "rang": 13,
+          "spieler": "KERNSTOCK Michael",
+          "spiele": 14,
+          "siege": 8,
+          "niederlagen": 6,
+          "legs_plus": 25,
+          "legs_minus": 22,
+          "punkte": 25
+        },
+        {
+          "rang": 14,
           "spieler": "SIMONITSCH Erhard",
           "spiele": 15,
           "siege": 7,
@@ -273,7 +283,7 @@
           "punkte": 25
         },
         {
-          "rang": 14,
+          "rang": 15,
           "spieler": "JAHN Corinna",
           "spiele": 12,
           "siege": 5,
@@ -283,17 +293,17 @@
           "punkte": 24
         },
         {
-          "rang": 15,
-          "spieler": "KERNSTOCK Michael",
-          "spiele": 13,
+          "rang": 16,
+          "spieler": "FRIEßNEGGER Gerhard",
+          "spiele": 11,
           "siege": 7,
-          "niederlagen": 6,
+          "niederlagen": 4,
           "legs_plus": 23,
-          "legs_minus": 22,
+          "legs_minus": 15,
           "punkte": 23
         },
         {
-          "rang": 16,
+          "rang": 17,
           "spieler": "FELLNER Johann",
           "spiele": 12,
           "siege": 6,
@@ -301,16 +311,6 @@
           "legs_plus": 22,
           "legs_minus": 22,
           "punkte": 22
-        },
-        {
-          "rang": 17,
-          "spieler": "FRIEßNEGGER Gerhard",
-          "spiele": 10,
-          "siege": 6,
-          "niederlagen": 4,
-          "legs_plus": 21,
-          "legs_minus": 15,
-          "punkte": 21
         },
         {
           "rang": 18,
@@ -445,11 +445,11 @@
         {
           "rang": 31,
           "spieler": "JAHN Christian",
-          "spiele": 11,
+          "spiele": 12,
           "siege": 3,
-          "niederlagen": 8,
+          "niederlagen": 9,
           "legs_plus": 10,
-          "legs_minus": 27,
+          "legs_minus": 29,
           "punkte": 10
         },
         {
@@ -595,11 +595,11 @@
         {
           "rang": 46,
           "spieler": "GORICNIK Michael",
-          "spiele": 10,
+          "spiele": 11,
           "siege": 0,
-          "niederlagen": 10,
+          "niederlagen": 11,
           "legs_plus": 3,
-          "legs_minus": 27,
+          "legs_minus": 29,
           "punkte": 3
         },
         {
@@ -643,7 +643,7 @@
       ],
       "letztes_spiel": {
         "runde": 7,
-        "heim": 5,
+        "heim": 6,
         "auswaerts": 0,
         "paarungen": [
           {
@@ -685,7 +685,7 @@
             "art": "OD",
             "spieler1": "KERNSTOCK Michael / FRIEßNEGGER Gerhard",
             "spieler2": "JAHN Christian / GORICNIK Michael",
-            "legs1": 0,
+            "legs1": 2,
             "legs2": 0
           }
         ]
@@ -833,7 +833,7 @@
             "datum": "2026-12-05",
             "heim": "DC Schwarzer Kater",
             "auswaerts": "City-Flyers \"Chaoten\"",
-            "erg_heim": 5,
+            "erg_heim": 6,
             "erg_auswaerts": 0,
             "id": 109730,
             "paarungen": [
@@ -876,7 +876,7 @@
                 "art": "OD",
                 "spieler1": "KERNSTOCK Michael / FRIEßNEGGER Gerhard",
                 "spieler2": "JAHN Christian / GORICNIK Michael",
-                "legs1": 0,
+                "legs1": 2,
                 "legs2": 0
               }
             ]
@@ -1181,12 +1181,12 @@
         {
           "rang": 5,
           "spieler": "STEINER Sandro Emmanuel",
-          "spiele": 15,
-          "siege": 9,
+          "spiele": 16,
+          "siege": 10,
           "niederlagen": 6,
-          "legs_plus": 28,
-          "legs_minus": 20,
-          "punkte": 28
+          "legs_plus": 31,
+          "legs_minus": 22,
+          "punkte": 31
         },
         {
           "rang": 6,
@@ -1400,6 +1400,16 @@
         },
         {
           "rang": 27,
+          "spieler": "MARKTL (J) Maximilian",
+          "spiele": 7,
+          "siege": 2,
+          "niederlagen": 5,
+          "legs_plus": 13,
+          "legs_minus": 15,
+          "punkte": 13
+        },
+        {
+          "rang": 28,
           "spieler": "FRÜSTÜCK Kerstin",
           "spiele": 16,
           "siege": 2,
@@ -1409,7 +1419,7 @@
           "punkte": 13
         },
         {
-          "rang": 28,
+          "rang": 29,
           "spieler": "REIF Daniel-Stefan",
           "spiele": 5,
           "siege": 4,
@@ -1419,7 +1429,7 @@
           "punkte": 12
         },
         {
-          "rang": 29,
+          "rang": 30,
           "spieler": "STEINER Lydia",
           "spiele": 10,
           "siege": 4,
@@ -1429,23 +1439,13 @@
           "punkte": 12
         },
         {
-          "rang": 30,
+          "rang": 31,
           "spieler": "GUN Conny",
           "spiele": 4,
           "siege": 4,
           "niederlagen": 0,
           "legs_plus": 11,
           "legs_minus": 2,
-          "punkte": 11
-        },
-        {
-          "rang": 31,
-          "spieler": "MARKTL (J) Maximilian",
-          "spiele": 6,
-          "siege": 2,
-          "niederlagen": 4,
-          "legs_plus": 11,
-          "legs_minus": 12,
           "punkte": 11
         },
         {
@@ -1782,7 +1782,7 @@
             "heim": "DC Garzern",
             "auswaerts": "UDC Platzlwirt - ZIELSICHER DANEBEN",
             "erg_heim": 3,
-            "erg_auswaerts": 0,
+            "erg_auswaerts": 1,
             "id": 109114,
             "paarungen": [
               {
@@ -1810,8 +1810,8 @@
                 "art": "OE",
                 "spieler1": "MARKTL (J) Maximilian",
                 "spieler2": "STEINER Sandro Emmanuel",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 2,
+                "legs2": 3
               }
             ]
           }
