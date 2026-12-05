@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T21:53:36Z",
+  "aktualisiert": "2026-12-05T21:58:35Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1255,12 +1255,12 @@
         {
           "rang": 4,
           "spieler": "OBERZAN Lukas",
-          "spiele": 17,
+          "spiele": 18,
           "siege": 11,
-          "niederlagen": 6,
-          "legs_plus": 33,
-          "legs_minus": 22,
-          "punkte": 33
+          "niederlagen": 7,
+          "legs_plus": 34,
+          "legs_minus": 25,
+          "punkte": 34
         },
         {
           "rang": 5,
@@ -1454,6 +1454,16 @@
         },
         {
           "rang": 24,
+          "spieler": "MARKTL (J) Maximilian",
+          "spiele": 8,
+          "siege": 3,
+          "niederlagen": 5,
+          "legs_plus": 16,
+          "legs_minus": 16,
+          "punkte": 16
+        },
+        {
+          "rang": 25,
           "spieler": "GREINIG Petra",
           "spiele": 10,
           "siege": 2,
@@ -1463,7 +1473,7 @@
           "punkte": 15
         },
         {
-          "rang": 25,
+          "rang": 26,
           "spieler": "PAULITSCH Brigitte",
           "spiele": 12,
           "siege": 4,
@@ -1473,7 +1483,7 @@
           "punkte": 15
         },
         {
-          "rang": 26,
+          "rang": 27,
           "spieler": "PINTER Michele",
           "spiele": 11,
           "siege": 2,
@@ -1483,7 +1493,7 @@
           "punkte": 15
         },
         {
-          "rang": 27,
+          "rang": 28,
           "spieler": "FRÜSTÜCK Kerstin",
           "spiele": 17,
           "siege": 2,
@@ -1493,23 +1503,13 @@
           "punkte": 15
         },
         {
-          "rang": 28,
+          "rang": 29,
           "spieler": "GUN Conny",
           "spiele": 5,
           "siege": 5,
           "niederlagen": 0,
           "legs_plus": 13,
           "legs_minus": 3,
-          "punkte": 13
-        },
-        {
-          "rang": 29,
-          "spieler": "MARKTL (J) Maximilian",
-          "spiele": 7,
-          "siege": 2,
-          "niederlagen": 5,
-          "legs_plus": 13,
-          "legs_minus": 15,
           "punkte": 13
         },
         {
@@ -1949,7 +1949,7 @@
             "datum": "2026-12-05",
             "heim": "DC Garzern",
             "auswaerts": "UDC Platzlwirt - ZIELSICHER DANEBEN",
-            "erg_heim": 5,
+            "erg_heim": 6,
             "erg_auswaerts": 1,
             "id": 109114,
             "paarungen": [
@@ -1999,8 +1999,8 @@
                 "art": "HE",
                 "spieler1": "MARKTL (J) Maximilian",
                 "spieler2": "OBERZAN Lukas",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 3,
+                "legs2": 1
               },
               {
                 "art": "DE",
