@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T21:00:42Z",
+  "aktualisiert": "2026-12-05T21:06:39Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1265,12 +1265,12 @@
         {
           "rang": 5,
           "spieler": "STEINER Sandro Emmanuel",
-          "spiele": 16,
+          "spiele": 17,
           "siege": 10,
-          "niederlagen": 6,
-          "legs_plus": 31,
-          "legs_minus": 22,
-          "punkte": 31
+          "niederlagen": 7,
+          "legs_plus": 32,
+          "legs_minus": 24,
+          "punkte": 32
         },
         {
           "rang": 6,
@@ -1364,6 +1364,16 @@
         },
         {
           "rang": 15,
+          "spieler": "MARKTL Werner",
+          "spiele": 12,
+          "siege": 8,
+          "niederlagen": 4,
+          "legs_plus": 22,
+          "legs_minus": 16,
+          "punkte": 22
+        },
+        {
+          "rang": 16,
           "spieler": "KRENN Klaus",
           "spiele": 13,
           "siege": 6,
@@ -1373,7 +1383,7 @@
           "punkte": 22
         },
         {
-          "rang": 16,
+          "rang": 17,
           "spieler": "SONNBERGER Harald",
           "spiele": 17,
           "siege": 5,
@@ -1381,16 +1391,6 @@
           "legs_plus": 21,
           "legs_minus": 38,
           "punkte": 21
-        },
-        {
-          "rang": 17,
-          "spieler": "MARKTL Werner",
-          "spiele": 11,
-          "siege": 7,
-          "niederlagen": 4,
-          "legs_plus": 20,
-          "legs_minus": 15,
-          "punkte": 20
         },
         {
           "rang": 18,
@@ -1484,6 +1484,16 @@
         },
         {
           "rang": 27,
+          "spieler": "GUN Conny",
+          "spiele": 5,
+          "siege": 5,
+          "niederlagen": 0,
+          "legs_plus": 13,
+          "legs_minus": 3,
+          "punkte": 13
+        },
+        {
+          "rang": 28,
           "spieler": "MARKTL (J) Maximilian",
           "spiele": 7,
           "siege": 2,
@@ -1493,7 +1503,17 @@
           "punkte": 13
         },
         {
-          "rang": 28,
+          "rang": 29,
+          "spieler": "STEINER Lydia",
+          "spiele": 11,
+          "siege": 4,
+          "niederlagen": 7,
+          "legs_plus": 13,
+          "legs_minus": 24,
+          "punkte": 13
+        },
+        {
+          "rang": 30,
           "spieler": "FRÜSTÜCK Kerstin",
           "spiele": 16,
           "siege": 2,
@@ -1503,7 +1523,7 @@
           "punkte": 13
         },
         {
-          "rang": 29,
+          "rang": 31,
           "spieler": "REIF Daniel-Stefan",
           "spiele": 5,
           "siege": 4,
@@ -1511,26 +1531,6 @@
           "legs_plus": 12,
           "legs_minus": 6,
           "punkte": 12
-        },
-        {
-          "rang": 30,
-          "spieler": "STEINER Lydia",
-          "spiele": 10,
-          "siege": 4,
-          "niederlagen": 6,
-          "legs_plus": 12,
-          "legs_minus": 22,
-          "punkte": 12
-        },
-        {
-          "rang": 31,
-          "spieler": "GUN Conny",
-          "spiele": 4,
-          "siege": 4,
-          "niederlagen": 0,
-          "legs_plus": 11,
-          "legs_minus": 2,
-          "punkte": 11
         },
         {
           "rang": 32,
@@ -1949,7 +1949,7 @@
             "datum": "2026-12-05",
             "heim": "DC Garzern",
             "auswaerts": "UDC Platzlwirt - ZIELSICHER DANEBEN",
-            "erg_heim": 3,
+            "erg_heim": 4,
             "erg_auswaerts": 1,
             "id": 109114,
             "paarungen": [
@@ -1985,8 +1985,8 @@
                 "art": "MD",
                 "spieler1": "GUN Conny / MARKTL Werner",
                 "spieler2": "STEINER Lydia / STEINER Sandro Emmanuel",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 2,
+                "legs2": 1
               },
               {
                 "art": "OD",
