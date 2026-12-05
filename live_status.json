@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T19:52:46Z",
+  "checked_at": "2026-12-05T20:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -41,6 +41,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "I LOVE NEON",
       "game": "DJs"
     }
   ]
