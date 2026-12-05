@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Flyers – Dart live</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <!--
   Eigene Dart-Seite fuer den Fire TV Stick im Dartraum (Lumify, 05.12.2026).
   Zeigt nur die Dart-Daten beider Mannschaften, ohne Kamera, Foto und Video:
@@ -125,6 +127,82 @@
   .vorschau .count { font-size: 150px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--creme); padding: 10px 60px; border-radius: 30px;
                      background: linear-gradient(180deg, #05070b, #10151f); border: 2px solid rgba(255,255,255,.10); box-shadow: inset 0 6px 20px rgba(0,0,0,.7); }
   .vorschau .hinweis { font-size: 32px; color: var(--leise); }
+
+  /* ===== Stil-Varianten (?stil=pub | arena | gold), 05.12.2026 ===== */
+  body[class^="stil-"] #buehne, body[class^="stil-"] table { font-family: "Barlow Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", sans-serif; }
+  body[class^="stil-"] .titel h1 { font-size: 70px; font-weight: 800; letter-spacing: 1px; }
+  body[class^="stil-"] .titel .unter { font-size: 34px; font-weight: 500; }
+  body[class^="stil-"] .uhr { font-size: 64px; }
+  body[class^="stil-"] .spiel .t { font-size: 62px; font-weight: 700; }
+  body[class^="stil-"] .duell .t { font-size: 64px; }
+  body[class^="stil-"] .stand { font-size: 118px; font-weight: 800; letter-spacing: 2px; }
+  body[class^="stil-"] .paar { font-size: 42px; font-weight: 600; }
+  body[class^="stil-"] .paar .l { font-size: 52px; }
+  body[class^="stil-"] table { font-size: 72px; }
+  body[class^="stil-"] th { font-size: 32px; }
+  body[class^="stil-"] td.team { font-weight: 700; }
+  body[class^="stil-"] .rang { font-size: 50px; }
+  body[class^="stil-"] .vorschau .paarung { font-size: 88px; }
+  body[class^="stil-"] .vorschau .count { font-size: 170px; }
+
+  /* 1) Pub: Dartscheiben-Gruen, Creme, Gold */
+  body.stil-pub #buehne { --text: #f6eedb; --leise: #b9c7b4; --creme: #f6eedb; --gold: #e9b949; --rot: #d8343f; --gruen: #2f9a5c;
+    background: radial-gradient(1400px 900px at 50% 40%, #12402a 0%, #0a2a1b 55%, #061a10 100%); }
+  body.stil-pub #scheibe { opacity: .06; }
+  body.stil-pub .streifen { background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent); height: 3px; opacity: .9; }
+  body.stil-pub .logo { box-shadow: 0 0 0 5px var(--gold), 0 10px 30px rgba(0,0,0,.6); }
+  body.stil-pub .spiel, body.stil-pub .paar, body.stil-pub td { background: rgba(0,0,0,.28); border-color: rgba(246,238,219,.10); }
+  body.stil-pub .spiel.eigen { background: rgba(233,185,73,.14); border-color: var(--gold); box-shadow: 0 0 40px rgba(233,185,73,.18); }
+  body.stil-pub .tafel, body.stil-pub .vorschau .count { background: #04120b; border-color: rgba(233,185,73,.35); }
+  body.stil-pub tr.eigen td { background: rgba(233,185,73,.22); }
+  body.stil-pub .live { background: var(--rot); box-shadow: none; }
+
+  /* 2) TV-Arena (Betreiber 05.12.2026: ohne weisse Kaesten, City Flyers tuerkis statt gold) */
+  body.stil-arena #buehne { --text: #ffffff; --leise: #a9a6c9; --creme: #ffffff; --gold: #19d3ff; --rot: #ff2d55; --gruen: #22e07a; --akzent: #19d3ff;
+    background: linear-gradient(135deg, #1a0b3d 0%, #0b0618 45%, #000 100%); }
+  body.stil-arena #scheibe { opacity: .05; }
+  body.stil-arena .titel h1 { font-style: italic; text-transform: uppercase; letter-spacing: 2px; }
+  body.stil-arena .streifen { background: linear-gradient(90deg, var(--akzent) 0 30%, rgba(255,255,255,.12) 30%); height: 6px; transform: skewX(-30deg); opacity: 1; }
+  body.stil-arena .logo { box-shadow: 0 0 0 5px var(--akzent), 0 10px 30px rgba(0,0,0,.6); }
+  body.stil-arena .spiel, body.stil-arena .paar { border-radius: 6px; background: rgba(255,255,255,.06); border: 0; border-left: 8px solid rgba(255,255,255,.16); box-shadow: none; }
+  body.stil-arena .spiel.eigen { background: linear-gradient(90deg, rgba(25,211,255,.28), rgba(25,211,255,.05)); border-left-color: var(--akzent); box-shadow: 0 0 40px rgba(25,211,255,.18); }
+  body.stil-arena .spiel.eigen::before { border-radius: 2px; transform: skewX(-12deg); background: var(--akzent); color: #04121a; }
+  body.stil-arena .spiel .t.cf, body.stil-arena .duell .t.cf, body.stil-arena .vorschau .paarung.cf { color: #fff; text-shadow: 0 0 22px rgba(25,211,255,.9); }
+  body.stil-arena .tafel, body.stil-arena .vorschau .count { background: #07040f; border: 2px solid rgba(169,166,201,.28); border-radius: 6px; box-shadow: inset 0 6px 20px rgba(0,0,0,.7); }
+  body.stil-arena .tafel .stand, body.stil-arena .vorschau .count { color: #fff; font-style: italic; }
+  body.stil-arena .tafel .stand.gleich { color: #fff; text-shadow: none; }
+  body.stil-arena .tafel .stand.gewinn { color: #22e07a; text-shadow: 0 0 26px rgba(34,224,122,.55); }
+  body.stil-arena .tafel .stand.verlust { color: #ff2d55; text-shadow: 0 0 26px rgba(255,45,85,.55); }
+  body.stil-arena .tafel .stand.offen { color: #5a5670; }
+  body.stil-arena .status { background: rgba(255,255,255,.10); color: #fff; }
+  body.stil-arena td { background: rgba(255,255,255,.06); }
+  body.stil-arena td:first-child, body.stil-arena td:last-child { border-radius: 4px; }
+  body.stil-arena tr.eigen td { background: #0f4a63; color: #fff; }
+  body.stil-arena tr.eigen td.team { color: #fff; text-shadow: 0 0 22px rgba(25,211,255,.9); }
+  body.stil-arena tr.eigen td:first-child { box-shadow: inset 8px 0 0 var(--akzent); }
+  body.stil-arena .pkt { background: #07040f; color: #fff; border: 2px solid rgba(169,166,201,.28); border-radius: 4px; }
+  body.stil-arena tr.eigen .pkt { background: var(--akzent); color: #04121a; border-color: var(--akzent); }
+  body.stil-arena .paar .l { background: #07040f; color: #fff; border-radius: 4px; }
+  body.stil-arena .paar .art { background: rgba(255,255,255,.10); color: #fff; }
+  body.stil-arena .paar .art.d { background: rgba(255,45,85,.22); color: #ffd0d8; }
+  body.stil-arena .punkte b.an { background: var(--akzent); }
+  body.stil-arena .rang { background: rgba(255,255,255,.10); color: #fff; }
+
+  /* 3) Schwarz-Gold: schlicht, edel */
+  body.stil-gold #buehne { --text: #f4efe4; --leise: #9b937f; --creme: #f4efe4; --gold: #d4af37; --rot: #e0525e; --gruen: #5fc88a;
+    background: radial-gradient(1200px 800px at 50% 0%, #1d1a14 0%, #0b0a08 60%, #000 100%); }
+  body.stil-gold #scheibe { display: none; }
+  body.stil-gold .titel h1 { background: linear-gradient(180deg, #fff3c4, #d4af37 60%, #9c7a1c); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; text-transform: uppercase; letter-spacing: 3px; }
+  body.stil-gold .streifen { background: var(--gold); height: 2px; opacity: .7; }
+  body.stil-gold .logo { box-shadow: 0 0 0 3px var(--gold), 0 10px 30px rgba(0,0,0,.6); }
+  body.stil-gold .spiel, body.stil-gold .paar, body.stil-gold td { background: #111; border: 1px solid #2a2618; box-shadow: none; }
+  body.stil-gold td { border-left: 0; border-right: 0; }
+  body.stil-gold .spiel.eigen { background: #17140b; border-color: var(--gold); box-shadow: 0 0 30px rgba(212,175,55,.15); }
+  body.stil-gold .tafel, body.stil-gold .vorschau .count { background: #000; border: 1px solid #3a321a; }
+  body.stil-gold tr.eigen td { background: #241e0c; }
+  body.stil-gold .pkt { background: #000; border: 1px solid #3a321a; }
+  body.stil-gold tr.eigen .pkt { background: var(--gold); }
+  body.stil-gold .live { background: #8c1c26; box-shadow: none; }
 </style>
 </head>
 <body>
@@ -158,6 +236,9 @@ const TEAMS = [                    // Reihenfolge der Anzeige
 ];
 const ART = { HE: 'HE', DE: 'DE', OE: 'OE', MD: 'MD', OD: 'OD', HD: 'HD', DD: 'DD' };
 const DEMO = /[?&]demo=1/.test(location.search);
+const STIL = (location.search.match(/[?&]stil=(\w+)/) || [])[1] || 'arena';   // Betreiber 05.12.2026: TV-Arena als Standard
+const FEST = /[?&]f=(\d+)/.test(location.search) ? +location.search.match(/[?&]f=(\d+)/)[1] : null;
+if (STIL) document.body.classList.add('stil-' + STIL);
 
 let daten = null, geholtUm = null, fehler = false, naechsterAbruf = Date.now();
 
@@ -353,6 +434,7 @@ function zeige() {
     return;
   }
   pos = (pos + 1) % folien.length;
+  if (FEST !== null) pos = FEST % folien.length;   // ?f=N: nur diese Folie (Vorschau)
   const f = folien[pos];
   const b = f.art === 'spieltag' ? htmlSpieltag(f) : f.art === 'paare' ? htmlPaare(f) : f.art === 'tabelle' ? htmlTabelle(f) : htmlVorschau(f);
   const neu = document.createElement('div');
@@ -476,7 +558,7 @@ skalieren();
 // einmal am Tag um 05:00 neu laden, damit Aenderungen an dieser Seite ankommen
 setInterval(() => { const w = wien(); if (w.h === 5 && w.m === 0) location.reload(); }, 60000);
 // Lumify haelt die Seite im Zwischenspeicher. Alle 30 Minuten pruefen, ob eine neuere Fassung online ist.
-const FASSUNG = "2026-12-05g";
+const FASSUNG = "2026-12-05h";
 setInterval(async () => {
   try { const t = await (await fetch("dart-tv.html?t=" + Date.now(), { cache: "no-store" })).text();
         const m = t.match(/const FASSUNG = "([^"]+)"/); if (m && m[1] !== FASSUNG) location.reload(); } catch (e) {}
