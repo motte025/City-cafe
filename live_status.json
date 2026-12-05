@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T18:12:45Z",
+  "checked_at": "2026-12-05T18:22:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "colaway",
       "name": "Colaway",
       "title": "🎅 Stiefel raus, Bass rein! - HARDSTYLE + HARDTECHNO 🎄 !Kugel 🎄",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Hoch die Hände, Wochenende! Wir reißen ab!! <3 !weak !party @just_jenny_official",
       "game": "DJs"
     },
     {
@@ -31,16 +38,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "anastasia_rose_official",
-      "name": "Anastasia_Rose_Official",
-      "title": "Hoch die Hände, Wochenende! Wir reißen ab!! <3 !weak !party @just_jenny_official",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "🎄 Schlager & Party 🎄 - Das legendäre Original - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "djmikemorino",
-      "name": "DJMikeMorino",
-      "title": "🎄 Schlager & Party 🎄 - Das legendäre Original - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵HYPE CHALLENGE | !hype | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     }
   ]
