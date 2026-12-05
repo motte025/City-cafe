@@ -92,7 +92,6 @@
 </style>
 </head>
 <body>
-<div id="mess" style="position:fixed;left:4px;top:2px;z-index:9;font:14px monospace;color:#ff0"></div>
 <div id="buehne">
   <div class="kopf">
     <div class="logo" style="background-image:url(city_flyers_logo.webp)"></div>
@@ -133,13 +132,25 @@ const zwei = n => String(n).padStart(2, '0');
 function wienerTag(d) {                       // JJJJ-MM-TT in Wiener Zeit
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 }
+// Alles in Wiener Zeit rechnen: der Fire TV Stick im Dartraum laeuft auf UTC (05.12.2026 gesehen).
+function wien(d) {                            // { h, m, s } in Europe/Vienna
+  const p = {};
+  new Intl.DateTimeFormat("de-AT", { timeZone: "Europe/Vienna", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+    .formatToParts(d || new Date()).forEach(x => { p[x.type] = parseInt(x.value, 10); });
+  return { h: p.hour % 24, m: p.minute, s: p.second };
+}
+const hhmm = d => { const w = wien(d); return zwei(w.h) + ":" + zwei(w.m); };
 function spielTag() {                         // nach Mitternacht bis 01:00 zaehlt noch der Vortag
   const d = new Date();
-  return wienerTag(d.getHours() < CFG.liveBis ? new Date(d - 86400000) : d);
+  return wienerTag(wien(d).h < CFG.liveBis ? new Date(d - 86400000) : d);
 }
 function imLiveFenster() {
-  const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
-  return m >= CFG.liveAb[0] * 60 + CFG.liveAb[1] || d.getHours() < CFG.liveBis;
+  const w = wien(), m = w.h * 60 + w.m;
+  return m >= CFG.liveAb[0] * 60 + CFG.liveAb[1] || w.h < CFG.liveBis;
+}
+function sekBis(h, m) {                       // Sekunden bis h:m Wiener Zeit heute (negativ = vorbei)
+  const w = wien();
+  return (h * 3600 + m * 60) - (w.h * 3600 + w.m * 60 + w.s);
 }
 
 // "NACHNAME Vorname" -> "Vorname N." (wie im Dashboard, dartKurzName)
@@ -184,8 +195,7 @@ function abrufAbstandMs() {
   if (fehler) return 60000;                                   // Stoerung: bald nochmal versuchen
   if (!heuteSpieltag()) return CFG.abrufRuheSek * 1000;
   if (imLiveFenster()) return CFG.abrufLiveSek * 1000;
-  const ab = new Date(); ab.setHours(CFG.liveAb[0], CFG.liveAb[1], 0, 0);   // vor 18:30: genau zum Start abrufen
-  const bis = ab - Date.now();
+  const bis = sekBis(CFG.liveAb[0], CFG.liveAb[1]) * 1000;   // vor 18:30: genau zum Start abrufen
   return bis > 0 ? Math.min(bis + 5000, CFG.abrufRuheSek * 1000) : CFG.abrufRuheSek * 1000;
 }
 
@@ -325,20 +335,18 @@ function passeAn(el) {
 
 function takt() {
   const d = new Date();
-  $('uhr').textContent = zwei(d.getHours()) + ':' + zwei(d.getMinutes());
+  $('uhr').textContent = hhmm(d);
   const live = imLiveFenster() && daten && TEAMS.some(t => daten.teams[t.key] && spieltagHeute(daten.teams[t.key]));
   $('live').classList.toggle('an', !!live || DEMO);
   const rest = Math.max(0, Math.round((naechsterAbruf - Date.now()) / 1000));
   const stand = daten && daten.aktualisiert ? new Date(daten.aktualisiert) : null;
   $('stand').innerHTML = (fehler ? '<span class="stoerung">Verbindung gestört – zeige letzten Stand · </span>' : '') +
-    'Daten: KEDSV · Stand ' + (stand ? zwei(stand.getHours()) + ':' + zwei(stand.getMinutes()) : '–') +
+    'Daten: KEDSV · Stand ' + (stand ? hhmm(stand) : '–') +
     ' · nächste Abfrage in ' + (rest >= 3600 ? Math.floor(rest / 3600) + ' h ' + zwei(Math.floor(rest / 60) % 60) + ' min' : Math.floor(rest / 60) + ':' + zwei(rest % 60)) + (DEMO ? ' · DEMO' : '');
-  $('mess').textContent = masse;
   const c = document.querySelector('.folie.zeigen [data-count]');
   if (c) {
     const [h, m] = CFG.anwurf.split(':').map(Number);
-    const ziel = new Date(); ziel.setHours(h, m, 0, 0);
-    const s = Math.round((ziel - d) / 1000);
+    const s = sekBis(h, m);
     c.textContent = s > 0 ? zwei(Math.floor(s / 3600)) + ':' + zwei(Math.floor(s / 60) % 60) + ':' + zwei(s % 60) : 'Gleich geht’s los!';
   }
   if (Date.now() >= naechsterAbruf) abrufen();
@@ -389,7 +397,13 @@ function demoDaten(d) {
 addEventListener('resize', skalieren);
 skalieren();
 // einmal am Tag um 05:00 neu laden, damit Aenderungen an dieser Seite ankommen
-setInterval(() => { const d = new Date(); if (d.getHours() === 5 && d.getMinutes() === 0) location.reload(); }, 60000);
+setInterval(() => { const w = wien(); if (w.h === 5 && w.m === 0) location.reload(); }, 60000);
+// Lumify haelt die Seite im Zwischenspeicher. Alle 30 Minuten pruefen, ob eine neuere Fassung online ist.
+const FASSUNG = "2026-12-05d";
+setInterval(async () => {
+  try { const t = await (await fetch("dart-tv.html?t=" + Date.now(), { cache: "no-store" })).text();
+        const m = t.match(/const FASSUNG = "([^"]+)"/); if (m && m[1] !== FASSUNG) location.reload(); } catch (e) {}
+}, 30 * 60000);
 abrufen().then(() => { takt(); zeige(); setInterval(takt, 1000); });
 </script>
 </body>
