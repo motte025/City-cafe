@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T21:09:45Z",
+  "aktualisiert": "2026-12-05T21:29:47Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -194,6 +194,16 @@
         },
         {
           "rang": 6,
+          "spieler": "ASPRIAN Johann",
+          "spiele": 14,
+          "siege": 11,
+          "niederlagen": 3,
+          "legs_plus": 33,
+          "legs_minus": 19,
+          "punkte": 33
+        },
+        {
+          "rang": 7,
           "spieler": "REINISCH Jessica",
           "spiele": 17,
           "siege": 11,
@@ -203,7 +213,7 @@
           "punkte": 33
         },
         {
-          "rang": 7,
+          "rang": 8,
           "spieler": "JAMMER Fabian",
           "spiele": 16,
           "siege": 11,
@@ -213,7 +223,7 @@
           "punkte": 33
         },
         {
-          "rang": 8,
+          "rang": 9,
           "spieler": "JAHN Andreas",
           "spiele": 17,
           "siege": 8,
@@ -221,16 +231,6 @@
           "legs_plus": 31,
           "legs_minus": 30,
           "punkte": 31
-        },
-        {
-          "rang": 9,
-          "spieler": "ASPRIAN Johann",
-          "spiele": 13,
-          "siege": 10,
-          "niederlagen": 3,
-          "legs_plus": 30,
-          "legs_minus": 17,
-          "punkte": 30
         },
         {
           "rang": 10,
@@ -594,6 +594,16 @@
         },
         {
           "rang": 46,
+          "spieler": "HOBEL Walter",
+          "spiele": 7,
+          "siege": 0,
+          "niederlagen": 7,
+          "legs_plus": 3,
+          "legs_minus": 19,
+          "punkte": 3
+        },
+        {
+          "rang": 47,
           "spieler": "GORICNIK Michael",
           "spiele": 11,
           "siege": 0,
@@ -603,7 +613,7 @@
           "punkte": 3
         },
         {
-          "rang": 47,
+          "rang": 48,
           "spieler": "SCHERWITZEL Manuel",
           "spiele": 3,
           "siege": 1,
@@ -613,23 +623,13 @@
           "punkte": 2
         },
         {
-          "rang": 48,
+          "rang": 49,
           "spieler": "PROVNIK Gabriele",
           "spiele": 3,
           "siege": 0,
           "niederlagen": 3,
           "legs_plus": 1,
           "legs_minus": 6,
-          "punkte": 1
-        },
-        {
-          "rang": 49,
-          "spieler": "HOBEL Walter",
-          "spiele": 6,
-          "siege": 0,
-          "niederlagen": 6,
-          "legs_plus": 1,
-          "legs_minus": 16,
           "punkte": 1
         }
       ],
@@ -809,7 +809,7 @@
             "heim": "DC Cafe Seven",
             "auswaerts": "PBC DC Skorpions Reichenfels",
             "erg_heim": 2,
-            "erg_auswaerts": 4,
+            "erg_auswaerts": 5,
             "id": 109719,
             "paarungen": [
               {
@@ -858,8 +858,8 @@
                 "art": "HE",
                 "spieler1": "HOBEL Walter",
                 "spieler2": "ASPRIAN Johann",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 2,
+                "legs2": 3
               },
               {
                 "art": "DE",
@@ -1255,11 +1255,11 @@
         {
           "rang": 4,
           "spieler": "OBERZAN Lukas",
-          "spiele": 16,
+          "spiele": 17,
           "siege": 11,
-          "niederlagen": 5,
+          "niederlagen": 6,
           "legs_plus": 33,
-          "legs_minus": 20,
+          "legs_minus": 22,
           "punkte": 33
         },
         {
@@ -1274,6 +1274,16 @@
         },
         {
           "rang": 6,
+          "spieler": "GRAFSCHAFTER Bastian",
+          "spiele": 14,
+          "siege": 9,
+          "niederlagen": 5,
+          "legs_plus": 29,
+          "legs_minus": 17,
+          "punkte": 29
+        },
+        {
+          "rang": 7,
           "spieler": "GÖSCHL Mario",
           "spiele": 17,
           "siege": 10,
@@ -1283,7 +1293,7 @@
           "punkte": 29
         },
         {
-          "rang": 7,
+          "rang": 8,
           "spieler": "STINGLER Engelbert",
           "spiele": 17,
           "siege": 8,
@@ -1293,21 +1303,11 @@
           "punkte": 29
         },
         {
-          "rang": 8,
+          "rang": 9,
           "spieler": "SCHMALNAUER Daniel",
           "spiele": 14,
           "siege": 10,
           "niederlagen": 4,
-          "legs_plus": 27,
-          "legs_minus": 17,
-          "punkte": 27
-        },
-        {
-          "rang": 9,
-          "spieler": "GRAFSCHAFTER Bastian",
-          "spiele": 13,
-          "siege": 8,
-          "niederlagen": 5,
           "legs_plus": 27,
           "legs_minus": 17,
           "punkte": 27
@@ -1394,6 +1394,16 @@
         },
         {
           "rang": 18,
+          "spieler": "FRADL Ingemar",
+          "spiele": 13,
+          "siege": 7,
+          "niederlagen": 6,
+          "legs_plus": 20,
+          "legs_minus": 21,
+          "punkte": 20
+        },
+        {
+          "rang": 19,
           "spieler": "STÜCKLER Heidemarie",
           "spiele": 15,
           "siege": 7,
@@ -1403,7 +1413,7 @@
           "punkte": 20
         },
         {
-          "rang": 19,
+          "rang": 20,
           "spieler": "ETTL Theresa",
           "spiele": 10,
           "siege": 7,
@@ -1413,23 +1423,13 @@
           "punkte": 19
         },
         {
-          "rang": 20,
+          "rang": 21,
           "spieler": "GRAF Franz",
           "spiele": 11,
           "siege": 6,
           "niederlagen": 5,
           "legs_plus": 18,
           "legs_minus": 14,
-          "punkte": 18
-        },
-        {
-          "rang": 21,
-          "spieler": "FRADL Ingemar",
-          "spiele": 12,
-          "siege": 6,
-          "niederlagen": 6,
-          "legs_plus": 18,
-          "legs_minus": 21,
           "punkte": 18
         },
         {
@@ -1454,19 +1454,19 @@
         },
         {
           "rang": 24,
-          "spieler": "PAULITSCH Brigitte",
-          "spiele": 11,
-          "siege": 4,
-          "niederlagen": 7,
+          "spieler": "GREINIG Petra",
+          "spiele": 10,
+          "siege": 2,
+          "niederlagen": 8,
           "legs_plus": 15,
-          "legs_minus": 22,
+          "legs_minus": 24,
           "punkte": 15
         },
         {
           "rang": 25,
-          "spieler": "GREINIG Petra",
-          "spiele": 10,
-          "siege": 2,
+          "spieler": "PAULITSCH Brigitte",
+          "spiele": 12,
+          "siege": 4,
           "niederlagen": 8,
           "legs_plus": 15,
           "legs_minus": 24,
@@ -1949,7 +1949,7 @@
             "datum": "2026-12-05",
             "heim": "DC Garzern",
             "auswaerts": "UDC Platzlwirt - ZIELSICHER DANEBEN",
-            "erg_heim": 4,
+            "erg_heim": 5,
             "erg_auswaerts": 1,
             "id": 109114,
             "paarungen": [
@@ -1992,7 +1992,7 @@
                 "art": "OD",
                 "spieler1": "FRADL Ingemar / GRAFSCHAFTER Bastian",
                 "spieler2": "PAULITSCH Brigitte / OBERZAN Lukas",
-                "legs1": 0,
+                "legs1": 2,
                 "legs2": 0
               }
             ]
