@@ -48,38 +48,40 @@
   .stoerung { color: #ff9a6a; }
 
   /* Spieltag: alle Spiele der Klasse */
-  .spiele { display: flex; flex-direction: column; gap: 22px; height: 100%; justify-content: center; }
-  .spiel { display: grid; grid-template-columns: 1fr 300px 1fr; align-items: center; gap: 30px; padding: 26px 40px; border-radius: 22px;
+  .spiele { display: flex; flex-direction: column; gap: 28px; height: 100%; justify-content: center; }
+  .spiel { display: grid; grid-template-columns: 1fr 320px 1fr; align-items: center; gap: 30px; padding: 40px 44px; border-radius: 22px;
            background: rgba(255,255,255,.055); border: 2px solid rgba(255,255,255,.07); }
   .spiel.eigen { background: rgba(255, 196, 0, .10); border-color: rgba(255, 196, 0, .65); }
-  .spiel .t { font-size: 46px; font-weight: 700; line-height: 1.12; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .spiel .t { font-size: 54px; font-weight: 700; line-height: 1.12; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .spiel .t.h { text-align: right; }
   .spiel .t.cf { color: #ffd24a; }
-  .stand { text-align: center; font-size: 96px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 2px; line-height: 1; }
+  .stand { text-align: center; font-size: 112px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 2px; line-height: 1; }
   .stand small { display: block; font-size: 26px; font-weight: 600; letter-spacing: 1px; color: #9fb0c8; margin-top: 10px; }
   .stand.offen { color: #64748b; font-size: 72px; }
   .stand.gewinn { color: #42d77d; } .stand.verlust { color: #ff5f6d; } .stand.gleich { color: #ffd24a; }
 
   /* Eigenes Spiel: zehn Paarungen */
-  .duell { display: grid; grid-template-columns: 1fr 240px 1fr; align-items: center; margin-bottom: 26px; }
-  .duell .t { font-size: 50px; font-weight: 800; }
+  .duell { display: grid; grid-template-columns: 1fr 260px 1fr; align-items: center; margin: 20px 0 44px; }
+  .duell .t { font-size: 56px; font-weight: 800; }
   .duell .t.h { text-align: right; }
-  .duell .stand { font-size: 110px; }
-  .paare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
-  .paar { display: grid; grid-template-columns: 70px 1fr 120px 1fr; align-items: center; gap: 16px; padding: 12px 22px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 31px; }
-  .paar .art { font-size: 24px; font-weight: 800; color: #9fb0c8; }
+  .duell .stand { font-size: 130px; }
+  .paare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; }
+  .paar { display: grid; grid-template-columns: 76px 1fr 130px 1fr; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,.05); font-size: 38px; }
+  .paar .art { font-size: 28px; font-weight: 800; color: #9fb0c8; }
   .paar .s1 { text-align: right; } .paar .s1, .paar .s2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .paar .l { text-align: center; font-weight: 800; font-size: 36px; font-variant-numeric: tabular-nums; }
+  .paar .doppel { font-size: 32px; line-height: 1.15; }
+  .paar .l { text-align: center; font-weight: 800; font-size: 46px; font-variant-numeric: tabular-nums; }
   .paar.offen { opacity: .45; } .paar .sieg { color: #42d77d; font-weight: 700; } .paar .lw { color: #ff5f6d; }
 
   /* Tabelle */
-  table { width: 100%; border-collapse: separate; border-spacing: 0 10px; font-size: 40px; }
-  th { font-size: 26px; color: #8292ab; font-weight: 700; text-align: center; padding: 0 12px; letter-spacing: 1px; }
+  table { width: 100%; height: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 12px; font-size: 54px; }
+  th { font-size: 30px; height: 40px; color: #8292ab; font-weight: 700; text-align: center; padding: 0 12px; letter-spacing: 1px; }
   th.team { text-align: left; }
-  td { background: rgba(255,255,255,.05); padding: 14px 12px; text-align: center; font-variant-numeric: tabular-nums; }
-  td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; width: 90px; }
-  td:last-child { border-radius: 0 14px 14px 0; font-weight: 800; width: 120px; }
-  td.team { text-align: left; font-weight: 600; max-width: 900px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  th { width: 120px; } th:first-child { width: 110px; } th.team { width: auto; } th:last-child { width: 140px; }
+  td { background: rgba(255,255,255,.05); padding: 6px 16px; min-width: 100px; text-align: center; font-variant-numeric: tabular-nums; }
+  td:first-child { border-radius: 16px 0 0 16px; font-weight: 800; width: 110px; }
+  td:last-child { border-radius: 0 16px 16px 0; font-weight: 800; width: 140px; }
+  td.team { text-align: left; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   tr.eigen td { background: rgba(255, 196, 0, .14); color: #ffd24a; }
 
   /* Vor dem Spiel */
@@ -255,15 +257,21 @@ function htmlSpieltag(f) {
   return { titel: 'Spieltag · ' + f.roh.liga, unter: 'Runde ' + f.st.runde + ' · alle Spiele der Klasse · ' + datumText(f.st.datum), html: `<div class="spiele">${zeilen}</div>` };
 }
 
+// Doppel zweizeilig: ein Spieler je Zeile
+function nameHtml(n) {
+  const t = String(n || '');
+  return t.indexOf('/') >= 0 ? t.split('/').map(x => esc(kurzName(x))).join('<br>') : esc(kurzName(t));
+}
+
 function htmlPaare(f) {
   const s = f.spiel, eigenHeim = istEigen(s.heim);
   const paare = (s.paarungen || []).map(p => {
     const gesp = p.legs1 + p.legs2 > 0;
     const k1 = gesp ? (p.legs1 > p.legs2 ? 'sieg' : 'lw') : '', k2 = gesp ? (p.legs2 > p.legs1 ? 'sieg' : 'lw') : '';
     return `<div class="paar${gesp ? '' : ' offen'}"><span class="art">${esc(ART[p.art] || p.art || '')}</span>
-      <span class="s1 ${k1}">${esc(kurzName(p.spieler1))}</span>
+      <span class="s1 ${k1}${String(p.spieler1 || "").indexOf("/") >= 0 ? ' doppel' : ''}">${nameHtml(p.spieler1)}</span>
       <span class="l">${gesp ? p.legs1 + ':' + p.legs2 : '–:–'}</span>
-      <span class="s2 ${k2}">${esc(kurzName(p.spieler2))}</span></div>`;
+      <span class="s2 ${k2}${String(p.spieler2 || "").indexOf("/") >= 0 ? ' doppel' : ''}">${nameHtml(p.spieler2)}</span></div>`;
   }).join('');
   const stand = laeuft(s) ? `${s.erg_heim}:${s.erg_auswaerts}` : '–:–';
   return {
@@ -340,9 +348,9 @@ function takt() {
   $('live').classList.toggle('an', !!live || DEMO);
   const rest = Math.max(0, Math.round((naechsterAbruf - Date.now()) / 1000));
   const stand = daten && daten.aktualisiert ? new Date(daten.aktualisiert) : null;
-  $('stand').innerHTML = (fehler ? '<span class="stoerung">Verbindung gestört – zeige letzten Stand · </span>' : '') +
-    'Daten: KEDSV · Stand ' + (stand ? hhmm(stand) : '–') +
-    ' · nächste Abfrage in ' + (rest >= 3600 ? Math.floor(rest / 3600) + ' h ' + zwei(Math.floor(rest / 60) % 60) + ' min' : Math.floor(rest / 60) + ':' + zwei(rest % 60)) + (DEMO ? ' · DEMO' : '');
+  // Betreiber 05.12.2026: keine Datenzeile unten links - nur bei Stoerung ein kurzer Hinweis
+  $('stand').innerHTML = fehler ? '<span class="stoerung">Verbindung gestört – zeige letzten Stand (' + (stand ? hhmm(stand) : '–') + ')</span>' : (DEMO ? 'DEMO' : '');
+  void rest;
   const c = document.querySelector('.folie.zeigen [data-count]');
   if (c) {
     const [h, m] = CFG.anwurf.split(':').map(Number);
@@ -386,7 +394,9 @@ function demoDaten(d) {
     }
     const eig = spiele.find(s => istEigen(s.heim) || istEigen(s.auswaerts)) || spiele[0];
     const vorl = (roh.letztes_spiel && roh.letztes_spiel.paarungen) || [];
-    eig.paarungen = vorl.map((p, i) => i < 7 ? p : Object.assign({}, p, { legs1: 0, legs2: 0 }));
+    const fertigDemo = t.key === 'chaoten';            // Demo: Chaoten schon fertig, Fraggles laeuft noch
+    eig.paarungen = vorl.map((p, i) => (fertigDemo || i < 7) ? p : Object.assign({}, p, { legs1: 0, legs2: 0 }));
+    if (spiele.length > 2) { const l = spiele[spiele.length - 1]; l.erg_heim = 0; l.erg_auswaerts = 0; }   // ein Spiel noch nicht begonnen
     eig.erg_heim = eig.paarungen.filter(p => p.legs1 > p.legs2).length;
     eig.erg_auswaerts = eig.paarungen.filter(p => p.legs2 > p.legs1).length;
     roh.spieltag = { datum: tag, runde: 7, spiele };
@@ -399,7 +409,7 @@ skalieren();
 // einmal am Tag um 05:00 neu laden, damit Aenderungen an dieser Seite ankommen
 setInterval(() => { const w = wien(); if (w.h === 5 && w.m === 0) location.reload(); }, 60000);
 // Lumify haelt die Seite im Zwischenspeicher. Alle 30 Minuten pruefen, ob eine neuere Fassung online ist.
-const FASSUNG = "2026-12-05d";
+const FASSUNG = "2026-12-05e";
 setInterval(async () => {
   try { const t = await (await fetch("dart-tv.html?t=" + Date.now(), { cache: "no-store" })).text();
         const m = t.match(/const FASSUNG = "([^"]+)"/); if (m && m[1] !== FASSUNG) location.reload(); } catch (e) {}
