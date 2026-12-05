@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T18:54:38Z",
+  "aktualisiert": "2026-12-05T18:55:37Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -234,6 +234,16 @@
         },
         {
           "rang": 10,
+          "spieler": "ASPRIAN Johann",
+          "spiele": 12,
+          "siege": 9,
+          "niederlagen": 3,
+          "legs_plus": 28,
+          "legs_minus": 17,
+          "punkte": 28
+        },
+        {
+          "rang": 11,
           "spieler": "FRIEßNEGGER Manuela",
           "spiele": 12,
           "siege": 8,
@@ -243,23 +253,13 @@
           "punkte": 26
         },
         {
-          "rang": 11,
+          "rang": 12,
           "spieler": "URANK Romeo",
           "spiele": 11,
           "siege": 8,
           "niederlagen": 3,
           "legs_plus": 25,
           "legs_minus": 14,
-          "punkte": 25
-        },
-        {
-          "rang": 12,
-          "spieler": "ASPRIAN Johann",
-          "spiele": 11,
-          "siege": 8,
-          "niederlagen": 3,
-          "legs_plus": 25,
-          "legs_minus": 15,
           "punkte": 25
         },
         {
@@ -384,6 +384,16 @@
         },
         {
           "rang": 25,
+          "spieler": "BRUNNER Jürgen",
+          "spiele": 10,
+          "siege": 2,
+          "niederlagen": 8,
+          "legs_plus": 13,
+          "legs_minus": 24,
+          "punkte": 13
+        },
+        {
+          "rang": 26,
           "spieler": "BÄCKER Josephine",
           "spiele": 6,
           "siege": 2,
@@ -393,7 +403,7 @@
           "punkte": 12
         },
         {
-          "rang": 26,
+          "rang": 27,
           "spieler": "HOCHEGGER Andrea",
           "spiele": 9,
           "siege": 3,
@@ -403,23 +413,13 @@
           "punkte": 12
         },
         {
-          "rang": 27,
+          "rang": 28,
           "spieler": "KREUZER Silvia",
           "spiele": 5,
           "siege": 3,
           "niederlagen": 2,
           "legs_plus": 11,
           "legs_minus": 9,
-          "punkte": 11
-        },
-        {
-          "rang": 28,
-          "spieler": "BRUNNER Jürgen",
-          "spiele": 9,
-          "siege": 2,
-          "niederlagen": 7,
-          "legs_plus": 11,
-          "legs_minus": 21,
           "punkte": 11
         },
         {
@@ -725,7 +725,7 @@
             "heim": "DC Cafe Seven",
             "auswaerts": "PBC DC Skorpions Reichenfels",
             "erg_heim": 1,
-            "erg_auswaerts": 0,
+            "erg_auswaerts": 1,
             "id": 109719,
             "paarungen": [
               {
@@ -739,8 +739,8 @@
                 "art": "HE",
                 "spieler1": "BRUNNER Jürgen",
                 "spieler2": "ASPRIAN Johann",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 2,
+                "legs2": 3
               },
               {
                 "art": "OE",
