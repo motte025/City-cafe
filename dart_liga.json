@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T19:24:36Z",
+  "aktualisiert": "2026-12-05T19:31:36Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -324,6 +324,16 @@
         },
         {
           "rang": 19,
+          "spieler": "HOCHEGGER Martin",
+          "spiele": 12,
+          "siege": 6,
+          "niederlagen": 6,
+          "legs_plus": 19,
+          "legs_minus": 19,
+          "punkte": 19
+        },
+        {
+          "rang": 20,
           "spieler": "KOLLER Elias",
           "spiele": 12,
           "siege": 6,
@@ -333,7 +343,7 @@
           "punkte": 18
         },
         {
-          "rang": 20,
+          "rang": 21,
           "spieler": "FRIEßNEGGER Sarah",
           "spiele": 10,
           "siege": 5,
@@ -343,7 +353,7 @@
           "punkte": 17
         },
         {
-          "rang": 21,
+          "rang": 22,
           "spieler": "SCHNEIDER Thomas",
           "spiele": 11,
           "siege": 4,
@@ -353,23 +363,13 @@
           "punkte": 17
         },
         {
-          "rang": 22,
+          "rang": 23,
           "spieler": "SATZ Klemens",
           "spiele": 8,
           "siege": 3,
           "niederlagen": 5,
           "legs_plus": 16,
           "legs_minus": 16,
-          "punkte": 16
-        },
-        {
-          "rang": 23,
-          "spieler": "HOCHEGGER Martin",
-          "spiele": 11,
-          "siege": 5,
-          "niederlagen": 6,
-          "legs_plus": 16,
-          "legs_minus": 18,
           "punkte": 16
         },
         {
@@ -454,22 +454,22 @@
         },
         {
           "rang": 32,
+          "spieler": "BERCHTOLD Alex",
+          "spiele": 7,
+          "siege": 1,
+          "niederlagen": 6,
+          "legs_plus": 9,
+          "legs_minus": 16,
+          "punkte": 9
+        },
+        {
+          "rang": 33,
           "spieler": "JESENKO Julia",
           "spiele": 6,
           "siege": 2,
           "niederlagen": 4,
           "legs_plus": 8,
           "legs_minus": 10,
-          "punkte": 8
-        },
-        {
-          "rang": 33,
-          "spieler": "BERCHTOLD Alex",
-          "spiele": 6,
-          "siege": 1,
-          "niederlagen": 5,
-          "legs_plus": 8,
-          "legs_minus": 13,
           "punkte": 8
         },
         {
@@ -781,7 +781,7 @@
             "heim": "DC Cafe Seven",
             "auswaerts": "PBC DC Skorpions Reichenfels",
             "erg_heim": 1,
-            "erg_auswaerts": 2,
+            "erg_auswaerts": 3,
             "id": 109719,
             "paarungen": [
               {
@@ -809,8 +809,8 @@
                 "art": "OE",
                 "spieler1": "BERCHTOLD Alex",
                 "spieler2": "HOCHEGGER Martin",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 1,
+                "legs2": 3
               }
             ]
           },
