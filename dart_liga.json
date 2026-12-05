@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T18:14:39Z",
+  "aktualisiert": "2026-12-05T18:23:36Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -174,6 +174,16 @@
         },
         {
           "rang": 4,
+          "spieler": "REINISCH Jessica",
+          "spiele": 16,
+          "siege": 10,
+          "niederlagen": 6,
+          "legs_plus": 31,
+          "legs_minus": 26,
+          "punkte": 31
+        },
+        {
+          "rang": 5,
           "spieler": "REGENFELDNER Rene",
           "spiele": 12,
           "siege": 11,
@@ -183,7 +193,7 @@
           "punkte": 30
         },
         {
-          "rang": 5,
+          "rang": 6,
           "spieler": "HOPFGARTNER Joachim",
           "spiele": 14,
           "siege": 9,
@@ -193,7 +203,7 @@
           "punkte": 29
         },
         {
-          "rang": 6,
+          "rang": 7,
           "spieler": "JAHN Andreas",
           "spiele": 15,
           "siege": 8,
@@ -201,16 +211,6 @@
           "legs_plus": 29,
           "legs_minus": 25,
           "punkte": 29
-        },
-        {
-          "rang": 7,
-          "spieler": "REINISCH Jessica",
-          "spiele": 15,
-          "siege": 9,
-          "niederlagen": 6,
-          "legs_plus": 28,
-          "legs_minus": 26,
-          "punkte": 28
         },
         {
           "rang": 8,
@@ -395,11 +395,11 @@
         {
           "rang": 26,
           "spieler": "HOCHEGGER Andrea",
-          "spiele": 8,
+          "spiele": 9,
           "siege": 3,
-          "niederlagen": 5,
+          "niederlagen": 6,
           "legs_plus": 12,
-          "legs_minus": 13,
+          "legs_minus": 16,
           "punkte": 12
         },
         {
@@ -724,7 +724,7 @@
             "datum": "2026-12-05",
             "heim": "DC Cafe Seven",
             "auswaerts": "PBC DC Skorpions Reichenfels",
-            "erg_heim": 0,
+            "erg_heim": 1,
             "erg_auswaerts": 0,
             "id": 109719,
             "paarungen": [
@@ -732,7 +732,7 @@
                 "art": "DE",
                 "spieler1": "REINISCH Jessica",
                 "spieler2": "HOCHEGGER Andrea",
-                "legs1": 0,
+                "legs1": 3,
                 "legs2": 0
               },
               {
