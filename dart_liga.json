@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T20:13:39Z",
+  "aktualisiert": "2026-12-05T20:23:36Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1200,6 +1200,16 @@
         },
         {
           "rang": 7,
+          "spieler": "SCHMALNAUER Daniel",
+          "spiele": 14,
+          "siege": 10,
+          "niederlagen": 4,
+          "legs_plus": 27,
+          "legs_minus": 17,
+          "punkte": 27
+        },
+        {
+          "rang": 8,
           "spieler": "GRAFSCHAFTER Bastian",
           "spiele": 13,
           "siege": 8,
@@ -1209,7 +1219,7 @@
           "punkte": 27
         },
         {
-          "rang": 8,
+          "rang": 9,
           "spieler": "STINGLER Engelbert",
           "spiele": 16,
           "siege": 7,
@@ -1217,16 +1227,6 @@
           "legs_plus": 27,
           "legs_minus": 30,
           "punkte": 27
-        },
-        {
-          "rang": 9,
-          "spieler": "SCHMALNAUER Daniel",
-          "spiele": 13,
-          "siege": 9,
-          "niederlagen": 4,
-          "legs_plus": 25,
-          "legs_minus": 17,
-          "punkte": 25
         },
         {
           "rang": 10,
@@ -1300,6 +1300,16 @@
         },
         {
           "rang": 17,
+          "spieler": "STÜCKLER Heidemarie",
+          "spiele": 15,
+          "siege": 7,
+          "niederlagen": 8,
+          "legs_plus": 20,
+          "legs_minus": 26,
+          "punkte": 20
+        },
+        {
+          "rang": 18,
           "spieler": "ETTL Theresa",
           "spiele": 10,
           "siege": 7,
@@ -1309,7 +1319,7 @@
           "punkte": 19
         },
         {
-          "rang": 18,
+          "rang": 19,
           "spieler": "KRENN Klaus",
           "spiele": 12,
           "siege": 5,
@@ -1319,7 +1329,7 @@
           "punkte": 19
         },
         {
-          "rang": 19,
+          "rang": 20,
           "spieler": "GRAF Franz",
           "spiele": 11,
           "siege": 6,
@@ -1329,23 +1339,13 @@
           "punkte": 18
         },
         {
-          "rang": 20,
+          "rang": 21,
           "spieler": "FRADL Ingemar",
           "spiele": 12,
           "siege": 6,
           "niederlagen": 6,
           "legs_plus": 18,
           "legs_minus": 21,
-          "punkte": 18
-        },
-        {
-          "rang": 21,
-          "spieler": "STÜCKLER Heidemarie",
-          "spiele": 14,
-          "siege": 6,
-          "niederlagen": 8,
-          "legs_plus": 18,
-          "legs_minus": 26,
           "punkte": 18
         },
         {
@@ -1370,9 +1370,9 @@
         },
         {
           "rang": 24,
-          "spieler": "GREINIG Petra",
-          "spiele": 9,
-          "siege": 2,
+          "spieler": "PAULITSCH Brigitte",
+          "spiele": 11,
+          "siege": 4,
           "niederlagen": 7,
           "legs_plus": 15,
           "legs_minus": 22,
@@ -1380,12 +1380,12 @@
         },
         {
           "rang": 25,
-          "spieler": "PAULITSCH Brigitte",
-          "spiele": 11,
-          "siege": 4,
-          "niederlagen": 7,
+          "spieler": "GREINIG Petra",
+          "spiele": 10,
+          "siege": 2,
+          "niederlagen": 8,
           "legs_plus": 15,
-          "legs_minus": 22,
+          "legs_minus": 24,
           "punkte": 15
         },
         {
@@ -1530,22 +1530,22 @@
         },
         {
           "rang": 40,
-          "spieler": "GREINIG Hubert",
-          "spiele": 6,
-          "siege": 0,
-          "niederlagen": 6,
-          "legs_plus": 4,
-          "legs_minus": 16,
-          "punkte": 4
-        },
-        {
-          "rang": 41,
           "spieler": "KRUSCHITZ Harald",
           "spiele": 7,
           "siege": 1,
           "niederlagen": 6,
           "legs_plus": 4,
           "legs_minus": 17,
+          "punkte": 4
+        },
+        {
+          "rang": 41,
+          "spieler": "GREINIG Hubert",
+          "spiele": 7,
+          "siege": 0,
+          "niederlagen": 7,
+          "legs_plus": 4,
+          "legs_minus": 18,
           "punkte": 4
         },
         {
@@ -1728,7 +1728,7 @@
             "datum": "2026-12-05",
             "heim": "ESV DC Inferno",
             "auswaerts": "DC O3tz 1.0",
-            "erg_heim": 1,
+            "erg_heim": 2,
             "erg_auswaerts": 3,
             "id": 109103,
             "paarungen": [
@@ -1764,7 +1764,7 @@
                 "art": "MD",
                 "spieler1": "STÜCKLER Heidemarie / SCHMALNAUER Daniel",
                 "spieler2": "GREINIG Petra / GREINIG Hubert",
-                "legs1": 0,
+                "legs1": 2,
                 "legs2": 0
               },
               {
