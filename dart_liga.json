@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T18:55:37Z",
+  "aktualisiert": "2026-12-05T18:59:37Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -716,6 +716,20 @@
                 "spieler2": "ELEZOSKI Serif",
                 "legs1": 0,
                 "legs2": 3
+              },
+              {
+                "art": "MD",
+                "spieler1": "SCHNEIDER Thomas / JESENKO Julia",
+                "spieler2": "KLEINHAPPEL Ernestine / RAINER Gerald",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "OD",
+                "spieler1": "JAHN Corinna / SCHNEIDER Hermann",
+                "spieler2": "SCHECK Guenther / DOUJAK Siegfried",
+                "legs1": 0,
+                "legs2": 0
               }
             ]
           },
