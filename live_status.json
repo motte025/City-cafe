@@ -1,18 +1,11 @@
 {
-  "checked_at": "2026-12-05T16:57:45Z",
+  "checked_at": "2026-12-05T17:02:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sintica",
       "name": "Sintica",
       "title": "✨ MUTE MARATHON TAG 130 ✨ | Mixed Styles | !insta !holy !SF #Werbung",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "tschessy",
-      "name": "Tschessy",
-      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno und so | !holy",
       "game": "DJs"
     },
     {
@@ -24,16 +17,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧪 Outbreak in Progress",
+      "channel": "bendybusdriver",
+      "name": "BendyBusDriver",
+      "title": "💫 Space Episode 14 - ty @britstixx / next: @rayderull 💫  !charity",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "bendybusdriver",
-      "name": "BendyBusDriver",
-      "title": "💫 Space Episode 14 - ty @britstixx / next: @rayderull 💫  !charity",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
       "game": "DJs"
     }
   ]
