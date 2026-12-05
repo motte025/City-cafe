@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T20:58:38Z",
+  "aktualisiert": "2026-12-05T21:00:42Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1186,7 +1186,7 @@
           "id": 109059
         },
         "7": {
-          "heim": 2,
+          "heim": 3,
           "auswaerts": 4,
           "id": 109092
         },
@@ -1364,6 +1364,16 @@
         },
         {
           "rang": 15,
+          "spieler": "KRENN Klaus",
+          "spiele": 13,
+          "siege": 6,
+          "niederlagen": 7,
+          "legs_plus": 22,
+          "legs_minus": 24,
+          "punkte": 22
+        },
+        {
+          "rang": 16,
           "spieler": "SONNBERGER Harald",
           "spiele": 17,
           "siege": 5,
@@ -1373,7 +1383,7 @@
           "punkte": 21
         },
         {
-          "rang": 16,
+          "rang": 17,
           "spieler": "MARKTL Werner",
           "spiele": 11,
           "siege": 7,
@@ -1383,7 +1393,7 @@
           "punkte": 20
         },
         {
-          "rang": 17,
+          "rang": 18,
           "spieler": "STÜCKLER Heidemarie",
           "spiele": 15,
           "siege": 7,
@@ -1393,23 +1403,13 @@
           "punkte": 20
         },
         {
-          "rang": 18,
+          "rang": 19,
           "spieler": "ETTL Theresa",
           "spiele": 10,
           "siege": 7,
           "niederlagen": 3,
           "legs_plus": 19,
           "legs_minus": 16,
-          "punkte": 19
-        },
-        {
-          "rang": 19,
-          "spieler": "KRENN Klaus",
-          "spiele": 12,
-          "siege": 5,
-          "niederlagen": 7,
-          "legs_plus": 19,
-          "legs_minus": 24,
           "punkte": 19
         },
         {
@@ -1605,11 +1605,11 @@
         {
           "rang": 39,
           "spieler": "KÜHWEIDER Thomas",
-          "spiele": 8,
+          "spiele": 9,
           "siege": 1,
-          "niederlagen": 7,
+          "niederlagen": 8,
           "legs_plus": 5,
-          "legs_minus": 19,
+          "legs_minus": 22,
           "punkte": 5
         },
         {
@@ -1703,7 +1703,7 @@
       ],
       "letztes_spiel": {
         "runde": 7,
-        "heim": 2,
+        "heim": 3,
         "auswaerts": 4,
         "paarungen": [
           {
@@ -1752,7 +1752,7 @@
             "art": "HE",
             "spieler1": "KRENN Klaus",
             "spieler2": "KÜHWEIDER Thomas",
-            "legs1": 0,
+            "legs1": 3,
             "legs2": 0
           },
           {
@@ -1787,7 +1787,7 @@
             "datum": "2026-12-05",
             "heim": "City-Flyers \"Fraggles\"",
             "auswaerts": "DC Drautal Dart Vipers",
-            "erg_heim": 2,
+            "erg_heim": 3,
             "erg_auswaerts": 4,
             "id": 109092,
             "paarungen": [
@@ -1837,7 +1837,7 @@
                 "art": "HE",
                 "spieler1": "KRENN Klaus",
                 "spieler2": "KÜHWEIDER Thomas",
-                "legs1": 0,
+                "legs1": 3,
                 "legs2": 0
               },
               {
@@ -1913,6 +1913,34 @@
                 "spieler2": "SPANRING Andreas / STINGLER Engelbert",
                 "legs1": 1,
                 "legs2": 2
+              },
+              {
+                "art": "HE",
+                "spieler1": "GÖSCHL Mario",
+                "spieler2": "SPANRING Andreas",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "DE",
+                "spieler1": "STÜCKLER Heidemarie",
+                "spieler2": "RUS Kerstin",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "OE",
+                "spieler1": "SCHMID Thomas",
+                "spieler2": "LEUTSCHACHER Martin",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "OE",
+                "spieler1": "SCHMALNAUER Daniel",
+                "spieler2": "STINGLER Engelbert",
+                "legs1": 0,
+                "legs2": 0
               }
             ]
           },
