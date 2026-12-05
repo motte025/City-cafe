@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T22:20:41Z",
+  "aktualisiert": "2026-12-05T22:22:41Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -27,11 +27,11 @@
         {
           "rang": 3,
           "team": "DC Schwarzer Kater",
-          "spiele": 6,
-          "siege": 4,
+          "spiele": 7,
+          "siege": 5,
           "unentschieden": 0,
           "niederlagen": 2,
-          "punkte": 8
+          "punkte": 10
         },
         {
           "rang": 4,
@@ -63,10 +63,10 @@
         {
           "rang": 7,
           "team": "City-Flyers \"Chaoten\"",
-          "spiele": 6,
+          "spiele": 7,
           "siege": 1,
           "unentschieden": 0,
-          "niederlagen": 5,
+          "niederlagen": 6,
           "punkte": 2
         },
         {
@@ -106,8 +106,8 @@
           "id": 109664
         },
         "7": {
-          "heim": 8,
-          "auswaerts": 0,
+          "heim": 9,
+          "auswaerts": 1,
           "id": 109730
         },
         "8": {
@@ -204,6 +204,16 @@
         },
         {
           "rang": 7,
+          "spieler": "JAHN Andreas",
+          "spiele": 18,
+          "siege": 9,
+          "niederlagen": 9,
+          "legs_plus": 34,
+          "legs_minus": 31,
+          "punkte": 34
+        },
+        {
+          "rang": 8,
           "spieler": "ASPRIAN Johann",
           "spiele": 14,
           "siege": 11,
@@ -213,7 +223,7 @@
           "punkte": 33
         },
         {
-          "rang": 8,
+          "rang": 9,
           "spieler": "JAMMER Fabian",
           "spiele": 16,
           "siege": 11,
@@ -221,16 +231,6 @@
           "legs_plus": 33,
           "legs_minus": 26,
           "punkte": 33
-        },
-        {
-          "rang": 9,
-          "spieler": "JAHN Andreas",
-          "spiele": 17,
-          "siege": 8,
-          "niederlagen": 9,
-          "legs_plus": 31,
-          "legs_minus": 30,
-          "punkte": 31
         },
         {
           "rang": 10,
@@ -245,12 +245,12 @@
         {
           "rang": 11,
           "spieler": "FRIEßNEGGER Manuela",
-          "spiele": 12,
-          "siege": 8,
+          "spiele": 13,
+          "siege": 9,
           "niederlagen": 4,
-          "legs_plus": 26,
+          "legs_plus": 29,
           "legs_minus": 13,
-          "punkte": 26
+          "punkte": 29
         },
         {
           "rang": 12,
@@ -284,6 +284,16 @@
         },
         {
           "rang": 15,
+          "spieler": "FRIEßNEGGER Gerhard",
+          "spiele": 12,
+          "siege": 7,
+          "niederlagen": 5,
+          "legs_plus": 24,
+          "legs_minus": 18,
+          "punkte": 24
+        },
+        {
+          "rang": 16,
           "spieler": "JAHN Corinna",
           "spiele": 12,
           "siege": 5,
@@ -291,16 +301,6 @@
           "legs_plus": 24,
           "legs_minus": 23,
           "punkte": 24
-        },
-        {
-          "rang": 16,
-          "spieler": "FRIEßNEGGER Gerhard",
-          "spiele": 11,
-          "siege": 7,
-          "niederlagen": 4,
-          "legs_plus": 23,
-          "legs_minus": 15,
-          "punkte": 23
         },
         {
           "rang": 17,
@@ -495,11 +495,11 @@
         {
           "rang": 36,
           "spieler": "KOGLER Sabine",
-          "spiele": 10,
+          "spiele": 11,
           "siege": 2,
-          "niederlagen": 8,
+          "niederlagen": 9,
           "legs_plus": 8,
-          "legs_minus": 25,
+          "legs_minus": 28,
           "punkte": 8
         },
         {
@@ -643,8 +643,8 @@
       ],
       "letztes_spiel": {
         "runde": 7,
-        "heim": 8,
-        "auswaerts": 0,
+        "heim": 9,
+        "auswaerts": 1,
         "paarungen": [
           {
             "art": "DE",
@@ -699,7 +699,7 @@
             "art": "DE",
             "spieler1": "FRIEßNEGGER Manuela",
             "spieler2": "KOGLER Sabine",
-            "legs1": 0,
+            "legs1": 3,
             "legs2": 0
           },
           {
@@ -713,8 +713,8 @@
             "art": "OE",
             "spieler1": "FRIEßNEGGER Gerhard",
             "spieler2": "JAHN Andreas",
-            "legs1": 0,
-            "legs2": 0
+            "legs1": 1,
+            "legs2": 3
           }
         ]
       },
@@ -889,8 +889,8 @@
             "datum": "2026-12-05",
             "heim": "DC Schwarzer Kater",
             "auswaerts": "City-Flyers \"Chaoten\"",
-            "erg_heim": 8,
-            "erg_auswaerts": 0,
+            "erg_heim": 9,
+            "erg_auswaerts": 1,
             "id": 109730,
             "paarungen": [
               {
@@ -946,7 +946,7 @@
                 "art": "DE",
                 "spieler1": "FRIEßNEGGER Manuela",
                 "spieler2": "KOGLER Sabine",
-                "legs1": 0,
+                "legs1": 3,
                 "legs2": 0
               },
               {
@@ -960,8 +960,8 @@
                 "art": "OE",
                 "spieler1": "FRIEßNEGGER Gerhard",
                 "spieler2": "JAHN Andreas",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 1,
+                "legs2": 3
               }
             ]
           }
