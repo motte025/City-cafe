@@ -11,7 +11,8 @@
     - die zehn Paarungen des eigenen Spiels
     - die Tabelle der Klasse
   Datenquelle: dart_liga.json (schreibt das Apps-Script google-apps-script/dart-liga-scraper.gs,
-  am Spieltag ab 18:30 jede Minute). Die Seite holt die Datei alle 3 Minuten neu.
+  am Spieltag ab 18:30 jede Minute). Die Seite holt die Datei am Spieltag von 18:30 bis 01:00
+  alle 2 Minuten, sonst alle 6 Stunden.
   ?demo=1 zeigt erfundene Spielstaende zum Ansehen der Gestaltung.
 -->
 <style>
@@ -107,7 +108,9 @@
 const CFG = {
   url: 'https://raw.githubusercontent.com/motte025/City-cafe/main/dart_liga.json',
   ersatzUrl: 'dart_liga.json',
-  abrufSek: 180,                   // Betreiber 05.12.2026: alle 3 Minuten
+  // Betreiber 05.12.2026: am Spieltag zur Spielzeit (18:30-01:00) alle 2 Minuten, sonst alle 6 Stunden
+  abrufLiveSek: 120,
+  abrufRuheSek: 6 * 3600,
   dauer: { spieltag: 22, paare: 26, tabelle: 18, vorschau: 16 },
   anwurf: '19:00',
   liveAb: [18, 30], liveBis: 1     // wie im Apps-Script: 18:30 bis 01:00
@@ -163,11 +166,27 @@ async function holen(url) {
   } finally { clearTimeout(t); }
 }
 async function abrufen() {
-  naechsterAbruf = Date.now() + CFG.abrufSek * 1000;
+  naechsterAbruf = Date.now() + 60000;   // vorlaeufig, falls der Abruf haengt
   let d = null;
   try { d = await holen(CFG.url); } catch (e) { try { d = await holen(CFG.ersatzUrl); } catch (e2) { d = null; } }
   if (d && d.teams) { daten = DEMO ? demoDaten(d) : d; geholtUm = new Date(); fehler = false; }
   else fehler = true;
+  naechsterAbruf = Date.now() + abrufAbstandMs();
+}
+
+// Ist heute (Spieltag-Datum) fuer eine der Mannschaften ein Spiel?
+function heuteSpieltag() {
+  if (!daten) return false;
+  const tag = spielTag();
+  return TEAMS.some(t => { const r = daten.teams[t.key]; return r && (r.spielplan || []).some(s => s.datum === tag && !s.freilos); });
+}
+function abrufAbstandMs() {
+  if (fehler) return 60000;                                   // Stoerung: bald nochmal versuchen
+  if (!heuteSpieltag()) return CFG.abrufRuheSek * 1000;
+  if (imLiveFenster()) return CFG.abrufLiveSek * 1000;
+  const ab = new Date(); ab.setHours(CFG.liveAb[0], CFG.liveAb[1], 0, 0);   // vor 18:30: genau zum Start abrufen
+  const bis = ab - Date.now();
+  return bis > 0 ? Math.min(bis + 5000, CFG.abrufRuheSek * 1000) : CFG.abrufRuheSek * 1000;
 }
 
 // ---------- Was heute ansteht ----------
@@ -313,7 +332,7 @@ function takt() {
   const stand = daten && daten.aktualisiert ? new Date(daten.aktualisiert) : null;
   $('stand').innerHTML = (fehler ? '<span class="stoerung">Verbindung gestört – zeige letzten Stand · </span>' : '') +
     'Daten: KEDSV · Stand ' + (stand ? zwei(stand.getHours()) + ':' + zwei(stand.getMinutes()) : '–') +
-    ' · nächste Abfrage in ' + Math.floor(rest / 60) + ':' + zwei(rest % 60) + (DEMO ? ' · DEMO' : '');
+    ' · nächste Abfrage in ' + (rest >= 3600 ? Math.floor(rest / 3600) + ' h ' + zwei(Math.floor(rest / 60) % 60) + ' min' : Math.floor(rest / 60) + ':' + zwei(rest % 60)) + (DEMO ? ' · DEMO' : '');
   $('mess').textContent = masse;
   const c = document.querySelector('.folie.zeigen [data-count]');
   if (c) {
