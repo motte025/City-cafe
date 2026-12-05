@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T22:22:41Z",
+  "aktualisiert": "2026-12-05T22:28:37Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1594,6 +1594,16 @@
         },
         {
           "rang": 38,
+          "spieler": "SCHMID Thomas",
+          "spiele": 5,
+          "siege": 2,
+          "niederlagen": 3,
+          "legs_plus": 7,
+          "legs_minus": 8,
+          "punkte": 7
+        },
+        {
+          "rang": 39,
           "spieler": "PETSCHAR Phillip",
           "spiele": 4,
           "siege": 1,
@@ -1603,7 +1613,7 @@
           "punkte": 5
         },
         {
-          "rang": 39,
+          "rang": 40,
           "spieler": "KÜHWEIDER Thomas",
           "spiele": 9,
           "siege": 1,
@@ -1613,23 +1623,13 @@
           "punkte": 5
         },
         {
-          "rang": 40,
+          "rang": 41,
           "spieler": "OSTRY Samantha-Lee",
           "spiele": 2,
           "siege": 1,
           "niederlagen": 1,
           "legs_plus": 4,
           "legs_minus": 3,
-          "punkte": 4
-        },
-        {
-          "rang": 41,
-          "spieler": "SCHMID Thomas",
-          "spiele": 4,
-          "siege": 1,
-          "niederlagen": 3,
-          "legs_plus": 4,
-          "legs_minus": 8,
           "punkte": 4
         },
         {
@@ -1685,11 +1685,11 @@
         {
           "rang": 47,
           "spieler": "LEUTSCHACHER Martin",
-          "spiele": 4,
+          "spiele": 5,
           "siege": 0,
-          "niederlagen": 4,
+          "niederlagen": 5,
           "legs_plus": 0,
-          "legs_minus": 11,
+          "legs_minus": 14,
           "punkte": 0
         }
       ],
@@ -1868,7 +1868,7 @@
             "datum": "2026-12-05",
             "heim": "ESV DC Inferno",
             "auswaerts": "DC O3tz 1.0",
-            "erg_heim": 3,
+            "erg_heim": 4,
             "erg_auswaerts": 5,
             "id": 109103,
             "paarungen": [
@@ -1932,7 +1932,7 @@
                 "art": "OE",
                 "spieler1": "SCHMID Thomas",
                 "spieler2": "LEUTSCHACHER Martin",
-                "legs1": 0,
+                "legs1": 3,
                 "legs2": 0
               },
               {
