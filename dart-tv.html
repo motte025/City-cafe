@@ -16,91 +16,127 @@
   ?demo=1 zeigt erfundene Spielstaende zum Ansehen der Gestaltung.
 -->
 <style>
-  html, body { margin: 0; height: 100%; background: #07090f; overflow: hidden; cursor: none; }
+  /* Optik 05.12.2026: Farben einer Dartscheibe (schwarz, creme, rot, gruen), Anzeigetafel-Staende */
+  :root { --rot: #e3263f; --gruen: #18a058; --creme: #f3e9d2; --gold: #ffc83d; --text: #f2f5fa; --leise: #93a2ba; }
+  html, body { margin: 0; height: 100%; background: #05070b; overflow: hidden; cursor: none; }
   #buehne {
-    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
-    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #eef2f8;
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden;
+    font-family: Roboto, "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--text);
     background:
-      radial-gradient(1200px 700px at 85% -10%, rgba(220, 40, 60, .22), transparent 60%),
-      radial-gradient(1000px 700px at -10% 110%, rgba(20, 140, 90, .20), transparent 60%),
-      linear-gradient(160deg, #0d1220 0%, #070a12 100%);
+      radial-gradient(900px 600px at 100% 0%, rgba(227, 38, 63, .20), transparent 65%),
+      radial-gradient(900px 700px at 0% 100%, rgba(24, 160, 88, .16), transparent 65%),
+      linear-gradient(170deg, #0f1522 0%, #080b12 55%, #05070b 100%);
   }
-  .kopf { position: absolute; left: 60px; right: 60px; top: 40px; height: 120px; display: flex; align-items: center; gap: 28px; }
-  .logo { width: 104px; height: 104px; border-radius: 50%; background: #fff center/86% no-repeat; box-shadow: 0 6px 24px rgba(0,0,0,.5); flex: none; }
-  .titel { flex: 1; min-width: 0; }
-  .titel h1 { margin: 0; font-size: 60px; font-weight: 800; letter-spacing: .5px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .titel .unter { font-size: 32px; color: #9fb0c8; margin-top: 6px; white-space: nowrap; }
-  .live { display: none; align-items: center; gap: 14px; padding: 12px 26px; border-radius: 40px; background: #d81f3a; font-size: 34px; font-weight: 800; letter-spacing: 2px; }
+  #scheibe { position: absolute; right: -330px; top: 120px; width: 1100px; height: 1100px; opacity: .075; pointer-events: none; transform: rotate(9deg); }
+  @keyframes dreh { to { transform: rotate(360deg); } }
+
+  .kopf { position: absolute; left: 60px; right: 60px; top: 30px; height: 120px; display: flex; align-items: center; gap: 28px; }
+  .logo { width: 108px; height: 108px; border-radius: 50%; background: #fff center/86% no-repeat; flex: none;
+          box-shadow: 0 0 0 5px var(--rot), 0 0 0 10px var(--gruen), 0 10px 30px rgba(0,0,0,.6); }
+  .titel { flex: 1; min-width: 0; padding-left: 10px; }
+  .titel h1 { margin: 0; font-size: 62px; font-weight: 900; letter-spacing: .5px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+              text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+  .titel .unter { font-size: 31px; color: var(--leise); margin-top: 6px; white-space: nowrap; letter-spacing: .5px; }
+  .live { display: none; align-items: center; gap: 14px; padding: 12px 28px; border-radius: 40px; background: linear-gradient(180deg, #ff3b55, #c8102e);
+          font-size: 34px; font-weight: 900; letter-spacing: 3px; box-shadow: 0 0 30px rgba(227, 38, 63, .55); }
   .live.an { display: flex; }
   .live i { width: 18px; height: 18px; border-radius: 50%; background: #fff; animation: puls 1.4s infinite; }
   @keyframes puls { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
-  .uhr { font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; color: #dfe7f3; margin-left: 18px; }
+  .uhr { font-size: 58px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--creme); margin-left: 14px; }
+  .streifen { position: absolute; left: 60px; right: 60px; top: 166px; height: 6px; border-radius: 3px;
+              background: repeating-linear-gradient(90deg, var(--rot) 0 80px, var(--creme) 80px 160px, var(--gruen) 160px 240px, var(--creme) 240px 320px); opacity: .8; }
 
-  .inhalt { position: absolute; left: 60px; right: 60px; top: 190px; bottom: 96px; }
-  .folie { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
-  .folie.zeigen { opacity: 1; }
+  .inhalt { position: absolute; left: 60px; right: 60px; top: 194px; bottom: 58px; }
+  .folie { position: absolute; inset: 0; opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .folie.zeigen { opacity: 1; transform: none; }
 
-  .fuss { position: absolute; left: 60px; right: 60px; bottom: 28px; height: 50px; display: flex; justify-content: space-between; align-items: center;
-          font-size: 26px; color: #7f8ea6; }
+  .fuss { position: absolute; left: 60px; right: 60px; bottom: 12px; height: 36px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: var(--leise); }
   .punkte { display: flex; gap: 12px; }
-  .punkte b { width: 16px; height: 16px; border-radius: 50%; background: #2a3448; }
-  .punkte b.an { background: #e8eef8; }
+  .punkte b { width: 14px; height: 14px; border-radius: 50%; background: #2a3242; transition: all .4s; }
+  .punkte b.an { background: var(--gold); width: 40px; border-radius: 7px; }
   .stoerung { color: #ff9a6a; }
 
+  /* Anzeigetafel fuer einen Stand */
+  .tafel { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 10px 12px; border-radius: 22px;
+           background: linear-gradient(180deg, #05070b, #10151f); border: 2px solid rgba(255,255,255,.10); box-shadow: inset 0 6px 20px rgba(0,0,0,.7); }
+  .stand { font-size: 104px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 4px; line-height: 1; color: var(--creme); }
+  .stand.offen { color: #4b5566; font-size: 80px; }
+  .stand.gewinn { color: #3ee07f; text-shadow: 0 0 26px rgba(62, 224, 127, .55); }
+  .stand.verlust { color: #ff5468; text-shadow: 0 0 26px rgba(255, 84, 104, .5); }
+  .stand.gleich { color: var(--gold); text-shadow: 0 0 26px rgba(255, 200, 61, .45); }
+  .status { margin-top: 10px; font-size: 24px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; color: #c9d3e3; background: rgba(255,255,255,.08); }
+  .status.laeuft { background: rgba(227, 38, 63, .25); color: #ffd0d6; }
+  .status.laeuft::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--rot); margin-right: 10px; vertical-align: 1px; animation: puls 1.4s infinite; }
+  .status.ende { background: rgba(24, 160, 88, .25); color: #c8f5d9; }
+
   /* Spieltag: alle Spiele der Klasse */
-  .spiele { display: flex; flex-direction: column; gap: 28px; height: 100%; justify-content: center; }
-  .spiel { display: grid; grid-template-columns: 1fr 320px 1fr; align-items: center; gap: 30px; padding: 40px 44px; border-radius: 22px;
-           background: rgba(255,255,255,.055); border: 2px solid rgba(255,255,255,.07); }
-  .spiel.eigen { background: rgba(255, 196, 0, .10); border-color: rgba(255, 196, 0, .65); }
-  .spiel .t { font-size: 54px; font-weight: 700; line-height: 1.12; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .spiele { display: flex; flex-direction: column; gap: 26px; height: 100%; justify-content: center; }
+  .spiel { position: relative; display: grid; grid-template-columns: 1fr 340px 1fr; align-items: center; gap: 36px; padding: 26px 44px; border-radius: 26px;
+           background: linear-gradient(90deg, rgba(255,255,255,.07), rgba(255,255,255,.035)); border: 2px solid rgba(255,255,255,.08); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .spiel.eigen { background: linear-gradient(90deg, rgba(255,200,61,.16), rgba(255,200,61,.05)); border-color: rgba(255,200,61,.75); box-shadow: 0 0 40px rgba(255,200,61,.22), 0 10px 30px rgba(0,0,0,.35); }
+  .spiel.eigen::before { content: "UNSER SPIEL"; position: absolute; left: 30px; top: -18px; font-size: 22px; font-weight: 900; letter-spacing: 3px; padding: 4px 16px; border-radius: 14px; background: var(--gold); color: #1a1405; }
+  .spiel .t { font-size: 54px; font-weight: 800; line-height: 1.12; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .spiel .t.h { text-align: right; }
-  .spiel .t.cf { color: #ffd24a; }
-  .stand { text-align: center; font-size: 112px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 2px; line-height: 1; }
-  .stand small { display: block; font-size: 26px; font-weight: 600; letter-spacing: 1px; color: #9fb0c8; margin-top: 10px; }
-  .stand.offen { color: #64748b; font-size: 72px; }
-  .stand.gewinn { color: #42d77d; } .stand.verlust { color: #ff5f6d; } .stand.gleich { color: #ffd24a; }
+  .spiel .t.cf { color: var(--gold); }
 
   /* Eigenes Spiel: zehn Paarungen */
-  .duell { display: grid; grid-template-columns: 1fr 260px 1fr; align-items: center; margin: 20px 0 44px; }
-  .duell .t { font-size: 56px; font-weight: 800; }
-  .duell .t.h { text-align: right; }
-  .duell .stand { font-size: 130px; }
-  .paare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; }
-  .paar { display: grid; grid-template-columns: 76px 1fr 130px 1fr; align-items: center; gap: 16px; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,.05); font-size: 38px; }
-  .paar .art { font-size: 28px; font-weight: 800; color: #9fb0c8; }
+  .duell { display: grid; grid-template-columns: 1fr 300px 1fr; align-items: center; gap: 36px; margin: 0 0 22px; }
+  .duell .t { font-size: 58px; font-weight: 900; line-height: 1.1; }
+  .duell .t.h { text-align: right; } .duell .t.cf { color: var(--gold); }
+  .duell .stand { font-size: 104px; }
+  .paare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px; }
+  .paar { display: grid; grid-template-columns: 82px 1fr 130px 1fr; align-items: center; gap: 16px; padding: 12px 22px; min-height: 62px; border-radius: 18px;
+          background: rgba(255,255,255,.055); border: 2px solid rgba(255,255,255,.05); font-size: 38px; }
+  .paar .art { font-size: 24px; font-weight: 900; letter-spacing: 1px; text-align: center; padding: 6px 0; border-radius: 10px; background: #1d2433; color: var(--creme); }
+  .paar .art.d { background: #3a1a22; color: #ffc2cb; }
   .paar .s1 { text-align: right; } .paar .s1, .paar .s2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .paar .doppel { font-size: 32px; line-height: 1.15; }
-  .paar .l { text-align: center; font-weight: 800; font-size: 46px; font-variant-numeric: tabular-nums; }
-  .paar.offen { opacity: .45; } .paar .sieg { color: #42d77d; font-weight: 700; } .paar .lw { color: #ff5f6d; }
+  .paar .doppel { font-size: 31px; line-height: 1.15; }
+  .paar .l { text-align: center; font-weight: 900; font-size: 46px; font-variant-numeric: tabular-nums; padding: 4px 0; border-radius: 12px; background: #06080d; color: var(--creme); }
+  .paar.offen { opacity: .4; } .paar .sieg { color: #3ee07f; font-weight: 800; } .paar .lw { color: #ff7383; }
+  .paar.unser { border-color: rgba(62, 224, 127, .45); background: rgba(62, 224, 127, .07); }
+  .paar.deren { border-color: rgba(255, 84, 104, .35); background: rgba(255, 84, 104, .05); }
 
   /* Tabelle */
-  table { width: 100%; height: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 12px; font-size: 54px; }
-  th { font-size: 30px; height: 40px; color: #8292ab; font-weight: 700; text-align: center; padding: 0 12px; letter-spacing: 1px; }
-  th.team { text-align: left; }
-  th { width: 120px; } th:first-child { width: 110px; } th.team { width: auto; } th:last-child { width: 140px; }
-  td { background: rgba(255,255,255,.05); padding: 6px 16px; min-width: 100px; text-align: center; font-variant-numeric: tabular-nums; }
-  td:first-child { border-radius: 16px 0 0 16px; font-weight: 800; width: 110px; }
-  td:last-child { border-radius: 0 16px 16px 0; font-weight: 800; width: 140px; }
-  td.team { text-align: left; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  tr.eigen td { background: rgba(255, 196, 0, .14); color: #ffd24a; }
+  table { width: 100%; height: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 9px; font-size: 64px; }
+  th { width: 104px; font-size: 28px; height: 30px; color: var(--leise); font-weight: 800; text-align: center; padding: 0 12px; letter-spacing: 2px; }
+  th:first-child { width: 120px; } th.team { width: auto; text-align: left; padding-left: 20px; } th:last-child { width: 150px; }
+  td { background: #171d29; padding: 0 10px; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; color: #d9e0eb; }
+  td:first-child { border-radius: 18px 0 0 18px; }
+  td:last-child { border-radius: 0 18px 18px 0; }
+  td.team { text-align: left; font-weight: 700; padding-left: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+  td.team .nm { display: inline-block; white-space: nowrap; }
+  .rang { display: inline-flex; align-items: center; justify-content: center; width: 78px; height: 78px; border-radius: 50%; font-size: 44px; font-weight: 900;
+          background: #1b2230; color: var(--creme); }
+  .rang.r1 { background: radial-gradient(circle at 35% 30%, #fff1b8, #f0b81f 55%, #a87408); color: #2b1d00; }
+  .rang.r2 { background: radial-gradient(circle at 35% 30%, #ffffff, #c7cfdb 55%, #7d8794); color: #1b2028; }
+  .rang.r3 { background: radial-gradient(circle at 35% 30%, #ffd9b8, #cf8a4c 55%, #7c4a1e); color: #2a1404; }
+  .pkt { display: inline-block; min-width: 96px; padding: 8px 0; border-radius: 14px; background: #06080d; color: var(--creme); font-weight: 900; }
+  tr.eigen td { background: #3a3014; color: #ffe39a; }
+  tr.eigen td.team { color: var(--gold); }
+  tr.eigen td:first-child { box-shadow: inset 8px 0 0 var(--gold); }
+  tr.eigen .pkt { background: var(--gold); color: #1a1405; }
 
   /* Vor dem Spiel */
-  .vorschau { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 34px; }
-  .vorschau .paarung { font-size: 72px; font-weight: 800; line-height: 1.15; }
-  .vorschau .vs { font-size: 44px; color: #9fb0c8; font-weight: 600; }
+  .vorschau { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 26px; }
+  .vorschau .paarung { font-size: 76px; font-weight: 900; line-height: 1.12; }
+  .vorschau .paarung.cf { color: var(--gold); }
+  .vorschau .vs { font-size: 40px; color: var(--rot); font-weight: 900; letter-spacing: 6px; }
   .vorschau .info { font-size: 40px; color: #c5d1e3; }
-  .vorschau .count { font-size: 130px; font-weight: 800; font-variant-numeric: tabular-nums; color: #ffd24a; }
-  .vorschau .hinweis { font-size: 32px; color: #7f8ea6; }
+  .vorschau .count { font-size: 150px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--creme); padding: 10px 60px; border-radius: 30px;
+                     background: linear-gradient(180deg, #05070b, #10151f); border: 2px solid rgba(255,255,255,.10); box-shadow: inset 0 6px 20px rgba(0,0,0,.7); }
+  .vorschau .hinweis { font-size: 32px; color: var(--leise); }
 </style>
 </head>
 <body>
 <div id="buehne">
+  <svg id="scheibe" viewBox="-100 -100 200 200"></svg>
   <div class="kopf">
     <div class="logo" style="background-image:url(city_flyers_logo.webp)"></div>
     <div class="titel"><h1 id="titel">City Flyers Dart</h1><div class="unter" id="unter"></div></div>
     <div class="live" id="live"><i></i>LIVE</div>
     <div class="uhr" id="uhr"></div>
   </div>
+  <div class="streifen"></div>
   <div class="inhalt" id="inhalt"></div>
   <div class="fuss"><span id="stand"></span><span class="punkte" id="punkte"></span></div>
 </div>
@@ -251,7 +287,7 @@ function htmlSpieltag(f) {
     const zusatz = fertig(s) ? 'Endstand' : laeuft(s) ? 'läuft' : 'ab ' + CFG.anwurf;
     return `<div class="spiel${eigen ? ' eigen' : ''}">
       <div class="t h${istEigen(s.heim) ? ' cf' : ''}">${esc(s.heim)}</div>
-      <div class="stand ${kl}">${stand}<small>${zusatz}</small></div>
+      <div class="tafel"><div class="stand ${kl}">${stand}</div><div class="status ${fertig(s) ? 'ende' : laeuft(s) ? 'laeuft' : ''}">${zusatz}</div></div>
       <div class="t${istEigen(s.auswaerts) ? ' cf' : ''}">${esc(s.auswaerts)}</div></div>`;
   }).join('');
   return { titel: 'Spieltag · ' + f.roh.liga, unter: 'Runde ' + f.st.runde + ' · alle Spiele der Klasse · ' + datumText(f.st.datum), html: `<div class="spiele">${zeilen}</div>` };
@@ -268,7 +304,8 @@ function htmlPaare(f) {
   const paare = (s.paarungen || []).map(p => {
     const gesp = p.legs1 + p.legs2 > 0;
     const k1 = gesp ? (p.legs1 > p.legs2 ? 'sieg' : 'lw') : '', k2 = gesp ? (p.legs2 > p.legs1 ? 'sieg' : 'lw') : '';
-    return `<div class="paar${gesp ? '' : ' offen'}"><span class="art">${esc(ART[p.art] || p.art || '')}</span>
+    const wir = eigenHeim ? p.legs1 > p.legs2 : p.legs2 > p.legs1;
+    return `<div class="paar${gesp ? (wir ? ' unser' : ' deren') : ' offen'}"><span class="art${/D$/.test(p.art || '') ? ' d' : ''}">${esc(ART[p.art] || p.art || '')}</span>
       <span class="s1 ${k1}${String(p.spieler1 || "").indexOf("/") >= 0 ? ' doppel' : ''}">${nameHtml(p.spieler1)}</span>
       <span class="l">${gesp ? p.legs1 + ':' + p.legs2 : '–:–'}</span>
       <span class="s2 ${k2}${String(p.spieler2 || "").indexOf("/") >= 0 ? ' doppel' : ''}">${nameHtml(p.spieler2)}</span></div>`;
@@ -277,14 +314,14 @@ function htmlPaare(f) {
   return {
     titel: f.t.kurz + ' · ' + (eigenHeim ? 'Heimspiel' : 'Auswärtsspiel'),
     unter: f.roh.liga + ' · Runde ' + f.st.runde + ' · Einzelergebnisse' + (fertig(s) ? ' · Endstand' : ''),
-    html: `<div class="duell"><div class="t h">${esc(s.heim)}</div><div class="stand ${standKlasse(s, eigenHeim)}">${stand}</div><div class="t">${esc(s.auswaerts)}</div></div><div class="paare">${paare}</div>`
+    html: `<div class="duell"><div class="t h${eigenHeim ? ' cf' : ''}">${esc(s.heim)}</div><div class="tafel"><div class="stand ${standKlasse(s, eigenHeim)}">${stand}</div><div class="status ${fertig(s) ? 'ende' : laeuft(s) ? 'laeuft' : ''}">${fertig(s) ? 'Endstand' : laeuft(s) ? 'läuft' : 'ab ' + CFG.anwurf}</div></div><div class="t${eigenHeim ? '' : ' cf'}">${esc(s.auswaerts)}</div></div><div class="paare">${paare}</div>`
   };
 }
 
 function htmlTabelle(f) {
   const eigen = schl(f.t.name);
   const z = f.roh.tabelle.filter(r => !/^freilos/i.test(r.team)).map(r => `<tr class="${schl(r.team) === eigen ? 'eigen' : ''}">
-    <td>${r.rang}.</td><td class="team">${esc(r.team)}</td><td>${r.spiele}</td><td>${r.siege}</td><td>${r.unentschieden}</td><td>${r.niederlagen}</td><td>${r.punkte}</td></tr>`).join('');
+    <td><span class="rang r${r.rang}">${r.rang}</span></td><td class="team"><span class="nm">${esc(r.team)}</span></td><td>${r.spiele}</td><td>${r.siege}</td><td>${r.unentschieden}</td><td>${r.niederlagen}</td><td><span class="pkt">${r.punkte}</span></td></tr>`).join('');
   return { titel: 'Tabelle · ' + f.roh.liga, unter: 'City Flyers ' + f.t.kurz,
     html: `<table><tr><th>#</th><th class="team">Mannschaft</th><th>SP</th><th>S</th><th>U</th><th>N</th><th>PKT</th></tr>${z}</table>` };
 }
@@ -292,7 +329,7 @@ function htmlTabelle(f) {
 function htmlVorschau(f) {
   const h = f.heute, heim = istEigen(h.heim);
   return { titel: f.t.kurz + ' · heute ' + (heim ? 'Heimspiel' : 'auswärts'), unter: f.roh.liga + ' · Runde ' + h.runde,
-    html: `<div class="vorschau"><div class="paarung">${esc(h.heim)}</div><div class="vs">gegen</div><div class="paarung">${esc(h.auswaerts)}</div>
+    html: `<div class="vorschau"><div class="paarung${istEigen(h.heim) ? ' cf' : ''}">${esc(h.heim)}</div><div class="vs">GEGEN</div><div class="paarung${istEigen(h.auswaerts) ? ' cf' : ''}">${esc(h.auswaerts)}</div>
       <div class="info">Anwurf ${CFG.anwurf} Uhr</div><div class="count" data-count="1"></div>
       <div class="hinweis">Spielstände aller Spiele der Klasse ab 18:30 live</div></div>` };
 }
@@ -328,10 +365,20 @@ function zeige() {
   $('unter').textContent = b.unter;
   $('punkte').innerHTML = folien.map((_, i) => `<b class="${i === pos ? 'an' : ''}"></b>`).join('');
   passeAn(neu);
+  namenEinpassen(neu);
   timer = setTimeout(zeige, (CFG.dauer[f.art] || 20) * 1000);
 }
 
 // lange Spiellisten (mehr als 5 Spiele) kleiner setzen, damit alles auf eine Seite passt
+// zu lange Mannschaftsnamen kleiner schreiben statt abschneiden
+function namenEinpassen(el) {
+  el.querySelectorAll('td.team .nm').forEach(n => {
+    const platz = n.parentElement.clientWidth - 24;
+    let px = parseFloat(getComputedStyle(n).fontSize);
+    while (n.scrollWidth > platz && px > 34) { px -= 2; n.style.fontSize = px + 'px'; }
+  });
+}
+
 function passeAn(el) {
   const box = el.firstElementChild;
   if (!box) return;
@@ -404,12 +451,32 @@ function demoDaten(d) {
   return x;
 }
 
+// Dartscheibe im Hintergrund (nur Vektor, kein Bild)
+(function scheibe() {
+  const svg = $('scheibe'), ns = 'http://www.w3.org/2000/svg', R = [100, 90, 84, 56, 50, 16, 7];
+  const seg = (r1, r2, a1, a2, farbe) => {
+    const p = (r, a) => (r * Math.sin(a)).toFixed(2) + ' ' + (-r * Math.cos(a)).toFixed(2);
+    const e = document.createElementNS(ns, 'path');
+    e.setAttribute('d', 'M' + p(r1, a1) + ' L' + p(r2, a1) + ' A' + r2 + ' ' + r2 + ' 0 0 1 ' + p(r2, a2) + ' L' + p(r1, a2) + ' A' + r1 + ' ' + r1 + ' 0 0 0 ' + p(r1, a1) + 'Z');
+    e.setAttribute('fill', farbe); svg.appendChild(e);
+  };
+  const c = document.createElementNS(ns, 'circle'); c.setAttribute('r', 100); c.setAttribute('fill', '#111'); svg.appendChild(c);
+  for (let i = 0; i < 20; i++) {
+    const a1 = (i - .5) * Math.PI / 10, a2 = (i + .5) * Math.PI / 10, g = i % 2;
+    seg(R[2], R[1], a1, a2, g ? '#18a058' : '#e3263f');
+    seg(R[3], R[2], a1, a2, g ? '#f3e9d2' : '#222');
+    seg(R[4], R[3], a1, a2, g ? '#18a058' : '#e3263f');
+    seg(R[5], R[4], a1, a2, g ? '#f3e9d2' : '#222');
+  }
+  [[R[5], '#18a058'], [R[6], '#e3263f']].forEach(([r, f]) => { const k = document.createElementNS(ns, 'circle'); k.setAttribute('r', r); k.setAttribute('fill', f); svg.appendChild(k); });
+})();
+
 addEventListener('resize', skalieren);
 skalieren();
 // einmal am Tag um 05:00 neu laden, damit Aenderungen an dieser Seite ankommen
 setInterval(() => { const w = wien(); if (w.h === 5 && w.m === 0) location.reload(); }, 60000);
 // Lumify haelt die Seite im Zwischenspeicher. Alle 30 Minuten pruefen, ob eine neuere Fassung online ist.
-const FASSUNG = "2026-12-05e";
+const FASSUNG = "2026-12-05g";
 setInterval(async () => {
   try { const t = await (await fetch("dart-tv.html?t=" + Date.now(), { cache: "no-store" })).text();
         const m = t.match(/const FASSUNG = "([^"]+)"/); if (m && m[1] !== FASSUNG) location.reload(); } catch (e) {}
