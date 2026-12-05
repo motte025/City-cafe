@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T18:59:37Z",
+  "aktualisiert": "2026-12-05T19:00:43Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -145,12 +145,12 @@
         {
           "rang": 1,
           "spieler": "DOUJAK Siegfried",
-          "spiele": 15,
-          "siege": 15,
+          "spiele": 16,
+          "siege": 16,
           "niederlagen": 0,
-          "legs_plus": 40,
-          "legs_minus": 5,
-          "punkte": 40
+          "legs_plus": 42,
+          "legs_minus": 6,
+          "punkte": 42
         },
         {
           "rang": 2,
@@ -274,6 +274,16 @@
         },
         {
           "rang": 14,
+          "spieler": "JAHN Corinna",
+          "spiele": 11,
+          "siege": 5,
+          "niederlagen": 6,
+          "legs_plus": 22,
+          "legs_minus": 20,
+          "punkte": 22
+        },
+        {
+          "rang": 15,
           "spieler": "FELLNER Johann",
           "spiele": 12,
           "siege": 6,
@@ -283,23 +293,13 @@
           "punkte": 22
         },
         {
-          "rang": 15,
+          "rang": 16,
           "spieler": "FRIEßNEGGER Gerhard",
           "spiele": 10,
           "siege": 6,
           "niederlagen": 4,
           "legs_plus": 21,
           "legs_minus": 15,
-          "punkte": 21
-        },
-        {
-          "rang": 16,
-          "spieler": "JAHN Corinna",
-          "spiele": 10,
-          "siege": 5,
-          "niederlagen": 5,
-          "legs_plus": 21,
-          "legs_minus": 18,
           "punkte": 21
         },
         {
@@ -375,12 +375,12 @@
         {
           "rang": 24,
           "spieler": "SCHECK Guenther",
-          "spiele": 6,
-          "siege": 6,
+          "spiele": 7,
+          "siege": 7,
           "niederlagen": 0,
-          "legs_plus": 13,
-          "legs_minus": 2,
-          "punkte": 13
+          "legs_plus": 15,
+          "legs_minus": 3,
+          "punkte": 15
         },
         {
           "rang": 25,
@@ -464,6 +464,16 @@
         },
         {
           "rang": 33,
+          "spieler": "SCHNEIDER Hermann",
+          "spiele": 6,
+          "siege": 1,
+          "niederlagen": 5,
+          "legs_plus": 8,
+          "legs_minus": 14,
+          "punkte": 8
+        },
+        {
+          "rang": 34,
           "spieler": "KOGLER Sabine",
           "spiele": 9,
           "siege": 2,
@@ -473,7 +483,7 @@
           "punkte": 8
         },
         {
-          "rang": 34,
+          "rang": 35,
           "spieler": "SCHADER Andreas",
           "spiele": 4,
           "siege": 2,
@@ -483,23 +493,13 @@
           "punkte": 7
         },
         {
-          "rang": 35,
+          "rang": 36,
           "spieler": "JESENKO Julia",
           "spiele": 5,
           "siege": 2,
           "niederlagen": 3,
           "legs_plus": 7,
           "legs_minus": 8,
-          "punkte": 7
-        },
-        {
-          "rang": 36,
-          "spieler": "SCHNEIDER Hermann",
-          "spiele": 5,
-          "siege": 1,
-          "niederlagen": 4,
-          "legs_plus": 7,
-          "legs_minus": 12,
           "punkte": 7
         },
         {
@@ -686,7 +686,7 @@
             "heim": "DC Fighting Penguins „Waddling Arrows“",
             "auswaerts": "Askö DC Sonne 2",
             "erg_heim": 1,
-            "erg_auswaerts": 3,
+            "erg_auswaerts": 4,
             "id": 109697,
             "paarungen": [
               {
@@ -728,8 +728,8 @@
                 "art": "OD",
                 "spieler1": "JAHN Corinna / SCHNEIDER Hermann",
                 "spieler2": "SCHECK Guenther / DOUJAK Siegfried",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 1,
+                "legs2": 2
               }
             ]
           },
