@@ -167,7 +167,7 @@
   body.stil-arena .spiel, body.stil-arena .paar { border-radius: 6px; background: rgba(255,255,255,.06); border: 0; border-left: 8px solid rgba(255,255,255,.16); box-shadow: none; }
   body.stil-arena .spiel.eigen { background: linear-gradient(90deg, rgba(25,211,255,.28), rgba(25,211,255,.05)); border-left-color: var(--akzent); box-shadow: 0 0 40px rgba(25,211,255,.18); }
   body.stil-arena .spiel.eigen::before { border-radius: 2px; transform: skewX(-12deg); background: var(--akzent); color: #04121a; }
-  body.stil-arena .spiel .t.cf, body.stil-arena .duell .t.cf, body.stil-arena .vorschau .paarung.cf { color: var(--akzent); text-shadow: 0 0 18px rgba(25,211,255,.45); }
+  body.stil-arena .spiel .t.cf, body.stil-arena .duell .t.cf, body.stil-arena .vorschau .paarung.cf { color: #2ee6ff; font-weight: 800; text-shadow: 0 0 3px rgba(46,230,255,.7), 0 0 20px rgba(0,190,255,.55); }
   body.stil-arena .tafel, body.stil-arena .vorschau .count { background: #07040f; border: 2px solid rgba(169,166,201,.28); border-radius: 6px; box-shadow: inset 0 6px 20px rgba(0,0,0,.7); }
   body.stil-arena .tafel .stand, body.stil-arena .vorschau .count { color: #fff; font-style: italic; }
   body.stil-arena .tafel .stand.gleich { color: #fff; text-shadow: none; }
@@ -177,8 +177,8 @@
   body.stil-arena .status { background: rgba(255,255,255,.10); color: #fff; }
   body.stil-arena td { background: rgba(255,255,255,.06); }
   body.stil-arena td:first-child, body.stil-arena td:last-child { border-radius: 4px; }
-  body.stil-arena tr.eigen td { background: #0a2c3c; color: var(--akzent); }
-  body.stil-arena tr.eigen td.team { color: var(--akzent); text-shadow: 0 0 18px rgba(25,211,255,.45); }
+  body.stil-arena tr.eigen td { background: #082332; color: #2ee6ff; text-shadow: 0 0 12px rgba(0,190,255,.45); }
+  body.stil-arena tr.eigen td.team { color: #2ee6ff; font-weight: 800; text-shadow: 0 0 3px rgba(46,230,255,.7), 0 0 20px rgba(0,190,255,.55); }
   body.stil-arena tr.eigen td:first-child { box-shadow: inset 8px 0 0 var(--akzent); }
   body.stil-arena .pkt { background: #07040f; color: #fff; border: 2px solid rgba(169,166,201,.28); border-radius: 4px; }
   body.stil-arena tr.eigen .pkt { background: var(--akzent); color: #04121a; border-color: var(--akzent); }
@@ -558,7 +558,7 @@ skalieren();
 // einmal am Tag um 05:00 neu laden, damit Aenderungen an dieser Seite ankommen
 setInterval(() => { const w = wien(); if (w.h === 5 && w.m === 0) location.reload(); }, 60000);
 // Lumify haelt die Seite im Zwischenspeicher. Alle 30 Minuten pruefen, ob eine neuere Fassung online ist.
-const FASSUNG = "2026-12-05i";
+const FASSUNG = "2026-12-05j";
 setInterval(async () => {
   try { const t = await (await fetch("dart-tv.html?t=" + Date.now(), { cache: "no-store" })).text();
         const m = t.match(/const FASSUNG = "([^"]+)"/); if (m && m[1] !== FASSUNG) location.reload(); } catch (e) {}
