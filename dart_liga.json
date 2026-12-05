@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T19:15:42Z",
+  "aktualisiert": "2026-12-05T19:17:40Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1159,15 +1159,25 @@
         {
           "rang": 7,
           "spieler": "STINGLER Engelbert",
-          "spiele": 15,
+          "spiele": 16,
           "siege": 7,
-          "niederlagen": 8,
+          "niederlagen": 9,
           "legs_plus": 27,
-          "legs_minus": 27,
+          "legs_minus": 30,
           "punkte": 27
         },
         {
           "rang": 8,
+          "spieler": "SCHMALNAUER Daniel",
+          "spiele": 13,
+          "siege": 9,
+          "niederlagen": 4,
+          "legs_plus": 25,
+          "legs_minus": 17,
+          "punkte": 25
+        },
+        {
+          "rang": 9,
           "spieler": "ANWALD Guenther",
           "spiele": 15,
           "siege": 7,
@@ -1177,7 +1187,7 @@
           "punkte": 25
         },
         {
-          "rang": 9,
+          "rang": 10,
           "spieler": "GRAFSCHAFTER Bastian",
           "spiele": 12,
           "siege": 7,
@@ -1187,7 +1197,7 @@
           "punkte": 24
         },
         {
-          "rang": 10,
+          "rang": 11,
           "spieler": "BRUNNER Peter",
           "spiele": 14,
           "siege": 7,
@@ -1197,23 +1207,13 @@
           "punkte": 23
         },
         {
-          "rang": 11,
+          "rang": 12,
           "spieler": "SPANRING Andreas",
           "spiele": 10,
           "siege": 7,
           "niederlagen": 3,
           "legs_plus": 22,
           "legs_minus": 16,
-          "punkte": 22
-        },
-        {
-          "rang": 12,
-          "spieler": "SCHMALNAUER Daniel",
-          "spiele": 12,
-          "siege": 8,
-          "niederlagen": 4,
-          "legs_plus": 22,
-          "legs_minus": 17,
           "punkte": 22
         },
         {
@@ -1648,7 +1648,7 @@
             "datum": "2026-12-05",
             "heim": "ESV DC Inferno",
             "auswaerts": "DC O3tz 1.0",
-            "erg_heim": 0,
+            "erg_heim": 1,
             "erg_auswaerts": 2,
             "id": 109103,
             "paarungen": [
@@ -1670,7 +1670,7 @@
                 "art": "OE",
                 "spieler1": "SCHMALNAUER Daniel",
                 "spieler2": "STINGLER Engelbert",
-                "legs1": 0,
+                "legs1": 3,
                 "legs2": 0
               },
               {
