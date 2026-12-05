@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T17:41:43Z",
+  "aktualisiert": "2026-12-05T17:44:37Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -769,7 +769,36 @@
             "erg_heim": 0,
             "erg_auswaerts": 0,
             "id": 109719,
-            "paarungen": []
+            "paarungen": [
+              {
+                "art": "DE",
+                "spieler1": "REINISCH Jessica",
+                "spieler2": "HOCHEGGER Andrea",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "HE",
+                "spieler1": "BRUNNER Jürgen",
+                "spieler2": "ASPRIAN Johann",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "OE",
+                "spieler1": "HOBEL Walter",
+                "spieler2": "REGENFELDNER Rene",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "OE",
+                "spieler1": "BERCHTOLD Alex",
+                "spieler2": "HOCHEGGER Martin",
+                "legs1": 0,
+                "legs2": 0
+              }
+            ]
           },
           {
             "runde": 7,
