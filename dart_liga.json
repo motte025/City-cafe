@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T19:31:36Z",
+  "aktualisiert": "2026-12-05T19:33:36Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -106,7 +106,7 @@
           "id": 109664
         },
         "7": {
-          "heim": 3,
+          "heim": 4,
           "auswaerts": 0,
           "id": 109730
         },
@@ -184,6 +184,16 @@
         },
         {
           "rang": 5,
+          "spieler": "HOPFGARTNER Joachim",
+          "spiele": 15,
+          "siege": 10,
+          "niederlagen": 5,
+          "legs_plus": 32,
+          "legs_minus": 25,
+          "punkte": 32
+        },
+        {
+          "rang": 6,
           "spieler": "REINISCH Jessica",
           "spiele": 16,
           "siege": 10,
@@ -193,7 +203,17 @@
           "punkte": 31
         },
         {
-          "rang": 6,
+          "rang": 7,
+          "spieler": "JAHN Andreas",
+          "spiele": 16,
+          "siege": 8,
+          "niederlagen": 8,
+          "legs_plus": 31,
+          "legs_minus": 28,
+          "punkte": 31
+        },
+        {
+          "rang": 8,
           "spieler": "JAMMER Fabian",
           "spiele": 15,
           "siege": 10,
@@ -203,33 +223,13 @@
           "punkte": 30
         },
         {
-          "rang": 7,
+          "rang": 9,
           "spieler": "ELEZOSKI Serif",
           "spiele": 11,
           "siege": 9,
           "niederlagen": 2,
           "legs_plus": 29,
           "legs_minus": 8,
-          "punkte": 29
-        },
-        {
-          "rang": 8,
-          "spieler": "HOPFGARTNER Joachim",
-          "spiele": 14,
-          "siege": 9,
-          "niederlagen": 5,
-          "legs_plus": 29,
-          "legs_minus": 23,
-          "punkte": 29
-        },
-        {
-          "rang": 9,
-          "spieler": "JAHN Andreas",
-          "spiele": 15,
-          "siege": 8,
-          "niederlagen": 7,
-          "legs_plus": 29,
-          "legs_minus": 25,
           "punkte": 29
         },
         {
@@ -643,7 +643,7 @@
       ],
       "letztes_spiel": {
         "runde": 7,
-        "heim": 3,
+        "heim": 4,
         "auswaerts": 0,
         "paarungen": [
           {
@@ -671,8 +671,8 @@
             "art": "OE",
             "spieler1": "HOPFGARTNER Joachim",
             "spieler2": "JAHN Andreas",
-            "legs1": 0,
-            "legs2": 0
+            "legs1": 3,
+            "legs2": 2
           },
           {
             "art": "MD",
@@ -819,7 +819,7 @@
             "datum": "2026-12-05",
             "heim": "DC Schwarzer Kater",
             "auswaerts": "City-Flyers \"Chaoten\"",
-            "erg_heim": 3,
+            "erg_heim": 4,
             "erg_auswaerts": 0,
             "id": 109730,
             "paarungen": [
@@ -848,8 +848,8 @@
                 "art": "OE",
                 "spieler1": "HOPFGARTNER Joachim",
                 "spieler2": "JAHN Andreas",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 3,
+                "legs2": 2
               },
               {
                 "art": "MD",
