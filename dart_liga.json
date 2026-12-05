@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T18:30:38Z",
+  "aktualisiert": "2026-12-05T18:45:39Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -106,7 +106,7 @@
           "id": 109664
         },
         "7": {
-          "heim": 1,
+          "heim": 2,
           "auswaerts": 0,
           "id": 109730
         },
@@ -445,11 +445,11 @@
         {
           "rang": 31,
           "spieler": "JAHN Christian",
-          "spiele": 10,
+          "spiele": 11,
           "siege": 3,
-          "niederlagen": 7,
+          "niederlagen": 8,
           "legs_plus": 10,
-          "legs_minus": 24,
+          "legs_minus": 27,
           "punkte": 10
         },
         {
@@ -474,6 +474,16 @@
         },
         {
           "rang": 34,
+          "spieler": "SCHADER Andreas",
+          "spiele": 4,
+          "siege": 2,
+          "niederlagen": 2,
+          "legs_plus": 7,
+          "legs_minus": 5,
+          "punkte": 7
+        },
+        {
+          "rang": 35,
           "spieler": "JESENKO Julia",
           "spiele": 5,
           "siege": 2,
@@ -483,7 +493,7 @@
           "punkte": 7
         },
         {
-          "rang": 35,
+          "rang": 36,
           "spieler": "SCHNEIDER Hermann",
           "spiele": 5,
           "siege": 1,
@@ -493,23 +503,13 @@
           "punkte": 7
         },
         {
-          "rang": 36,
+          "rang": 37,
           "spieler": "LUBE Mario",
           "spiele": 4,
           "siege": 2,
           "niederlagen": 2,
           "legs_plus": 6,
           "legs_minus": 8,
-          "punkte": 6
-        },
-        {
-          "rang": 37,
-          "spieler": "SIMONITSCH Christopher",
-          "spiele": 6,
-          "siege": 1,
-          "niederlagen": 5,
-          "legs_plus": 6,
-          "legs_minus": 15,
           "punkte": 6
         },
         {
@@ -524,6 +524,16 @@
         },
         {
           "rang": 39,
+          "spieler": "SIMONITSCH Christopher",
+          "spiele": 6,
+          "siege": 1,
+          "niederlagen": 5,
+          "legs_plus": 6,
+          "legs_minus": 15,
+          "punkte": 6
+        },
+        {
+          "rang": 40,
           "spieler": "AMBROS Thomas",
           "spiele": 9,
           "siege": 0,
@@ -533,7 +543,7 @@
           "punkte": 6
         },
         {
-          "rang": 40,
+          "rang": 41,
           "spieler": "STÜCKLER Manuel",
           "spiele": 3,
           "siege": 1,
@@ -543,7 +553,7 @@
           "punkte": 5
         },
         {
-          "rang": 41,
+          "rang": 42,
           "spieler": "POLZER Hannah",
           "spiele": 4,
           "siege": 2,
@@ -551,16 +561,6 @@
           "legs_plus": 5,
           "legs_minus": 8,
           "punkte": 5
-        },
-        {
-          "rang": 42,
-          "spieler": "SCHADER Andreas",
-          "spiele": 3,
-          "siege": 1,
-          "niederlagen": 2,
-          "legs_plus": 4,
-          "legs_minus": 5,
-          "punkte": 4
         },
         {
           "rang": 43,
@@ -643,7 +643,7 @@
       ],
       "letztes_spiel": {
         "runde": 7,
-        "heim": 1,
+        "heim": 2,
         "auswaerts": 0,
         "paarungen": [
           {
@@ -657,7 +657,7 @@
             "art": "HE",
             "spieler1": "SCHADER Andreas",
             "spieler2": "JAHN Christian",
-            "legs1": 0,
+            "legs1": 3,
             "legs2": 0
           },
           {
@@ -763,7 +763,7 @@
             "datum": "2026-12-05",
             "heim": "DC Schwarzer Kater",
             "auswaerts": "City-Flyers \"Chaoten\"",
-            "erg_heim": 1,
+            "erg_heim": 2,
             "erg_auswaerts": 0,
             "id": 109730,
             "paarungen": [
@@ -778,7 +778,7 @@
                 "art": "HE",
                 "spieler1": "SCHADER Andreas",
                 "spieler2": "JAHN Christian",
-                "legs1": 0,
+                "legs1": 3,
                 "legs2": 0
               },
               {
