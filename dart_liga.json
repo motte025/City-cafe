@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T00:17:53Z",
+  "aktualisiert": "2026-12-05T17:30:40Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -718,7 +718,42 @@
           }
         ]
       },
-      "spieltag": null,
+      "spieltag": {
+        "datum": "2026-12-05",
+        "runde": 7,
+        "spiele": [
+          {
+            "runde": 7,
+            "datum": "2026-12-05",
+            "heim": "DC Fighting Penguins „Waddling Arrows“",
+            "auswaerts": "Askö DC Sonne 2",
+            "erg_heim": 0,
+            "erg_auswaerts": 0,
+            "id": 109697,
+            "paarungen": []
+          },
+          {
+            "runde": 7,
+            "datum": "2026-12-05",
+            "heim": "DC Cafe Seven",
+            "auswaerts": "PBC DC Skorpions Reichenfels",
+            "erg_heim": 0,
+            "erg_auswaerts": 0,
+            "id": 109719,
+            "paarungen": []
+          },
+          {
+            "runde": 7,
+            "datum": "2026-12-05",
+            "heim": "DC Schwarzer Kater",
+            "auswaerts": "City-Flyers \"Chaoten\"",
+            "erg_heim": 0,
+            "erg_auswaerts": 0,
+            "id": 109730,
+            "paarungen": []
+          }
+        ]
+      },
       "spielplan": [
         {
           "runde": 1,
@@ -1520,7 +1555,42 @@
           }
         ]
       },
-      "spieltag": null,
+      "spieltag": {
+        "datum": "2026-12-05",
+        "runde": 7,
+        "spiele": [
+          {
+            "runde": 7,
+            "datum": "2026-12-05",
+            "heim": "City-Flyers \"Fraggles\"",
+            "auswaerts": "DC Drautal Dart Vipers",
+            "erg_heim": 0,
+            "erg_auswaerts": 0,
+            "id": 109092,
+            "paarungen": []
+          },
+          {
+            "runde": 7,
+            "datum": "2026-12-05",
+            "heim": "ESV DC Inferno",
+            "auswaerts": "DC O3tz 1.0",
+            "erg_heim": 0,
+            "erg_auswaerts": 0,
+            "id": 109103,
+            "paarungen": []
+          },
+          {
+            "runde": 7,
+            "datum": "2026-12-05",
+            "heim": "DC Garzern",
+            "auswaerts": "UDC Platzlwirt - ZIELSICHER DANEBEN",
+            "erg_heim": 0,
+            "erg_auswaerts": 0,
+            "id": 109114,
+            "paarungen": []
+          }
+        ]
+      },
       "spielplan": [
         {
           "runde": 1,
