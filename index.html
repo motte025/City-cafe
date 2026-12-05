@@ -6198,6 +6198,10 @@
         // Die Ergebnisse kommen ueber dart_liga.json dazu (siehe weiter unten,
         // Abschnitt "Phase 2"). Ohne diese Datei laeuft alles hier unveraendert
         // weiter, nur die Erg-Spalte bleibt leer und der Tabellen-Slot faellt aus.
+        // Betreiber 05.12.2026: Dart-Programm am Cafe-TV (W1) komplett aus - die Dart-Daten laufen jetzt
+        // auf dem eigenen Fire TV Stick im Dartraum (dart-tv.html). Wieder einschalten: auf false setzen.
+        const DART_PROGRAMM_AUS = true;
+
         const DART_CLUB = {
             chaoten: {
                 name: 'City-Flyers "Chaoten"',
@@ -6332,7 +6336,7 @@
             }));
         })();
 
-        function dartFotoSlotVerfuegbar() { return dartFotos.length > 0; }
+        function dartFotoSlotVerfuegbar() { return !DART_PROGRAMM_AUS && dartFotos.length > 0; }
 
         // Bei zwei Fotos wechselt die Folie von Durchlauf zu Durchlauf, statt
         // beide hintereinander zu zeigen - so bleibt der Slot immer gleich lang.
@@ -6521,6 +6525,7 @@
         // nichts mehr zu sagen - dann lieber ganz aus der Rotation nehmen,
         // statt 22 Sekunden lang zweimal "Saison beendet" zu zeigen.
         function dartNextSlotVerfuegbar() {
+            if (DART_PROGRAMM_AUS) return false;
             return Object.keys(DART_CLUB).some(k => dartNaechstesSpiel(k) !== null);
         }
 
@@ -6581,6 +6586,7 @@
         }
 
         function dartEinzelSlotVerfuegbar() {
+            if (DART_PROGRAMM_AUS) return false;
             return Object.keys(DART_CLUB).some(k => dartEinzelwertung(k).length > 0);
         }
 
@@ -6669,7 +6675,7 @@
         function dartSpielSlotTeams() {
             return Object.keys(DART_CLUB).filter(k => dartLetztesSpiel(k) !== null);
         }
-        function dartSpielSlotVerfuegbar() { return dartSpielSlotTeams().length > 0; }
+        function dartSpielSlotVerfuegbar() { return !DART_PROGRAMM_AUS && dartSpielSlotTeams().length > 0; }
         let dartSpielIndex = 0;
 
         function dartRenderSpiel(teamKey) {
@@ -6840,6 +6846,7 @@
         // unter der Tabelle erklaert es stattdessen, und die Tabelle laeuft
         // durchgehend mit (dartSaisonGestartet steuert nur noch den Text).
         function dartTableSlotVerfuegbar() {
+            if (DART_PROGRAMM_AUS) return false;
             return Object.keys(DART_CLUB).some(k => dartTabelleZeilen(k).length > 0);
         }
 
@@ -15802,6 +15809,7 @@
         }
 
         function dartAbendAktiv(jetzt) {
+            if (DART_PROGRAMM_AUS) return false;
             const erzwungen = dartErzwungen();
             if (erzwungen !== null) return erzwungen;
             const n = jetzt || new Date();
@@ -15988,6 +15996,7 @@
         const DART_ANHEIZER_ERZWUNGEN = /(?:^|[?&])anheizer=1(?:&|$)/.test(location.search);
 
         function dartAnheizerAktiv(jetzt) {
+            if (DART_PROGRAMM_AUS) return false;
             if (DART_ANHEIZER_ERZWUNGEN) return true;
             if (dartErzwungen() !== null) return false;
             const n = jetzt || new Date();
@@ -16174,7 +16183,8 @@
                 }
 
             } else if (mediaStateIndex === DART_FILM_INDEX) {
-                runDartFilmState(DART_EINZEL_INDEX); // -> Einzelwertung
+                if (DART_PROGRAMM_AUS) { mediaStateIndex = DART_EINZEL_INDEX; runMasterSequence(); }
+                else runDartFilmState(DART_EINZEL_INDEX); // -> Einzelwertung
 
             } else if (mediaStateIndex === DART_EINZEL_INDEX) {
                 // Ohne Einzelwertung in dart_liga.json faellt der Slot aus.
