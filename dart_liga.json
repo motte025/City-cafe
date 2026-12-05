@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T19:17:40Z",
+  "aktualisiert": "2026-12-05T19:23:37Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1060,7 +1060,7 @@
           "id": 109059
         },
         "7": {
-          "heim": 1,
+          "heim": 2,
           "auswaerts": 1,
           "id": 109092
         },
@@ -1188,6 +1188,16 @@
         },
         {
           "rang": 10,
+          "spieler": "BRUNNER Peter",
+          "spiele": 15,
+          "siege": 7,
+          "niederlagen": 8,
+          "legs_plus": 25,
+          "legs_minus": 25,
+          "punkte": 25
+        },
+        {
+          "rang": 11,
           "spieler": "GRAFSCHAFTER Bastian",
           "spiele": 12,
           "siege": 7,
@@ -1195,16 +1205,6 @@
           "legs_plus": 24,
           "legs_minus": 16,
           "punkte": 24
-        },
-        {
-          "rang": 11,
-          "spieler": "BRUNNER Peter",
-          "spiele": 14,
-          "siege": 7,
-          "niederlagen": 7,
-          "legs_plus": 23,
-          "legs_minus": 22,
-          "punkte": 23
         },
         {
           "rang": 12,
@@ -1258,6 +1258,16 @@
         },
         {
           "rang": 17,
+          "spieler": "KRENN Klaus",
+          "spiele": 11,
+          "siege": 5,
+          "niederlagen": 6,
+          "legs_plus": 19,
+          "legs_minus": 22,
+          "punkte": 19
+        },
+        {
+          "rang": 18,
           "spieler": "GRAF Franz",
           "spiele": 11,
           "siege": 6,
@@ -1267,7 +1277,7 @@
           "punkte": 18
         },
         {
-          "rang": 18,
+          "rang": 19,
           "spieler": "STÜCKLER Heidemarie",
           "spiele": 14,
           "siege": 6,
@@ -1277,7 +1287,7 @@
           "punkte": 18
         },
         {
-          "rang": 19,
+          "rang": 20,
           "spieler": "DANIEL Utta",
           "spiele": 9,
           "siege": 5,
@@ -1287,7 +1297,7 @@
           "punkte": 17
         },
         {
-          "rang": 20,
+          "rang": 21,
           "spieler": "ETTL Theresa",
           "spiele": 9,
           "siege": 6,
@@ -1297,7 +1307,7 @@
           "punkte": 17
         },
         {
-          "rang": 21,
+          "rang": 22,
           "spieler": "UNTERDORFER Heimo",
           "spiele": 12,
           "siege": 4,
@@ -1305,16 +1315,6 @@
           "legs_plus": 17,
           "legs_minus": 24,
           "punkte": 17
-        },
-        {
-          "rang": 22,
-          "spieler": "KRENN Klaus",
-          "spiele": 10,
-          "siege": 4,
-          "niederlagen": 6,
-          "legs_plus": 16,
-          "legs_minus": 20,
-          "punkte": 16
         },
         {
           "rang": 23,
@@ -1567,7 +1567,7 @@
       ],
       "letztes_spiel": {
         "runde": 7,
-        "heim": 1,
+        "heim": 2,
         "auswaerts": 1,
         "paarungen": [
           {
@@ -1588,8 +1588,8 @@
             "art": "OE",
             "spieler1": "KRENN Klaus",
             "spieler2": "BRUNNER Peter",
-            "legs1": 0,
-            "legs2": 0
+            "legs1": 3,
+            "legs2": 2
           },
           {
             "art": "OE",
@@ -1609,7 +1609,7 @@
             "datum": "2026-12-05",
             "heim": "City-Flyers \"Fraggles\"",
             "auswaerts": "DC Drautal Dart Vipers",
-            "erg_heim": 1,
+            "erg_heim": 2,
             "erg_auswaerts": 1,
             "id": 109092,
             "paarungen": [
@@ -1631,8 +1631,8 @@
                 "art": "OE",
                 "spieler1": "KRENN Klaus",
                 "spieler2": "BRUNNER Peter",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 3,
+                "legs2": 2
               },
               {
                 "art": "OE",
