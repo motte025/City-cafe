@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T18:45:39Z",
+  "aktualisiert": "2026-12-05T18:50:40Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1018,7 +1018,7 @@
           "id": 109059
         },
         "7": {
-          "heim": 0,
+          "heim": 1,
           "auswaerts": 1,
           "id": 109092
         },
@@ -1366,6 +1366,16 @@
         },
         {
           "rang": 32,
+          "spieler": "POSCHINGER Franz",
+          "spiele": 11,
+          "siege": 2,
+          "niederlagen": 9,
+          "legs_plus": 10,
+          "legs_minus": 23,
+          "punkte": 10
+        },
+        {
+          "rang": 33,
           "spieler": "GUN Conny",
           "spiele": 3,
           "siege": 3,
@@ -1375,7 +1385,7 @@
           "punkte": 8
         },
         {
-          "rang": 33,
+          "rang": 34,
           "spieler": "STEINER Manuel",
           "spiele": 4,
           "siege": 3,
@@ -1385,7 +1395,7 @@
           "punkte": 8
         },
         {
-          "rang": 34,
+          "rang": 35,
           "spieler": "BRUNNER Katharina",
           "spiele": 7,
           "siege": 2,
@@ -1395,7 +1405,7 @@
           "punkte": 8
         },
         {
-          "rang": 35,
+          "rang": 36,
           "spieler": "RUS Kerstin",
           "spiele": 7,
           "siege": 2,
@@ -1405,23 +1415,13 @@
           "punkte": 8
         },
         {
-          "rang": 36,
+          "rang": 37,
           "spieler": "DANIEL Johanna",
           "spiele": 3,
           "siege": 2,
           "niederlagen": 1,
           "legs_plus": 7,
           "legs_minus": 3,
-          "punkte": 7
-        },
-        {
-          "rang": 37,
-          "spieler": "POSCHINGER Franz",
-          "spiele": 10,
-          "siege": 1,
-          "niederlagen": 9,
-          "legs_plus": 7,
-          "legs_minus": 23,
           "punkte": 7
         },
         {
@@ -1477,11 +1477,11 @@
         {
           "rang": 43,
           "spieler": "KÜHWEIDER Thomas",
-          "spiele": 6,
+          "spiele": 7,
           "siege": 0,
-          "niederlagen": 6,
+          "niederlagen": 7,
           "legs_plus": 3,
-          "legs_minus": 16,
+          "legs_minus": 19,
           "punkte": 3
         },
         {
@@ -1525,7 +1525,7 @@
       ],
       "letztes_spiel": {
         "runde": 7,
-        "heim": 0,
+        "heim": 1,
         "auswaerts": 1,
         "paarungen": [
           {
@@ -1539,7 +1539,7 @@
             "art": "HE",
             "spieler1": "POSCHINGER Franz",
             "spieler2": "KÜHWEIDER Thomas",
-            "legs1": 0,
+            "legs1": 3,
             "legs2": 0
           },
           {
@@ -1567,7 +1567,7 @@
             "datum": "2026-12-05",
             "heim": "City-Flyers \"Fraggles\"",
             "auswaerts": "DC Drautal Dart Vipers",
-            "erg_heim": 0,
+            "erg_heim": 1,
             "erg_auswaerts": 1,
             "id": 109092,
             "paarungen": [
@@ -1582,7 +1582,7 @@
                 "art": "HE",
                 "spieler1": "POSCHINGER Franz",
                 "spieler2": "KÜHWEIDER Thomas",
-                "legs1": 0,
+                "legs1": 3,
                 "legs2": 0
               },
               {
