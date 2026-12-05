@@ -91,6 +91,7 @@
 </style>
 </head>
 <body>
+<div id="mess" style="position:fixed;left:4px;top:2px;z-index:9;font:14px monospace;color:#ff0"></div>
 <div id="buehne">
   <div class="kopf">
     <div class="logo" style="background-image:url(city_flyers_logo.webp)"></div>
@@ -313,6 +314,7 @@ function takt() {
   $('stand').innerHTML = (fehler ? '<span class="stoerung">Verbindung gestört – zeige letzten Stand · </span>' : '') +
     'Daten: KEDSV · Stand ' + (stand ? zwei(stand.getHours()) + ':' + zwei(stand.getMinutes()) : '–') +
     ' · nächste Abfrage in ' + Math.floor(rest / 60) + ':' + zwei(rest % 60) + (DEMO ? ' · DEMO' : '');
+  $('mess').textContent = masse;
   const c = document.querySelector('.folie.zeigen [data-count]');
   if (c) {
     const [h, m] = CFG.anwurf.split(':').map(Number);
@@ -323,13 +325,21 @@ function takt() {
   if (Date.now() >= naechsterAbruf) abrufen();
 }
 
+// Manche Signage-WebViews (Lumify auf Fire TV) melden ein groesseres Layout-Fenster
+// als sichtbar ist - deshalb den kleinsten der gemeldeten Werte nehmen.
+let masse = '';
 function skalieren() {
-  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const vv = window.visualViewport;
+  const w = Math.min(innerWidth || 1e9, document.documentElement.clientWidth || 1e9, vv ? vv.width : 1e9, screen.width || 1e9);
+  const h = Math.min(innerHeight || 1e9, document.documentElement.clientHeight || 1e9, vv ? vv.height : 1e9, screen.height || 1e9);
+  masse = [innerWidth, innerHeight, document.documentElement.clientWidth, vv ? Math.round(vv.width) : '-', screen.width, devicePixelRatio].join('/');
+  const s = Math.min(w / 1920, h / 1080);
   const b = $('buehne');
   b.style.transform = 'scale(' + s + ')';
-  b.style.left = ((innerWidth - 1920 * s) / 2) + 'px';
-  b.style.top = ((innerHeight - 1080 * s) / 2) + 'px';
+  b.style.left = ((w - 1920 * s) / 2) + 'px';
+  b.style.top = ((h - 1080 * s) / 2) + 'px';
 }
+setInterval(skalieren, 5000);
 
 // ---------- Demo: erfundene Spielstaende aus den echten Tabellen ----------
 function demoDaten(d) {
