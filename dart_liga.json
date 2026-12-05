@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T19:46:42Z",
+  "aktualisiert": "2026-12-05T19:53:35Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1250,6 +1250,16 @@
         },
         {
           "rang": 12,
+          "spieler": "LANG Melanie",
+          "spiele": 14,
+          "siege": 6,
+          "niederlagen": 8,
+          "legs_plus": 23,
+          "legs_minus": 27,
+          "punkte": 23
+        },
+        {
+          "rang": 13,
           "spieler": "WIMMER Leon",
           "spiele": 9,
           "siege": 8,
@@ -1259,23 +1269,13 @@
           "punkte": 22
         },
         {
-          "rang": 13,
+          "rang": 14,
           "spieler": "SPANRING Andreas",
           "spiele": 10,
           "siege": 7,
           "niederlagen": 3,
           "legs_plus": 22,
           "legs_minus": 16,
-          "punkte": 22
-        },
-        {
-          "rang": 14,
-          "spieler": "LANG Melanie",
-          "spiele": 13,
-          "siege": 6,
-          "niederlagen": 7,
-          "legs_plus": 22,
-          "legs_minus": 24,
           "punkte": 22
         },
         {
@@ -1550,6 +1550,16 @@
         },
         {
           "rang": 42,
+          "spieler": "SCHÖFFMANN Daniel",
+          "spiele": 1,
+          "siege": 1,
+          "niederlagen": 0,
+          "legs_plus": 3,
+          "legs_minus": 1,
+          "punkte": 3
+        },
+        {
+          "rang": 43,
           "spieler": "SCHMID Thomas",
           "spiele": 3,
           "siege": 1,
@@ -1559,7 +1569,7 @@
           "punkte": 3
         },
         {
-          "rang": 43,
+          "rang": 44,
           "spieler": "KÜHWEIDER Thomas",
           "spiele": 7,
           "siege": 0,
@@ -1569,7 +1579,7 @@
           "punkte": 3
         },
         {
-          "rang": 44,
+          "rang": 45,
           "spieler": "WHYMAN Christian",
           "spiele": 1,
           "siege": 0,
@@ -1579,7 +1589,7 @@
           "punkte": 0
         },
         {
-          "rang": 45,
+          "rang": 46,
           "spieler": "OBERLERCHNER Melanie",
           "spiele": 1,
           "siege": 0,
@@ -1589,7 +1599,7 @@
           "punkte": 0
         },
         {
-          "rang": 46,
+          "rang": 47,
           "spieler": "LEUTSCHACHER Martin",
           "spiele": 4,
           "siege": 0,
@@ -1719,7 +1729,7 @@
             "heim": "ESV DC Inferno",
             "auswaerts": "DC O3tz 1.0",
             "erg_heim": 1,
-            "erg_auswaerts": 2,
+            "erg_auswaerts": 3,
             "id": 109103,
             "paarungen": [
               {
@@ -1747,8 +1757,8 @@
                 "art": "OE",
                 "spieler1": "LANG Melanie",
                 "spieler2": "SCHÖFFMANN Daniel",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 1,
+                "legs2": 3
               }
             ]
           },
