@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T23:03:40Z",
+  "aktualisiert": "2026-12-05T23:04:39Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1098,20 +1098,20 @@
         {
           "rang": 2,
           "team": "DC Garzern",
-          "spiele": 6,
-          "siege": 4,
+          "spiele": 7,
+          "siege": 5,
           "unentschieden": 1,
           "niederlagen": 1,
-          "punkte": 9
+          "punkte": 11
         },
         {
           "rang": 3,
           "team": "ESV DC Inferno",
-          "spiele": 6,
+          "spiele": 7,
           "siege": 4,
-          "unentschieden": 1,
+          "unentschieden": 2,
           "niederlagen": 1,
-          "punkte": 9
+          "punkte": 10
         },
         {
           "rang": 4,
@@ -1125,20 +1125,20 @@
         {
           "rang": 5,
           "team": "UDC Platzlwirt - ZIELSICHER DANEBEN",
-          "spiele": 6,
+          "spiele": 7,
           "siege": 3,
           "unentschieden": 1,
-          "niederlagen": 2,
+          "niederlagen": 3,
           "punkte": 7
         },
         {
           "rang": 6,
           "team": "DC O3tz 1.0",
-          "spiele": 6,
+          "spiele": 7,
           "siege": 2,
-          "unentschieden": 0,
+          "unentschieden": 1,
           "niederlagen": 4,
-          "punkte": 4
+          "punkte": 5
         },
         {
           "rang": 7,
@@ -1265,15 +1265,25 @@
         {
           "rang": 5,
           "spieler": "STEINER Sandro Emmanuel",
-          "spiele": 17,
+          "spiele": 18,
           "siege": 10,
-          "niederlagen": 7,
-          "legs_plus": 32,
-          "legs_minus": 24,
-          "punkte": 32
+          "niederlagen": 8,
+          "legs_plus": 33,
+          "legs_minus": 27,
+          "punkte": 33
         },
         {
           "rang": 6,
+          "spieler": "GRAFSCHAFTER Bastian",
+          "spiele": 15,
+          "siege": 10,
+          "niederlagen": 5,
+          "legs_plus": 32,
+          "legs_minus": 18,
+          "punkte": 32
+        },
+        {
+          "rang": 7,
           "spieler": "GÖSCHL Mario",
           "spiele": 18,
           "siege": 10,
@@ -1283,7 +1293,17 @@
           "punkte": 31
         },
         {
-          "rang": 7,
+          "rang": 8,
+          "spieler": "SCHMALNAUER Daniel",
+          "spiele": 15,
+          "siege": 11,
+          "niederlagen": 4,
+          "legs_plus": 30,
+          "legs_minus": 18,
+          "punkte": 30
+        },
+        {
+          "rang": 9,
           "spieler": "BRUNNER Peter",
           "spiele": 17,
           "siege": 9,
@@ -1293,43 +1313,23 @@
           "punkte": 30
         },
         {
-          "rang": 8,
-          "spieler": "GRAFSCHAFTER Bastian",
-          "spiele": 14,
-          "siege": 9,
-          "niederlagen": 5,
-          "legs_plus": 29,
-          "legs_minus": 17,
-          "punkte": 29
-        },
-        {
-          "rang": 9,
-          "spieler": "STINGLER Engelbert",
-          "spiele": 17,
-          "siege": 8,
-          "niederlagen": 9,
-          "legs_plus": 29,
-          "legs_minus": 31,
-          "punkte": 29
-        },
-        {
           "rang": 10,
+          "spieler": "STINGLER Engelbert",
+          "spiele": 18,
+          "siege": 8,
+          "niederlagen": 10,
+          "legs_plus": 30,
+          "legs_minus": 34,
+          "punkte": 30
+        },
+        {
+          "rang": 11,
           "spieler": "WIMMER Leon",
           "spiele": 11,
           "siege": 10,
           "niederlagen": 1,
           "legs_plus": 27,
           "legs_minus": 11,
-          "punkte": 27
-        },
-        {
-          "rang": 11,
-          "spieler": "SCHMALNAUER Daniel",
-          "spiele": 14,
-          "siege": 10,
-          "niederlagen": 4,
-          "legs_plus": 27,
-          "legs_minus": 17,
           "punkte": 27
         },
         {
@@ -1949,7 +1949,7 @@
             "datum": "2026-12-05",
             "heim": "DC Garzern",
             "auswaerts": "UDC Platzlwirt - ZIELSICHER DANEBEN",
-            "erg_heim": 8,
+            "erg_heim": 9,
             "erg_auswaerts": 1,
             "id": 109114,
             "paarungen": [
@@ -2020,8 +2020,8 @@
                 "art": "OE",
                 "spieler1": "GRAFSCHAFTER Bastian",
                 "spieler2": "STEINER Sandro Emmanuel",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 3,
+                "legs2": 1
               }
             ]
           }
