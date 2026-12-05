@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T19:23:37Z",
+  "aktualisiert": "2026-12-05T19:24:36Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -673,6 +673,20 @@
             "spieler2": "JAHN Andreas",
             "legs1": 0,
             "legs2": 0
+          },
+          {
+            "art": "MD",
+            "spieler1": "HOPFGARTNER Joachim / FRIEßNEGGER Sarah",
+            "spieler2": "KOGLER Sabine / JAHN Andreas",
+            "legs1": 0,
+            "legs2": 0
+          },
+          {
+            "art": "OD",
+            "spieler1": "KERNSTOCK Michael / FRIEßNEGGER Gerhard",
+            "spieler2": "JAHN Christian / GORICNIK Michael",
+            "legs1": 0,
+            "legs2": 0
           }
         ]
       },
@@ -834,6 +848,20 @@
                 "art": "OE",
                 "spieler1": "HOPFGARTNER Joachim",
                 "spieler2": "JAHN Andreas",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "MD",
+                "spieler1": "HOPFGARTNER Joachim / FRIEßNEGGER Sarah",
+                "spieler2": "KOGLER Sabine / JAHN Andreas",
+                "legs1": 0,
+                "legs2": 0
+              },
+              {
+                "art": "OD",
+                "spieler1": "KERNSTOCK Michael / FRIEßNEGGER Gerhard",
+                "spieler2": "JAHN Christian / GORICNIK Michael",
                 "legs1": 0,
                 "legs2": 0
               }
