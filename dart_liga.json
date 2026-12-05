@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T22:28:37Z",
+  "aktualisiert": "2026-12-05T22:35:35Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1115,21 +1115,21 @@
         },
         {
           "rang": 4,
+          "team": "DC Drautal Dart Vipers",
+          "spiele": 7,
+          "siege": 3,
+          "unentschieden": 2,
+          "niederlagen": 2,
+          "punkte": 8
+        },
+        {
+          "rang": 5,
           "team": "UDC Platzlwirt - ZIELSICHER DANEBEN",
           "spiele": 6,
           "siege": 3,
           "unentschieden": 1,
           "niederlagen": 2,
           "punkte": 7
-        },
-        {
-          "rang": 5,
-          "team": "DC Drautal Dart Vipers",
-          "spiele": 6,
-          "siege": 2,
-          "unentschieden": 2,
-          "niederlagen": 2,
-          "punkte": 6
         },
         {
           "rang": 6,
@@ -1143,10 +1143,10 @@
         {
           "rang": 7,
           "team": "City-Flyers \"Fraggles\"",
-          "spiele": 6,
+          "spiele": 7,
           "siege": 1,
           "unentschieden": 0,
-          "niederlagen": 5,
+          "niederlagen": 6,
           "punkte": 2
         },
         {
@@ -1187,7 +1187,7 @@
         },
         "7": {
           "heim": 3,
-          "auswaerts": 6,
+          "auswaerts": 7,
           "id": 109092
         },
         "8": {
@@ -1314,6 +1314,16 @@
         },
         {
           "rang": 10,
+          "spieler": "WIMMER Leon",
+          "spiele": 11,
+          "siege": 10,
+          "niederlagen": 1,
+          "legs_plus": 27,
+          "legs_minus": 11,
+          "punkte": 27
+        },
+        {
+          "rang": 11,
           "spieler": "SCHMALNAUER Daniel",
           "spiele": 14,
           "siege": 10,
@@ -1323,7 +1333,7 @@
           "punkte": 27
         },
         {
-          "rang": 11,
+          "rang": 12,
           "spieler": "SPANRING Andreas",
           "spiele": 12,
           "siege": 9,
@@ -1333,7 +1343,7 @@
           "punkte": 27
         },
         {
-          "rang": 12,
+          "rang": 13,
           "spieler": "ANWALD Guenther",
           "spiele": 15,
           "siege": 7,
@@ -1341,16 +1351,6 @@
           "legs_plus": 25,
           "legs_minus": 23,
           "punkte": 25
-        },
-        {
-          "rang": 13,
-          "spieler": "WIMMER Leon",
-          "spiele": 10,
-          "siege": 9,
-          "niederlagen": 1,
-          "legs_plus": 24,
-          "legs_minus": 9,
-          "punkte": 24
         },
         {
           "rang": 14,
@@ -1534,22 +1534,22 @@
         },
         {
           "rang": 32,
+          "spieler": "POSCHINGER Franz",
+          "spiele": 13,
+          "siege": 2,
+          "niederlagen": 11,
+          "legs_plus": 12,
+          "legs_minus": 28,
+          "punkte": 12
+        },
+        {
+          "rang": 33,
           "spieler": "WILTSCHNIG Gernot",
           "spiele": 6,
           "siege": 3,
           "niederlagen": 3,
           "legs_plus": 10,
           "legs_minus": 12,
-          "punkte": 10
-        },
-        {
-          "rang": 33,
-          "spieler": "POSCHINGER Franz",
-          "spiele": 12,
-          "siege": 2,
-          "niederlagen": 10,
-          "legs_plus": 10,
-          "legs_minus": 25,
           "punkte": 10
         },
         {
@@ -1704,7 +1704,7 @@
       "letztes_spiel": {
         "runde": 7,
         "heim": 3,
-        "auswaerts": 6,
+        "auswaerts": 7,
         "paarungen": [
           {
             "art": "DE",
@@ -1773,8 +1773,8 @@
             "art": "OE",
             "spieler1": "POSCHINGER Franz",
             "spieler2": "WIMMER Leon",
-            "legs1": 0,
-            "legs2": 0
+            "legs1": 2,
+            "legs2": 3
           }
         ]
       },
@@ -1788,7 +1788,7 @@
             "heim": "City-Flyers \"Fraggles\"",
             "auswaerts": "DC Drautal Dart Vipers",
             "erg_heim": 3,
-            "erg_auswaerts": 6,
+            "erg_auswaerts": 7,
             "id": 109092,
             "paarungen": [
               {
@@ -1858,8 +1858,8 @@
                 "art": "OE",
                 "spieler1": "POSCHINGER Franz",
                 "spieler2": "WIMMER Leon",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 2,
+                "legs2": 3
               }
             ]
           },
