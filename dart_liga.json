@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T18:29:39Z",
+  "aktualisiert": "2026-12-05T18:30:38Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1019,7 +1019,7 @@
         },
         "7": {
           "heim": 0,
-          "auswaerts": 0,
+          "auswaerts": 1,
           "id": 109092
         },
         "8": {
@@ -1226,6 +1226,16 @@
         },
         {
           "rang": 18,
+          "spieler": "STÜCKLER Heidemarie",
+          "spiele": 14,
+          "siege": 6,
+          "niederlagen": 8,
+          "legs_plus": 18,
+          "legs_minus": 26,
+          "punkte": 18
+        },
+        {
+          "rang": 19,
           "spieler": "DANIEL Utta",
           "spiele": 9,
           "siege": 5,
@@ -1235,17 +1245,17 @@
           "punkte": 17
         },
         {
-          "rang": 19,
-          "spieler": "STÜCKLER Heidemarie",
-          "spiele": 13,
+          "rang": 20,
+          "spieler": "ETTL Theresa",
+          "spiele": 9,
           "siege": 6,
-          "niederlagen": 7,
+          "niederlagen": 3,
           "legs_plus": 17,
-          "legs_minus": 23,
+          "legs_minus": 16,
           "punkte": 17
         },
         {
-          "rang": 20,
+          "rang": 21,
           "spieler": "UNTERDORFER Heimo",
           "spiele": 12,
           "siege": 4,
@@ -1255,7 +1265,7 @@
           "punkte": 17
         },
         {
-          "rang": 21,
+          "rang": 22,
           "spieler": "KRENN Klaus",
           "spiele": 10,
           "siege": 4,
@@ -1265,7 +1275,7 @@
           "punkte": 16
         },
         {
-          "rang": 22,
+          "rang": 23,
           "spieler": "FRADL Ingemar",
           "spiele": 11,
           "siege": 5,
@@ -1275,7 +1285,7 @@
           "punkte": 15
         },
         {
-          "rang": 23,
+          "rang": 24,
           "spieler": "GREINIG Petra",
           "spiele": 9,
           "siege": 2,
@@ -1285,7 +1295,7 @@
           "punkte": 15
         },
         {
-          "rang": 24,
+          "rang": 25,
           "spieler": "PINTER Michele",
           "spiele": 11,
           "siege": 2,
@@ -1293,16 +1303,6 @@
           "legs_plus": 15,
           "legs_minus": 28,
           "punkte": 15
-        },
-        {
-          "rang": 25,
-          "spieler": "ETTL Theresa",
-          "spiele": 8,
-          "siege": 5,
-          "niederlagen": 3,
-          "legs_plus": 14,
-          "legs_minus": 15,
-          "punkte": 14
         },
         {
           "rang": 26,
@@ -1316,22 +1316,22 @@
         },
         {
           "rang": 27,
+          "spieler": "FRÜSTÜCK Kerstin",
+          "spiele": 15,
+          "siege": 2,
+          "niederlagen": 13,
+          "legs_plus": 13,
+          "legs_minus": 35,
+          "punkte": 13
+        },
+        {
+          "rang": 28,
           "spieler": "REIF Daniel-Stefan",
           "spiele": 5,
           "siege": 4,
           "niederlagen": 1,
           "legs_plus": 12,
           "legs_minus": 6,
-          "punkte": 12
-        },
-        {
-          "rang": 28,
-          "spieler": "FRÜSTÜCK Kerstin",
-          "spiele": 14,
-          "siege": 2,
-          "niederlagen": 12,
-          "legs_plus": 12,
-          "legs_minus": 32,
           "punkte": 12
         },
         {
@@ -1396,6 +1396,16 @@
         },
         {
           "rang": 35,
+          "spieler": "RUS Kerstin",
+          "spiele": 7,
+          "siege": 2,
+          "niederlagen": 5,
+          "legs_plus": 8,
+          "legs_minus": 14,
+          "punkte": 8
+        },
+        {
+          "rang": 36,
           "spieler": "DANIEL Johanna",
           "spiele": 3,
           "siege": 2,
@@ -1405,7 +1415,7 @@
           "punkte": 7
         },
         {
-          "rang": 36,
+          "rang": 37,
           "spieler": "POSCHINGER Franz",
           "spiele": 10,
           "siege": 1,
@@ -1415,23 +1425,13 @@
           "punkte": 7
         },
         {
-          "rang": 37,
+          "rang": 38,
           "spieler": "PETSCHAR Phillip",
           "spiele": 4,
           "siege": 1,
           "niederlagen": 3,
           "legs_plus": 5,
           "legs_minus": 7,
-          "punkte": 5
-        },
-        {
-          "rang": 38,
-          "spieler": "RUS Kerstin",
-          "spiele": 6,
-          "siege": 1,
-          "niederlagen": 5,
-          "legs_plus": 5,
-          "legs_minus": 13,
           "punkte": 5
         },
         {
@@ -1524,79 +1524,37 @@
         "SONNBERGER Harald"
       ],
       "letztes_spiel": {
-        "runde": 6,
-        "heim": 6,
-        "auswaerts": 4,
+        "runde": 7,
+        "heim": 0,
+        "auswaerts": 1,
         "paarungen": [
           {
             "art": "DE",
-            "spieler1": "GREINIG Petra",
-            "spieler2": "PINTER Michele",
-            "legs1": 2,
-            "legs2": 3
-          },
-          {
-            "art": "HE",
-            "spieler1": "PETSCHAR Phillip",
-            "spieler2": "POSCHINGER Franz",
-            "legs1": 3,
-            "legs2": 0
-          },
-          {
-            "art": "OE",
-            "spieler1": "SPANRING Andreas",
-            "spieler2": "KRENN Klaus",
-            "legs1": 3,
-            "legs2": 0
-          },
-          {
-            "art": "OE",
-            "spieler1": "STINGLER Engelbert",
-            "spieler2": "SONNBERGER Harald",
-            "legs1": 2,
-            "legs2": 3
-          },
-          {
-            "art": "MD",
-            "spieler1": "PETSCHAR Phillip / GREINIG Petra",
-            "spieler2": "POSCHINGER Franz / FRÜSTÜCK Kerstin",
-            "legs1": 0,
-            "legs2": 2
-          },
-          {
-            "art": "OD",
-            "spieler1": "SPANRING Andreas / STINGLER Engelbert",
-            "spieler2": "SONNBERGER Harald / KRENN Klaus",
+            "spieler1": "FRÜSTÜCK Kerstin",
+            "spieler2": "ETTL Theresa",
             "legs1": 1,
-            "legs2": 2
+            "legs2": 3
           },
           {
             "art": "HE",
-            "spieler1": "KRUSCHITZ Harald",
-            "spieler2": "SONNBERGER Harald",
-            "legs1": 3,
-            "legs2": 1
-          },
-          {
-            "art": "DE",
-            "spieler1": "GREINIG Petra",
-            "spieler2": "PINTER Michele",
-            "legs1": 3,
-            "legs2": 1
-          },
-          {
-            "art": "OE",
-            "spieler1": "STINGLER Engelbert",
-            "spieler2": "FRÜSTÜCK Kerstin",
-            "legs1": 3,
+            "spieler1": "POSCHINGER Franz",
+            "spieler2": "KÜHWEIDER Thomas",
+            "legs1": 0,
             "legs2": 0
           },
           {
             "art": "OE",
-            "spieler1": "SPANRING Andreas",
-            "spieler2": "KRENN Klaus",
-            "legs1": 3,
-            "legs2": 1
+            "spieler1": "KRENN Klaus",
+            "spieler2": "BRUNNER Peter",
+            "legs1": 0,
+            "legs2": 0
+          },
+          {
+            "art": "OE",
+            "spieler1": "SONNBERGER Harald",
+            "spieler2": "WIMMER Leon",
+            "legs1": 0,
+            "legs2": 0
           }
         ]
       },
@@ -1610,15 +1568,15 @@
             "heim": "City-Flyers \"Fraggles\"",
             "auswaerts": "DC Drautal Dart Vipers",
             "erg_heim": 0,
-            "erg_auswaerts": 0,
+            "erg_auswaerts": 1,
             "id": 109092,
             "paarungen": [
               {
                 "art": "DE",
                 "spieler1": "FRÜSTÜCK Kerstin",
                 "spieler2": "ETTL Theresa",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 1,
+                "legs2": 3
               },
               {
                 "art": "HE",
@@ -1649,15 +1607,15 @@
             "heim": "ESV DC Inferno",
             "auswaerts": "DC O3tz 1.0",
             "erg_heim": 0,
-            "erg_auswaerts": 0,
+            "erg_auswaerts": 1,
             "id": 109103,
             "paarungen": [
               {
                 "art": "DE",
                 "spieler1": "STÜCKLER Heidemarie",
                 "spieler2": "RUS Kerstin",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 1,
+                "legs2": 3
               },
               {
                 "art": "HE",
