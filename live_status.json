@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T01:12:45Z",
+  "checked_at": "2026-12-05T01:27:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "jessu",
+      "name": "Jessu",
+      "title": "FUNK AROUND AND FIND OUT ❗tree ❗patreon",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "chazz",
       "name": "CHAZZ",
       "title": "🎶MAKIN’ IT FESTIVAL 🎶 🌟✨ STARLIGHT CHILDREN’S CHARITY STREAM 🌟✨ !donate",
@@ -34,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "jessu",
-      "name": "Jessu",
-      "title": "FUNK AROUND AND FIND OUT ❗tree ❗patreon",
       "game": "DJs"
     }
   ]
