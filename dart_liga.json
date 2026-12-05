@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T21:58:35Z",
+  "aktualisiert": "2026-12-05T22:00:39Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -106,7 +106,7 @@
           "id": 109664
         },
         "7": {
-          "heim": 7,
+          "heim": 8,
           "auswaerts": 0,
           "id": 109730
         },
@@ -174,6 +174,16 @@
         },
         {
           "rang": 4,
+          "spieler": "HOPFGARTNER Joachim",
+          "spiele": 17,
+          "siege": 12,
+          "niederlagen": 5,
+          "legs_plus": 37,
+          "legs_minus": 26,
+          "punkte": 37
+        },
+        {
+          "rang": 5,
           "spieler": "REINISCH Jessica",
           "spiele": 18,
           "siege": 12,
@@ -183,7 +193,7 @@
           "punkte": 36
         },
         {
-          "rang": 5,
+          "rang": 6,
           "spieler": "REGENFELDNER Rene",
           "spiele": 14,
           "siege": 13,
@@ -191,16 +201,6 @@
           "legs_plus": 35,
           "legs_minus": 7,
           "punkte": 35
-        },
-        {
-          "rang": 6,
-          "spieler": "HOPFGARTNER Joachim",
-          "spiele": 16,
-          "siege": 11,
-          "niederlagen": 5,
-          "legs_plus": 34,
-          "legs_minus": 25,
-          "punkte": 34
         },
         {
           "rang": 7,
@@ -574,6 +574,16 @@
         },
         {
           "rang": 44,
+          "spieler": "GORICNIK Michael",
+          "spiele": 12,
+          "siege": 0,
+          "niederlagen": 12,
+          "legs_plus": 4,
+          "legs_minus": 32,
+          "punkte": 4
+        },
+        {
+          "rang": 45,
           "spieler": "KREUZER Hanna",
           "spiele": 2,
           "siege": 1,
@@ -583,7 +593,7 @@
           "punkte": 3
         },
         {
-          "rang": 45,
+          "rang": 46,
           "spieler": "ROSSMANN Christoph",
           "spiele": 3,
           "siege": 0,
@@ -593,23 +603,13 @@
           "punkte": 3
         },
         {
-          "rang": 46,
+          "rang": 47,
           "spieler": "HOBEL Walter",
           "spiele": 7,
           "siege": 0,
           "niederlagen": 7,
           "legs_plus": 3,
           "legs_minus": 19,
-          "punkte": 3
-        },
-        {
-          "rang": 47,
-          "spieler": "GORICNIK Michael",
-          "spiele": 11,
-          "siege": 0,
-          "niederlagen": 11,
-          "legs_plus": 3,
-          "legs_minus": 29,
           "punkte": 3
         },
         {
@@ -643,7 +643,7 @@
       ],
       "letztes_spiel": {
         "runde": 7,
-        "heim": 7,
+        "heim": 8,
         "auswaerts": 0,
         "paarungen": [
           {
@@ -706,8 +706,8 @@
             "art": "OE",
             "spieler1": "HOPFGARTNER Joachim",
             "spieler2": "GORICNIK Michael",
-            "legs1": 0,
-            "legs2": 0
+            "legs1": 3,
+            "legs2": 1
           },
           {
             "art": "OE",
@@ -889,7 +889,7 @@
             "datum": "2026-12-05",
             "heim": "DC Schwarzer Kater",
             "auswaerts": "City-Flyers \"Chaoten\"",
-            "erg_heim": 7,
+            "erg_heim": 8,
             "erg_auswaerts": 0,
             "id": 109730,
             "paarungen": [
@@ -953,8 +953,8 @@
                 "art": "OE",
                 "spieler1": "HOPFGARTNER Joachim",
                 "spieler2": "GORICNIK Michael",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 3,
+                "legs2": 1
               },
               {
                 "art": "OE",
