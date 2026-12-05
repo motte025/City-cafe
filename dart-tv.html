@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Flyers – Dart live</title>
+<!--
+  Eigene Dart-Seite fuer den Fire TV Stick im Dartraum (Lumify, 05.12.2026).
+  Zeigt nur die Dart-Daten beider Mannschaften, ohne Kamera, Foto und Video:
+    - Spieltag der ganzen Klasse (alle Spiele mit Zwischenstand)
+    - die zehn Paarungen des eigenen Spiels
+    - die Tabelle der Klasse
+  Datenquelle: dart_liga.json (schreibt das Apps-Script google-apps-script/dart-liga-scraper.gs,
+  am Spieltag ab 18:30 jede Minute). Die Seite holt die Datei alle 3 Minuten neu.
+  ?demo=1 zeigt erfundene Spielstaende zum Ansehen der Gestaltung.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #07090f; overflow: hidden; cursor: none; }
+  #buehne {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #eef2f8;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(220, 40, 60, .22), transparent 60%),
+      radial-gradient(1000px 700px at -10% 110%, rgba(20, 140, 90, .20), transparent 60%),
+      linear-gradient(160deg, #0d1220 0%, #070a12 100%);
+  }
+  .kopf { position: absolute; left: 60px; right: 60px; top: 40px; height: 120px; display: flex; align-items: center; gap: 28px; }
+  .logo { width: 104px; height: 104px; border-radius: 50%; background: #fff center/86% no-repeat; box-shadow: 0 6px 24px rgba(0,0,0,.5); flex: none; }
+  .titel { flex: 1; min-width: 0; }
+  .titel h1 { margin: 0; font-size: 60px; font-weight: 800; letter-spacing: .5px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .titel .unter { font-size: 32px; color: #9fb0c8; margin-top: 6px; white-space: nowrap; }
+  .live { display: none; align-items: center; gap: 14px; padding: 12px 26px; border-radius: 40px; background: #d81f3a; font-size: 34px; font-weight: 800; letter-spacing: 2px; }
+  .live.an { display: flex; }
+  .live i { width: 18px; height: 18px; border-radius: 50%; background: #fff; animation: puls 1.4s infinite; }
+  @keyframes puls { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  .uhr { font-size: 56px; font-weight: 700; font-variant-numeric: tabular-nums; color: #dfe7f3; margin-left: 18px; }
+
+  .inhalt { position: absolute; left: 60px; right: 60px; top: 190px; bottom: 96px; }
+  .folie { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
+  .folie.zeigen { opacity: 1; }
+
+  .fuss { position: absolute; left: 60px; right: 60px; bottom: 28px; height: 50px; display: flex; justify-content: space-between; align-items: center;
+          font-size: 26px; color: #7f8ea6; }
+  .punkte { display: flex; gap: 12px; }
+  .punkte b { width: 16px; height: 16px; border-radius: 50%; background: #2a3448; }
+  .punkte b.an { background: #e8eef8; }
+  .stoerung { color: #ff9a6a; }
+
+  /* Spieltag: alle Spiele der Klasse */
+  .spiele { display: flex; flex-direction: column; gap: 22px; height: 100%; justify-content: center; }
+  .spiel { display: grid; grid-template-columns: 1fr 300px 1fr; align-items: center; gap: 30px; padding: 26px 40px; border-radius: 22px;
+           background: rgba(255,255,255,.055); border: 2px solid rgba(255,255,255,.07); }
+  .spiel.eigen { background: rgba(255, 196, 0, .10); border-color: rgba(255, 196, 0, .65); }
+  .spiel .t { font-size: 46px; font-weight: 700; line-height: 1.12; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .spiel .t.h { text-align: right; }
+  .spiel .t.cf { color: #ffd24a; }
+  .stand { text-align: center; font-size: 96px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 2px; line-height: 1; }
+  .stand small { display: block; font-size: 26px; font-weight: 600; letter-spacing: 1px; color: #9fb0c8; margin-top: 10px; }
+  .stand.offen { color: #64748b; font-size: 72px; }
+  .stand.gewinn { color: #42d77d; } .stand.verlust { color: #ff5f6d; } .stand.gleich { color: #ffd24a; }
+
+  /* Eigenes Spiel: zehn Paarungen */
+  .duell { display: grid; grid-template-columns: 1fr 240px 1fr; align-items: center; margin-bottom: 26px; }
+  .duell .t { font-size: 50px; font-weight: 800; }
+  .duell .t.h { text-align: right; }
+  .duell .stand { font-size: 110px; }
+  .paare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+  .paar { display: grid; grid-template-columns: 70px 1fr 120px 1fr; align-items: center; gap: 16px; padding: 12px 22px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 31px; }
+  .paar .art { font-size: 24px; font-weight: 800; color: #9fb0c8; }
+  .paar .s1 { text-align: right; } .paar .s1, .paar .s2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .paar .l { text-align: center; font-weight: 800; font-size: 36px; font-variant-numeric: tabular-nums; }
+  .paar.offen { opacity: .45; } .paar .sieg { color: #42d77d; font-weight: 700; } .paar .lw { color: #ff5f6d; }
+
+  /* Tabelle */
+  table { width: 100%; border-collapse: separate; border-spacing: 0 10px; font-size: 40px; }
+  th { font-size: 26px; color: #8292ab; font-weight: 700; text-align: center; padding: 0 12px; letter-spacing: 1px; }
+  th.team { text-align: left; }
+  td { background: rgba(255,255,255,.05); padding: 14px 12px; text-align: center; font-variant-numeric: tabular-nums; }
+  td:first-child { border-radius: 14px 0 0 14px; font-weight: 800; width: 90px; }
+  td:last-child { border-radius: 0 14px 14px 0; font-weight: 800; width: 120px; }
+  td.team { text-align: left; font-weight: 600; max-width: 900px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  tr.eigen td { background: rgba(255, 196, 0, .14); color: #ffd24a; }
+
+  /* Vor dem Spiel */
+  .vorschau { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 34px; }
+  .vorschau .paarung { font-size: 72px; font-weight: 800; line-height: 1.15; }
+  .vorschau .vs { font-size: 44px; color: #9fb0c8; font-weight: 600; }
+  .vorschau .info { font-size: 40px; color: #c5d1e3; }
+  .vorschau .count { font-size: 130px; font-weight: 800; font-variant-numeric: tabular-nums; color: #ffd24a; }
+  .vorschau .hinweis { font-size: 32px; color: #7f8ea6; }
+</style>
+</head>
+<body>
+<div id="buehne">
+  <div class="kopf">
+    <div class="logo" style="background-image:url(city_flyers_logo.webp)"></div>
+    <div class="titel"><h1 id="titel">City Flyers Dart</h1><div class="unter" id="unter"></div></div>
+    <div class="live" id="live"><i></i>LIVE</div>
+    <div class="uhr" id="uhr"></div>
+  </div>
+  <div class="inhalt" id="inhalt"></div>
+  <div class="fuss"><span id="stand"></span><span class="punkte" id="punkte"></span></div>
+</div>
+<script>
+'use strict';
+const CFG = {
+  url: 'https://raw.githubusercontent.com/motte025/City-cafe/main/dart_liga.json',
+  ersatzUrl: 'dart_liga.json',
+  abrufSek: 180,                   // Betreiber 05.12.2026: alle 3 Minuten
+  dauer: { spieltag: 22, paare: 26, tabelle: 18, vorschau: 16 },
+  anwurf: '19:00',
+  liveAb: [18, 30], liveBis: 1     // wie im Apps-Script: 18:30 bis 01:00
+};
+const TEAMS = [                    // Reihenfolge der Anzeige
+  { key: 'fraggles', name: 'City-Flyers "Fraggles"', kurz: 'Fraggles' },
+  { key: 'chaoten',  name: 'City-Flyers "Chaoten"',  kurz: 'Chaoten' }
+];
+const ART = { HE: 'HE', DE: 'DE', OE: 'OE', MD: 'MD', OD: 'OD', HD: 'HD', DD: 'DD' };
+const DEMO = /[?&]demo=1/.test(location.search);
+
+let daten = null, geholtUm = null, fehler = false, naechsterAbruf = Date.now();
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const schl = s => String(s || '').replace(/[„“”«»‚‘’]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+const istEigen = n => /city[- ]?flyers/i.test(String(n || ''));
+const zwei = n => String(n).padStart(2, '0');
+
+function wienerTag(d) {                       // JJJJ-MM-TT in Wiener Zeit
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+function spielTag() {                         // nach Mitternacht bis 01:00 zaehlt noch der Vortag
+  const d = new Date();
+  return wienerTag(d.getHours() < CFG.liveBis ? new Date(d - 86400000) : d);
+}
+function imLiveFenster() {
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+  return m >= CFG.liveAb[0] * 60 + CFG.liveAb[1] || d.getHours() < CFG.liveBis;
+}
+
+// "NACHNAME Vorname" -> "Vorname N." (wie im Dashboard, dartKurzName)
+function kurzName(name) {
+  const roh = String(name || '').trim();
+  if (!roh) return '';
+  if (roh.indexOf('/') !== -1) return roh.split('/').map(kurzName).join(' / ');
+  const zus = [];
+  const ohne = roh.replace(/\(([^)]*)\)/g, (_, z) => { if (z.trim()) zus.push('(' + z.trim() + ')'); return ' '; }).replace(/\s+/g, ' ').trim();
+  const w = ohne.split(/\s+/);
+  if (w.length < 2) return roh;
+  const nach = w[0], vor = w.slice(1).join(' ');
+  if (/[a-zäöü]/.test(nach) || !vor) return roh;
+  return vor + ' ' + nach.charAt(0) + '.' + (zus.length ? ' ' + zus.join(' ') : '');
+}
+
+// ---------- Daten holen ----------
+async function holen(url) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+  try {
+    const r = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now(), { cache: 'no-store', signal: c.signal });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function abrufen() {
+  naechsterAbruf = Date.now() + CFG.abrufSek * 1000;
+  let d = null;
+  try { d = await holen(CFG.url); } catch (e) { try { d = await holen(CFG.ersatzUrl); } catch (e2) { d = null; } }
+  if (d && d.teams) { daten = DEMO ? demoDaten(d) : d; geholtUm = new Date(); fehler = false; }
+  else fehler = true;
+}
+
+// ---------- Was heute ansteht ----------
+function eigenesHeute(team, roh) {            // Eintrag aus dem Spielplan fuer heute (oder null)
+  const tag = spielTag();
+  return (roh.spielplan || []).find(s => s.datum === tag && !s.freilos) || null;
+}
+function spieltagHeute(roh) {                 // Spiele der Klasse heute (vom Apps-Script) oder null
+  const st = roh.spieltag;
+  if (!st || !Array.isArray(st.spiele) || !st.spiele.length) return null;
+  if (st.datum && st.datum !== spielTag()) return null;
+  return st;
+}
+function eigenesSpiel(st) { return st ? st.spiele.find(s => istEigen(s.heim) || istEigen(s.auswaerts)) : null; }
+function laeuft(s) { return s && (s.erg_heim + s.erg_auswaerts > 0 || (s.paarungen || []).some(p => p.legs1 + p.legs2 > 0)); }
+function fertig(s) { return s && s.erg_heim + s.erg_auswaerts >= 10; }
+
+// ---------- Folien bauen ----------
+function folienListe() {
+  const out = [];
+  if (!daten) return out;
+  for (const t of TEAMS) {
+    const roh = daten.teams[t.key];
+    if (!roh) continue;
+    const st = spieltagHeute(roh), heute = eigenesHeute(t, roh);
+    if (st) {
+      out.push({ art: 'spieltag', t, roh, st });
+      const eig = eigenesSpiel(st);
+      if (eig && (eig.paarungen || []).length) out.push({ art: 'paare', t, roh, st, spiel: eig });
+    } else if (heute) {
+      out.push({ art: 'vorschau', t, roh, heute });
+    }
+    if ((roh.tabelle || []).length) out.push({ art: 'tabelle', t, roh });
+  }
+  return out;
+}
+
+function standKlasse(s, eigenHeim) {
+  if (!laeuft(s)) return 'offen';
+  const a = eigenHeim ? s.erg_heim : s.erg_auswaerts, b = eigenHeim ? s.erg_auswaerts : s.erg_heim;
+  return a > b ? 'gewinn' : a < b ? 'verlust' : 'gleich';
+}
+
+function htmlSpieltag(f) {
+  const spiele = f.st.spiele.slice().sort((a, b) => (istEigen(b.heim) || istEigen(b.auswaerts)) - (istEigen(a.heim) || istEigen(a.auswaerts)));
+  const zeilen = spiele.map(s => {
+    const eigen = istEigen(s.heim) || istEigen(s.auswaerts);
+    const kl = eigen ? standKlasse(s, istEigen(s.heim)) : (laeuft(s) ? '' : 'offen');
+    const stand = laeuft(s) ? `${s.erg_heim}:${s.erg_auswaerts}` : '–:–';
+    const zusatz = fertig(s) ? 'Endstand' : laeuft(s) ? 'läuft' : 'ab ' + CFG.anwurf;
+    return `<div class="spiel${eigen ? ' eigen' : ''}">
+      <div class="t h${istEigen(s.heim) ? ' cf' : ''}">${esc(s.heim)}</div>
+      <div class="stand ${kl}">${stand}<small>${zusatz}</small></div>
+      <div class="t${istEigen(s.auswaerts) ? ' cf' : ''}">${esc(s.auswaerts)}</div></div>`;
+  }).join('');
+  return { titel: 'Spieltag · ' + f.roh.liga, unter: 'Runde ' + f.st.runde + ' · alle Spiele der Klasse · ' + datumText(f.st.datum), html: `<div class="spiele">${zeilen}</div>` };
+}
+
+function htmlPaare(f) {
+  const s = f.spiel, eigenHeim = istEigen(s.heim);
+  const paare = (s.paarungen || []).map(p => {
+    const gesp = p.legs1 + p.legs2 > 0;
+    const k1 = gesp ? (p.legs1 > p.legs2 ? 'sieg' : 'lw') : '', k2 = gesp ? (p.legs2 > p.legs1 ? 'sieg' : 'lw') : '';
+    return `<div class="paar${gesp ? '' : ' offen'}"><span class="art">${esc(ART[p.art] || p.art || '')}</span>
+      <span class="s1 ${k1}">${esc(kurzName(p.spieler1))}</span>
+      <span class="l">${gesp ? p.legs1 + ':' + p.legs2 : '–:–'}</span>
+      <span class="s2 ${k2}">${esc(kurzName(p.spieler2))}</span></div>`;
+  }).join('');
+  const stand = laeuft(s) ? `${s.erg_heim}:${s.erg_auswaerts}` : '–:–';
+  return {
+    titel: f.t.kurz + ' · ' + (eigenHeim ? 'Heimspiel' : 'Auswärtsspiel'),
+    unter: f.roh.liga + ' · Runde ' + f.st.runde + ' · Einzelergebnisse' + (fertig(s) ? ' · Endstand' : ''),
+    html: `<div class="duell"><div class="t h">${esc(s.heim)}</div><div class="stand ${standKlasse(s, eigenHeim)}">${stand}</div><div class="t">${esc(s.auswaerts)}</div></div><div class="paare">${paare}</div>`
+  };
+}
+
+function htmlTabelle(f) {
+  const eigen = schl(f.t.name);
+  const z = f.roh.tabelle.filter(r => !/^freilos/i.test(r.team)).map(r => `<tr class="${schl(r.team) === eigen ? 'eigen' : ''}">
+    <td>${r.rang}.</td><td class="team">${esc(r.team)}</td><td>${r.spiele}</td><td>${r.siege}</td><td>${r.unentschieden}</td><td>${r.niederlagen}</td><td>${r.punkte}</td></tr>`).join('');
+  return { titel: 'Tabelle · ' + f.roh.liga, unter: 'City Flyers ' + f.t.kurz,
+    html: `<table><tr><th>#</th><th class="team">Mannschaft</th><th>SP</th><th>S</th><th>U</th><th>N</th><th>PKT</th></tr>${z}</table>` };
+}
+
+function htmlVorschau(f) {
+  const h = f.heute, heim = istEigen(h.heim);
+  return { titel: f.t.kurz + ' · heute ' + (heim ? 'Heimspiel' : 'auswärts'), unter: f.roh.liga + ' · Runde ' + h.runde,
+    html: `<div class="vorschau"><div class="paarung">${esc(h.heim)}</div><div class="vs">gegen</div><div class="paarung">${esc(h.auswaerts)}</div>
+      <div class="info">Anwurf ${CFG.anwurf} Uhr</div><div class="count" data-count="1"></div>
+      <div class="hinweis">Spielstände aller Spiele der Klasse ab 18:30 live</div></div>` };
+}
+
+function datumText(iso) {
+  if (!iso) return '';
+  const [j, m, t] = iso.split('-');
+  return t + '.' + m + '.' + j;
+}
+
+// ---------- Ablauf ----------
+let folien = [], pos = -1, timer = null;
+function zeige() {
+  folien = folienListe();
+  const inhalt = $('inhalt');
+  if (!folien.length) {
+    $('titel').textContent = 'City Flyers Dart';
+    $('unter').textContent = daten ? 'Heute kein Spiel' : 'Daten werden geladen …';
+    inhalt.innerHTML = '';
+    timer = setTimeout(zeige, 10000);
+    return;
+  }
+  pos = (pos + 1) % folien.length;
+  const f = folien[pos];
+  const b = f.art === 'spieltag' ? htmlSpieltag(f) : f.art === 'paare' ? htmlPaare(f) : f.art === 'tabelle' ? htmlTabelle(f) : htmlVorschau(f);
+  const neu = document.createElement('div');
+  neu.className = 'folie';
+  neu.innerHTML = b.html;
+  inhalt.appendChild(neu);
+  requestAnimationFrame(() => requestAnimationFrame(() => neu.classList.add('zeigen')));
+  [...inhalt.children].forEach(c => { if (c !== neu) { c.classList.remove('zeigen'); setTimeout(() => c.remove(), 900); } });
+  $('titel').textContent = b.titel;
+  $('unter').textContent = b.unter;
+  $('punkte').innerHTML = folien.map((_, i) => `<b class="${i === pos ? 'an' : ''}"></b>`).join('');
+  passeAn(neu);
+  timer = setTimeout(zeige, (CFG.dauer[f.art] || 20) * 1000);
+}
+
+// lange Spiellisten (mehr als 5 Spiele) kleiner setzen, damit alles auf eine Seite passt
+function passeAn(el) {
+  const box = el.firstElementChild;
+  if (!box) return;
+  const max = $('inhalt').clientHeight;
+  let s = 1;
+  while (box.scrollHeight * s > max && s > .55) { s -= .05; }
+  if (s < 1) { box.style.transform = 'scale(' + s + ')'; box.style.transformOrigin = 'top center'; box.style.height = (100 / s) + '%'; }
+}
+
+function takt() {
+  const d = new Date();
+  $('uhr').textContent = zwei(d.getHours()) + ':' + zwei(d.getMinutes());
+  const live = imLiveFenster() && daten && TEAMS.some(t => daten.teams[t.key] && spieltagHeute(daten.teams[t.key]));
+  $('live').classList.toggle('an', !!live || DEMO);
+  const rest = Math.max(0, Math.round((naechsterAbruf - Date.now()) / 1000));
+  const stand = daten && daten.aktualisiert ? new Date(daten.aktualisiert) : null;
+  $('stand').innerHTML = (fehler ? '<span class="stoerung">Verbindung gestört – zeige letzten Stand · </span>' : '') +
+    'Daten: KEDSV · Stand ' + (stand ? zwei(stand.getHours()) + ':' + zwei(stand.getMinutes()) : '–') +
+    ' · nächste Abfrage in ' + Math.floor(rest / 60) + ':' + zwei(rest % 60) + (DEMO ? ' · DEMO' : '');
+  const c = document.querySelector('.folie.zeigen [data-count]');
+  if (c) {
+    const [h, m] = CFG.anwurf.split(':').map(Number);
+    const ziel = new Date(); ziel.setHours(h, m, 0, 0);
+    const s = Math.round((ziel - d) / 1000);
+    c.textContent = s > 0 ? zwei(Math.floor(s / 3600)) + ':' + zwei(Math.floor(s / 60) % 60) + ':' + zwei(s % 60) : 'Gleich geht’s los!';
+  }
+  if (Date.now() >= naechsterAbruf) abrufen();
+}
+
+function skalieren() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const b = $('buehne');
+  b.style.transform = 'scale(' + s + ')';
+  b.style.left = ((innerWidth - 1920 * s) / 2) + 'px';
+  b.style.top = ((innerHeight - 1080 * s) / 2) + 'px';
+}
+
+// ---------- Demo: erfundene Spielstaende aus den echten Tabellen ----------
+function demoDaten(d) {
+  const x = JSON.parse(JSON.stringify(d)), tag = spielTag();
+  let n = 3;
+  for (const t of TEAMS) {
+    const roh = x.teams[t.key];
+    if (!roh) continue;
+    let namen = roh.tabelle.map(r => r.team).filter(m => !/^freilos/i.test(m));
+    const h = (roh.spielplan || []).find(s => s.datum === tag);
+    if (h) namen = [h.heim, h.auswaerts].concat(namen.filter(m => schl(m) !== schl(h.heim) && schl(m) !== schl(h.auswaerts)));
+    const spiele = [];
+    for (let i = 0; i + 1 < namen.length; i += 2) {
+      const a = (n * 7 + i) % 7, b = Math.min(10 - a, (n * 3 + i) % 6);
+      spiele.push({ runde: 7, datum: tag, heim: namen[i], auswaerts: namen[i + 1], erg_heim: a, erg_auswaerts: b, paarungen: [] });
+      n++;
+    }
+    const eig = spiele.find(s => istEigen(s.heim) || istEigen(s.auswaerts)) || spiele[0];
+    const vorl = (roh.letztes_spiel && roh.letztes_spiel.paarungen) || [];
+    eig.paarungen = vorl.map((p, i) => i < 7 ? p : Object.assign({}, p, { legs1: 0, legs2: 0 }));
+    eig.erg_heim = eig.paarungen.filter(p => p.legs1 > p.legs2).length;
+    eig.erg_auswaerts = eig.paarungen.filter(p => p.legs2 > p.legs1).length;
+    roh.spieltag = { datum: tag, runde: 7, spiele };
+  }
+  return x;
+}
+
+addEventListener('resize', skalieren);
+skalieren();
+// einmal am Tag um 05:00 neu laden, damit Aenderungen an dieser Seite ankommen
+setInterval(() => { const d = new Date(); if (d.getHours() === 5 && d.getMinutes() === 0) location.reload(); }, 60000);
+abrufen().then(() => { takt(); zeige(); setInterval(takt, 1000); });
+</script>
+</body>
+</html>
