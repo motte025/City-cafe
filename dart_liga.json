@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-05T19:59:37Z",
+  "aktualisiert": "2026-12-05T20:01:47Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -1320,6 +1320,16 @@
         },
         {
           "rang": 19,
+          "spieler": "FRADL Ingemar",
+          "spiele": 12,
+          "siege": 6,
+          "niederlagen": 6,
+          "legs_plus": 18,
+          "legs_minus": 21,
+          "punkte": 18
+        },
+        {
+          "rang": 20,
           "spieler": "STÜCKLER Heidemarie",
           "spiele": 14,
           "siege": 6,
@@ -1329,7 +1339,7 @@
           "punkte": 18
         },
         {
-          "rang": 20,
+          "rang": 21,
           "spieler": "DANIEL Utta",
           "spiele": 9,
           "siege": 5,
@@ -1339,7 +1349,7 @@
           "punkte": 17
         },
         {
-          "rang": 21,
+          "rang": 22,
           "spieler": "ETTL Theresa",
           "spiele": 9,
           "siege": 6,
@@ -1349,7 +1359,7 @@
           "punkte": 17
         },
         {
-          "rang": 22,
+          "rang": 23,
           "spieler": "UNTERDORFER Heimo",
           "spiele": 12,
           "siege": 4,
@@ -1357,16 +1367,6 @@
           "legs_plus": 17,
           "legs_minus": 24,
           "punkte": 17
-        },
-        {
-          "rang": 23,
-          "spieler": "FRADL Ingemar",
-          "spiele": 11,
-          "siege": 5,
-          "niederlagen": 6,
-          "legs_plus": 15,
-          "legs_minus": 20,
-          "punkte": 15
         },
         {
           "rang": 24,
@@ -1420,6 +1420,16 @@
         },
         {
           "rang": 29,
+          "spieler": "STEINER Lydia",
+          "spiele": 10,
+          "siege": 4,
+          "niederlagen": 6,
+          "legs_plus": 12,
+          "legs_minus": 22,
+          "punkte": 12
+        },
+        {
+          "rang": 30,
           "spieler": "GUN Conny",
           "spiele": 4,
           "siege": 4,
@@ -1429,23 +1439,13 @@
           "punkte": 11
         },
         {
-          "rang": 30,
+          "rang": 31,
           "spieler": "MARKTL (J) Maximilian",
           "spiele": 6,
           "siege": 2,
           "niederlagen": 4,
           "legs_plus": 11,
           "legs_minus": 12,
-          "punkte": 11
-        },
-        {
-          "rang": 31,
-          "spieler": "STEINER Lydia",
-          "spiele": 9,
-          "siege": 4,
-          "niederlagen": 5,
-          "legs_plus": 11,
-          "legs_minus": 19,
           "punkte": 11
         },
         {
@@ -1781,7 +1781,7 @@
             "datum": "2026-12-05",
             "heim": "DC Garzern",
             "auswaerts": "UDC Platzlwirt - ZIELSICHER DANEBEN",
-            "erg_heim": 2,
+            "erg_heim": 3,
             "erg_auswaerts": 0,
             "id": 109114,
             "paarungen": [
@@ -1803,8 +1803,8 @@
                 "art": "OE",
                 "spieler1": "FRADL Ingemar",
                 "spieler2": "STEINER Lydia",
-                "legs1": 0,
-                "legs2": 0
+                "legs1": 3,
+                "legs2": 1
               },
               {
                 "art": "OE",
