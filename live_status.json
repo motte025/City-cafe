@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T12:07:45Z",
+  "checked_at": "2026-12-06T12:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -27,6 +27,13 @@
       "channel": "miss_winter_dj",
       "name": "Miss_Winter_dj",
       "title": "Lazy Sunday.  Ganz entspannt bis 13 Uhr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy Sunday! Nikolaus Party <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     }
   ]
