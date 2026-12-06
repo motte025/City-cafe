@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T16:17:45Z",
+  "checked_at": "2026-12-06T16:22:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -27,6 +27,13 @@
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "🎄 Advents-Special - X-Mas Songs🎄 - Das legendäre Original - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
       "game": "DJs"
     }
   ]
