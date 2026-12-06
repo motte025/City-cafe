@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-06T11:17:46Z",
+  "checked_at": "2026-12-06T11:37:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,16 +17,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "miss_winter_dj",
-      "name": "Miss_Winter_dj",
-      "title": "Lazy Sunday.  Ganz entspannt bis 11:30 Uhr",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧪 Outbreak in Progress",
+      "channel": "miss_winter_dj",
+      "name": "Miss_Winter_dj",
+      "title": "Lazy Sunday.  Ganz entspannt bis 13 Uhr",
       "game": "DJs"
     }
   ]
