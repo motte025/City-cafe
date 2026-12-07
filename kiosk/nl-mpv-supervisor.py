@@ -476,6 +476,8 @@ STATE_EXPR = """JSON.stringify({
   analyse: window.nlMusikAnalyse || null,
   // Radio-Mix zum Song: { id, videoId } -> window.nlMixErgebnis
   mix: window.nlMixAuftrag || null,
+  // Chef-Handy "Aufloesung pruefen" fuer einen einzelnen Song: { id, videoId } -> window.nlAuflErgebnis
+  aufl: window.nlAuflAuftrag || null,
   // Playlist lesen: { id, quelle } -> window.nlPlaylistErgebnis
   playlist: window.nlPlaylistAuftrag || null,
   // Titel ohne videoId finden ("Kuenstler Titel"): { id, text } -> window.nlFindeErgebnis
@@ -1983,6 +1985,33 @@ def musikvideos_bevorzugen(treffer, mindestens):
     """Schlechte (Lyric/Audio/Topic ...) rauswerfen, solange genug uebrig bleiben."""
     gut = [t for t in treffer if musikvideo_wertung(t) > -3]
     return gut if len(gut) >= mindestens else treffer
+
+
+def aufloesung_pruefen(video_id):
+    """Beste Bildhoehe, die YouTube fuer das Video anbietet -> (hoehe, fps); (0, 0), wenn unbekannt.
+    Fuer "Aufloesung pruefen" am Chef-Handy (07.12.2026: alte Musikvideos gibt es oft nur in 480p).
+    Ein yt-dlp-Lauf, kein Download."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(video_id or "")):
+        return 0, 0
+    for programm in ytdlp_programme():
+        try:
+            out = subprocess.run(
+                [programm, "--js-runtimes", JS_RUNTIME, "--cookies-from-browser", COOKIES_FROM, "--no-warnings",
+                 "--skip-download", "-f", "bestvideo/best", "--print", "%(height)s\t%(fps)s", "--", video_id],
+                capture_output=True, text=True, timeout=60)
+        except (subprocess.TimeoutExpired, OSError):
+            continue
+        teile = (out.stdout.strip().splitlines() or [""])[-1].split("\t")
+        try:
+            hoehe = int(float(teile[0]))
+        except (ValueError, IndexError):
+            continue
+        try:
+            fps = int(float(teile[1]))
+        except (ValueError, IndexError):
+            fps = 0
+        return hoehe, fps
+    return 0, 0
 
 
 def mix(video_id, anzahl=MIX_ANZAHL):
@@ -3976,6 +4005,7 @@ def main():
     laden_pruef = 0.0
     such_id = ""          # zuletzt bearbeiteter Suchauftrag
     mix_id = ""           # zuletzt bearbeiteter Mix-Auftrag
+    aufl_id = ""          # zuletzt bearbeiteter Auftrag "Aufloesung pruefen"
     playlist_id = ""      # zuletzt bearbeiteter Playlist-Auftrag
     bt_arbeiter = None    # laufender Bluetooth-Thread (connect dauert Sekunden)
     bt_id = None          # zuletzt bearbeiteter Bluetooth-Auftrag (None: noch keiner gesehen)
@@ -4510,6 +4540,7 @@ def main():
             vor_key = schluessel_fuer(vor_vid, int(vor.get("hoehe") or 0),
                                       int(vor.get("fps") or 0), True) if vor_vid else ""
             mix_auftrag = state.get("mix") or {}
+            aufl_auftrag = state.get("aufl") or {}
             pl_auftrag = state.get("playlist") or {}
             if auftrag.get("id") and auftrag["id"] != such_id:
                 such_id = auftrag["id"]
@@ -4597,6 +4628,14 @@ def main():
                     zustellen(seite, "window.nlFindeErgebnis = "
                               + json.dumps({"id": fid, "text": text,
                                             "treffer": gefunden[0] if gefunden else None}) + "; 1", "Fund")
+            elif aufl_auftrag.get("id") and aufl_auftrag["id"] != aufl_id:
+                aufl_id = aufl_auftrag["id"]
+
+                def aufgabe(aid=aufl_id, vid=str(aufl_auftrag.get("videoId") or "")[:11], seite=page_id):
+                    hoehe, fps = aufloesung_pruefen(vid)
+                    log(f"Aufloesung {vid}: {str(hoehe) + 'p' if hoehe else 'unbekannt'}")
+                    zustellen(seite, "window.nlAuflErgebnis = "
+                              + json.dumps({"id": aid, "videoId": vid, "hoehe": hoehe, "fps": fps}) + "; 1", "Aufloesung")
             elif mix_auftrag.get("id") and mix_auftrag["id"] != mix_id:
                 mix_id = mix_auftrag["id"]
 

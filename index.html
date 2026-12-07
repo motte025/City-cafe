@@ -3596,7 +3596,7 @@
             <div class="ytv-fortschritt"><span id="ytv-pos">0:00</span><div><i id="ytv-balken"></i></div><span id="ytv-dauer">0:00</span></div>
             <div class="ytv-rechts">
                 <div class="ytv-gleich">
-                    <div class="ytv-gleich-kopf"><span class="ytv-kopf-text"><span class="ka">NÄCHSTER TITEL</span><span class="kb">📱 HANDY-WUNSCH</span></span><b id="ytv-countdown">0:00</b></div>
+                    <div class="ytv-gleich-kopf"><span class="ytv-kopf-text"><span class="ka">NÄCHSTER TITEL</span><span class="kb">WUNSCH</span></span><b id="ytv-countdown">0:00</b></div>
                     <div class="ytv-gleich-titel" id="ytv-gleich-titel">—</div>
                     <div class="ytv-gleich-kuenstler" id="ytv-gleich-kuenstler"></div>
                 </div>
@@ -3746,7 +3746,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-passend9"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passend10"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -9097,6 +9097,7 @@
                 ambi: ytmAmbi,
                 qr: ytmQrAn,
                 abwechslung: YTW.abwechslungStufe(),
+                aufl: ytmAuflInfo,
                 letzterWunschTs: ytm.letzterWunschTs || 0,
                 gespielt: (ytm.gespielt || []).slice(-40),
                 spielPause: ytmSpielPause,
@@ -9592,6 +9593,13 @@
                     ytmMixLaeuft = null;     // nichts gefunden - Radio bleibt, wie es ist
                 }
             }
+            // Aufloesung geprueft (Chef-Handy)? -> im Status ans Handy (ytmMelden, Feld aufl)
+            const au = window.nlAuflErgebnis;
+            if (au && au.id && au.id !== ytmAuflLetzte) {
+                ytmAuflLetzte = au.id;
+                ytmAuflInfo = { videoId: String(au.videoId || ''), hoehe: Number(au.hoehe) || 0, fps: Number(au.fps) || 0, ts: Date.now() };
+                ytmMelden();
+            }
             // Playlist gelesen?
             const p = window.nlPlaylistErgebnis;
             if (ytmPlaylistWartet && p && p.id === ytmPlaylistWartet.id) {
@@ -9790,6 +9798,7 @@
         let ytmDartErlaubt = false;
         // Chef hat "Radio-Mix starten" gedrueckt: der Mix zu diesem Song kommt in die
         // Warteschlange (dort verschieb- und loeschbar), nicht nur in die Vorschau.
+        let ytmAuflLetzte = '', ytmAuflInfo = null;   // "Aufloesung pruefen" vom Chef-Handy: letztes Ergebnis { videoId, hoehe, fps, ts }
         let ytmMixInSchlange = null;
         let ytmMixInPasst = false;          // Mix kommt als "Passt dazu" hinter die Wuensche (statt ans Ende)
         function ytmBefehl(b) {
@@ -10049,6 +10058,11 @@
                 ytmWeiter();
                 return;
             }
+            if (was === 'aufloesung') {     // Chef: beste Aufloesung eines einzelnen Songs bei YouTube nachfragen (Supervisor)
+                const vid = String(b.videoId || '');
+                if (/^[A-Za-z0-9_-]{11}$/.test(vid)) window.nlAuflAuftrag = { id: ytmId(), videoId: vid };
+                return;
+            }
             if (was === 'qualitaet') {
                 ytmQualitaet = {
                     hoehe: [0, 480, 720, 1080].includes(Number(b.hoehe)) ? Number(b.hoehe) : 0,
@@ -10163,15 +10177,15 @@
             const ut = document.getElementById('nl-untertitel');
             if (ut) {
                 // Wurde der laufende Song vom Gast gewuenscht, steht das dahinter (Betreiber 07.12.2026)
-                const utHtml = ytmEsc(unter) + (j && j.quelle === 'wunsch' ? (unter ? ' · ' : '') + '<span class="nl-wunsch">Wunsch</span>' : '');
+                const utHtml = ytmEsc(unter) + (ytmIstWunsch(j) ? (unter ? ' · ' : '') + '<span class="nl-wunsch">Wunsch</span>' : '');
                 ut.innerHTML = utHtml;
             }
             // 6.7 Ticker
             const gj = ytmGenreJahr(j) || {};
             // Laeuft gerade ein Gaeste-Wunsch, steht das auch im Laufband davor (Betreiber 07.12.2026)
-            const tickerText = (j.quelle === 'wunsch' ? 'Wunsch: ' : '') + [j.songtitel || j.titel, j.kuenstler, gj.jahr].filter(Boolean).join(' · ');
+            const tickerText = (ytmIstWunsch(j) ? 'Wunsch: ' : '') + [j.songtitel || j.titel, j.kuenstler, gj.jahr].filter(Boolean).join(' · ');
             // Wartende Gaeste-Wuensche fuers Laufband (in Spielreihenfolge); aendert sich die Liste, Laufband neu fuellen
-            const tickerWuensche = YTW.sortiert(ytm.eintraege).filter(e => e.quelle === 'wunsch')
+            const tickerWuensche = YTW.sortiert(ytm.eintraege).filter(ytmIstWunsch)
                 .map(e => [e.songtitel || e.titel, e.kuenstler].filter(Boolean).join(' · '));
             const wuenscheNeu = JSON.stringify(tickerWuensche) !== JSON.stringify(window.ytmTickerWuensche || []);
             if (wuenscheNeu) window.ytmTickerWuensche = tickerWuensche;
@@ -10210,13 +10224,13 @@
             if (vt && vt.textContent !== ytmKopfzeile(j)) vt.textContent = ytmKopfzeile(j);
             const vu = document.getElementById('ytv-unter');
             // auch im Vollbild: "📱 Wunsch" hinter Genre und Jahr, wenn der laufende Song gewuenscht wurde
-            if (vu) vu.innerHTML = ytmEsc(unter) + (j && j.quelle === 'wunsch' ? (unter ? ' · ' : '') + '<span class="nl-wunsch">Wunsch</span>' : '');
+            if (vu) vu.innerHTML = ytmEsc(unter) + (ytmIstWunsch(j) ? (unter ? ' · ' : '') + '<span class="nl-wunsch">Wunsch</span>' : '');
             const vor = YTW.vorschau(ytm, 8, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN });
             const gt = document.getElementById('ytv-gleich-titel'), gk = document.getElementById('ytv-gleich-kuenstler');
             if (gt) gt.textContent = vor[0] ? (vor[0].songtitel || vor[0].titel) : '—';
             if (gk) gk.textContent = vor[0] ? (vor[0].kuenstler || '') : '';
             const gleichKarte = document.querySelector('.ytv-gleich');
-            if (gleichKarte) gleichKarte.classList.toggle('wunsch', !!(vor[0] && vor[0].quelle === 'wunsch'));
+            if (gleichKarte) gleichKarte.classList.toggle('wunsch', ytmIstWunsch(vor[0]));
             const danach = vor.slice(1, 7);   // 6 Zeilen fuellen die Spalte
             const wuensche = ytm.eintraege.filter(e => e.quelle === 'wunsch').length;
             const dk = document.getElementById('ytv-danach-kopf');
@@ -10370,6 +10384,10 @@
             document.body.classList.toggle('ytm-browser', !nlExtern());
         }
 
+        // Was am TV als "Wunsch" gilt (Feld unter dem Titel, Laufband, "Naechster Titel"): Gaeste-Wuensche per QR UND
+        // einzelne Songs vom Chef-Handy - die meldet der TV schon immer als "Neuer Wunsch" (Betreiber 07.12.2026).
+        // Playlist- und Radio-Titel zaehlen nicht.
+        function ytmIstWunsch(e) { return !!e && (e.quelle === 'wunsch' || e.quelle === 'chef'); }
         function ytmWunschEinblenden(eintrag) {
             if (!eintrag) return;
             const text = `📱 Neuer Wunsch: ${eintrag.songtitel || eintrag.titel} · ${eintrag.kuenstler || ''}`;

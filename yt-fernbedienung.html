@@ -483,7 +483,7 @@
 <script src="dj-fernbedienung-config.js"></script>
 <script src="dj-fernbedienung-net.js"></script>
 <script src="yt-fernbedienung-net.js"></script>
-<script src="yt-warteschlange.js?v=2026-12-07-passend9"></script>
+<script src="yt-warteschlange.js?v=2026-12-07-passend10"></script>
 <script>
 (function () {
     'use strict';
@@ -540,12 +540,12 @@
         return Object.assign({}, t, { kuenstler: t.kuenstler || z.kuenstler, songtitel: t.songtitel || z.songtitel });
     }
     var meldungsUhr = null;
-    function melden(text, art) {
+    function melden(text, art, ms) {
         var m = el('meldung');
         m.textContent = text;
         m.className = 'meldung an ' + (art || '');
         clearTimeout(meldungsUhr);
-        meldungsUhr = setTimeout(function () { m.className = 'meldung'; }, 3500);
+        meldungsUhr = setTimeout(function () { m.className = 'meldung'; }, ms || 3500);
     }
     function serverJetzt() { return Date.now() + uhrVersatz; }
 
@@ -723,6 +723,7 @@
         knopf('5️⃣ An 5. Stelle', false, function () { if (eintrag) aufPlatz5(eintrag); else einreihen(t, 'platz5'); });
         if (t.videoId) knopf('📻 Radio-Mix starten', false, function () { radioStarten(t); });
         if (!eintrag) knopf('➕ Ans Ende', true, function () { einreihen(t, 'ende'); });
+        if (t.videoId) knopf('🔍 Auflösung prüfen', true, function () { auflPruefen(t); });
         if (t.videoId) knopf('📃 Zu Playlist hinzufügen', true, function () {
             setTimeout(function () { zuPlaylistMenue(t); }, 0);
         });
@@ -731,6 +732,29 @@
         if (ausMix) knopf('📥 Ganzen Mix in die Warteschlange', true, mixUebernehmen);
         knopf('Abbrechen', true, function () {});
         hg.classList.add('an');
+    }
+    // Aufloesung eines einzelnen Songs pruefen (Chef, 07.12.2026): der Screen fragt bei YouTube nach, die Antwort kommt
+    // im Status (jetzt.aufl). Die Suche selbst kennt die Aufloesung nicht.
+    var auflWartet = {}, auflGesehen = 0;
+    function auflPruefen(t) {
+        var name = t.songtitel || t.titel || 'Song';
+        auflWartet[t.videoId] = name;
+        musik('aufloesung', { videoId: t.videoId });
+        melden('🔍 Auflösung wird geprüft …', '');
+        setTimeout(function () {
+            if (auflWartet[t.videoId]) { delete auflWartet[t.videoId]; melden('Keine Antwort vom Screen – Auflösung nicht geprüft', 'nein'); }
+        }, 40000);
+    }
+    function auflAntwort() {
+        var a = jetzt && jetzt.aufl;
+        if (!auflWartet) auflWartet = {};
+        if (!a || !a.ts || a.ts === auflGesehen) return;
+        auflGesehen = a.ts;
+        var name = auflWartet[a.videoId];
+        if (!name) return;                 // nicht von diesem Handy angefragt
+        delete auflWartet[a.videoId];
+        if (!a.hoehe) { melden('🔍 „' + name + '“: Auflösung nicht ermittelt', 'nein', 8000); return; }
+        melden('🔍 „' + name + '“: höchstens ' + a.hoehe + 'p' + (a.hoehe >= 720 ? ' – HD ✓' : ' – kein HD'), a.hoehe >= 720 ? 'ok' : 'nein', 8000);
     }
     function mixUebernehmen() { musik('radioUebernehmen'); melden('📥 Radio-Mix kommt in die Warteschlange – dort verschieben und löschen', 'ok'); }
     // Song ans Ende einer Playlist haengen (Chef): Auswahl der Playlist im selben Menue.
@@ -881,6 +905,7 @@
     // ------------------------------------------------------------------ Jetzt
     var gezogen = null;
     function jetztZeigen() {
+        auflAntwort();
         var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
         el('jetzt-titel').textContent = an ? (jetzt.songtitel || jetzt.titel || '') : 'Gerade läuft keine Musik';
         el('jetzt-kuenstler').textContent = an ? (jetzt.kuenstler || '') : (istChef ? 'Mit „▶ Musik starten" geht es los.' : 'Wünsch dir einen Song unter „Suche".');
