@@ -481,7 +481,7 @@
 <script src="dj-fernbedienung-config.js"></script>
 <script src="dj-fernbedienung-net.js"></script>
 <script src="yt-fernbedienung-net.js"></script>
-<script src="yt-warteschlange.js?v=2026-12-07-fix50"></script>
+<script src="yt-warteschlange.js?v=2026-12-07-fix50b"></script>
 <script>
 (function () {
     'use strict';
@@ -630,6 +630,10 @@
         }).catch(function (e) { melden('Wunsch nicht gesendet: ' + e.message, 'nein'); });
     }
 
+    // Ab 50 s vor Songende steht der naechste Titel fest (TV: YT_NAECHSTER_FIX_SEKUNDEN): "Als Naechstes" kommt dann dahinter.
+    var NAECHSTER_FEST_TEXT = '🔒 Nächster Titel steht fest (letzte 50 s) – kommt danach';
+    function naechsterFest() { return !!(jetzt && jetzt.dauerSek > 0 && jetzt.dauerSek - (jetzt.posSek || 0) <= 50); }
+
     // Chef: direkt in die Warteschlange ("naechstes" oder "ende").
     function einreihen(t, art) {
         if (!verb) return;
@@ -645,7 +649,7 @@
         e.pos = art === 'platz5' ? posPlatz5(null) : W.posFuer({ eintraege: schlange }, art);
         if (art === 'naechstes') e.naechstes = true;
         YT_REMOTE_NET.warteschlangeSetzen(verb, RAUM, id, e).then(function () {
-            melden(art === 'naechstes' ? '⏭ Kommt als Nächstes' : art === 'platz5' ? '5️⃣ An 5. Stelle' : '➕ Ans Ende gestellt', 'ok');
+            melden(art === 'naechstes' ? (naechsterFest() ? NAECHSTER_FEST_TEXT : '⏭ Kommt als Nächstes') : art === 'platz5' ? '5️⃣ An 5. Stelle' : '➕ Ans Ende gestellt', 'ok');
         }).catch(function (err) {
             melden(/permission/i.test(err.message) ? 'Nur mit Chef-Anmeldung möglich.' : err.message, 'nein');
         });
@@ -668,7 +672,7 @@
     function alsNaechstes(e) {
         var s = W.sortiert(schlange).filter(function (x) { return x.id !== e.id; });
         var neu = Object.assign({}, e, { pos: W.posZwischen(null, s.length ? s[0].pos : null), naechstes: true });
-        YT_REMOTE_NET.warteschlangeSetzen(verb, RAUM, e.id, neu).then(function () { melden('⏭ Kommt als Nächstes', 'ok'); })
+        YT_REMOTE_NET.warteschlangeSetzen(verb, RAUM, e.id, neu).then(function () { melden(naechsterFest() ? NAECHSTER_FEST_TEXT : '⏭ Kommt als Nächstes', 'ok'); })
             .catch(function (err) { melden(err.message, 'nein'); });
     }
 

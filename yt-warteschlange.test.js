@@ -498,6 +498,13 @@ W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stu
     eq('Seeds: reine Rotation darf Rotations-Songs nehmen', W.mixSeeds(nurPl, vid(910), 3, T0), [vid(911)]);
     eq('gleicher Interpret: Schreibweisen, Gruppen, unbekannt', [W.gleicherKuenstler({ kuenstler: 'Matthias Reim' }, { kanal: 'Matthias Reim - Topic' }),
         W.gleicherKuenstler({ kuenstler: 'Peter Fox' }, { kuenstler: 'Seeed' }), W.gleicherKuenstler({ kuenstler: 'A' }, { kuenstler: 'B' }), W.gleicherKuenstler({}, { kuenstler: 'A' })], [true, true, false, false]);
+    // Gigi D'Agostino zweimal: ein Upload ist falsch herum zerlegt (Interpret = Songname)
+    var g1 = eintrag(1100, 'radio', null, { kuenstler: "GIGI D'AGOSTINO", songtitel: "L'AMOUR TOUJOURS" });
+    var g2 = eintrag(1101, 'radio', null, { kuenstler: "L' Amour Toujours Remix Dj Flower", songtitel: "Gigi D'Agostino", kanal: 'Flower Remix' });
+    var n1 = eintrag(1102, 'radio', null, { kuenstler: 'Roland Kaiser' }), n2 = eintrag(1103, 'radio', null, { kuenstler: 'Howard Carpendale' });
+    eq('falsch zerlegter Titel zaehlt als derselbe Interpret', W.gleicherKuenstler(g1, g2), true);
+    var gf = W.radioFiltern([g1, n1, g2, n2], [], null, T0, '', { abwechslung: 'hoch' }).map(function (x) { return x.videoId; });
+    eq('Gigi nur einmal vorn, der zweite Upload erst danach', gf.indexOf(g2.videoId) > gf.indexOf(n2.videoId), true);
     eq('Abwechslung: unbekannte Stufe -> youtube', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined)], ['hoch', 'youtube', 'youtube']);
     // Stufe youtube: YouTubes Reihenfolge bleibt, nur nie derselbe Interpret wie der Song davor
     W.abwechslungSetzen('youtube');

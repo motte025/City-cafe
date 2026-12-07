@@ -279,7 +279,9 @@
         ['dietotenhosen', 'campino'],
         ['andreagabalier', 'gabalier']
     ];
-    function kuenstlerSet(t) {
+    // bekannt (optional): Interpreten, die in der Liste vorkommen. Steht der Songtitel eines Eintrags dort, ist er in
+    // Wahrheit der Interpret (YouTube-Titel falsch herum zerlegt, z. B. "L'Amour Toujours Remix - Gigi D'Agostino").
+    function kuenstlerSet(t, bekannt) {
         var roh = String((t && (t.kuenstler || t.kanal)) || '').toLowerCase();
         roh = roh.replace(/\s*[-–]\s*topic\s*$/, '').replace(/\bvevo\b/g, '').replace(/vevo$/, '')
                  .replace(/\bofficial\b|\boffiziell\w*\b/g, ' ');
@@ -294,12 +296,17 @@
                 g.forEach(function (x) { if (aus.indexOf(x) < 0) aus.push(x); });
             }
         });
+        if (bekannt && t && t.songtitel) {
+            var st = String(t.songtitel).toLowerCase().replace(/[^a-z0-9äöüß]+/g, '');
+            if (st.length >= 4 && bekannt.indexOf(st) >= 0 && aus.indexOf(st) < 0) aus.push(st);
+        }
         return aus;
     }
     function ueberschneidet(a, b) { return a.some(function (x) { return b.indexOf(x) >= 0; }); }
     /** Selber Interpret (inkl. Gruppen wie Peter Fox/Seeed)? Unbekannter Interpret = nein. */
     function gleicherKuenstler(a, b) {
-        var x = kuenstlerSet(a), y = kuenstlerSet(b);
+        var x0 = kuenstlerSet(a), y0 = kuenstlerSet(b);
+        var x = kuenstlerSet(a, y0), y = kuenstlerSet(b, x0);
         return x.length > 0 && y.length > 0 && ueberschneidet(x, y);
     }
 
@@ -371,8 +378,13 @@
             var n = titelNorm(t);
             return !(n && titelGesperrt[n]);
         });
+        // Bekannte Interpreten der Liste (siehe kuenstlerSet): "falsch herum" zerlegte Titel erkennen
+        var bekannt = [];
+        (titel || []).concat(gespielt || []).forEach(function (t) { bekannt = bekannt.concat(kuenstlerSet(t)); });
+        if (opt.laufendKuenstler) bekannt = bekannt.concat(kuenstlerSet({ kuenstler: opt.laufendKuenstler }));
+        var ks = function (t) { return kuenstlerSet(t, bekannt); };
         // Zuletzt gespielte Interpreten, neuester zuletzt; der laufende zaehlt mit.
-        var verlauf = (gespielt || []).map(kuenstlerSet);
+        var verlauf = (gespielt || []).map(ks);
         if (opt.laufendKuenstler) {
             var lk = kuenstlerSet({ kuenstler: opt.laufendKuenstler });
             var letzter = verlauf[verlauf.length - 1];
@@ -392,7 +404,7 @@
         (titel || []).forEach(function (t) {
             if (!t || gesperrt[t.videoId]) return;
             gesperrt[t.videoId] = true;
-            var k = kuenstlerSet(t);
+            var k = ks(t);
             if (!k.length) { t1.push(t); return; }               // Interpret unbekannt: nicht sperren
             // 1 frischer Interpret (einmal je Mix), 2 frisch aber schon einmal im Mix, 3 nicht in der
             // letzten halben Sperre, 4 nicht in den letzten 2, 5 alles uebrige (Radio geht nie aus)
@@ -410,10 +422,10 @@
         var davor = verlauf.length ? verlauf[verlauf.length - 1] : [];
         while (rest.length) {
             var i = 0;
-            while (i < rest.length - 1 && kuenstlerSet(rest[i]).length && ueberschneidet(kuenstlerSet(rest[i]), davor)) i++;
+            while (i < rest.length - 1 && ks(rest[i]).length && ueberschneidet(ks(rest[i]), davor)) i++;
             var t = rest.splice(i, 1)[0];
             ergebnis.push(t);
-            davor = kuenstlerSet(t);
+            davor = ks(t);
         }
         return ergebnis;
     }
