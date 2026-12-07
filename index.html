@@ -16731,12 +16731,6 @@
             return pool[i];
         }
 
-        // Krampus raus (Betreiber 07.12.2026): Fotos vom Krampuskraenzchen 14.11. (Drive-Datei-IDs) nie zeigen
-        const GALERIE_AUSGEBLENDET = ['11H-Uy8Oy6lQFT8TQYST8SlGBxJYkQRPp', '1WEJUlJVWPdwfNggyOK0N9zCHVHHauw2r', '1QtqPVfByMm0uEShCuNQRBvpcrXh1RGAE',
-            '1bHrRG1U6rC2Fy6C_U_suSbRhNcVSHthE', '1wgUJwdgG2-PWJZ4agGNuVm6RmMzL0X6l', '1tNAenF6vuct_jh7dNMQtODyv3M0gRW5S',
-            '1HGiGzyFN5pnkTab9QybyivHSO62o7mv4', '1mIGbRGk_9qxeQGtqdOrrWzbPi9yzlTr4', '1zZPazZ0I9XztH44sjdphcgfhJmRc1TYZ',
-            '1sececpKlUwZ2cLf1NVFD6WmNRJyHtXT5', '1K4Btess5qRGtT0rKiFKD0J5bcNfNpJye'];
-        const galerieAusgeblendet = d => !!(d && typeof d.src === 'string' && GALERIE_AUSGEBLENDET.some(id => d.src.indexOf('id=' + id) >= 0));
         async function loadDriveFolderImages() {
             try {
                 const response = await fetch(googleScriptUrl);
@@ -16750,7 +16744,6 @@
                     ? roh.map(d => (d && typeof d.src === 'string')
                         ? { ...d, src: d.src.replace(/([?&]sz=)w\d+/, '$1s1600') } : d)
                     : roh;
-                if (Array.isArray(data)) { for (let i = data.length - 1; i >= 0; i--) if (galerieAusgeblendet(data[i])) data.splice(i, 1); }
                 if(data && data.length > 0) {
                     const bekannteSrcs = new Set(visitorGalleryData.map(d => d.src));
                     const neueKaraokeBilder = data.filter(d => d.isKaraoke && !bekannteSrcs.has(d.src));
