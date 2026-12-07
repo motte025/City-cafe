@@ -481,7 +481,7 @@
 <script src="dj-fernbedienung-config.js"></script>
 <script src="dj-fernbedienung-net.js"></script>
 <script src="yt-fernbedienung-net.js"></script>
-<script src="yt-warteschlange.js?v=2026-12-07-passend3"></script>
+<script src="yt-warteschlange.js?v=2026-12-07-passend4"></script>
 <script>
 (function () {
     'use strict';
@@ -1049,16 +1049,17 @@
     }
 
     var radioSig = '';
+    var RADIO_ZEILEN = 20;      // Radio-Mix unter der Warteschlange: 20 Songs (Betreiber 07.12.2026)
     function radioVorschau() {
         var box = el('radio-vorschau');
         var sig = JSON.stringify([istChef, jetzt && jetzt.songtitel, radioTitel(20).map(function (t) { return t.videoId; })]);
         if (sig === radioSig) return;
         radioSig = sig;
-        box.innerHTML = radioTitel(5).map(function (t) {
+        box.innerHTML = radioTitel(RADIO_ZEILEN).map(function (t) {
             return '<div class="eintrag"><span class="nr">♪</span><div class="text"><div class="t">' + esc(t.songtitel || t.titel)
                 + '</div><div class="k">' + esc(t.kuenstler || t.kanal || '') + '</div></div></div>';
         }).join('');
-        if (istChef) radioTitel(5).forEach(function (t, i) { box.children[i].appendChild(mehrKnopf(t, null, null, true)); });
+        if (istChef) radioTitel(RADIO_ZEILEN).forEach(function (t, i) { box.children[i].appendChild(mehrKnopf(t, null, null, true)); });
         el('k-mix-holen').hidden = !istChef || !radioTitel(1).length;
         passtZeigen();
     }
