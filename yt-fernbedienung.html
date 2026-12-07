@@ -138,10 +138,11 @@
     .eintrag .k { font-size: 24px; color: #9fb0d8; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .eintrag .k .wunsch { color: #f9a8e8; background: rgba(192, 38, 211, 0.22); border-radius: 999px; padding: 1px 10px; }
     .eintrag .k .in { color: #00e5ff; }
-    .eintrag .weg { background: transparent; color: #ff7b8a; font-size: 32px; padding: 8px 12px; }
+    .eintrag .weg { background: transparent; color: #ff7b8a; font-size: 40px; padding: 6px 12px; line-height: 1; }
     .eintrag.zieht { opacity: 0.95; border-color: #2f6bff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); z-index: 5; }
     .eintrag.platzhalter { border-style: dashed; border-color: #2f6bff; background: transparent; }
-    .eintrag button.loesch { background: transparent; border: 0; color: #ff8a9b; font-size: 24px; padding: 6px 0; width: 44px; }
+    .eintrag button.loesch { background: transparent; border: 0; color: #ff8a9b; font-size: 38px; padding: 6px 4px; width: 58px; line-height: 1; }
+    .plus-zeile button.loesch { background: transparent; border: 0; color: #ff8a9b; font-size: 38px; padding: 0 10px; line-height: 1; }
     .eintrag .nr { font-size: 26px; font-weight: 900; color: #00e5ff; width: 34px; text-align: center; flex-shrink: 0; }
     .radio-hinweis { margin-top: 14px; border: 1px dashed #4a3a6b; border-radius: 18px; padding: 16px; text-align: center; font-size: 27px; font-weight: 800; color: #f9a8e8; }
 
@@ -176,7 +177,7 @@
     .plus-zeile .t { font-size: 29px; font-weight: 800; line-height: 1.2; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .plus-zeile .k { font-size: 24px; color: #9fb0d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .plus-zeile button { background: transparent; color: #6ea8ff; font-size: 36px; padding: 0 4px; line-height: 1; }
-    .plus-zeile button.pl-weg { color: #ff7b8a; font-size: 32px; padding: 0 12px 0 0; }
+    .plus-zeile button.pl-weg { color: #ff7b8a; font-size: 40px; padding: 0 12px 0 0; line-height: 1; }
     .plus-zeile .pl-griff { font-size: 32px; color: #8fa0d0; padding: 6px 4px 6px 12px; touch-action: none; user-select: none; cursor: grab; }
     .plus-zeile.zieht { opacity: 0.95; border-color: #2f6bff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); position: relative; z-index: 5; }
     .plus-zeile.platzhalter { border-style: dashed; border-color: #2f6bff; background: transparent; }
@@ -227,7 +228,7 @@
         .eintrag .k, .plus-zeile .k, .video .k { font-size: 15px; }
         .plus-zeile img.mini { max-width: 110px; border-radius: 6px; }
         .plus-zeile .q { font-size: 14px; }
-        .eintrag .griff, .eintrag .weg { font-size: 22px; }
+        .eintrag .griff, .eintrag .weg { font-size: 30px; }
         .eintrag .nr { font-size: 17px; }
         .video img { max-width: 120px; }
         .video .knoepfe button { font-size: 15px; padding: 9px 6px; }
@@ -977,7 +978,7 @@
             if (e.quelle === 'wunsch') zusatz += ' <span class="wunsch">📱 Wunsch</span>';
             // Griff zum Umsortieren rechts aussen (Daumen), Nummer links.
             // ✕ links aussen, Griff zum Umsortieren rechts aussen.
-            d.innerHTML = ((istChef || (meins && e.quelle === 'wunsch')) ? '<button type="button" class="weg" aria-label="Entfernen">✕</button>' : '')
+            d.innerHTML = ((istChef || (meins && e.quelle === 'wunsch')) ? '<button type="button" class="weg" aria-label="Entfernen">🗑</button>' : '')
                 + '<span class="nr">' + (i + 1) + '</span>'
                 + '<div class="text"><div class="t">' + esc(e.songtitel || e.titel) + '</div>'
                 + '<div class="k">' + esc(e.kuenstler || '') + (e.aufrufe ? ' · ' + aufrufeText(e.aufrufe) : '') + zusatz + '</div></div>'
@@ -1058,6 +1059,14 @@
         return r.filter(function (t) { return t && !inSchlange[t.videoId] && (!jetzt || (t.videoId !== jetzt.videoId && !W.gleicherKuenstler(t, jetzt))); }).slice(0, n);
     }
 
+    // Papierkorb fuer einen Radio-Mix-Titel (Chef): ueberall, wo Mix-Titel stehen (Mix, Passt dazu)
+    function mixLoeschKnopf(t, klasse) {
+        var weg = document.createElement('button');
+        weg.type = 'button'; weg.className = klasse || 'loesch'; weg.textContent = '🗑'; weg.title = 'Titel aus dem Mix löschen';
+        weg.setAttribute('aria-label', 'Titel aus dem Mix löschen');
+        weg.addEventListener('click', function (ev) { ev.stopPropagation(); musik('radioEntfernen', { videoId: t.videoId }); melden('🗑️ Aus dem Mix gelöscht', 'ok'); });
+        return weg;
+    }
     var radioSig = '';
     var RADIO_ZEILEN = 20;      // Radio-Mix unter der Warteschlange: 20 Songs (Betreiber 07.12.2026)
     function radioVorschau() {
@@ -1074,12 +1083,7 @@
             zeile.appendChild(mehrKnopf(t, null, null, true));
             // links statt der Note: Titel aus dem Mix loeschen (Betreiber 07.12.2026)
             var nr = zeile.querySelector('.nr');
-            if (nr) {
-                var weg = document.createElement('button');
-                weg.type = 'button'; weg.className = 'nr loesch'; weg.textContent = '🗑'; weg.title = 'Titel aus dem Mix löschen';
-                weg.addEventListener('click', function (ev) { ev.stopPropagation(); musik('radioEntfernen', { videoId: t.videoId }); melden('🗑️ Aus dem Mix gelöscht', 'ok'); });
-                zeile.replaceChild(weg, nr);
-            }
+            if (nr) zeile.replaceChild(mixLoeschKnopf(t, 'nr loesch'), nr);
         });
         el('k-mix-holen').hidden = !istChef || !radioTitel(1).length;
         passtZeigen();
@@ -1200,8 +1204,14 @@
         var titel = jetzt && jetzt.songtitel ? jetzt.songtitel : 'den laufenden Song';
         el('passt-kopf').textContent = 'Passt zu ' + titel;
         el('passt-kopf-suche').textContent = 'Passt zu ' + titel;
-        listeRendern(el('passt-liste'), radioTitel(20), plusZeile);
-        listeRendern(el('passt-kurz'), radioTitel(3), plusZeile);
+        // Chef: Papierkorb auch hier (Titel aus dem Mix loeschen)
+        function mitPapierkorb(t, i) {
+            var d = plusZeile(t, i);
+            if (istChef && t.videoId) d.insertBefore(mixLoeschKnopf(t, 'loesch'), d.querySelector('.plus'));
+            return d;
+        }
+        listeRendern(el('passt-liste'), radioTitel(20), mitPapierkorb);
+        listeRendern(el('passt-kurz'), radioTitel(3), mitPapierkorb);
     }
 
     // ------------------------------------------------------------------ Suche
@@ -1567,7 +1577,7 @@
         weg.type = 'button';
         weg.className = 'pl-weg';
         weg.setAttribute('aria-label', 'Aus der Playlist löschen');
-        weg.textContent = '✕';
+        weg.textContent = '🗑';
         weg.addEventListener('click', function (ev) {
             ev.stopPropagation();
             var neu = titel.filter(function (x, j) { return j !== i; });
