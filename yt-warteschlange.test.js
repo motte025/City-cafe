@@ -364,6 +364,35 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
     eq('leere Schlange: einfach rein', ids(W.einreihen(leer(), eintrag(60, 'playlist', 'tv', { passt: true }), 'nachwuenschen')), [vid(60)]);
 })();
 
+// --- Naechster Titel ab 50 s vor Songende festgelegt (07.12.2026) ---------------------------
+(function () {
+    var s = leer(); s.modus = 'warteschlange'; s.letzterWunschTs = T0;
+    s.jetzt = eintrag(1000, 'playlist', 'tv');
+    s = W.einreihen(s, eintrag(1001, 'playlist', 'tv'), 'ende');
+    s = W.einreihen(s, eintrag(1002, 'playlist', 'tv'), 'ende');
+    var ersterId = W.sortiert(s.eintraege)[0].id;
+    s.fix = { id: ersterId, videoId: vid(1001), quelle: 'playlist', eintrag: W.sortiert(s.eintraege)[0] };
+    s = W.einreihen(s, eintrag(1003, 'chef', 'chef1'), 'naechstes');          // Chef "Als Naechstes" nach dem Festlegen
+    eq('Chef-Als-Naechstes stoert den festgelegten Titel nicht', W.vorschau(s, 3, T0).map(function (e) { return e.videoId; }), [vid(1001), vid(1003), vid(1002)]);
+    var r = W.weiter(s, T0);
+    eq('festgelegter Titel spielt zuerst', r.eintrag.videoId, vid(1001));
+    eq('Festlegung ist danach weg', r.state.fix, null);
+    // gleiches ohne Festlegung: Chef-Titel waere vorn
+    var o = Object.assign({}, s, { fix: null });
+    eq('ohne Festlegung kommt der Chef-Titel zuerst', W.vorschau(o, 1, T0)[0].videoId, vid(1003));
+    // Radio-Titel festgelegt, dann kommt ein Wunsch: Radio-Titel spielt trotzdem zuerst
+    var rs = leer(); rs.modus = 'radio'; rs.letzterWunschTs = T0;
+    rs.jetzt = eintrag(1010, 'wunsch', 'g');
+    var rt = eintrag(1011, 'radio', null, { kuenstler: 'X' });
+    rs.radio = { seed: vid(1010), titel: [rt, eintrag(1012, 'radio', null, { kuenstler: 'Y' })] };
+    rs.fix = { id: 'radio-' + vid(1011), videoId: vid(1011), quelle: 'radio', eintrag: rt };
+    rs = W.einreihen(rs, eintrag(1013, 'wunsch', 'g2'), 'wunsch');
+    eq('festgelegter Radio-Titel vor spaetem Wunsch', W.vorschau(rs, 2, T0).map(function (e) { return e.videoId; }), [vid(1011), vid(1013)]);
+    // Festgelegter Schlangen-Eintrag wurde geloescht: normal weiter
+    var g = Object.assign({}, s, { eintraege: s.eintraege.filter(function (e) { return e.id !== ersterId; }) });
+    eq('geloeschter festgelegter Titel: normale Reihenfolge', W.vorschau(g, 1, T0)[0].videoId, vid(1003));
+})();
+
 // --- Gast-Kontingent: 5 Wuensche je Stunde (07.12.2026) --------------------------------
 (function () {
     var jetzt = T0, stand = {};

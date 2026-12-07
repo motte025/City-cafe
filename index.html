@@ -3735,7 +3735,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-passt2"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-fix50"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -8635,6 +8635,7 @@
             const gespeichertQr = localStorage.getItem('ytm-qr-an2');
             if (gespeichertQr === '1' || gespeichertQr === '0') ytmQrAn = gespeichertQr === '1';
         } catch (e) {}
+        const YT_NAECHSTER_FIX_SEKUNDEN = 50;   // ab so vielen Sekunden vor Songende ist der naechste Titel festgelegt
         const YT_VORLADEN_SEKUNDEN = 40;      // so lange vor Songende den naechsten aufloesen (reicht fuer 9 s Ueberblendung, yt-dlp braucht <= 25 s)
         const YT_CHEF_PIN = (new URLSearchParams(location.search).get('chefpin') || '').trim();
 
@@ -9662,6 +9663,12 @@
                 if (ohne) ytmFinden(ohne, false);
                 // 60 s vor Schluss den naechsten Song vorladen (5.2).
                 const st = ytmStand();
+                // Ab 50 s vor Songende steht der naechste Titel fest (kein Tauschen mehr, Lautstaerke-Anpassung)
+                if (st.dauer && st.dauer - st.pos <= YT_NAECHSTER_FIX_SEKUNDEN) {
+                    if (!ytm.fix && naechste[0] && naechste[0].videoId) {
+                        ytm.fix = { id: naechste[0].id, videoId: naechste[0].videoId, quelle: naechste[0].quelle, eintrag: naechste[0] };
+                    }
+                } else if (ytm.fix) ytm.fix = null;
                 if (st.dauer && st.dauer - st.pos < YT_VORLADEN_SEKUNDEN && naechste[0] && naechste[0].videoId) {
                     const v = window.nlMusikVorladen;
                     if (!v || v.videoId !== naechste[0].videoId) {

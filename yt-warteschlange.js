@@ -456,6 +456,27 @@
         }
         var seedVonWunsch = !!(st.jetzt && (st.jetzt.quelle === 'wunsch' || st.jetzt.quelle === 'chef'));
         var s = sortiert(st.eintraege);
+        // Festgelegter naechster Titel (Betreiber 07.12.2026: ab 50 s vor Songende kein Tauschen mehr, damit die
+        // Lautstaerke-Anpassung des Supervisors sicher klappt): st.fix = { id, videoId, quelle, eintrag }.
+        // Ein Eintrag der Schlange kommt vor alle anderen; ein Radio-Titel spielt vor der Schlange.
+        var fix = st.fix && st.fix.videoId ? st.fix : null;
+        if (fix && fix.quelle !== 'radio') {
+            var fe = s.filter(function (e) { return e.id === fix.id; })[0];
+            if (fe) s = [fe].concat(s.filter(function (e) { return e !== fe; }));
+        }
+        if (fix && fix.quelle === 'radio' && fix.eintrag && st.modus !== 'aus') {
+            var ft = Object.assign({ quelle: 'radio', id: 'radio-' + fix.videoId }, fix.eintrag);
+            return {
+                aktion: 'spielen',
+                eintrag: ft,
+                state: Object.assign({}, st, {
+                    radio: Object.assign({}, st.radio, {
+                        titel: ((st.radio && st.radio.titel) || []).filter(function (x) { return x.videoId !== fix.videoId; })
+                    }),
+                    jetzt: ft, modus: 'radio', gespielt: gespielt, seedVonWunsch: seedVonWunsch, fix: null
+                })
+            };
+        }
         if (s.length) {
             var naechster = s[0];
             var modus = naechster.quelle === 'playlist' ? 'playlist' : 'warteschlange';
@@ -464,7 +485,7 @@
                 eintrag: naechster,
                 state: Object.assign({}, st, {
                     eintraege: st.eintraege.filter(function (e) { return e.id !== naechster.id; }),
-                    jetzt: naechster, modus: modus, gespielt: gespielt, seedVonWunsch: seedVonWunsch
+                    jetzt: naechster, modus: modus, gespielt: gespielt, seedVonWunsch: seedVonWunsch, fix: null
                 })
             };
         }
@@ -486,7 +507,7 @@
                         radio: Object.assign({}, st.radio, {
                             titel: (st.radio.titel || []).filter(function (x) { return x.videoId !== t.videoId; })
                         }),
-                        jetzt: t, modus: 'radio', gespielt: gespielt, seedVonWunsch: seedVonWunsch
+                        jetzt: t, modus: 'radio', gespielt: gespielt, seedVonWunsch: seedVonWunsch, fix: null
                     })
                 };
             }
