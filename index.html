@@ -2588,6 +2588,12 @@
         /* Song-Laufzeit im Widget weg (Wunsch Betreiber) - der Fortschrittsbalken
            unter dem Video bleibt. Platz geht an die Ueberschrift. */
         body.ytm-an .ytm-zeit { display: none; }
+        /* 07.12.2026 (Betreiber): Titel etwas hoeher; darunter eine feste 30-px-Zeile fuer Genre/Jahr und "WUNSCH" (auch wenn
+           sie leer ist - sonst rutscht der Titel in die Aufloesungs-Anzeige). Rechts in dieser Zeile: Spielzeit, dann Aufloesung. */
+        body.ytm-an #nl-untertitel { min-height: 30px; line-height: 30px; margin-top: 2px; max-width: 640px; }
+        body.ytm-an #ytm-zeit { display: block; position: absolute; right: calc(100% + 152px); bottom: -2px; white-space: nowrap;
+            font-size: 16px; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; padding: 2px 10px; border-radius: 8px;
+            background: rgba(0, 0, 0, 0.4); font-variant-numeric: tabular-nums; }
         /* Ueberschrift "Interpret – Titel" immer gleich gross, nicht verkleinert */
         body.ytm-an .nl-header h2 { font-size: 36px; max-width: 880px; }   /* bis kurz vor das Logo (Aufloesung sitzt eine Zeile tiefer) */
         .ytm-citycafe {
@@ -2805,7 +2811,7 @@
             color: #ffffff; background: #c026d3; border-radius: 8px; letter-spacing: 1px; text-transform: uppercase;
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
         #nl-untertitel:has(.nl-wunsch), #ytv-unter:has(.nl-wunsch) { overflow: visible; }
-        #nl-untertitel .nl-wunsch { font-size: 24px; line-height: 30px; padding: 0 14px; margin: -9px 0 -6px 8px; top: -1px; }
+        #nl-untertitel .nl-wunsch { font-size: 24px; line-height: 28px; padding: 0 14px; margin: 0 0 0 8px; top: -1px; }
         #ytv-unter .nl-wunsch { font-size: 26px; line-height: 32px; padding: 0 16px; margin: -12px 0 -4px 10px; top: -5px; }
         .ytv-kopf-text { position: relative; display: inline-block; }
         .ytv-kopf-text .kb { display: none; position: absolute; left: 0; top: 0; white-space: nowrap; color: #ffd84a; text-shadow: 0 0 14px rgba(255, 216, 74, 0.55); }
@@ -3743,7 +3749,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-passend8"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passend9"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>

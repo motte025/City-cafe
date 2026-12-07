@@ -718,6 +718,7 @@
             return { kuenstler: kanalKlar, songtitel: songVorn || vorn, jahr: info.jahr };
         }
         var teile = roh.split(/\s+(?:--|[-–—])\s+/);
+        var mitStrich = teile.length >= 2;      // "Interpret - Song": was hinter " | " steht, ist nur Beiwerk
         if (teile.length < 2) {
             var rohr = roh.split(/\s+\|\s+/);
             if (rohr.length >= 2) teile = rohr;
@@ -726,14 +727,18 @@
         if (teile.length >= 2) {
             kuenstler = teile[0];
             song = teile.slice(1).join(' - ');
-            var zweiter = normal(klammernAufraeumen(teile[1], '', {}));
+            // "Whigfield – Saturday Night | 90s Eurodance Classic | Summer Hitz 26 Throwback" (07.12.2026): der Zusatz
+            // hinter " | " nennt oft den Kanal - er darf den Interpreten nicht nach hinten "ziehen" und gehoert nicht zum Song.
+            var kern1 = mitStrich ? teile[1].split(/\s+\|\s+/)[0] : teile[1];
+            if (mitStrich) song = song.split(/\s+\|\s+/)[0];
+            var zweiter = normal(klammernAufraeumen(kern1, '', {}));
             if (kanalNorm && zweiter === kanalNorm && normal(teile[0]).indexOf(kanalNorm) < 0) {
-                kuenstler = teile[1];
+                kuenstler = kern1;
                 song = [teile[0]].concat(teile.slice(2)).join(' - ');
-            } else if (kanalWortIn(kanalKlar, teile[1]) && !kanalWortIn(kanalKlar, teile[0])) {
+            } else if (kanalWortIn(kanalKlar, kern1) && !kanalWortIn(kanalKlar, teile[0])) {
                 // "Doch du willst mich - Mike Leon Grosch (Official Video)" vom Kanal
                 // "Grosch Music": der Kuenstler steht hinten (gemeinsames Wort mit dem Kanal).
-                kuenstler = teile[1];
+                kuenstler = kern1;
                 song = [teile[0]].concat(teile.slice(2)).join(' - ');
             }
         } else {

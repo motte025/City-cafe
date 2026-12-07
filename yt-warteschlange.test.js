@@ -393,6 +393,16 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
     eq('geloeschter festgelegter Titel: normale Reihenfolge', W.vorschau(g, 1, T0)[0].videoId, vid(1003));
 })();
 
+// --- Titel mit Zusatz hinter " | " (07.12.2026: Whigfield stand als Songtitel da) ---------------
+(function () {
+    var z = W.titelZerlegen('Whigfield – Saturday Night | 90s Eurodance Classic | Summer Hitz 26 Throwback', 'Summer Hitz 26');
+    eq('Zusatz hinter | zieht den Interpreten nicht nach hinten', [z.kuenstler, z.songtitel], ['Whigfield', 'Saturday Night']);
+    var z2 = W.titelZerlegen('Doch du willst mich - Mike Leon Grosch (Official Video)', 'Grosch Music');
+    eq('Interpret hinten (Kanalwort) bleibt erkannt', [z2.kuenstler, z2.songtitel], ['Mike Leon Grosch', 'Doch du willst mich']);
+    var z3 = W.titelZerlegen('Maite Kelly & Roland Kaiser | Warum hast du nicht nein gesagt | Schlagerboom 2017', 'ICH FIND SCHLAGER TOLL');
+    eq('Titel nur mit | bleibt wie bisher', z3.kuenstler, 'Maite Kelly & Roland Kaiser');
+})();
+
 // --- Gast-Kontingent: 5 Wuensche je Stunde (07.12.2026) --------------------------------
 (function () {
     var jetzt = T0, stand = {};
