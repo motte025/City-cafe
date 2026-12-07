@@ -2010,11 +2010,12 @@ def aufloesung_pruefen(video_id):
             fps = int(float(teile[1]))
         except (ValueError, IndexError):
             fps = 0
+        HOEHE[video_id] = hoehe
         return hoehe, fps
     return 0, 0
 
 
-def mix(video_id, anzahl=MIX_ANZAHL):
+def mix(video_id, anzahl=MIX_ANZAHL, mit_aufrufen=True):
     """YouTube-Radio-Mix zum Video (list=RD<id>) -> Liste von Treffern, ohne das
     Video selbst. Ein einziger yt-dlp-Lauf, 1-2 s. Am 02.10.2026 auf dem W1 mit
     den Premium-Cookies geprueft: 25 passende Titel. Leer, wenn YouTube keinen
@@ -2041,7 +2042,8 @@ def mix(video_id, anzahl=MIX_ANZAHL):
     treffer = musikvideos_bevorzugen(treffer, min(12, anzahl))[:anzahl]
     if not treffer:
         log(f"Mix zu {video_id} leer: {(out.stderr if out else '').strip()[-120:]}")
-    aufrufe_ergaenzen(treffer[:anzahl])
+    if mit_aufrufen:
+        aufrufe_ergaenzen(treffer[:anzahl])
     return treffer[:anzahl]
 
 
@@ -2056,6 +2058,7 @@ ANALYSE_VORAUS = 13
 MIX_WEITERE_MAX = 3          # so viele andere Interpreten zusaetzlich
 MIX_WEITERE_JE = 16          # Titel je weiterem Mix
 _MIX_GEMERKT = {}
+_MIX_INFO_SPERRE = threading.Lock()    # Aufrufe/Aufloesung nachtragen: ein Lauf zur Zeit
 
 
 def mix_gemerkt(video_id, anzahl):
@@ -2067,7 +2070,7 @@ def mix_gemerkt(video_id, anzahl):
     alt = _MIX_GEMERKT.get(video_id)
     if alt and alt[2] >= anzahl:
         return alt[1][:anzahl]
-    liste = mix(video_id, anzahl)
+    liste = mix(video_id, anzahl, mit_aufrufen=False)
     if liste:
         _MIX_GEMERKT[video_id] = (jetzt, liste, anzahl)
     return liste
@@ -2083,6 +2086,7 @@ def mix_reihum(video_id, weitere, anzahl=MIX_ANZAHL):
             ids.append(w)
     listen = [mix_gemerkt(v, anzahl if i == 0 else MIX_WEITERE_JE) for i, v in enumerate(ids)]
     if len(ids) == 1:
+        aufrufe_ergaenzen(listen[0], hoechstens=0)      # nur schon Bekanntes eintragen
         return listen[0]
     gesehen, aus = set(ids), []
     for runde in range(max(len(l) for l in listen) if listen else 0):
@@ -2090,6 +2094,7 @@ def mix_reihum(video_id, weitere, anzahl=MIX_ANZAHL):
             if runde < len(l) and l[runde]["videoId"] not in gesehen:
                 gesehen.add(l[runde]["videoId"])
                 aus.append(l[runde])
+    aufrufe_ergaenzen(aus[:anzahl], hoechstens=0)       # nur schon Bekanntes eintragen (AUFRUFE/HOEHE)
     return aus[:anzahl]
 
 
@@ -2097,38 +2102,49 @@ def mix_reihum(video_id, weitere, anzahl=MIX_ANZAHL):
 # Aufrufe am Handy"). Vier yt-dlp-Laeufe parallel mit je bis zu 4 Videos (~5-8 s),
 # Ergebnis gemerkt - derselbe Song kostet beim naechsten Mix nichts mehr.
 AUFRUFE = {}
+HOEHE = {}      # videoId -> beste Bildhoehe, die YouTube anbietet (aus derselben Abfrage wie die Aufrufe)
+_AUFRUFE_VERSUCHT = {}   # videoId -> Zeit der letzten Abfrage: nicht verfuegbare Videos nicht bei jedem Mix neu fragen
 
 
 def aufrufe_ergaenzen(treffer, hoechstens=16):
-    for t in treffer:
-        if not t.get("aufrufe") and t["videoId"] in AUFRUFE:
-            t["aufrufe"] = AUFRUFE[t["videoId"]]
-    offen = [t["videoId"] for t in treffer if not t.get("aufrufe")][:hoechstens]
+    def eintragen():
+        for t in treffer:
+            if not t.get("aufrufe") and t["videoId"] in AUFRUFE:
+                t["aufrufe"] = AUFRUFE[t["videoId"]]
+            if not t.get("hoehe") and t["videoId"] in HOEHE:
+                t["hoehe"] = HOEHE[t["videoId"]]
+
+    eintragen()
+    jetzt = time.time()
+    offen = [t["videoId"] for t in treffer if (not t.get("aufrufe") or not t.get("hoehe"))
+             and jetzt - _AUFRUFE_VERSUCHT.get(t["videoId"], 0) > 1800][:hoechstens]
     if not offen:
         return
+    for vid in offen:
+        _AUFRUFE_VERSUCHT[vid] = jetzt
 
     def holen(ids):
         try:
             r = subprocess.run(["yt-dlp", "--js-runtimes", JS_RUNTIME, "--cookies-from-browser", COOKIES_FROM,
-                                "--skip-download", "--ignore-errors", "--print", "%(id)s\t%(view_count)s",
+                                "--skip-download", "--ignore-errors", "--print", "%(id)s\t%(view_count)s\t%(height)s",
                                 *[f"https://www.youtube.com/watch?v={i}" for i in ids]],
-                               capture_output=True, text=True, timeout=40)
+                               capture_output=True, text=True, timeout=75)
         except (OSError, subprocess.TimeoutExpired):
             return
         for zeile in r.stdout.splitlines():
             teile = zeile.split("\t")
-            if len(teile) == 2 and teile[1].isdigit():
+            if len(teile) >= 2 and teile[1].isdigit():
                 AUFRUFE[teile[0]] = int(teile[1])
+            if len(teile) >= 3 and teile[2].isdigit():
+                HOEHE[teile[0]] = int(teile[2])
 
     gruppen = [offen[i::4] for i in range(4) if offen[i::4]]
     faeden = [threading.Thread(target=holen, args=(g,), daemon=True) for g in gruppen]
     for f in faeden:
         f.start()
     for f in faeden:
-        f.join(45)
-    for t in treffer:
-        if not t.get("aufrufe") and t["videoId"] in AUFRUFE:
-            t["aufrufe"] = AUFRUFE[t["videoId"]]
+        f.join(80)
+    eintragen()
 
 
 # Playlists (yt_playlists.json): 24 h zwischengespeichert. /tmp liegt im
@@ -4651,6 +4667,19 @@ def main():
                     log(f"Mix zu {vid}{' (Titelsuche)' if titelsuche else ''}{' + ' + str(len(weitere)) + ' weitere' if weitere else ''}: {len(liste)} Titel")
                     zustellen(seite, "window.nlMixErgebnis = "
                               + json.dumps({"id": mid, "videoId": vid, "liste": liste}) + "; 1", "Mix")
+
+                    # Aufrufe und beste Aufloesung je Titel (Betreiber 07.12.2026: im Radio-Mix am Handy sichtbar) kosten
+                    # ~3,5 s je unbekanntem Video - eigener Faden, damit Suche und naechster Mix nicht warten.
+                    # Ergebnis: window.nlMixInfo = { id, infos: { videoId: { aufrufe, hoehe } } }
+                    def nachtragen(mid=mid, liste=liste, seite=seite):
+                        with _MIX_INFO_SPERRE:
+                            aufrufe_ergaenzen(liste, hoechstens=MIX_ANZAHL)
+                        infos = {t["videoId"]: {"aufrufe": t.get("aufrufe") or 0, "hoehe": t.get("hoehe") or 0}
+                                 for t in liste if t.get("aufrufe") or t.get("hoehe")}
+                        if infos:
+                            zustellen(seite, "window.nlMixInfo = " + json.dumps({"id": mid, "infos": infos}) + "; 1", "Mix-Info")
+                    if liste and not titelsuche:
+                        threading.Thread(target=nachtragen, daemon=True).start()
             elif pl_auftrag.get("id") and pl_auftrag["id"] != playlist_id:
                 playlist_id = pl_auftrag["id"]
 

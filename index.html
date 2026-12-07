@@ -3746,7 +3746,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-passend10"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passend11"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -9593,6 +9593,14 @@
                     ytmMixLaeuft = null;     // nichts gefunden - Radio bleibt, wie es ist
                 }
             }
+            // Aufrufe und Aufloesung zum Mix nachgeliefert (Supervisor, eigener Faden): in die Radio-Liste eintragen
+            const mi = window.nlMixInfo;
+            if (mi && mi !== ytmMixInfoGesehen && mi.infos) {
+                ytmMixInfoGesehen = mi;
+                const ergaenzt = t => { const i = t && mi.infos[t.videoId]; return i ? Object.assign({}, t, i.aufrufe ? { aufrufe: i.aufrufe } : {}, i.hoehe ? { hoehe: i.hoehe } : {}) : t; };
+                ytm = Object.assign({}, ytm, { radio: Object.assign({}, ytm.radio, { titel: (ytm.radio.titel || []).map(ergaenzt) }) });
+                ytmRadioMelden();
+            }
             // Aufloesung geprueft (Chef-Handy)? -> im Status ans Handy (ytmMelden, Feld aufl)
             const au = window.nlAuflErgebnis;
             if (au && au.id && au.id !== ytmAuflLetzte) {
@@ -9798,6 +9806,7 @@
         let ytmDartErlaubt = false;
         // Chef hat "Radio-Mix starten" gedrueckt: der Mix zu diesem Song kommt in die
         // Warteschlange (dort verschieb- und loeschbar), nicht nur in die Vorschau.
+        let ytmMixInfoGesehen = null;      // zuletzt eingetragene Nachlieferung (window.nlMixInfo)
         let ytmAuflLetzte = '', ytmAuflInfo = null;   // "Aufloesung pruefen" vom Chef-Handy: letztes Ergebnis { videoId, hoehe, fps, ts }
         let ytmMixInSchlange = null;
         let ytmMixInPasst = false;          // Mix kommt als "Passt dazu" hinter die Wuensche (statt ans Ende)

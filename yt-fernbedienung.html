@@ -142,6 +142,8 @@
     .eintrag.zieht { opacity: 0.95; border-color: #2f6bff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); z-index: 5; }
     .eintrag.platzhalter { border-style: dashed; border-color: #2f6bff; background: transparent; }
     .eintrag button.loesch { background: transparent; border: 0; color: #ff8a9b; font-size: 38px; padding: 6px 4px; width: 58px; line-height: 1; }
+    .plus-zeile .q b.hd { color: #5ee08a; }
+    .plus-zeile .q b.sd { color: #ff8a9b; }
     .plus-zeile button.loesch { background: transparent; border: 0; color: #ff8a9b; font-size: 38px; padding: 0 10px; line-height: 1; }
     .eintrag .nr { font-size: 26px; font-weight: 900; color: #00e5ff; width: 34px; text-align: center; flex-shrink: 0; }
     .radio-hinweis { margin-top: 14px; border: 1px dashed #4a3a6b; border-radius: 18px; padding: 16px; text-align: center; font-size: 27px; font-weight: 800; color: #f9a8e8; }
@@ -483,7 +485,7 @@
 <script src="dj-fernbedienung-config.js"></script>
 <script src="dj-fernbedienung-net.js"></script>
 <script src="yt-fernbedienung-net.js"></script>
-<script src="yt-warteschlange.js?v=2026-12-07-passend10"></script>
+<script src="yt-warteschlange.js?v=2026-12-07-passend11"></script>
 <script>
 (function () {
     'use strict';
@@ -1092,6 +1094,12 @@
         weg.addEventListener('click', function (ev) { ev.stopPropagation(); musik('radioEntfernen', { videoId: t.videoId }); melden('🗑️ Aus dem Mix gelöscht', 'ok'); });
         return weg;
     }
+    // Zeile fuer einen Mix-Titel (Radio-Mix und "Passt dazu"): wie ein Suchtreffer, Chef zusaetzlich Papierkorb + Mix-Menue
+    function mixZeile(t, i) {
+        var d = plusZeile(t, i, null, true);
+        if (istChef && t.videoId) d.insertBefore(mixLoeschKnopf(t, 'loesch'), d.querySelector('.plus'));
+        return d;
+    }
     var radioSig = '';
     var RADIO_ZEILEN = 20;      // Radio-Mix unter der Warteschlange: 20 Songs (Betreiber 07.12.2026)
     var radioZeilen = RADIO_ZEILEN, radioZeilenFuer = '';   // "10 weitere laden" erhoeht die Zahl, ein neuer Song setzt sie zurueck
@@ -1111,20 +1119,11 @@
         var box = el('radio-vorschau');
         var fuer = jetzt ? jetzt.videoId || '' : '';
         if (fuer !== radioZeilenFuer) { radioZeilenFuer = fuer; radioZeilen = RADIO_ZEILEN; }
-        var sig = JSON.stringify([istChef, jetzt && jetzt.songtitel, radioZeilen, radioTitel(radioZeilen).map(function (t) { return t.videoId; })]);
+        var sig = JSON.stringify([istChef, jetzt && jetzt.songtitel, radioZeilen, radioTitel(radioZeilen).map(function (t) { return t.videoId + '|' + (t.hoehe || '') + '|' + (t.aufrufe || ''); })]);
         if (sig === radioSig) return;
         radioSig = sig;
-        box.innerHTML = radioTitel(radioZeilen).map(function (t) {
-            return '<div class="eintrag"><span class="nr">♪</span><div class="text"><div class="t">' + esc(t.songtitel || t.titel)
-                + '</div><div class="k">' + esc(t.kuenstler || t.kanal || '') + '</div></div></div>';
-        }).join('');
-        if (istChef) radioTitel(radioZeilen).forEach(function (t, i) {
-            var zeile = box.children[i];
-            zeile.appendChild(mehrKnopf(t, null, null, true));
-            // links statt der Note: Titel aus dem Mix loeschen (Betreiber 07.12.2026)
-            var nr = zeile.querySelector('.nr');
-            if (nr) zeile.replaceChild(mixLoeschKnopf(t, 'nr loesch'), nr);
-        });
+        // Wie "Passt dazu" (Betreiber 07.12.2026): Videobild, Titel, Interpret, Aufrufe und Aufloesung; Chef: Papierkorb und ⋯
+        listeRendern(box, radioTitel(radioZeilen), mixZeile);
         el('k-mix-holen').hidden = !istChef || !radioTitel(1).length;
         radioMehrKnopf('radio-mehr', box);
         passtZeigen();
@@ -1212,7 +1211,7 @@
         if (/remix|rmx/i.test(ti)) return ['🎛️ Remix', false];
         return ['🎬 Video', false];
     }
-    function plusZeile(t, i, abHier) {
+    function plusZeile(t, i, abHier, ausMix) {
         var d = document.createElement('div');
         d.className = 'plus-zeile';
         var art = videoArt(t);
@@ -1226,9 +1225,10 @@
             + '<div class="k">' + esc([t.kuenstler || t.kanal, t.dauer].filter(Boolean).join(' · ')) + '</div>'
             + '<div class="q"><b' + (art[1] ? ' class="schlecht"' : '') + '>' + art[0] + '</b>'
             + (t.aufrufe ? ' · ' + aufrufeText(t.aufrufe) : '')
+            + (t.hoehe ? ' · <b class="' + (t.hoehe >= 720 ? 'hd' : 'sd') + '">' + esc(t.hoehe) + 'p' + (t.hoehe >= 720 ? ' HD' : '') + '</b>' : '')
             + (t.kanal ? ' · 📺 ' + esc(String(t.kanal).replace(/ - Topic$/, '')) : '') + '</div></div>';
         var knopf = d.querySelector('.plus'), lang = null, langGedrueckt = false;
-        if (istChef) d.insertBefore(mehrKnopf(t, null, abHier), knopf);
+        if (istChef) d.insertBefore(mehrKnopf(t, null, abHier, ausMix), knopf);
         knopf.addEventListener('pointerdown', function () {
             langGedrueckt = false;
             if (istChef) lang = setTimeout(function () { langGedrueckt = true; einreihen(t, 'naechstes'); }, 550);
@@ -1245,15 +1245,9 @@
         var titel = jetzt && jetzt.songtitel ? jetzt.songtitel : 'den laufenden Song';
         el('passt-kopf').textContent = 'Passt zu ' + titel;
         el('passt-kopf-suche').textContent = 'Passt zu ' + titel;
-        // Chef: Papierkorb auch hier (Titel aus dem Mix loeschen)
-        function mitPapierkorb(t, i) {
-            var d = plusZeile(t, i);
-            if (istChef && t.videoId) d.insertBefore(mixLoeschKnopf(t, 'loesch'), d.querySelector('.plus'));
-            return d;
-        }
-        listeRendern(el('passt-liste'), radioTitel(radioZeilen), mitPapierkorb);
+        listeRendern(el('passt-liste'), radioTitel(radioZeilen), mixZeile);
         radioMehrKnopf('passt-mehr', el('passt-liste'));
-        listeRendern(el('passt-kurz'), radioTitel(3), mitPapierkorb);
+        listeRendern(el('passt-kurz'), radioTitel(3), mixZeile);
     }
 
     // ------------------------------------------------------------------ Suche
