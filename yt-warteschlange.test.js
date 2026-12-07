@@ -513,6 +513,12 @@ W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stu
     eq('passend: je Interpret einmal vorn, YouTube-Reihenfolge sonst', W.radioFiltern(pm, [], null, T0, '', { laufendKuenstler: 'Z' }).map(function (x) { return x.kuenstler; }).slice(0, 4), ['A', 'B', 'C', 'D']);
     eq('passend: laufender Interpret nicht zuerst', W.radioFiltern(pm, [], null, T0, '', { laufendKuenstler: 'A' }).map(function (x) { return x.kuenstler; }).slice(0, 3), ['B', 'C', 'D']);
     W.abwechslungSetzen('normal');
+    // Mix besteht fast nur aus dem laufenden Interpreten -> Seeds anderer Interpreten aus dem Mix
+    var dom = [];
+    for (var di = 0; di < 8; di++) dom.push(eintrag(1300 + di, 'radio', null, { kuenstler: 'Daniela Alfinito' }));
+    dom.push(eintrag(1310, 'radio', null, { kuenstler: 'Andy Borg' }), eintrag(1311, 'radio', null, { kuenstler: 'Fantasy' }), eintrag(1312, 'radio', null, { kuenstler: 'Andy Borg' }));
+    eq('Mix-Erweiterung: andere Interpreten als Seeds', W.mixErweiterung(dom, { kuenstler: 'Daniela Alfinito' }, 3), [vid(1310), vid(1311)]);
+    eq('Mix-Erweiterung: nicht noetig, wenn der Mix schon bunt ist', W.mixErweiterung(pm, { kuenstler: 'Z' }, 3), []);
     eq('Abwechslung: unbekannte Stufe -> passend', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined), W.abwechslungGueltig('youtube')], ['hoch', 'passend', 'passend', 'youtube']);
     // Stufe youtube: YouTubes Reihenfolge bleibt, nur nie derselbe Interpret wie der Song davor
     W.abwechslungSetzen('youtube');

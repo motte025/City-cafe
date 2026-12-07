@@ -305,6 +305,27 @@
         return aus;
     }
     function ueberschneidet(a, b) { return a.some(function (x) { return b.indexOf(x) >= 0; }); }
+    /**
+     * Besteht der YouTube-Mix zum laufenden Song zu 40 % oder mehr aus demselben Interpreten (Betreiber 07.12.2026:
+     * "zuviel gleiche Interpreten"), liefert das die videoIds von bis zu max Titeln ANDERER Interpreten aus dem Mix.
+     * Zu denen wird ein zweiter Mix geholt: gleiche Stilrichtung, aber mehr verschiedene Interpreten.
+     */
+    function mixErweiterung(liste, jetzt, max) {
+        liste = liste || [];
+        if (!liste.length || !jetzt) return [];
+        var gleich = liste.filter(function (t) { return gleicherKuenstler(t, jetzt); }).length;
+        if (gleich / liste.length < 0.4) return [];
+        var benutzt = [], aus = [];
+        liste.forEach(function (t) {
+            if (aus.length >= (max || 3) || !t || !/^[A-Za-z0-9_-]{11}$/.test(t.videoId || '')) return;
+            if (gleicherKuenstler(t, jetzt)) return;
+            var k = kuenstlerSet(t);
+            if (!k.length || ueberschneidet(k, benutzt)) return;
+            benutzt = benutzt.concat(k);
+            aus.push(t.videoId);
+        });
+        return aus;
+    }
     /** Selber Interpret (inkl. Gruppen wie Peter Fox/Seeed)? Unbekannter Interpret = nein. */
     function gleicherKuenstler(a, b) {
         var x0 = kuenstlerSet(a), y0 = kuenstlerSet(b);
@@ -745,6 +766,7 @@
         radioFiltern: radioFiltern,
         kuenstlerSet: kuenstlerSet,
         gleicherKuenstler: gleicherKuenstler,
+        mixErweiterung: mixErweiterung,
         mixSeeds: mixSeeds,
         abwechslungGueltig: abwechslungGueltig,
         abwechslungSetzen: abwechslungSetzen,
