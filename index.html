@@ -2799,7 +2799,11 @@
         /* Countdown rechtsbuendig in eigener Zeile: wechselnde Ziffernbreite schiebt nichts mehr */
         /* Ist der naechste Titel ein Handy-Wunsch (Betreiber 07.12.2026): die Kennzeile wechselt alle 6 s zwischen
            "NÄCHSTER TITEL" und "📱 HANDY-WUNSCH" (12-s-Zyklus, weiches Ein-/Ausblenden). */
-        .nl-wunsch { color: #ffd84a; font-weight: 800; text-shadow: 0 0 10px rgba(255, 216, 74, 0.5); }
+        /* "📱 Wunsch" hinter Genre/Jahr des laufenden Songs: deutlich groesser als die Zeile selbst (aus 3 m lesbar),
+           dunkle Pille dahinter, weil die Kopfzeile mit dem Ambilight die Farbe wechselt. */
+        .nl-wunsch { display: inline-block; font-size: 1.5em; line-height: 1.15; font-weight: 900; letter-spacing: 1.5px; color: #ffd84a;
+            background: rgba(0, 0, 0, 0.5); border-radius: 9px; padding: 0 10px; margin-left: 4px; vertical-align: -3px;
+            text-shadow: 0 0 12px rgba(255, 216, 74, 0.55); }
         .ytv-kopf-text { position: relative; display: inline-block; }
         .ytv-kopf-text .kb { display: none; position: absolute; left: 0; top: 0; white-space: nowrap; color: #ffd84a; text-shadow: 0 0 14px rgba(255, 216, 74, 0.55); }
         .ytv-gleich.wunsch .ytv-kopf-text .kb { display: inline-block; opacity: 0; animation: ytvKopfB 12s infinite; }
