@@ -9532,7 +9532,7 @@
                         const j = ytm.jetzt || {};
                         const passt = ytmMixInPasst; ytmMixInPasst = false;
                         const neu = YTW.radioFiltern(liste, ytm.gespielt, j.videoId, Date.now(), j.songtitel, { laufendKuenstler: j.kuenstler || j.kanal })
-                            .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, passt ? 10 : 25);
+                            .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, passt ? 20 : 25);
                         ytmPlaylistEinreihen(neu, passt ? 'nachWuenschen' : 'anhaengen', null, passt ? 'Passt dazu' : 'Radio-Mix');   // als Playlist-Titel: Wuensche ab Platz 3
                     }
                     ytmRadioMelden();
@@ -9933,7 +9933,7 @@
                 if (!nlFernVerb || !ytm.jetzt || !ytm.jetzt.videoId) return;
                 const vor = ytm.radio && ytm.radio.seed === ytm.jetzt.videoId
                     ? YTW.vorschau(ytm, 25 + ytm.eintraege.length, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN })
-                        .filter(e => e.quelle === 'radio').slice(0, 10)
+                        .filter(e => e.quelle === 'radio').slice(0, 20)
                         .map(e => { const k = Object.assign({}, e); delete k.id; delete k.quelle; return k; })
                     : [];
                 if (vor.length) {
