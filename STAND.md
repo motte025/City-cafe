@@ -105,6 +105,27 @@ Einträge mit `passt: true`), Radio-Mix zeigt 20 Titel + „10 weitere laden“,
 `citycafe`; Vollbild fürs Foto kurz per CDP (`ytmVollbild = true; ytmAnzeigen()`), danach zurück. Nach Änderungen an
 `yt-warteschlange.js` IMMER `?v=` am Script-Tag in `index.html` und `yt-fernbedienung.html` hochzählen.
 
+**Nachtrag 07.12. abends (ab ca. 16:20):**
+- **Was am TV „Wunsch“ heißt** (`ytmIstWunsch`): Gäste-Wünsche (`quelle: 'wunsch'`) UND einzelne Songs vom Chef-Handy (`quelle: 'chef'`) –
+  die meldet der TV schon immer als „Neuer Wunsch“. Playlist-/Radio-Titel nicht. Gilt für: Feld „WUNSCH“ hinter Genre/Jahr des
+  laufenden Songs (normal und Vollbild; Magenta/weiß wie die Kachel „ALS NÄCHSTES“, ohne Handy-Symbol – „zu klein, sieht keiner“),
+  Wechsel „NÄCHSTER TITEL ↔ WUNSCH“ im Vollbild, Laufband („📱 Wunsch: Titel · Interpret“ für wartende, „▶ Wunsch: …“ für den laufenden).
+  **Falle:** zuerst nur Gäste-Wünsche gezählt – der Betreiber testet mit dem Chef-Handy und sah deshalb nichts.
+- **Kopfzeile normale Ansicht:** Titel etwas höher, darunter feste 30-px-Zeile (`#nl-untertitel`, auch leer) – sonst rutscht der Titel
+  bei fehlendem Genre/Jahr in die Auflösungs-Anzeige. Die Spielzeit (`#ytm-zeit`) bleibt ausgeblendet (kurz eingebaut, wieder raus).
+- **Titel-Zerlegung:** „Whigfield – Saturday Night | 90s Eurodance Classic | Kanalname“ – der Zusatz hinter „ | “ zog den Interpreten
+  nach hinten (Kanalwort). Bei „Interpret – Song“ zählt für Song und Kanalvergleich nur der Teil vor dem ersten „ | “.
+- **Auflösung:** NUR von Hand je Song (Betreiber ausdrücklich; kein automatisches Ermitteln für den Mix). Fernbedienung: ⋯-Menü
+  „🔍 Auflösung prüfen“ und Knopf „🔍 Auflösung“ je Suchtreffer → Befehl `musik`/`aufloesung` → TV `window.nlAuflAuftrag` →
+  Supervisor `aufloesung_pruefen` (ein yt-dlp-Lauf, ~5 s) → `window.nlAuflErgebnis` → Status `jetzt.aufl` → Meldung am Handy,
+  Wert steht danach in der Zeile/Karte (`.aufl-feld`, im Handy gemerkt: `ytAufl`). Viele alte offizielle Videos gibt es nur in 480p
+  (Robin S „Show Me Love“, Michael Jackson „Billie Jean“) – das ist die Quelle, nicht die Anlage.
+- **Radio-Mix in der Fernbedienung** sieht aus wie „Passt dazu“ (Videobild, Aufrufe, Kanal; `mixZeile`). Aufrufe liefert der
+  Supervisor nach dem Mix in einem eigenen Faden nach (`window.nlMixInfo`, ~3,5 s je unbekanntem Video, damit die Suche nicht wartet).
+  Menü-Option „Aus dem Mix entfernen“ ist raus, der Papierkorb in der Zeile bleibt.
+- **Supervisor-Fehler behoben:** Mix-Zwischenspeicher gab einen 16er-Zusatzmix als 40er-Hauptmix zurück (`mix_gemerkt` merkt jetzt
+  die angefragte Anzahl).
+
 **Offen:** privates Video `w8rmz73iY8g` in einer Playlist (yt-dlp-Fehler alle paar Minuten); „Bild … Requested format is not
 available“ bei einzelnen Videos (alt).
 
