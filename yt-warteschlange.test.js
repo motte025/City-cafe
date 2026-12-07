@@ -347,6 +347,23 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
     check('Mischen: Kuenstler-Abstand eingehalten (50 Laeufe)', true);
 })();
 
+// --- Chef "Passt dazu": hinter die Wuensche (07.12.2026) --------------------------------
+(function () {
+    var s = leer();
+    for (var i = 10; i < 16; i++) s = W.einreihen(s, eintrag(i, 'playlist', 'chef1'), 'ende');
+    s = W.einreihen(s, eintrag(30, 'wunsch', 'gast1'), 'wunsch');     // Platz 3
+    s = W.einreihen(s, eintrag(31, 'wunsch', 'gast2'), 'wunsch');     // Platz 4
+    var p1 = eintrag(40, 'playlist', 'tv', { passt: true }), p2 = eintrag(41, 'playlist', 'tv', { passt: true });
+    s = W.einreihen(s, p1, 'nachwuenschen');
+    s = W.einreihen(s, p2, 'nachwuenschen');
+    eq('Passt dazu direkt hinter den letzten Wuenschen, in Reihenfolge', ids(s).slice(2, 6), [vid(30), vid(31), vid(40), vid(41)]);
+    s = W.einreihen(s, eintrag(32, 'wunsch', 'gast3'), 'wunsch');
+    eq('weiterer Wunsch kommt VOR die Passt-dazu-Titel', ids(s).slice(2, 7), [vid(30), vid(31), vid(32), vid(40), vid(41)]);
+    var leer2 = W.einreihen(W.einreihen(leer(), eintrag(50, 'playlist', 'tv'), 'ende'), eintrag(51, 'playlist', 'tv', { passt: true }), 'nachwuenschen');
+    eq('ohne Wuensche ganz vorn', ids(leer2), [vid(51), vid(50)]);
+    eq('leere Schlange: einfach rein', ids(W.einreihen(leer(), eintrag(60, 'playlist', 'tv', { passt: true }), 'nachwuenschen')), [vid(60)]);
+})();
+
 // --- Gast-Kontingent: 5 Wuensche je Stunde (07.12.2026) --------------------------------
 (function () {
     var jetzt = T0, stand = {};

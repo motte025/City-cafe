@@ -104,6 +104,8 @@
 
     /* --- Jetzt ---------------------------------------------------------- */
     .jetzt-kopf { font-size: 21px; font-weight: 800; letter-spacing: 1.5px; color: #00e5ff; padding-right: 110px; }
+    .passt-zeile { display: flex; justify-content: flex-end; margin: 4px 0 6px; }
+    .passt-zeile button { padding: 6px 14px; font-size: 16px; border-radius: 12px; background: #1d2a55; color: #cfe0ff; font-weight: 700; }
     .pl-plus { position: absolute; top: 12px; right: 12px; font-size: 24px; padding: 8px 14px; border-radius: 14px; background: #1d2a55; color: #cfe0ff; }
     .jetzt-titel { font-size: 38px; font-weight: 800; line-height: 1.2; margin-top: 6px; }
     .jetzt-kuenstler { font-size: 26px; color: #cbd5f5; margin-top: 4px; }
@@ -272,6 +274,7 @@
         <div class="jetzt-titel" id="jetzt-titel">—</div>
         <div class="jetzt-kuenstler" id="jetzt-kuenstler"></div>
         <div class="jetzt-liste" id="jetzt-liste"></div>
+        <div class="passt-zeile nur-chef"><button type="button" id="k-passt" title="Passende Songs zum laufenden Titel direkt in die Warteschlange, hinter die Wünsche">✨ Passt dazu ＋</button></div>
         <div class="balken"><i id="jetzt-balken"></i></div>
         <div class="zeitzeile"><span id="jetzt-pos">0:00</span><span id="jetzt-dauer">0:00</span></div>
         <div class="steuerung nur-chef">
@@ -478,7 +481,7 @@
 <script src="dj-fernbedienung-config.js"></script>
 <script src="dj-fernbedienung-net.js"></script>
 <script src="yt-fernbedienung-net.js"></script>
-<script src="yt-warteschlange.js?v=2026-12-07-wunsch"></script>
+<script src="yt-warteschlange.js?v=2026-12-07-passt"></script>
 <script>
 (function () {
     'use strict';
@@ -1070,6 +1073,7 @@
         el('neue-pl-name').value = '';
         neuePlaylist(name, []);
     });
+    el('k-passt').addEventListener('click', function () { musik('passtJetzt'); melden('✨ Passt dazu kommt hinter die Wünsche in die Warteschlange', 'ok'); });
     el('k-blend').addEventListener('click', function () { musik('blenden'); melden('⇄ Blende zum nächsten Song …', ''); });
     el('k-ansicht').addEventListener('click', function () { musik(jetzt && jetzt.vollbild ? 'normal' : 'vollbild'); });
     el('dj-zeile').hidden = RAUM !== 'zuhause' && RAUM !== 'city-cafe';

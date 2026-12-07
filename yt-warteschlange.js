@@ -152,6 +152,13 @@
             var idx = s.indexOf(letzter);
             return posZwischen(letzter.pos, s[idx + 1] ? s[idx + 1].pos : null);
         }
+        if (art === 'nachwuenschen') {
+            // "Passt dazu" (Chef, 07.12.2026): hinter den letzten Wunsch / Als-Naechstes / schon eingelegten
+            // Passt-dazu-Titel; gibt es keinen, ganz vorn.
+            var letzter = -1;
+            s.forEach(function (e, j) { if (e.quelle === 'wunsch' || e.naechstes || e.passt) letzter = j; });
+            if (letzter + 1 < s.length) return posZwischen(letzter >= 0 ? s[letzter].pos : null, s[letzter + 1].pos);
+        }
         if (art === 'wunsch') {
             var nach = WUNSCH_AB_PLATZ - 1;   // so viele Eintraege bleiben davor
             s.forEach(function (e, j) {

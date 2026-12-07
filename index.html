@@ -3727,7 +3727,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-wunsch"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passt"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -9374,9 +9374,10 @@
                 art = 'start';
             }
             if (!titel.length || !nlFernVerb) return;
+            const nachWuenschen = art === 'nachWuenschen';   // Chef "Passt dazu": hinter die Wuensche, nicht ans Ende
             const neu = titel.map(t => ytmAufbereiten(Object.assign({}, t, {
                 id: ytmId(), quelle: 'playlist', von: 'tv', ts: Date.now()
-            }, name ? { liste: String(name).slice(0, 80) } : {})));
+            }, name ? { liste: String(name).slice(0, 80) } : {}, nachWuenschen ? { passt: true } : {})));
             // "start": Playlist ersetzt die Playlist-Titel in der Schlange und
             // beginnt sofort (Wuensche bleiben vorn), "anhaengen": ans Ende.
             if (art === 'start') {
@@ -9385,8 +9386,8 @@
                 ytm = Object.assign({}, ytm, { eintraege: ytm.eintraege.filter(e => e.quelle !== 'playlist') });
             }
             neu.forEach(e => {
-                ytm = YTW.einreihen(ytm, e, 'ende');
-                const gesetzt = ytm.eintraege[ytm.eintraege.length - 1];
+                ytm = YTW.einreihen(ytm, e, nachWuenschen ? 'nachwuenschen' : 'ende');
+                const gesetzt = ytm.eintraege.find(x => x.id === e.id);
                 YT_REMOTE_NET.warteschlangeSetzen(nlFernVerb, NL_FERN_RAUM, gesetzt.id, gesetzt).catch(() => {});
             });
             if (ab) {   // erster Song sofort, auch vor Gaeste-Wuenschen
@@ -9529,9 +9530,10 @@
                     if (ytmMixInSchlange && ytmMixInSchlange === auftrag.seed) {
                         ytmMixInSchlange = null;
                         const j = ytm.jetzt || {};
+                        const passt = ytmMixInPasst; ytmMixInPasst = false;
                         const neu = YTW.radioFiltern(liste, ytm.gespielt, j.videoId, Date.now(), j.songtitel, { laufendKuenstler: j.kuenstler || j.kanal })
-                            .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, 25);
-                        ytmPlaylistEinreihen(neu, 'anhaengen', null, 'Radio-Mix');   // als Playlist-Titel: Wuensche ab Platz 3
+                            .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, passt ? 10 : 25);
+                        ytmPlaylistEinreihen(neu, passt ? 'nachWuenschen' : 'anhaengen', null, passt ? 'Passt dazu' : 'Radio-Mix');   // als Playlist-Titel: Wuensche ab Platz 3
                     }
                     ytmRadioMelden();
                     ytmAnzeigen();
@@ -9749,6 +9751,7 @@
         // Chef hat "Radio-Mix starten" gedrueckt: der Mix zu diesem Song kommt in die
         // Warteschlange (dort verschieb- und loeschbar), nicht nur in die Vorschau.
         let ytmMixInSchlange = null;
+        let ytmMixInPasst = false;          // Mix kommt als "Passt dazu" hinter die Wuensche (statt ans Ende)
         function ytmBefehl(b) {
             // Beim Seitenstart liefert Firebase den letzten Befehl nochmal - bis der
             // gespeicherte Stand gelesen ist, keine Musik-Befehle ausfuehren.
@@ -9924,6 +9927,29 @@
                 ytm.radio = Object.assign({}, ytm.radio, { titel: (ytm.radio.titel || []).filter(t => t.videoId !== vid) });
                 ytmRadioMelden();
                 ytmAnzeigen();
+                return;
+            }
+            if (was === 'passtJetzt') {     // Chef: "Passt dazu" zum laufenden Song direkt in die Warteschlange, hinter die Wuensche
+                if (!nlFernVerb || !ytm.jetzt || !ytm.jetzt.videoId) return;
+                const vor = ytm.radio && ytm.radio.seed === ytm.jetzt.videoId
+                    ? YTW.vorschau(ytm, 25 + ytm.eintraege.length, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN })
+                        .filter(e => e.quelle === 'radio').slice(0, 10)
+                        .map(e => { const k = Object.assign({}, e); delete k.id; delete k.quelle; return k; })
+                    : [];
+                if (vor.length) {
+                    const weg = new Set(vor.map(t => t.videoId));
+                    ytm.radio = Object.assign({}, ytm.radio, { titel: (ytm.radio.titel || []).filter(t => !weg.has(t.videoId)) });
+                    ytmPlaylistEinreihen(vor, 'nachWuenschen', null, 'Passt dazu');
+                    ytmRadioMelden();
+                    ytmAnzeigen();
+                    return;
+                }
+                // Mix zum laufenden Song noch nicht da: holen, kommt dann hinter die Wuensche
+                ytm.radio = { seed: '', titel: [] };
+                ytmMixLaeuft = null;
+                ytmMixInPasst = true;
+                ytmMixInSchlange = ytm.jetzt.videoId;
+                ytmRadioPruefen();
                 return;
             }
             if (was === 'radioUebernehmen') {   // Chef: Mix in die Warteschlange (dort verschieb- und loeschbar)
