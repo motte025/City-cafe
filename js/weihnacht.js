@@ -339,11 +339,9 @@
     '🎄 Eine schöne Vorweihnachtszeit wünscht euch das City-Cafe-Team 😇',
     '🔥 Hafenknistern im Lendhafen: 26.11. bis 20.12., Donnerstag bis Sonntag ✨',
     '🎅 Der Christkindlmarkt am Neuen Platz hat offen – und danach auf an Sprung zu uns! 😋',
-    '👹 Krampuslauf Klagenfurt & Fischl 2026 – jeden Tag ab 14 Uhr bei uns am Bildschirm 😱',
     '🥶 Zapfig draußen? Rein mit dir, bei uns is warm und gemütlich!',
     '⛄ Kalte Nasen, warme Herzen – willkommen im Fischl',
     '🔔 Wer brav war, kriagt a Busserl vom Nikolo 😇',
-    '😈 Da Krampus schaut zua – also benehmt’s eich! 😂',
     '🎶 Weihnachtshits, Schlager & Party – für jeden Geschmack was dabei 💃',
     '🍻 Prost auf die schönste Zeit im Jahr! 🥂',
     '🕯 Advent, Advent – im City Cafe brennt immer a Licht',
@@ -358,10 +356,7 @@
   ];
   // Eigene Termine (wie auf der Kreidetafel, raetsel-test/werbung.js, vom Betreiber 11.11.2026).
   // Bis einschliesslich "bis" im Laufband, mit Countdown; danach fallen sie von selbst heraus.
-  const TERMINE = [
-    { bis: '2026-12-04', text: '👹 Freitag, 4. Dezember ab 18 Uhr: Krampuskränzchen mit Live-Musik im City Cafe 🎶' },
-    { bis: '2026-12-05', text: '👹 Samstag, 5. Dezember ab 15 Uhr: Krampuskränzchen mit Live-Musik im Cafe Plauscherl, Feschnig 🎶' }
-  ];
+  const TERMINE = [];
   function termineHeute() {
     const h = new Date(); h.setHours(0, 0, 0, 0);
     return TERMINE.map(tm => {
