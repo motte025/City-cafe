@@ -729,8 +729,8 @@
         if (t.videoId) knopf('📃 Zu Playlist hinzufügen', true, function () {
             setTimeout(function () { zuPlaylistMenue(t); }, 0);
         });
-        // Radio-Mix (Vorschau unter der Schlange): streichen bzw. ganzen Mix uebernehmen
-        if (ausMix) knopf('🗑️ Aus dem Mix entfernen', true, function () { musik('radioEntfernen', { videoId: t.videoId }); melden('🗑️ Aus dem Mix entfernt', 'ok'); });
+        // Radio-Mix: ganzen Mix uebernehmen (einzelne Titel loescht der Papierkorb in der Zeile - die Menue-Option
+        // "Aus dem Mix entfernen" ist seit 07.12.2026 auf Wunsch des Betreibers weg)
         if (ausMix) knopf('📥 Ganzen Mix in die Warteschlange', true, mixUebernehmen);
         knopf('Abbrechen', true, function () {});
         hg.classList.add('an');
