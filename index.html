@@ -3743,7 +3743,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-passend7"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passend8"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -4061,6 +4061,13 @@
                 if (window.ytmTickerText && i % 2 === 0) {
                     const t = String(window.ytmTickerText).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
                     htmlString += `<span class="ticker-item ticker-highlight-pink">▶ ${t}</span><span class="ticker-separator">•</span>`;
+                }
+                // Gaeste-Wuensche (Betreiber 07.12.2026): jeder wartende Wunsch laeuft im Laufband mit, reihum
+                // zwischen den Meldungen (window.ytmTickerWuensche setzt ytmAnzeigen).
+                const wuensche = Array.isArray(window.ytmTickerWuensche) ? window.ytmTickerWuensche : [];
+                if (wuensche.length && i % 2 === 1) {
+                    const w = String(wuensche[((i - 1) / 2) % wuensche.length]).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+                    htmlString += `<span class="ticker-item ticker-highlight-yellow">📱 Wunsch: ${w}</span><span class="ticker-separator">•</span>`;
                 }
             });
             tickerHatteMusik = !!window.ytmTickerText;
@@ -10134,6 +10141,7 @@
                 const label = document.getElementById('ticker-label-left');
                 if (label) label.textContent = an ? '▶ JETZT LÄUFT' : '☕ CITY CAFE';
                 window.ytmTickerText = null;
+                window.ytmTickerWuensche = [];
                 if (!an) { ytmEinblendungen = []; ytmEinblendungJetzt = null; ytmTorStand = null; }
                 if (an && ytmQrAn) ytmQrKarteBauen();
             }
@@ -10158,7 +10166,12 @@
             // 6.7 Ticker
             const gj = ytmGenreJahr(j) || {};
             const tickerText = [j.songtitel || j.titel, j.kuenstler, gj.jahr].filter(Boolean).join(' · ');
-            if (tickerText !== window.ytmTickerText) { window.ytmTickerText = tickerText; generateDynamicPartyTickerWennNoetig(true); }
+            // Wartende Gaeste-Wuensche fuers Laufband (in Spielreihenfolge); aendert sich die Liste, Laufband neu fuellen
+            const tickerWuensche = YTW.sortiert(ytm.eintraege).filter(e => e.quelle === 'wunsch')
+                .map(e => [e.songtitel || e.titel, e.kuenstler].filter(Boolean).join(' · '));
+            const wuenscheNeu = JSON.stringify(tickerWuensche) !== JSON.stringify(window.ytmTickerWuensche || []);
+            if (wuenscheNeu) window.ytmTickerWuensche = tickerWuensche;
+            if (tickerText !== window.ytmTickerText || wuenscheNeu) { window.ytmTickerText = tickerText; generateDynamicPartyTickerWennNoetig(true); }
             // 6.6 Seitenleiste
             const seite = document.getElementById('ytm-seite');
             if (seite) {
