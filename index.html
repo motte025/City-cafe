@@ -3735,7 +3735,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-passend5"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passend6"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -9662,8 +9662,8 @@
             }
 
             if (ytmAktiv() && !ytmSpielPause) {
-                const naechste = YTW.vorschau(ytm, 3, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN });
-                // Die naechsten drei schon im Voraus messen lassen (Supervisor: Intro, Ende, Anhebung)
+                const naechste = YTW.vorschau(ytm, 13, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN });
+                // Die naechsten 13 (bis 07.12.2026: 3) schon im Voraus messen lassen (Supervisor: Intro, Ende, Anhebung)
                 window.nlMusikAnalyse = naechste.map(t => t.videoId).filter(Boolean);
                 // Naechste zwei ohne videoId? Jetzt schon finden.
                 const ohne = naechste.slice(0, 2).find(t => !t.videoId

@@ -2021,6 +2021,9 @@ def mix(video_id, anzahl=MIX_ANZAHL):
 # Die Mixe der letzten Songs sind meist schon geholt - 30 Minuten gemerkt, dann kostet
 # jeder weitere Song nur noch einen neuen yt-dlp-Lauf.
 MIX_MERKEN_SEK = 1800
+# Vorab-Messung der naechsten Songs (Intro, Ende, Anhebung, Ton auf der Platte): bis 07.12.2026 3, jetzt 13
+# (Betreiber: "im Radio-Mix 10 Songs mehr vorladen"). Ein Song zur Zeit, wie bisher.
+ANALYSE_VORAUS = 13
 MIX_WEITERE_MAX = 3          # so viele andere Interpreten zusaetzlich
 MIX_WEITERE_JE = 16          # Titel je weiterem Mix
 _MIX_GEMERKT = {}
@@ -4222,7 +4225,7 @@ def main():
         # Song), eigener Arbeiter, damit die Suche nicht wartet. Wird der naechste
         # Titel kurz vor Schluss umgestellt, liegen die Werte so meist schon vor.
         if musik and not (analyse_arbeiter is not None and analyse_arbeiter.is_alive()):
-            offen = [str(v) for v in (state.get("analyse") or [])[:3]
+            offen = [str(v) for v in (state.get("analyse") or [])[:ANALYSE_VORAUS]
                      if re.fullmatch(r"[A-Za-z0-9_-]{11}", str(v)) and str(v) not in STILLE
                      and time.time() - failed.get(str(v), 0) >= RETRY_FAILED_AFTER]
             if offen:
@@ -5039,7 +5042,7 @@ def main():
         if musik and state.get("flaeche") == "yt-dj-video":
             dj_kurz = json.dumps({v: spur_kurz(v) for v in (state.get("djSchlange") or [])
                                   if re.fullmatch(r"[A-Za-z0-9_-]{11}", str(v)) and spur_kurz(v)})
-            vids = {k.split("|", 1)[0] for k in list(cache)} | {str(v) for v in (state.get("analyse") or [])[:3]}
+            vids = {k.split("|", 1)[0] for k in list(cache)} | {str(v) for v in (state.get("analyse") or [])[:ANALYSE_VORAUS]}
             if shown and shown.startswith("yt:"):
                 vids.add(shown[3:].split("|", 1)[0])
             if xf is not None:
