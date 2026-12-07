@@ -2102,7 +2102,8 @@ def mix_reihum(video_id, weitere, anzahl=MIX_ANZAHL):
 # Aufrufe am Handy"). Vier yt-dlp-Laeufe parallel mit je bis zu 4 Videos (~5-8 s),
 # Ergebnis gemerkt - derselbe Song kostet beim naechsten Mix nichts mehr.
 AUFRUFE = {}
-HOEHE = {}      # videoId -> beste Bildhoehe, die YouTube anbietet (aus derselben Abfrage wie die Aufrufe)
+HOEHE = {}      # videoId -> beste Bildhoehe - NUR aus der Einzelpruefung am Chef-Handy (aufloesung_pruefen); der Betreiber
+                # will die Aufloesung von Hand je Song ermitteln, nicht automatisch fuer den ganzen Mix (07.12.2026)
 _AUFRUFE_VERSUCHT = {}   # videoId -> Zeit der letzten Abfrage: nicht verfuegbare Videos nicht bei jedem Mix neu fragen
 
 
@@ -2116,7 +2117,7 @@ def aufrufe_ergaenzen(treffer, hoechstens=16):
 
     eintragen()
     jetzt = time.time()
-    offen = [t["videoId"] for t in treffer if (not t.get("aufrufe") or not t.get("hoehe"))
+    offen = [t["videoId"] for t in treffer if not t.get("aufrufe")
              and jetzt - _AUFRUFE_VERSUCHT.get(t["videoId"], 0) > 1800][:hoechstens]
     if not offen:
         return
@@ -2126,7 +2127,7 @@ def aufrufe_ergaenzen(treffer, hoechstens=16):
     def holen(ids):
         try:
             r = subprocess.run(["yt-dlp", "--js-runtimes", JS_RUNTIME, "--cookies-from-browser", COOKIES_FROM,
-                                "--skip-download", "--ignore-errors", "--print", "%(id)s\t%(view_count)s\t%(height)s",
+                                "--skip-download", "--ignore-errors", "--print", "%(id)s\t%(view_count)s",
                                 *[f"https://www.youtube.com/watch?v={i}" for i in ids]],
                                capture_output=True, text=True, timeout=75)
         except (OSError, subprocess.TimeoutExpired):
@@ -2135,8 +2136,6 @@ def aufrufe_ergaenzen(treffer, hoechstens=16):
             teile = zeile.split("\t")
             if len(teile) >= 2 and teile[1].isdigit():
                 AUFRUFE[teile[0]] = int(teile[1])
-            if len(teile) >= 3 and teile[2].isdigit():
-                HOEHE[teile[0]] = int(teile[2])
 
     gruppen = [offen[i::4] for i in range(4) if offen[i::4]]
     faeden = [threading.Thread(target=holen, args=(g,), daemon=True) for g in gruppen]
@@ -4668,7 +4667,8 @@ def main():
                     zustellen(seite, "window.nlMixErgebnis = "
                               + json.dumps({"id": mid, "videoId": vid, "liste": liste}) + "; 1", "Mix")
 
-                    # Aufrufe und beste Aufloesung je Titel (Betreiber 07.12.2026: im Radio-Mix am Handy sichtbar) kosten
+                    # Aufrufe je Titel (Betreiber 07.12.2026: im Radio-Mix am Handy sichtbar; die Aufloesung nur, wenn sie
+                    # am Chef-Handy von Hand geprueft wurde) kosten
                     # ~3,5 s je unbekanntem Video - eigener Faden, damit Suche und naechster Mix nicht warten.
                     # Ergebnis: window.nlMixInfo = { id, infos: { videoId: { aufrufe, hoehe } } }
                     def nachtragen(mid=mid, liste=liste, seite=seite):

@@ -738,6 +738,10 @@
     // Aufloesung eines einzelnen Songs pruefen (Chef, 07.12.2026): der Screen fragt bei YouTube nach, die Antwort kommt
     // im Status (jetzt.aufl). Die Suche selbst kennt die Aufloesung nicht.
     var auflWartet = {}, auflGesehen = 0;
+    // Von Hand gepruefte Aufloesungen (videoId -> Hoehe) merkt sich das Handy; sie stehen dann in der Zeile des Songs.
+    var auflBekannt = {};
+    try { auflBekannt = JSON.parse(localStorage.getItem('ytAufl') || '{}') || {}; } catch (e) { auflBekannt = {}; }
+    function hoeheVon(t) { return Number((t && t.hoehe) || (auflBekannt && t && auflBekannt[t.videoId])) || 0; }
     function auflPruefen(t) {
         var name = t.songtitel || t.titel || 'Song';
         auflWartet[t.videoId] = name;
@@ -752,6 +756,14 @@
         if (!auflWartet) auflWartet = {};
         if (!a || !a.ts || a.ts === auflGesehen) return;
         auflGesehen = a.ts;
+        if (a.hoehe) {                     // merken und in den Listen anzeigen (hoechstens 300 Songs)
+            auflBekannt[a.videoId] = a.hoehe;
+            var schluessel = Object.keys(auflBekannt);
+            if (schluessel.length > 300) delete auflBekannt[schluessel[0]];
+            try { localStorage.setItem('ytAufl', JSON.stringify(auflBekannt)); } catch (e) {}
+            radioSig = ''; radioVorschau();
+            if (el('treffer').children.length && letzteTreffer) zeigeTreffer(letzteTreffer);
+        }
         var name = auflWartet[a.videoId];
         if (!name) return;                 // nicht von diesem Handy angefragt
         delete auflWartet[a.videoId];
@@ -1225,7 +1237,7 @@
             + '<div class="k">' + esc([t.kuenstler || t.kanal, t.dauer].filter(Boolean).join(' · ')) + '</div>'
             + '<div class="q"><b' + (art[1] ? ' class="schlecht"' : '') + '>' + art[0] + '</b>'
             + (t.aufrufe ? ' · ' + aufrufeText(t.aufrufe) : '')
-            + (t.hoehe ? ' · <b class="' + (t.hoehe >= 720 ? 'hd' : 'sd') + '">' + esc(t.hoehe) + 'p' + (t.hoehe >= 720 ? ' HD' : '') + '</b>' : '')
+            + (hoeheVon(t) ? ' · <b class="' + (hoeheVon(t) >= 720 ? 'hd' : 'sd') + '">' + esc(hoeheVon(t)) + 'p' + (hoeheVon(t) >= 720 ? ' HD' : '') + '</b>' : '')
             + (t.kanal ? ' · 📺 ' + esc(String(t.kanal).replace(/ - Topic$/, '')) : '') + '</div></div>';
         var knopf = d.querySelector('.plus'), lang = null, langGedrueckt = false;
         if (istChef) d.insertBefore(mehrKnopf(t, null, abHier, ausMix), knopf);
