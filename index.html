@@ -3735,7 +3735,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-passend4"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passend5"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -9103,7 +9103,7 @@
                 .filter(e => e.quelle === 'radio').map(e => { const k = Object.assign({}, e); delete k.id; delete k.quelle; return k; }) : [];
             YT_REMOTE_NET.radioMelden(nlFernVerb, NL_FERN_RAUM, {
                 seed: ytm.radio.seed || '',
-                titel: (vor.length ? vor : (ytm.radio.titel || [])).slice(0, 30)
+                titel: (vor.length ? vor : (ytm.radio.titel || [])).slice(0, 40)
             }).catch(() => {});
         }
 
@@ -9503,7 +9503,7 @@
             ytmMixLaeuft = { id, seed, schritt: 'mix' };
             // Mix nicht nur zum letzten Song, sondern auch zu den letzten anderen Interpreten:
             // der Supervisor mischt sie reihum (Abwechslung, 07.12.2026).
-            window.nlMixAuftrag = { id, videoId: seed, weitere: ['youtube', 'passend'].includes(YTW.abwechslungStufe()) ? [] : YTW.mixSeeds(ytm, seed, 3, Date.now()), anzahl: 25 };
+            window.nlMixAuftrag = { id, videoId: seed, weitere: ['youtube', 'passend'].includes(YTW.abwechslungStufe()) ? [] : YTW.mixSeeds(ytm, seed, 3, Date.now()), anzahl: 40 };
         }
 
         async function ytmRadioRueckfallLastFm(seedEintrag) {
@@ -9534,7 +9534,7 @@
                     if (erw.length) {
                         const nid = ytmId();
                         ytmMixLaeuft = { id: nid, seed: auftrag.seed, schritt: 'mix', erweitert: true };
-                        window.nlMixAuftrag = { id: nid, videoId: auftrag.seed, weitere: erw, anzahl: 25 };
+                        window.nlMixAuftrag = { id: nid, videoId: auftrag.seed, weitere: erw, anzahl: 40 };
                     }
                     // Der Radio-Titel, der oben schon als Naechstes angekuendigt war,
                     // bleibt vorn - sonst stuende dort ploetzlich ein anderer Song.

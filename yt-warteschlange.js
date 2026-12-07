@@ -35,7 +35,7 @@
     var WUNSCH_FENSTER_MS = 60 * 60000;
     var MAX_WUNSCH_SEKUNDEN = 10 * 60;   // laengere Videos nur fuer den Chef
     var RADIO_MAX_MIN = 60;             // Radio ohne neuen Wunsch, dann Rotation
-    var RADIO_SPERRE_MS = 2 * 3600 * 1000;   // schon gespielt: 2 h nicht wieder
+    var RADIO_SPERRE_MS = 3600 * 1000;   // schon gespielt: 1 h nicht wieder (bis 07.12.2026: 2 h)
     var RADIO_NACHLADEN_UNTER = 5;      // weniger Titel uebrig -> neuen Mix holen
     var MAX_JE_KUENSTLER_IN_FOLGE = 2;
     var POS_SCHRITT = 1000;

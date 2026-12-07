@@ -242,7 +242,7 @@ nach jedem Song eine Pause. Deshalb:
   `LASTFM_API_KEY`), dann je Song `ytsearch1:"Künstler Titel official
   video"`. Höchstens 5 Suchen, nacheinander.
 - **Rückfall 2:** das heutige `aehnliche()` (Titelsuche).
-- Bereits gespielte Titel der letzten 2 Stunden und das laufende Video
+- Bereits gespielte Titel der letzten Stunde (seit 07.12.2026; vorher 2 Stunden) und das laufende Video
   werden herausgefiltert.
 - **Standard seit 07.12.2026 (Betreiber: „wie die Original-Vorschläge von YouTube“):** Stufe „Wie YouTube“ = YouTubes Mix zum laufenden Song in YouTubes Reihenfolge, nur nie derselbe Interpret direkt nach dem Song davor; keine weiteren Mixe. Die folgenden Punkte gelten für die Stufen „Mehr“ (6) und „Viel mehr“ (12) am Handy-Regler.
 - **Abwechslung (07.12.2026):** Vorher kam im Mix fast nur derselbe Interpret.

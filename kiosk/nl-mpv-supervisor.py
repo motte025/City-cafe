@@ -1893,7 +1893,7 @@ VORSCHLAG_BEGRIFFE_JE_LAUF = 3
 # nacheinander (siehe oben).
 VORSCHLAG_ANZAHL = 12
 # "Passt dazu" am Handy und Radio-Mix am TV: so viele Titel aus dem Mix.
-MIX_ANZAHL = 25
+MIX_ANZAHL = 40   # bis 07.12.2026: 25; mehr Titel, damit "Passt dazu" mit Filtern noch 20 verschiedene Songs ergibt
 
 
 def vorschlaege():
@@ -2022,7 +2022,7 @@ def mix(video_id, anzahl=MIX_ANZAHL):
 # jeder weitere Song nur noch einen neuen yt-dlp-Lauf.
 MIX_MERKEN_SEK = 1800
 MIX_WEITERE_MAX = 3          # so viele andere Interpreten zusaetzlich
-MIX_WEITERE_JE = 12          # Titel je weiterem Mix
+MIX_WEITERE_JE = 16          # Titel je weiterem Mix
 _MIX_GEMERKT = {}
 
 

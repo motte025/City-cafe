@@ -153,10 +153,10 @@ function leer() { return { eintraege: [], gespielt: [], modus: 'aus', radio: { s
 
 // --- Radio-Filter --------------------------------------------------------------
 (function () {
-    var gespielt = [{ videoId: vid(1), kuenstler: 'X', ts: T0 - 3600 * 1000 },
+    var gespielt = [{ videoId: vid(1), kuenstler: 'X', ts: T0 - 1800 * 1000 },
                     { videoId: vid(2), kuenstler: 'Y', ts: T0 - 3 * 3600 * 1000 }];
     var titel = [eintrag(1, 'radio'), eintrag(2, 'radio'), eintrag(3, 'radio'), eintrag(4, 'radio')];
-    eq('vor 1 h gespielt raus, vor 3 h wieder erlaubt, laufendes raus',
+    eq('vor 30 min gespielt raus, vor 3 h wieder erlaubt (Sperre 1 h), laufendes raus',
        W.radioFiltern(titel, gespielt, vid(3), T0).map(function (t) { return t.videoId; }), [vid(2), vid(4)]);
     var gleich = [1, 2, 3, 4].map(function (n) { return eintrag(90 + n, 'radio', null, { kuenstler: 'Helene' }); });
     gleich.splice(3, 0, eintrag(99, 'radio', null, { kuenstler: 'Andrea' }));
