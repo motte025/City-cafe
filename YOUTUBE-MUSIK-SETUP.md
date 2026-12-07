@@ -244,6 +244,7 @@ nach jedem Song eine Pause. Deshalb:
 - **Rückfall 2:** das heutige `aehnliche()` (Titelsuche).
 - Bereits gespielte Titel der letzten 2 Stunden und das laufende Video
   werden herausgefiltert.
+- **Standard seit 07.12.2026 (Betreiber: „wie die Original-Vorschläge von YouTube“):** Stufe „Wie YouTube“ = YouTubes Mix zum laufenden Song in YouTubes Reihenfolge, nur nie derselbe Interpret direkt nach dem Song davor; keine weiteren Mixe. Die folgenden Punkte gelten für die Stufen „Mehr“ (6) und „Viel mehr“ (12) am Handy-Regler.
 - **Abwechslung (07.12.2026):** Vorher kam im Mix fast nur derselbe Interpret.
   (1) Interpreten werden normalisiert (`kuenstlerSet`: „AdeleVEVO“, „Adele - Topic“,
   „Pitbull feat. Ne-Yo“ → adele / pitbull, neyo). (2) Im Mix zählt jeder Interpret

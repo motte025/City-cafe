@@ -220,8 +220,10 @@
     // zaehlt jeder nur einmal, und die zuletzt gespielten Interpreten sind gesperrt.
     // Stufen (Regler "Abwechslung" am Handy): so viele zuletzt gespielte Interpreten
     // duerfen nicht gleich wieder kommen.
-    var ABWECHSLUNG = { normal: 6, hoch: 12 };
-    var ABWECHSLUNG_STANDARD = 'normal';
+    // 'youtube' = Original: YouTubes Mix zum laufenden Song in YouTubes Reihenfolge (Betreiber 07.12.2026:
+    // "wie die Original-Vorschlaege von YouTube"), nur nie derselbe Interpret wie der Song davor.
+    var ABWECHSLUNG = { youtube: 1, normal: 6, hoch: 12 };
+    var ABWECHSLUNG_STANDARD = 'youtube';
     var abwechslungAktuell = ABWECHSLUNG_STANDARD;   // vom Chef-Regler (TV setzt sie beim Start/Befehl)
     function abwechslungSetzen(stufe) { abwechslungAktuell = abwechslungGueltig(stufe); return abwechslungAktuell; }
     function abwechslungStufe() { return abwechslungAktuell; }
@@ -341,7 +343,8 @@
             verlauf.slice(-n).forEach(function (k) { s = s.concat(k); });
             return s;
         }
-        var stufe1 = gesperrteInterpreten(abwechslungSperre(opt.abwechslung));
+        var einmalJeMix = (opt.abwechslung || abwechslungAktuell) !== 'youtube';
+        var stufe1 = einmalJeMix ? gesperrteInterpreten(abwechslungSperre(opt.abwechslung)) : [];   // youtube: nichts sperren, Reihenfolge bleibt
         var stufeHalb = gesperrteInterpreten(Math.ceil(abwechslungSperre(opt.abwechslung) / 2));
         var stufe2 = gesperrteInterpreten(2);
         var benutzt = [];
@@ -354,7 +357,7 @@
             // 1 frischer Interpret (einmal je Mix), 2 frisch aber schon einmal im Mix, 3 nicht in der
             // letzten halben Sperre, 4 nicht in den letzten 2, 5 alles uebrige (Radio geht nie aus)
             if (!ueberschneidet(k, stufe1)) {
-                if (!ueberschneidet(k, benutzt)) { t1.push(t); benutzt = benutzt.concat(k); } else t2.push(t);
+                if (!einmalJeMix || !ueberschneidet(k, benutzt)) { t1.push(t); benutzt = benutzt.concat(k); } else t2.push(t);
             }
             else if (!ueberschneidet(k, stufeHalb)) t3.push(t);
             else if (!ueberschneidet(k, stufe2)) t4.push(t);

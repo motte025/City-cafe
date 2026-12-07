@@ -347,6 +347,7 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
     check('Mischen: Kuenstler-Abstand eingehalten (50 Laeufe)', true);
 })();
 
+W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stufe "Mehr"
 // --- Abwechslung im Radio-Mix (07.12.2026) -------------------------------------------
 (function () {
     var k = W.kuenstlerSet;
@@ -431,7 +432,12 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
     var nurPl = leer(); nurPl.jetzt = eintrag(910, 'playlist', 'g', { kuenstler: 'X' });
     nurPl.gespielt = [{ videoId: vid(911), kuenstler: 'Y', quelle: 'playlist', ts: T0 - 1000 }];
     eq('Seeds: reine Rotation darf Rotations-Songs nehmen', W.mixSeeds(nurPl, vid(910), 3, T0), [vid(911)]);
-    eq('Abwechslung: unbekannte Stufe -> normal', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined)], ['hoch', 'normal', 'normal']);
+    eq('Abwechslung: unbekannte Stufe -> youtube', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined)], ['hoch', 'youtube', 'youtube']);
+    // Stufe youtube: YouTubes Reihenfolge bleibt, nur nie derselbe Interpret wie der Song davor
+    W.abwechslungSetzen('youtube');
+    var yt = [['A', 1], ['A', 2], ['B', 3], ['A', 4], ['C', 5]].map(function (p) { return eintrag(950 + p[1], 'radio', null, { kuenstler: p[0] }); });
+    eq('youtube: Reihenfolge wie im Mix, nie gleicher Interpret direkt danach', W.radioFiltern(yt, [], null, T0, '', { laufendKuenstler: 'A' }).map(function (x) { return x.kuenstler; }), ['B', 'A', 'C', 'A', 'A']);
+    W.abwechslungSetzen('normal');
 })();
 
 if (failed.length) {
