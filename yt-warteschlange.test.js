@@ -519,6 +519,15 @@ W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stu
     dom.push(eintrag(1310, 'radio', null, { kuenstler: 'Andy Borg' }), eintrag(1311, 'radio', null, { kuenstler: 'Fantasy' }), eintrag(1312, 'radio', null, { kuenstler: 'Andy Borg' }));
     eq('Mix-Erweiterung: andere Interpreten als Seeds', W.mixErweiterung(dom, { kuenstler: 'Daniela Alfinito' }, 3), [vid(1310), vid(1311)]);
     eq('Mix-Erweiterung: nicht noetig, wenn der Mix schon bunt ist', W.mixErweiterung(pm, { kuenstler: 'Z' }, 3), []);
+    // Der laufende Interpret taucht im Mix nicht wieder auf, auch nicht als Uploader-Titel (Grosch / Eventline Media)
+    var gr1 = eintrag(1400, 'radio', null, { kuenstler: 'Ben Zucker', titel: 'Ben Zucker - Heute nicht' });
+    var gr2 = eintrag(1401, 'radio', null, { kuenstler: 'Mike Leon Grosch', titel: 'Mike Leon Grosch - Die Hoffnung stirbt zuletzt' });
+    var gr3 = eintrag(1402, 'radio', null, { kuenstler: 'Eventline Media', titel: 'Mike Leon Grosch Sarah Lombardi - Bleib wie du bist' });
+    var gr4 = eintrag(1403, 'radio', null, { kuenstler: 'Roland Kaiser', titel: 'Roland Kaiser - Kein Grund zu bleiben' });
+    W.abwechslungSetzen('passend');
+    eq('passend: laufender Interpret (auch als Uploader-Titel) kommt nicht vor den anderen',
+       W.radioFiltern([gr1, gr2, gr3, gr4], [], null, T0, '', { laufendKuenstler: 'Mike Leon Grosch' }).map(function (x) { return x.videoId; }).slice(0, 2), [gr1.videoId, gr4.videoId]);
+    W.abwechslungSetzen('normal');
     eq('Abwechslung: unbekannte Stufe -> passend', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined), W.abwechslungGueltig('youtube')], ['hoch', 'passend', 'passend', 'youtube']);
     // Stufe youtube: YouTubes Reihenfolge bleibt, nur nie derselbe Interpret wie der Song davor
     W.abwechslungSetzen('youtube');

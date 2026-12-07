@@ -258,8 +258,9 @@
     // 'youtube' = Original: YouTubes Mix zum laufenden Song in YouTubes Reihenfolge (Betreiber 07.12.2026:
     // "wie die Original-Vorschlaege von YouTube"), nur nie derselbe Interpret wie der Song davor.
     // 'passend' (Standard seit 07.12.2026, "zuviel gleiche Interpreten"): Mix nur zum laufenden Song (passt), in YouTubes
-    // Reihenfolge, aber jeder Interpret nur einmal und die letzten 4 gespielten Interpreten gesperrt.
-    var ABWECHSLUNG = { youtube: 1, passend: 4, normal: 6, hoch: 12 };
+    // Reihenfolge, aber jeder Interpret nur einmal und die letzten 8 gespielten Interpreten gesperrt (der laufende Interpret
+    // kommt damit auch nach der Playlist-Strecke davor nicht gleich wieder).
+    var ABWECHSLUNG = { youtube: 1, passend: 8, normal: 6, hoch: 12 };
     var ABWECHSLUNG_STANDARD = 'passend';
     var abwechslungAktuell = ABWECHSLUNG_STANDARD;   // vom Chef-Regler (TV setzt sie beim Start/Befehl)
     function abwechslungSetzen(stufe) { abwechslungAktuell = abwechslungGueltig(stufe); return abwechslungAktuell; }
@@ -409,7 +410,14 @@
         var bekannt = [];
         (titel || []).concat(gespielt || []).forEach(function (t) { bekannt = bekannt.concat(kuenstlerSet(t)); });
         if (opt.laufendKuenstler) bekannt = bekannt.concat(kuenstlerSet({ kuenstler: opt.laufendKuenstler }));
-        var ks = function (t) { return kuenstlerSet(t, bekannt); };
+        // Auch Interpreten, die nur im Titel stehen ("Eventline Media - Mike Leon Grosch Sarah"), zaehlen mit.
+        var bekanntEinmal = bekannt.filter(function (n, i) { return n.length >= 6 && bekannt.indexOf(n) === i; });
+        var nt = function (t) { return String((t && t.titel) || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ''); };
+        var ks = function (t) {
+            var s = kuenstlerSet(t, bekannt), tx = nt(t);
+            bekanntEinmal.forEach(function (n) { if (tx.indexOf(n) >= 0 && s.indexOf(n) < 0) s.push(n); });
+            return s;
+        };
         // Zuletzt gespielte Interpreten, neuester zuletzt; der laufende zaehlt mit.
         var verlauf = (gespielt || []).map(ks);
         if (opt.laufendKuenstler) {
