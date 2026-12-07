@@ -352,7 +352,7 @@
     <div class="kontingent nur-gast"></div>
     <div class="chips" id="such-art" style="margin-bottom:12px">
         <button type="button" data-art="" class="an">🎵 Songs</button>
-        <button type="button" data-art="playlist">📃 Playlists</button>
+        <button type="button" data-art="playlist" class="nur-chef">📃 Playlists</button>
         <button type="button" data-art="lyrics">📝 Lyrics</button>
     </div>
     <form class="suche" id="suchform">
@@ -1242,6 +1242,7 @@
         return d;
     }
     function playlistSenden(p, art) {
+        if (!istChef) return;           // Gaeste duerfen keine ganzen Playlists hinzufuegen (Betreiber 07.12.2026)
         musik('playlistLink', { listId: p.playlistId, name: p.titel, art: art });
         melden(art === 'start' ? '▶ Playlist startet …' : '➕ Playlist wird angehängt …', '');
     }
