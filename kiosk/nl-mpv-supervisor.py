@@ -2153,8 +2153,10 @@ RECHTS_DATEI = os.path.join(PLAYLIST_CACHE, "rechts-shorts.json")
 RECHTS_ABSTAND = 3 * 3600
 RECHTS_AB_DATUM = "20261101"
 RECHTS_MAX_SEK = 120
-RECHTS_THEMA = re.compile(r"krampus|perchten|teufel|teifl|nikol|christkind|advent|weihnacht|glühwein|gluehwein|"
+RECHTS_THEMA = re.compile(r"nikol|christkind|advent|weihnacht|glühwein|gluehwein|"
                           r"hafenknistern|hafen knistern|lendhafen|punsch|christbaum|lichterwelt", re.I)
+# Krampus raus (Betreiber 07.12.2026): auch schon geprueft im Cache stehende Krampus-Shorts nicht mehr zeigen.
+RECHTS_AUSSCHLUSS = re.compile(r"krampus|perchten|teufel|teifl", re.I)
 RECHTS = {"liste": [], "zeit": 0.0, "laeuft": False}
 
 
@@ -2168,7 +2170,8 @@ def rechts_shorts_laden():
 
 
 def rechts_liste(cache):
-    return sorted((v for v in cache.values() if isinstance(v, dict) and v.get("videoId") and not v.get("weg")),
+    return sorted((v for v in cache.values() if isinstance(v, dict) and v.get("videoId") and not v.get("weg")
+                   and not RECHTS_AUSSCHLUSS.search(str(v.get("titel") or ""))),
                   key=lambda v: v.get("datum", ""), reverse=True)
 
 

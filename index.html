@@ -16834,7 +16834,9 @@
         }, 10000);
         function rechtsShortsListe() {
             const l = Array.isArray(window.nlRechtsShorts) ? window.nlRechtsShorts : [];
-            return l.filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(v.videoId || '') && (Number(v.dauer) || 0) <= 120);
+            // Krampus raus (Betreiber 07.12.2026): keine Shorts mit Krampus/Perchten/Teufel im Titel
+            return l.filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(v.videoId || '') && (Number(v.dauer) || 0) <= 120
+                && !/krampus|perchten|teufel|teifl/i.test(v.titel || ''));
         }
         function rechtsKarteSichtbar() {
             const karte = document.getElementById('card-rotator');
