@@ -8,6 +8,8 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 7. Dezember 2026 (Betreiber: „alles raus, was mit Krampus zu tun hat“): Krampus-Block aus `nightlife.json` und Plakat aus `werbung.json` entfernt (steht in der Git-Historie), Krampus-Shorts gefiltert, Ticker/Lindi/Termin ohne Krampus, 11 Krampus-Fotos vom 14.11. in `index.html` (`GALERIE_AUSGEBLENDET`, Drive-IDs) ausgeblendet. Bilder `krampus*.webp` liegen noch im Repo (ungenutzt).
+
 Neu 7. Dezember 2026 (Branch `radio-abwechslung`): Radio-Mix mit Abwechslung bei den Interpreten + Regler am Handy (Spec 5.3 in `YOUTUBE-MUSIK-SETUP.md`).
 
 Neu 26. November 2026: Emoji Bilderrätsel als Slot und Übergänge ohne Aufblitzen (Abschnitt „26.11.2026“).

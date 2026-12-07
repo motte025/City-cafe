@@ -209,10 +209,9 @@
   const SPRUECHE = {
     guckt: ['Pssst … is do wer? 🙈', 'Hearst, wer hot de Glockn bestellt?! 🔔', 'I hob a Mützn auf – i bin quasi da Nikolo! 🎅'],
     dreht: ['Mama! Do hinten rasselt wos! 😮', 'Wer stinkt do so noch Fell und Rauch? 🤨'],
-    angst: ['Oje, de Krampusse san wieder unterwegs! 😱', 'I bin brav gwesn! Ehrlich! 😇', 'De Rute is fia wen anders, gell? 😬',
-            'Herr Krampus, i zahl de nächste Runde! 🍻', 'Owa i hob eh nur a bissl gschlimmt … 😅'],
+    angst: ['I bin brav gwesn! Ehrlich! 😇', 'De Rute is fia wen anders, gell? 😬', 'Owa i hob eh nur a bissl gschlimmt … 😅'],
     versteckt: ['Wenn i mi ned rühr, sehn’s mi ned … 🤐', 'Schnell, versteck mi hinter da Theke! 🙈',
-                'Wenn da Krampus kummt, bin i im Kammerl! 😬', 'I schau lieber im Fernseher zua – do is sicherer! 📺'],
+                'I schau lieber im Fernseher zua – do is sicherer! 📺'],
     erleichtert: ['Puh … san weg. Glühwein, bitte! 🍷', 'I glaub, i brauch an Schnaps für de Nerven … 🥴']
   };
   const zufall = l => l[Math.floor(Math.random() * l.length)];

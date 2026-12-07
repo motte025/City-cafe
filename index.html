@@ -6086,7 +6086,6 @@
             { date: "13.–15. Nov", bis: "2026-11-15", name: "Familien- & Brauchtumsmesse", location: "Messe Klagenfurt", time: "täglich 9–18 Uhr" },
             { date: "14. Nov–24. Dez", bis: "2026-12-24", name: "Christkindlmarkt", location: "Neuer Platz Klagenfurt", time: "täglich 10–19 Uhr" },
             { date: "20.–21. Nov", bis: "2026-11-21", name: "Rock'n'Roll Akrobatik-WM", location: "Wörthersee Stadion", time: "Finale ab 18:00 Uhr" },
-            { date: "21. Nov", bis: "2026-11-21", name: "Krampuslauf", location: "Innenstadt Klagenfurt", time: "ca. 19:00 Uhr" },
             { date: "26. Nov–20. Dez", bis: "2026-12-20", name: "Hafenknistern", location: "Lendhafen Klagenfurt", time: "Do–So" },
             { date: "27.–31. Dez", bis: "2026-12-31", name: "Silvestermarkt", location: "Neuer Platz Klagenfurt", time: "noch offen" }
         ];
@@ -16732,6 +16731,12 @@
             return pool[i];
         }
 
+        // Krampus raus (Betreiber 07.12.2026): Fotos vom Krampuskraenzchen 14.11. (Drive-Datei-IDs) nie zeigen
+        const GALERIE_AUSGEBLENDET = ['11H-Uy8Oy6lQFT8TQYST8SlGBxJYkQRPp', '1WEJUlJVWPdwfNggyOK0N9zCHVHHauw2r', '1QtqPVfByMm0uEShCuNQRBvpcrXh1RGAE',
+            '1bHrRG1U6rC2Fy6C_U_suSbRhNcVSHthE', '1wgUJwdgG2-PWJZ4agGNuVm6RmMzL0X6l', '1tNAenF6vuct_jh7dNMQtODyv3M0gRW5S',
+            '1HGiGzyFN5pnkTab9QybyivHSO62o7mv4', '1mIGbRGk_9qxeQGtqdOrrWzbPi9yzlTr4', '1zZPazZ0I9XztH44sjdphcgfhJmRc1TYZ',
+            '1sececpKlUwZ2cLf1NVFD6WmNRJyHtXT5', '1K4Btess5qRGtT0rKiFKD0J5bcNfNpJye'];
+        const galerieAusgeblendet = d => !!(d && typeof d.src === 'string' && GALERIE_AUSGEBLENDET.some(id => d.src.indexOf('id=' + id) >= 0));
         async function loadDriveFolderImages() {
             try {
                 const response = await fetch(googleScriptUrl);
@@ -16745,6 +16750,7 @@
                     ? roh.map(d => (d && typeof d.src === 'string')
                         ? { ...d, src: d.src.replace(/([?&]sz=)w\d+/, '$1s1600') } : d)
                     : roh;
+                if (Array.isArray(data)) { for (let i = data.length - 1; i >= 0; i--) if (galerieAusgeblendet(data[i])) data.splice(i, 1); }
                 if(data && data.length > 0) {
                     const bekannteSrcs = new Set(visitorGalleryData.map(d => d.src));
                     const neueKaraokeBilder = data.filter(d => d.isKaraoke && !bekannteSrcs.has(d.src));
