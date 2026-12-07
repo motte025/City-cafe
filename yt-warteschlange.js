@@ -264,13 +264,26 @@
     /**
      * Welche Songs als Ausgangspunkt fuer den Mix? Der laufende Song zuerst, dann
      * die zuletzt gespielten mit anderen Interpreten (hoechstens max weitere).
+     * Betreiber 07.12.2026 ("was hat Schlager mit Seeed zu tun"): was Chef oder Gaeste
+     * ausgesucht haben, zaehlt zuerst; Rotations-/Playlist-Songs dazwischen nur, wenn es
+     * nichts Ausgesuchtes gibt. Nur die letzten 45 Minuten (jetztMs), sonst alles.
      * -> [videoId] ohne den Seed selbst.
      */
-    function mixSeeds(state, seedId, max) {
+    function mixSeeds(state, seedId, max, jetztMs) {
         max = max == null ? 3 : max;
         var j = state && state.jetzt;
-        var gespielt = ((state && state.gespielt) || []).slice().reverse();
+        var gespielt = ((state && state.gespielt) || []).slice().reverse()
+            .filter(function (g) { return !jetztMs || !g.ts || jetztMs - g.ts < 45 * 60000; });
         var kandidaten = (j && j.videoId !== seedId ? [j] : []).concat(gespielt);
+        var ausgesucht = function (g) { return g.quelle === 'wunsch' || g.quelle === 'chef'; };
+        var seedQuelle = (j && j.videoId === seedId) ? j.quelle
+            : ((((state && state.gespielt) || []).filter(function (g) { return g.videoId === seedId; })[0]) || {}).quelle;
+        var gibtAusgesuchtes = ausgesucht({ quelle: seedQuelle }) || kandidaten.some(ausgesucht);
+        if (gibtAusgesuchtes) {
+            kandidaten = kandidaten.filter(function (g) { return g.quelle !== 'playlist'; });
+            // Ausgesuchtes zuerst (stabil: neueste zuerst bleibt), dann Radio-Songs
+            kandidaten = kandidaten.filter(ausgesucht).concat(kandidaten.filter(function (g) { return !ausgesucht(g); }));
+        }
         var seedEintrag = (j && j.videoId === seedId) ? j
             : (((state && state.gespielt) || []).filter(function (g) { return g.videoId === seedId; })[0] || null);
         var benutzt = seedEintrag ? kuenstlerSet(seedEintrag) : [];
@@ -395,7 +408,7 @@
         var gespielt = st.gespielt.slice();
         if (st.jetzt) {
             gespielt.push({ videoId: st.jetzt.videoId, kuenstler: st.jetzt.kuenstler || st.jetzt.kanal || '',
-                            songtitel: st.jetzt.songtitel || '', ts: jetztMs });
+                            songtitel: st.jetzt.songtitel || '', quelle: st.jetzt.quelle || '', ts: jetztMs });
             gespielt = gespielt.filter(function (g) { return jetztMs - g.ts < RADIO_SPERRE_MS; }).slice(-100);
         }
         var seedVonWunsch = !!(st.jetzt && (st.jetzt.quelle === 'wunsch' || st.jetzt.quelle === 'chef'));

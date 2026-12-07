@@ -9494,7 +9494,7 @@
             ytmMixLaeuft = { id, seed, schritt: 'mix' };
             // Mix nicht nur zum letzten Song, sondern auch zu den letzten anderen Interpreten:
             // der Supervisor mischt sie reihum (Abwechslung, 07.12.2026).
-            window.nlMixAuftrag = { id, videoId: seed, weitere: YTW.mixSeeds(ytm, seed, 3), anzahl: 25 };
+            window.nlMixAuftrag = { id, videoId: seed, weitere: YTW.mixSeeds(ytm, seed, 3, Date.now()), anzahl: 25 };
         }
 
         async function ytmRadioRueckfallLastFm(seedEintrag) {

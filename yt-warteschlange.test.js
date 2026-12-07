@@ -419,6 +419,18 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
                    { videoId: vid(704), kuenstler: 'B', ts: T0 }, { videoId: vid(705), kuenstler: 'D', ts: T0 }];
     eq('Seeds: neueste je anderer Interpret, nicht der eigene', W.mixSeeds(ms, vid(700), 3), [vid(705), vid(704), vid(703)]);
     eq('Seeds: bei fremdem Seed zaehlt der laufende Song mit', W.mixSeeds(ms, vid(705), 2), [vid(700), vid(704)]);
+    // Schlager-Wuensche, dazwischen Rotationssongs (Peter Fox): die zaehlen nicht als Ausgangspunkt
+    var sk = leer();
+    sk.jetzt = eintrag(900, 'chef', 'g', { kuenstler: 'Anna-Maria Zimmermann' });
+    sk.gespielt = [{ videoId: vid(901), kuenstler: 'Maite Kelly', quelle: 'chef', ts: T0 - 600000 },
+                   { videoId: vid(902), kuenstler: 'Peter Fox', quelle: 'playlist', ts: T0 - 300000 },
+                   { videoId: vid(903), kuenstler: 'Robin Schulz', quelle: 'playlist', ts: T0 - 200000 },
+                   { videoId: vid(904), kuenstler: 'Helene Fischer', quelle: 'radio', ts: T0 - 100000 },
+                   { videoId: vid(905), kuenstler: 'Alt', quelle: 'chef', ts: T0 - 3 * 3600000 }];
+    eq('Seeds: Ausgesuchtes zuerst, Playlist-Songs nie, Songs von vor 3 h nicht', W.mixSeeds(sk, vid(900), 3, T0), [vid(901), vid(904)]);
+    var nurPl = leer(); nurPl.jetzt = eintrag(910, 'playlist', 'g', { kuenstler: 'X' });
+    nurPl.gespielt = [{ videoId: vid(911), kuenstler: 'Y', quelle: 'playlist', ts: T0 - 1000 }];
+    eq('Seeds: reine Rotation darf Rotations-Songs nehmen', W.mixSeeds(nurPl, vid(910), 3, T0), [vid(911)]);
     eq('Abwechslung: unbekannte Stufe -> normal', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined)], ['hoch', 'normal', 'normal']);
 })();
 
