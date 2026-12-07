@@ -10168,7 +10168,8 @@
             }
             // 6.7 Ticker
             const gj = ytmGenreJahr(j) || {};
-            const tickerText = [j.songtitel || j.titel, j.kuenstler, gj.jahr].filter(Boolean).join(' · ');
+            // Laeuft gerade ein Gaeste-Wunsch, steht das auch im Laufband davor (Betreiber 07.12.2026)
+            const tickerText = (j.quelle === 'wunsch' ? 'Wunsch: ' : '') + [j.songtitel || j.titel, j.kuenstler, gj.jahr].filter(Boolean).join(' · ');
             // Wartende Gaeste-Wuensche fuers Laufband (in Spielreihenfolge); aendert sich die Liste, Laufband neu fuellen
             const tickerWuensche = YTW.sortiert(ytm.eintraege).filter(e => e.quelle === 'wunsch')
                 .map(e => [e.songtitel || e.titel, e.kuenstler].filter(Boolean).join(' · '));
