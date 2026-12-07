@@ -2799,11 +2799,14 @@
         /* Countdown rechtsbuendig in eigener Zeile: wechselnde Ziffernbreite schiebt nichts mehr */
         /* Ist der naechste Titel ein Handy-Wunsch (Betreiber 07.12.2026): die Kennzeile wechselt alle 6 s zwischen
            "NÄCHSTER TITEL" und "📱 HANDY-WUNSCH" (12-s-Zyklus, weiches Ein-/Ausblenden). */
-        /* "📱 Wunsch" hinter Genre/Jahr des laufenden Songs: deutlich groesser als die Zeile selbst (aus 3 m lesbar),
-           dunkle Pille dahinter, weil die Kopfzeile mit dem Ambilight die Farbe wechselt. */
-        .nl-wunsch { display: inline-block; font-size: 1.5em; line-height: 1.15; font-weight: 900; letter-spacing: 1.5px; color: #ffd84a;
-            background: rgba(0, 0, 0, 0.5); border-radius: 9px; padding: 0 10px; margin-left: 4px; vertical-align: -3px;
-            text-shadow: 0 0 12px rgba(255, 216, 74, 0.55); }
+        /* "📱 Wunsch" hinter Genre/Jahr des laufenden Songs (Betreiber 07.12.2026): Farbe und Schrift wie die Kachel
+           "ALS NÄCHSTES" (.ytm-pille), gross genug fuer 3 m. Negative Raender: die Zeile selbst waechst nicht mit. */
+        .nl-wunsch { display: inline-block; position: relative; vertical-align: middle; font-family: 'Orbitron', sans-serif; font-weight: 900;
+            color: #ffffff; background: #c026d3; border-radius: 8px; letter-spacing: 1px; text-transform: uppercase;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+        #nl-untertitel:has(.nl-wunsch), #ytv-unter:has(.nl-wunsch) { overflow: visible; }
+        #nl-untertitel .nl-wunsch { font-size: 24px; line-height: 30px; padding: 0 12px; margin: -9px 0 -6px 8px; top: -1px; }
+        #ytv-unter .nl-wunsch { font-size: 26px; line-height: 32px; padding: 0 14px; margin: -12px 0 -4px 10px; top: -5px; }
         .ytv-kopf-text { position: relative; display: inline-block; }
         .ytv-kopf-text .kb { display: none; position: absolute; left: 0; top: 0; white-space: nowrap; color: #ffd84a; text-shadow: 0 0 14px rgba(255, 216, 74, 0.55); }
         .ytv-gleich.wunsch .ytv-kopf-text .kb { display: inline-block; opacity: 0; animation: ytvKopfB 12s infinite; }
