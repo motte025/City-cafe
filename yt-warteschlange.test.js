@@ -467,6 +467,8 @@ W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stu
     var nurPl = leer(); nurPl.jetzt = eintrag(910, 'playlist', 'g', { kuenstler: 'X' });
     nurPl.gespielt = [{ videoId: vid(911), kuenstler: 'Y', quelle: 'playlist', ts: T0 - 1000 }];
     eq('Seeds: reine Rotation darf Rotations-Songs nehmen', W.mixSeeds(nurPl, vid(910), 3, T0), [vid(911)]);
+    eq('gleicher Interpret: Schreibweisen, Gruppen, unbekannt', [W.gleicherKuenstler({ kuenstler: 'Matthias Reim' }, { kanal: 'Matthias Reim - Topic' }),
+        W.gleicherKuenstler({ kuenstler: 'Peter Fox' }, { kuenstler: 'Seeed' }), W.gleicherKuenstler({ kuenstler: 'A' }, { kuenstler: 'B' }), W.gleicherKuenstler({}, { kuenstler: 'A' })], [true, true, false, false]);
     eq('Abwechslung: unbekannte Stufe -> youtube', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined)], ['hoch', 'youtube', 'youtube']);
     // Stufe youtube: YouTubes Reihenfolge bleibt, nur nie derselbe Interpret wie der Song davor
     W.abwechslungSetzen('youtube');

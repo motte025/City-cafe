@@ -297,6 +297,11 @@
         return aus;
     }
     function ueberschneidet(a, b) { return a.some(function (x) { return b.indexOf(x) >= 0; }); }
+    /** Selber Interpret (inkl. Gruppen wie Peter Fox/Seeed)? Unbekannter Interpret = nein. */
+    function gleicherKuenstler(a, b) {
+        var x = kuenstlerSet(a), y = kuenstlerSet(b);
+        return x.length > 0 && y.length > 0 && ueberschneidet(x, y);
+    }
 
     /**
      * Welche Songs als Ausgangspunkt fuer den Mix? Der laufende Song zuerst, dann
@@ -700,6 +705,7 @@
         verschieben: verschieben,
         radioFiltern: radioFiltern,
         kuenstlerSet: kuenstlerSet,
+        gleicherKuenstler: gleicherKuenstler,
         mixSeeds: mixSeeds,
         abwechslungGueltig: abwechslungGueltig,
         abwechslungSetzen: abwechslungSetzen,

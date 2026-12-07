@@ -481,7 +481,7 @@
 <script src="dj-fernbedienung-config.js"></script>
 <script src="dj-fernbedienung-net.js"></script>
 <script src="yt-fernbedienung-net.js"></script>
-<script src="yt-warteschlange.js?v=2026-12-07-passt"></script>
+<script src="yt-warteschlange.js?v=2026-12-07-passt2"></script>
 <script>
 (function () {
     'use strict';
@@ -1040,7 +1040,8 @@
         var r = (radio && radio.titel) || [];
         var inSchlange = {};
         schlange.forEach(function (e) { inSchlange[e.videoId] = true; });
-        return r.filter(function (t) { return t && !inSchlange[t.videoId] && (!jetzt || t.videoId !== jetzt.videoId); }).slice(0, n);
+        // "Passt dazu": nie derselbe Interpret wie der laufende Song (Betreiber 07.12.2026)
+        return r.filter(function (t) { return t && !inSchlange[t.videoId] && (!jetzt || (t.videoId !== jetzt.videoId && !W.gleicherKuenstler(t, jetzt))); }).slice(0, n);
     }
 
     var radioSig = '';

@@ -3735,7 +3735,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-passt"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passt2"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -9539,7 +9539,7 @@
                         const j = ytm.jetzt || {};
                         const passt = ytmMixInPasst; ytmMixInPasst = false;
                         const neu = YTW.radioFiltern(liste, ytm.gespielt, j.videoId, Date.now(), j.songtitel, { laufendKuenstler: j.kuenstler || j.kanal })
-                            .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, passt ? 20 : 25);
+                            .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId) && !(passt && YTW.gleicherKuenstler(t, j))).slice(0, passt ? 20 : 25);
                         ytmPlaylistEinreihen(neu, passt ? 'nachWuenschen' : 'anhaengen', null, passt ? 'Passt dazu' : 'Radio-Mix');   // als Playlist-Titel: Wuensche ab Platz 3
                     }
                     ytmRadioMelden();
@@ -9940,7 +9940,7 @@
                 if (!nlFernVerb || !ytm.jetzt || !ytm.jetzt.videoId) return;
                 const vor = ytm.radio && ytm.radio.seed === ytm.jetzt.videoId
                     ? YTW.vorschau(ytm, 25 + ytm.eintraege.length, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN })
-                        .filter(e => e.quelle === 'radio').slice(0, 20)
+                        .filter(e => e.quelle === 'radio' && !YTW.gleicherKuenstler(e, ytm.jetzt)).slice(0, 20)
                         .map(e => { const k = Object.assign({}, e); delete k.id; delete k.quelle; return k; })
                     : [];
                 if (vor.length) {
@@ -10062,7 +10062,7 @@
         function ytmRadioListe(n) {
             // Gleiche Reihenfolge wie oben "Als Naechstes" (vorschau = echte Folge).
             const vor = YTW.vorschau(ytm, n + ytm.eintraege.length, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN })
-                .filter(t => t.quelle === 'radio');
+                .filter(t => t.quelle === 'radio' && !YTW.gleicherKuenstler(t, ytm.jetzt));   // nie derselbe Interpret wie der laufende (Betreiber 07.12.2026)
             if (vor.length) return vor.slice(0, n);
             return ytmRadioListeRoh(n);
         }
@@ -10070,7 +10070,7 @@
             return YTW.radioFiltern((ytm.radio && ytm.radio.titel) || [], ytm.gespielt, ytm.jetzt && ytm.jetzt.videoId,
                                     Date.now(), ytm.jetzt && ytm.jetzt.songtitel,
                                     { laufendKuenstler: ytm.jetzt && (ytm.jetzt.kuenstler || ytm.jetzt.kanal) })
-                .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, n);
+                .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId) && !YTW.gleicherKuenstler(t, ytm.jetzt)).slice(0, n);
         }
         // Kleines Cover: YouTube-Vorschaubild, sonst das Cover aus der Songs-Datenbank
         // oder von iTunes (Platzhalter-Titel haben noch keine videoId).
