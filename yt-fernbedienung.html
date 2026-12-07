@@ -1069,16 +1069,31 @@
     }
     var radioSig = '';
     var RADIO_ZEILEN = 20;      // Radio-Mix unter der Warteschlange: 20 Songs (Betreiber 07.12.2026)
+    var radioZeilen = RADIO_ZEILEN, radioZeilenFuer = '';   // "10 weitere laden" erhoeht die Zahl, ein neuer Song setzt sie zurueck
+    function radioMehrKnopf(id, nachEl) {
+        var b = el(id);
+        if (!b) {
+            b = document.createElement('button');
+            b.type = 'button'; b.id = id; b.className = 'still breit'; b.style.marginTop = '8px';
+            nachEl.parentNode.insertBefore(b, nachEl.nextSibling);
+            b.addEventListener('click', function () { radioZeilen += 10; radioSig = ''; radioVorschau(); });
+        }
+        var gesamt = radioTitel(1000).length;
+        b.hidden = gesamt <= radioZeilen;
+        b.textContent = '＋ 10 weitere Songs laden (' + Math.max(0, gesamt - radioZeilen) + ' übrig)';
+    }
     function radioVorschau() {
         var box = el('radio-vorschau');
-        var sig = JSON.stringify([istChef, jetzt && jetzt.songtitel, radioTitel(20).map(function (t) { return t.videoId; })]);
+        var fuer = jetzt ? jetzt.videoId || '' : '';
+        if (fuer !== radioZeilenFuer) { radioZeilenFuer = fuer; radioZeilen = RADIO_ZEILEN; }
+        var sig = JSON.stringify([istChef, jetzt && jetzt.songtitel, radioZeilen, radioTitel(radioZeilen).map(function (t) { return t.videoId; })]);
         if (sig === radioSig) return;
         radioSig = sig;
-        box.innerHTML = radioTitel(RADIO_ZEILEN).map(function (t) {
+        box.innerHTML = radioTitel(radioZeilen).map(function (t) {
             return '<div class="eintrag"><span class="nr">♪</span><div class="text"><div class="t">' + esc(t.songtitel || t.titel)
                 + '</div><div class="k">' + esc(t.kuenstler || t.kanal || '') + '</div></div></div>';
         }).join('');
-        if (istChef) radioTitel(RADIO_ZEILEN).forEach(function (t, i) {
+        if (istChef) radioTitel(radioZeilen).forEach(function (t, i) {
             var zeile = box.children[i];
             zeile.appendChild(mehrKnopf(t, null, null, true));
             // links statt der Note: Titel aus dem Mix loeschen (Betreiber 07.12.2026)
@@ -1086,6 +1101,7 @@
             if (nr) zeile.replaceChild(mixLoeschKnopf(t, 'nr loesch'), nr);
         });
         el('k-mix-holen').hidden = !istChef || !radioTitel(1).length;
+        radioMehrKnopf('radio-mehr', box);
         passtZeigen();
     }
 
@@ -1210,7 +1226,8 @@
             if (istChef && t.videoId) d.insertBefore(mixLoeschKnopf(t, 'loesch'), d.querySelector('.plus'));
             return d;
         }
-        listeRendern(el('passt-liste'), radioTitel(20), mitPapierkorb);
+        listeRendern(el('passt-liste'), radioTitel(radioZeilen), mitPapierkorb);
+        radioMehrKnopf('passt-mehr', el('passt-liste'));
         listeRendern(el('passt-kurz'), radioTitel(3), mitPapierkorb);
     }
 
