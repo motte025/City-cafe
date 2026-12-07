@@ -507,7 +507,13 @@ W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stu
     eq('Gigi nur einmal vorn, der zweite Upload erst danach', gf.indexOf(g2.videoId) > gf.indexOf(n2.videoId), true);
     eq('Interpret im Titel des anderen zaehlt als gleich (Amigos Hitmix)', [W.gleicherKuenstler({ kuenstler: 'Amigos Hitmix', titel: 'Amigos Hitmix - Im Herzen jung' }, { kuenstler: 'Dj Sixx', titel: 'Dj Sixx - Amigos HitMix Medley 2012 HQ' }),
         W.gleicherKuenstler({ kuenstler: 'Roland Kaiser', titel: 'Roland Kaiser - Ich werde da sein' }, { kuenstler: 'Andrea Berg', titel: 'Andrea Berg - Kilimandscharo' })], [true, false]);
-    eq('Abwechslung: unbekannte Stufe -> youtube', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined)], ['hoch', 'youtube', 'youtube']);
+    // Stufe passend: YouTube-Reihenfolge, aber jeder Interpret nur einmal (Betreiber: "zuviel gleiche Interpreten")
+    W.abwechslungSetzen('passend');
+    var pm = [['A', 1], ['A', 2], ['B', 3], ['A', 4], ['C', 5], ['B', 6], ['D', 7]].map(function (p) { return eintrag(1200 + p[1], 'radio', null, { kuenstler: p[0] }); });
+    eq('passend: je Interpret einmal vorn, YouTube-Reihenfolge sonst', W.radioFiltern(pm, [], null, T0, '', { laufendKuenstler: 'Z' }).map(function (x) { return x.kuenstler; }).slice(0, 4), ['A', 'B', 'C', 'D']);
+    eq('passend: laufender Interpret nicht zuerst', W.radioFiltern(pm, [], null, T0, '', { laufendKuenstler: 'A' }).map(function (x) { return x.kuenstler; }).slice(0, 3), ['B', 'C', 'D']);
+    W.abwechslungSetzen('normal');
+    eq('Abwechslung: unbekannte Stufe -> passend', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined), W.abwechslungGueltig('youtube')], ['hoch', 'passend', 'passend', 'youtube']);
     // Stufe youtube: YouTubes Reihenfolge bleibt, nur nie derselbe Interpret wie der Song davor
     W.abwechslungSetzen('youtube');
     var yt = [['A', 1], ['A', 2], ['B', 3], ['A', 4], ['C', 5]].map(function (p) { return eintrag(950 + p[1], 'radio', null, { kuenstler: p[0] }); });

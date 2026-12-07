@@ -3735,7 +3735,7 @@
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js"></script>
-    <script src="yt-warteschlange.js?v=2026-12-07-fix50c"></script>
+    <script src="yt-warteschlange.js?v=2026-12-07-passend"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -9503,7 +9503,7 @@
             ytmMixLaeuft = { id, seed, schritt: 'mix' };
             // Mix nicht nur zum letzten Song, sondern auch zu den letzten anderen Interpreten:
             // der Supervisor mischt sie reihum (Abwechslung, 07.12.2026).
-            window.nlMixAuftrag = { id, videoId: seed, weitere: YTW.abwechslungStufe() === 'youtube' ? [] : YTW.mixSeeds(ytm, seed, 3, Date.now()), anzahl: 25 };
+            window.nlMixAuftrag = { id, videoId: seed, weitere: ['youtube', 'passend'].includes(YTW.abwechslungStufe()) ? [] : YTW.mixSeeds(ytm, seed, 3, Date.now()), anzahl: 25 };
         }
 
         async function ytmRadioRueckfallLastFm(seedEintrag) {

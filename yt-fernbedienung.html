@@ -437,7 +437,7 @@
         <div class="zeiten" id="limiter"></div>
         <div class="feldname nur-chef">Radio-Mix-Auswahl</div>
         <div class="zeiten nur-chef" id="abwechslung"></div>
-        <div class="hinweis nur-chef">Wie YouTube: Vorschläge in YouTubes Reihenfolge, nur nie zweimal derselbe Interpret hintereinander. Mehr: derselbe Interpret erst nach 6 anderen Songs, dazu Mix aus mehreren Interpreten. Viel mehr: erst nach 12.</div>
+        <div class="hinweis nur-chef">Passend (Standard): YouTubes Vorschläge zum laufenden Song, jeder Interpret nur einmal, derselbe erst nach 4 anderen Songs wieder. Wie YouTube: genau YouTubes Reihenfolge, nur nie zweimal derselbe direkt hintereinander. Viel Mix: zusätzlich Mixe zu den zuletzt gewünschten Songs, derselbe Interpret erst nach 12.</div>
     </details>
     <details class="nur-chef">
         <summary>⏩ Vor- und zurückspulen</summary>
@@ -481,7 +481,7 @@
 <script src="dj-fernbedienung-config.js"></script>
 <script src="dj-fernbedienung-net.js"></script>
 <script src="yt-fernbedienung-net.js"></script>
-<script src="yt-warteschlange.js?v=2026-12-07-fix50c"></script>
+<script src="yt-warteschlange.js?v=2026-12-07-passend"></script>
 <script>
 (function () {
     'use strict';
@@ -1727,9 +1727,9 @@
     // Ueberblendung: seit 21.10.2026 fest 9 s, genau berechnet (Supervisor) - keine Einstellung mehr.
     [].forEach.call(el('limiter').children, function (k, i) { k.dataset.wert = String([true, false][i]); });
     // Abwechslung im Radio-Mix (07.12.2026): Normal = 6, Hoch = 12 Interpreten Pause. Befehl an den TV, Anzeige folgt dessen Status.
-    reihe('abwechslung', [{ wert: 'youtube', text: 'Wie YouTube' }, { wert: 'normal', text: 'Mehr' }, { wert: 'hoch', text: 'Viel mehr' }], 'youtube',
-          function (w) { musik('abwechslung', { stufe: w }); melden('🔀 Radio-Mix: ' + (w === 'hoch' ? 'viel Abwechslung' : w === 'normal' ? 'mehr Abwechslung' : 'wie YouTube'), 'ok'); });
-    [].forEach.call(el('abwechslung').children, function (k, i) { k.dataset.wert = ['youtube', 'normal', 'hoch'][i]; });
+    reihe('abwechslung', [{ wert: 'youtube', text: 'Wie YouTube' }, { wert: 'passend', text: 'Passend' }, { wert: 'hoch', text: 'Viel Mix' }], 'passend',
+          function (w) { musik('abwechslung', { stufe: w }); melden('🔀 Radio-Mix: ' + (w === 'hoch' ? 'viel Mix aus mehreren Songs' : w === 'passend' ? 'passend, jeder Interpret nur einmal' : 'wie YouTube'), 'ok'); });
+    [].forEach.call(el('abwechslung').children, function (k, i) { k.dataset.wert = ['youtube', 'passend', 'hoch'][i]; });
     // Lautstaerke-Stufen: bis 70 % in 5er-, darueber in 3er-Schritten (70, 73 ... 97, 100).
     var LAUT_STUFEN = [];
     for (var ls = 0; ls < 70; ls += 5) LAUT_STUFEN.push(ls);

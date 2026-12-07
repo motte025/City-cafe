@@ -257,8 +257,10 @@
     // duerfen nicht gleich wieder kommen.
     // 'youtube' = Original: YouTubes Mix zum laufenden Song in YouTubes Reihenfolge (Betreiber 07.12.2026:
     // "wie die Original-Vorschlaege von YouTube"), nur nie derselbe Interpret wie der Song davor.
-    var ABWECHSLUNG = { youtube: 1, normal: 6, hoch: 12 };
-    var ABWECHSLUNG_STANDARD = 'youtube';
+    // 'passend' (Standard seit 07.12.2026, "zuviel gleiche Interpreten"): Mix nur zum laufenden Song (passt), in YouTubes
+    // Reihenfolge, aber jeder Interpret nur einmal und die letzten 4 gespielten Interpreten gesperrt.
+    var ABWECHSLUNG = { youtube: 1, passend: 4, normal: 6, hoch: 12 };
+    var ABWECHSLUNG_STANDARD = 'passend';
     var abwechslungAktuell = ABWECHSLUNG_STANDARD;   // vom Chef-Regler (TV setzt sie beim Start/Befehl)
     function abwechslungSetzen(stufe) { abwechslungAktuell = abwechslungGueltig(stufe); return abwechslungAktuell; }
     function abwechslungStufe() { return abwechslungAktuell; }
