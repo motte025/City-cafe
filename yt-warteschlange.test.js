@@ -505,6 +505,8 @@ W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stu
     eq('falsch zerlegter Titel zaehlt als derselbe Interpret', W.gleicherKuenstler(g1, g2), true);
     var gf = W.radioFiltern([g1, n1, g2, n2], [], null, T0, '', { abwechslung: 'hoch' }).map(function (x) { return x.videoId; });
     eq('Gigi nur einmal vorn, der zweite Upload erst danach', gf.indexOf(g2.videoId) > gf.indexOf(n2.videoId), true);
+    eq('Interpret im Titel des anderen zaehlt als gleich (Amigos Hitmix)', [W.gleicherKuenstler({ kuenstler: 'Amigos Hitmix', titel: 'Amigos Hitmix - Im Herzen jung' }, { kuenstler: 'Dj Sixx', titel: 'Dj Sixx - Amigos HitMix Medley 2012 HQ' }),
+        W.gleicherKuenstler({ kuenstler: 'Roland Kaiser', titel: 'Roland Kaiser - Ich werde da sein' }, { kuenstler: 'Andrea Berg', titel: 'Andrea Berg - Kilimandscharo' })], [true, false]);
     eq('Abwechslung: unbekannte Stufe -> youtube', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined)], ['hoch', 'youtube', 'youtube']);
     // Stufe youtube: YouTubes Reihenfolge bleibt, nur nie derselbe Interpret wie der Song davor
     W.abwechslungSetzen('youtube');

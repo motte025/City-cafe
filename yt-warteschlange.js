@@ -307,7 +307,11 @@
     function gleicherKuenstler(a, b) {
         var x0 = kuenstlerSet(a), y0 = kuenstlerSet(b);
         var x = kuenstlerSet(a, y0), y = kuenstlerSet(b, x0);
-        return x.length > 0 && y.length > 0 && ueberschneidet(x, y);
+        if (x.length > 0 && y.length > 0 && ueberschneidet(x, y)) return true;
+        // Steht der Interpret des einen (mind. 6 Zeichen) im Titel des anderen (z. B. "Amigos HitMix Medley" zu "Amigos Hitmix")?
+        var nt = function (t) { return String((t && t.titel) || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ''); };
+        var ta = nt(a), tb = nt(b);
+        return x0.some(function (n) { return n.length >= 6 && tb.indexOf(n) >= 0; }) || y0.some(function (n) { return n.length >= 6 && ta.indexOf(n) >= 0; });
     }
 
     /**
