@@ -2797,6 +2797,14 @@
         .ytv-gleich-kopf { display: flex; align-items: center; justify-content: space-between;
             font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 23px; letter-spacing: 3px; color: var(--akzent); }
         /* Countdown rechtsbuendig in eigener Zeile: wechselnde Ziffernbreite schiebt nichts mehr */
+        /* Ist der naechste Titel ein Handy-Wunsch (Betreiber 07.12.2026): die Kennzeile wechselt alle 6 s zwischen
+           "NÄCHSTER TITEL" und "📱 HANDY-WUNSCH" (12-s-Zyklus, weiches Ein-/Ausblenden). */
+        .ytv-kopf-text { position: relative; display: inline-block; }
+        .ytv-kopf-text .kb { display: none; position: absolute; left: 0; top: 0; white-space: nowrap; color: #ffd84a; text-shadow: 0 0 14px rgba(255, 216, 74, 0.55); }
+        .ytv-gleich.wunsch .ytv-kopf-text .kb { display: inline-block; opacity: 0; animation: ytvKopfB 12s infinite; }
+        .ytv-gleich.wunsch .ytv-kopf-text .ka { animation: ytvKopfA 12s infinite; }
+        @keyframes ytvKopfA { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
+        @keyframes ytvKopfB { 0%, 44% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
         .ytv-gleich-kopf b { font-size: 40px; color: #ffffff; letter-spacing: 1px; text-align: right; }
         .ytv-gleich-kuenstler { margin-top: 4px; font-size: 29px; font-weight: 700; color: var(--akzent2); line-height: 1.15;
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -3577,7 +3585,7 @@
             <div class="ytv-fortschritt"><span id="ytv-pos">0:00</span><div><i id="ytv-balken"></i></div><span id="ytv-dauer">0:00</span></div>
             <div class="ytv-rechts">
                 <div class="ytv-gleich">
-                    <div class="ytv-gleich-kopf"><span>NÄCHSTER TITEL</span><b id="ytv-countdown">0:00</b></div>
+                    <div class="ytv-gleich-kopf"><span class="ytv-kopf-text"><span class="ka">NÄCHSTER TITEL</span><span class="kb">📱 HANDY-WUNSCH</span></span><b id="ytv-countdown">0:00</b></div>
                     <div class="ytv-gleich-titel" id="ytv-gleich-titel">—</div>
                     <div class="ytv-gleich-kuenstler" id="ytv-gleich-kuenstler"></div>
                 </div>
@@ -10162,6 +10170,8 @@
             const gt = document.getElementById('ytv-gleich-titel'), gk = document.getElementById('ytv-gleich-kuenstler');
             if (gt) gt.textContent = vor[0] ? (vor[0].songtitel || vor[0].titel) : '—';
             if (gk) gk.textContent = vor[0] ? (vor[0].kuenstler || '') : '';
+            const gleichKarte = document.querySelector('.ytv-gleich');
+            if (gleichKarte) gleichKarte.classList.toggle('wunsch', !!(vor[0] && vor[0].quelle === 'wunsch'));
             const danach = vor.slice(1, 7);   // 6 Zeilen fuellen die Spalte
             const wuensche = ytm.eintraege.filter(e => e.quelle === 'wunsch').length;
             const dk = document.getElementById('ytv-danach-kopf');
