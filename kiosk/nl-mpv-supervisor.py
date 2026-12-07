@@ -2031,14 +2031,16 @@ _MIX_GEMERKT = {}
 
 def mix_gemerkt(video_id, anzahl):
     jetzt = time.time()
-    for k in [k for k, (t, _) in _MIX_GEMERKT.items() if jetzt - t > MIX_MERKEN_SEK]:
+    for k in [k for k, v in _MIX_GEMERKT.items() if jetzt - v[0] > MIX_MERKEN_SEK]:
         _MIX_GEMERKT.pop(k, None)
+    # Gemerkt wird mit der angefragten Anzahl: ein als "weiterer" Mix geholter (16 Titel) darf nicht
+    # spaeter als Hauptmix (40 Titel) durchgehen (07.12.2026 im Log: "Mix zu ...: 16 Titel").
     alt = _MIX_GEMERKT.get(video_id)
-    if alt and len(alt[1]) >= min(anzahl, 12):
+    if alt and alt[2] >= anzahl:
         return alt[1][:anzahl]
     liste = mix(video_id, anzahl)
     if liste:
-        _MIX_GEMERKT[video_id] = (jetzt, liste)
+        _MIX_GEMERKT[video_id] = (jetzt, liste, anzahl)
     return liste
 
 

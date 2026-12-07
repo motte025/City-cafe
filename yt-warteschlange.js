@@ -280,7 +280,7 @@
         ['diefantastischenvier', 'fantastischenvier', 'smudo', 'michihebeisen'],
         ['wirsindhelden', 'judithholofernes'],
         ['dietotenhosen', 'campino'],
-        ['andreagabalier', 'gabalier']
+        ['andreasgabalier', 'gabalier']
     ];
     // bekannt (optional): Interpreten, die in der Liste vorkommen. Steht der Songtitel eines Eintrags dort, ist er in
     // Wahrheit der Interpret (YouTube-Titel falsch herum zerlegt, z. B. "L'Amour Toujours Remix - Gigi D'Agostino").

@@ -10,7 +10,7 @@ und was am W1 zu tun ist.
 
 Neu 7. Dezember 2026 (Betreiber: „alles raus, was mit Krampus zu tun hat“): Krampus-Block aus `nightlife.json` und Plakat aus `werbung.json` entfernt (steht in der Git-Historie), Krampus-Shorts gefiltert, Ticker/Lindi/Termin ohne Krampus. Die Galerie-Fotos rechts (auch die vom Krampuskränzchen 14.11.) bleiben auf Wunsch des Betreibers. Bilder `krampus*.webp` liegen noch im Repo (ungenutzt).
 
-Neu 7. Dezember 2026 (Branch `radio-abwechslung`): Radio-Mix mit Abwechslung bei den Interpreten + Regler am Handy (Spec 5.3 in `YOUTUBE-MUSIK-SETUP.md`).
+Neu 7. Dezember 2026: Musik (Radio-Mix „Passend“, Gäste-Wünsche per QR, Supervisor-Fixes) – Abschnitt „07.12.2026“ unten.
 
 Neu 26. November 2026: Emoji Bilderrätsel als Slot und Übergänge ohne Aufblitzen (Abschnitt „26.11.2026“).
 Letzte Durchsicht: 12. November 2026 (Wetter-Grafik neu mit Nachtbildern, Fußball- und Veranstaltungen-
@@ -55,6 +55,58 @@ Davor, 5.–7. Oktober: DJ-Übergänge per Studio-Abgleich, offizielle Videos
 Bluetooth-Wächter, Tailscale, zweiter B03 Pro gekoppelt, Roulette-Werbung
 und Musik-Empfehlung entfernt, ODROID weg, Roulette-Spielmodus im Dashboard
 und wieder in der Rotation.
+
+## 07.12.2026: Musik – Radio-Mix „Passend“, Gäste-Wünsche per QR, Krampus raus (Windows-Sitzung)
+
+Alles auf `main` (Arbeits-Worktree `C:\Users\motte\City-cafe-radio`, Branch `radio-abwechslung`). Der Supervisor wurde
+viermal von Hand auf dem W1 eingespielt (Sicherungen `/opt/citycafe/nl-mpv-supervisor.py.vor-*-2026-12-07`); der Neustart
+per PID startet den laufenden Song von vorn. Die Datei auf dem W1 hat CRLF-Zeilenenden, GitHub LF – das nächtliche
+Update (08:30) sieht deshalb einen Unterschied, spielt die Fassung von `main` ein und startet neu. Das ist gewollt.
+
+**Radio-Mix (`yt-warteschlange.js`, 166 Tests):**
+- Auslöser: „fast nur Songs des gleichen Interpreten“. Ursache: YouTubes Mix zu einem Song besteht oft zu 50–90 % aus
+  demselben Interpreten (Daniela Alfinito: 22 von 25).
+- Stufen (`ABWECHSLUNG`, Regler in der Fernbedienung unter Mehr → Ton → „Radio-Mix-Auswahl“, gespeichert am TV in
+  `ytm-abwechslung`): **`passend` = Standard** (Mix nur zum laufenden Song, jeder Interpret zuerst einmal, die letzten 8
+  gespielten Interpreten gesperrt), `youtube` (YouTubes Reihenfolge, nur nie derselbe direkt hintereinander), `hoch`
+  („Viel Mix“: zusätzlich Mixe zu den zuletzt GEWÜNSCHTEN Songs, 12 gesperrt). `normal` (6) gibt es noch im Code, nicht im Regler.
+- Zweiter Mix bei „Passend“: stellt der laufende Interpret 25 % oder mehr des Mix, holt der TV einen zweiten Mix zu bis zu
+  3 Titeln ANDERER Interpreten aus demselben Mix (`mixErweiterung`, im Supervisor `mix_reihum`: reihum gemischt, 30 min gemerkt).
+- Interpreten-Erkennung (`kuenstlerSet`, `gleicherKuenstler`): VEVO/Topic/Official weg, feat./&/Komma getrennt, Gruppen
+  (`KUENSTLER_GRUPPEN`: Peter Fox = Seeed usw.), falsch herum zerlegte YouTube-Titel (Songtitel ist ein bekannter Interpret),
+  Interpret steht nur im Titel eines Uploader-Kanals („Eventline Media – Mike Leon Grosch …“).
+- „Passt dazu“/„Ähnliche Songs“: nie der laufende Interpret. Mix 40 Titel je Abruf (Supervisor `MIX_ANZAHL`), Wiederholungssperre
+  1 h statt 2 h (`RADIO_SPERRE_MS`).
+- **Falle:** Mixe zu Rotations-/Playlist-Songs als Ausgangspunkt brachten Fremdes hinein („was hat Schlager mit Seeed zu tun“) –
+  `mixSeeds` nimmt nur Ausgesuchtes (Chef/Wunsch) der letzten 45 min.
+- Nächster Titel steht ab 50 s vor Songende fest (`ytm.fix`, `YT_NAECHSTER_FIX_SEKUNDEN`): Wunsch/„Als Nächstes“ kommen dahinter,
+  damit die Lautstärke-Messung sicher vorliegt. Fernbedienung meldet „🔒 Nächster Titel steht fest“.
+- Vorab-Messung der nächsten 13 statt 3 Songs (`ANALYSE_VORAUS`, TV meldet 13 in `nlMusikAnalyse`). Gemessen: 6–7 statt 2–5
+  Messungen je 10 min, Last auf dem W1 unauffällig (16 Kerne, Load ~3,5).
+
+**Gäste-Wünsche per QR:**
+- QR-Code standardmäßig AN (`YT_QR_AN = true`, Speicherschlüssel `ytm-qr-an2`). **Fehler behoben:** nach jeder Überblendung
+  war das QR-Kärtchen weg (neuer mpv ohne Overlay) – im Supervisor nach „Ueberblendung fertig“ `qr_lage = None`.
+- Kontingent: 5 Wünsche je Gast und Stunde (`WUNSCH_PRO_FENSTER`, Fenster ab dem ersten angenommenen Wunsch; TV zählt in
+  `ytm-wunsch-stand`, Handy spiegelt). Wünsche ab Platz 3 (`WUNSCH_AB_PLATZ`).
+- Gäste sehen nur „Suche“ und „Passt dazu“, keine Playlist-Suche. Chef-Gerät = angemeldet oder einmal mit `?chef=1` geöffnet
+  (sonst ist die Anmeldung unter „Mehr“ nicht erreichbar). Folge: Gäste können eigene Wünsche nicht mehr zurückziehen.
+- TV: „📱 Wunsch“ hinter Genre/Jahr des laufenden Songs (normal und Vollbild), im Vollbild wechselt „NÄCHSTER TITEL“ alle 6 s mit
+  „📱 HANDY-WUNSCH“, wenn der nächste Titel ein Wunsch ist. Gilt nur für `quelle: 'wunsch'` (Gast), nicht für Chef-Songs.
+
+**Fernbedienung (Chef):** Knopf „✨ Passt dazu ＋“ über der Zeitleiste (20 Mix-Titel hinter die Wünsche, `passtJetzt`,
+Einträge mit `passt: true`), Radio-Mix zeigt 20 Titel + „10 weitere laden“, je Titel 🗑 links und im ⋯-Menü „An 3. Stelle“
+(kein „Sofort spielen“ mehr im Mix-Menü), Papierkorb statt ✕ überall.
+
+**Krampus raus:** Block `krampus` aus `nightlife.json`, Plakat aus `werbung.json`, Ticker-/Lindi-Texte, Termin, Krampus-Shorts
+(TV-Filter + `RECHTS_AUSSCHLUSS`). Die Galerie-Fotos rechts bleiben (Betreiber). Bilder `krampus*.webp` liegen ungenutzt im Repo.
+
+**Arbeitsweise, die sich bewährt hat:** TV-Zustand lesen/Seite neu laden per `python3 ~/cdp.py` (W1), Fotos per `grim` als
+`citycafe`; Vollbild fürs Foto kurz per CDP (`ytmVollbild = true; ytmAnzeigen()`), danach zurück. Nach Änderungen an
+`yt-warteschlange.js` IMMER `?v=` am Script-Tag in `index.html` und `yt-fernbedienung.html` hochzählen.
+
+**Offen:** privates Video `w8rmz73iY8g` in einer Playlist (yt-dlp-Fehler alle paar Minuten); „Bild … Requested format is not
+available“ bei einzelnen Videos (alt).
 
 ## 26.11.2026: Emoji Bilderrätsel als Slot, Übergänge ohne Aufblitzen (Windows-Sitzung)
 
