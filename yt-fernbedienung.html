@@ -142,8 +142,8 @@
     .eintrag.zieht { opacity: 0.95; border-color: #2f6bff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); z-index: 5; }
     .eintrag.platzhalter { border-style: dashed; border-color: #2f6bff; background: transparent; }
     .eintrag button.loesch { background: transparent; border: 0; color: #ff8a9b; font-size: 38px; padding: 6px 4px; width: 58px; line-height: 1; }
-    .plus-zeile .q b.hd { color: #5ee08a; }
-    .plus-zeile .q b.sd { color: #ff8a9b; }
+    .video .k.q .aufl-feld b.hd, .plus-zeile .q .aufl-feld b.hd { color: #5ee08a; }
+    .video .k.q .aufl-feld b.sd, .plus-zeile .q .aufl-feld b.sd { color: #ff8a9b; }
     .plus-zeile button.loesch { background: transparent; border: 0; color: #ff8a9b; font-size: 38px; padding: 0 10px; line-height: 1; }
     .eintrag .nr { font-size: 26px; font-weight: 900; color: #00e5ff; width: 34px; text-align: center; flex-shrink: 0; }
     .radio-hinweis { margin-top: 14px; border: 1px dashed #4a3a6b; border-radius: 18px; padding: 16px; text-align: center; font-size: 27px; font-weight: 800; color: #f9a8e8; }
@@ -741,6 +741,10 @@
     // Von Hand gepruefte Aufloesungen (videoId -> Hoehe) merkt sich das Handy; sie stehen dann in der Zeile des Songs.
     var auflBekannt = {};
     try { auflBekannt = JSON.parse(localStorage.getItem('ytAufl') || '{}') || {}; } catch (e) { auflBekannt = {}; }
+    function auflHtml(hoehe, trenner) {
+        hoehe = Number(hoehe) || 0;
+        return hoehe ? trenner + '<b class="' + (hoehe >= 720 ? 'hd' : 'sd') + '">' + hoehe + 'p' + (hoehe >= 720 ? ' HD' : '') + '</b>' : '';
+    }
     function hoeheVon(t) { return Number((t && t.hoehe) || (auflBekannt && t && auflBekannt[t.videoId])) || 0; }
     function auflPruefen(t) {
         var name = t.songtitel || t.titel || 'Song';
@@ -761,8 +765,10 @@
             var schluessel = Object.keys(auflBekannt);
             if (schluessel.length > 300) delete auflBekannt[schluessel[0]];
             try { localStorage.setItem('ytAufl', JSON.stringify(auflBekannt)); } catch (e) {}
-            radioSig = ''; radioVorschau();
-            if (el('treffer').children.length && letzteTreffer) zeigeTreffer(letzteTreffer);
+            // in allen sichtbaren Zeilen/Karten dieses Songs eintragen (ohne die Listen neu zu zeichnen)
+            [].forEach.call(document.querySelectorAll('[data-vid="' + a.videoId + '"] .aufl-feld'), function (f) {
+                f.innerHTML = auflHtml(a.hoehe, f.dataset.trenner === 'br' ? '<br>' : ' · ');
+            });
         }
         var name = auflWartet[a.videoId];
         if (!name) return;                 // nicht von diesem Handy angefragt
@@ -1237,8 +1243,9 @@
             + '<div class="k">' + esc([t.kuenstler || t.kanal, t.dauer].filter(Boolean).join(' · ')) + '</div>'
             + '<div class="q"><b' + (art[1] ? ' class="schlecht"' : '') + '>' + art[0] + '</b>'
             + (t.aufrufe ? ' · ' + aufrufeText(t.aufrufe) : '')
-            + (hoeheVon(t) ? ' · <b class="' + (hoeheVon(t) >= 720 ? 'hd' : 'sd') + '">' + esc(hoeheVon(t)) + 'p' + (hoeheVon(t) >= 720 ? ' HD' : '') + '</b>' : '')
+            + '<span class="aufl-feld">' + auflHtml(hoeheVon(t), ' · ') + '</span>'
             + (t.kanal ? ' · 📺 ' + esc(String(t.kanal).replace(/ - Topic$/, '')) : '') + '</div></div>';
+        d.dataset.vid = t.videoId || '';
         var knopf = d.querySelector('.plus'), lang = null, langGedrueckt = false;
         if (istChef) d.insertBefore(mehrKnopf(t, null, abHier, ausMix), knopf);
         knopf.addEventListener('pointerdown', function () {
@@ -1280,7 +1287,7 @@
         var artK = videoArt(t);
         d.innerHTML = '<div class="oben"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(t.videoId) + '/mqdefault.jpg">'
             + '<div class="k q"><b' + (artK[1] ? ' class="schlecht"' : '') + '>' + artK[0] + '</b>'
-            + (t.aufrufe ? '<br>' + aufrufeText(t.aufrufe) : '') + '</div></div>'
+            + (t.aufrufe ? '<br>' + aufrufeText(t.aufrufe) : '') + '<span class="aufl-feld" data-trenner="br">' + auflHtml(hoeheVon(t), '<br>') + '</span></div></div>'
             + '<div class="t" style="margin-top:10px">' + esc(t.songtitel || t.titel) + '</div>'
             + '<div class="k">' + esc([t.kuenstler || t.kanal, t.dauer].filter(Boolean).join(' · ')) + '</div>'
             + (t.kanal ? '<div class="k q">📺 ' + esc(String(t.kanal).replace(/ - Topic$/, '')) + '</div>' : '')
@@ -1308,6 +1315,14 @@
                 else if (a === 'liste') zurDauerliste(t, d);
             });
         });
+        d.dataset.vid = t.videoId || '';
+        // Chef: Aufloesung dieses einen Treffers bei YouTube nachfragen (die Suche selbst kennt sie nicht)
+        if (istChef && t.videoId && d.querySelector('.knoepfe')) {
+            var auflK = document.createElement('button');
+            auflK.type = 'button'; auflK.className = 'still'; auflK.textContent = '🔍 Auflösung';
+            auflK.addEventListener('click', function () { auflPruefen(t); });
+            d.querySelector('.knoepfe').appendChild(auflK);
+        }
         var artBox = d.querySelector('[data-art]');
         if (artBox) reihe(artBox, [{ wert: 'nacht', text: 'Nachts' }, { wert: 'tag', text: 'Tagsüber' }], 'nacht', function (w) { d.dataset.art = w; });
         return d;
