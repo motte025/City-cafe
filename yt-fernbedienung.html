@@ -141,6 +141,7 @@
     .eintrag .weg { background: transparent; color: #ff7b8a; font-size: 32px; padding: 8px 12px; }
     .eintrag.zieht { opacity: 0.95; border-color: #2f6bff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); z-index: 5; }
     .eintrag.platzhalter { border-style: dashed; border-color: #2f6bff; background: transparent; }
+    .eintrag button.loesch { background: transparent; border: 0; color: #ff8a9b; font-size: 24px; padding: 6px 0; width: 44px; }
     .eintrag .nr { font-size: 26px; font-weight: 900; color: #00e5ff; width: 34px; text-align: center; flex-shrink: 0; }
     .radio-hinweis { margin-top: 14px; border: 1px dashed #4a3a6b; border-radius: 18px; padding: 16px; text-align: center; font-size: 27px; font-weight: 800; color: #f9a8e8; }
 
@@ -646,20 +647,27 @@
         if (t.kuenstler) e.kuenstler = t.kuenstler;
         if (t.songtitel) e.songtitel = t.songtitel;
         if (t.aufrufe) e.aufrufe = Number(t.aufrufe) || 0;
-        e.pos = art === 'platz5' ? posPlatz5(null) : W.posFuer({ eintraege: schlange }, art);
+        e.pos = art === 'platz5' ? posPlatz5(null) : art === 'platz3' ? posPlatz(3, null) : W.posFuer({ eintraege: schlange }, art);
         if (art === 'naechstes') e.naechstes = true;
         YT_REMOTE_NET.warteschlangeSetzen(verb, RAUM, id, e).then(function () {
-            melden(art === 'naechstes' ? (naechsterFest() ? NAECHSTER_FEST_TEXT : '⏭ Kommt als Nächstes') : art === 'platz5' ? '5️⃣ An 5. Stelle' : '➕ Ans Ende gestellt', 'ok');
+            melden(art === 'naechstes' ? (naechsterFest() ? NAECHSTER_FEST_TEXT : '⏭ Kommt als Nächstes') : art === 'platz3' ? '3️⃣ An 3. Stelle' : art === 'platz5' ? '5️⃣ An 5. Stelle' : '➕ Ans Ende gestellt', 'ok');
         }).catch(function (err) {
             melden(/permission/i.test(err.message) ? 'Nur mit Chef-Anmeldung möglich.' : err.message, 'nein');
         });
     }
 
-    // Platz 5 der Warteschlange (wie Gaeste-Wuensche); bei weniger Songs ans Ende.
-    function posPlatz5(ohneId) {
+    // Platz n der Warteschlange (wie Gaeste-Wuensche); bei weniger Songs ans Ende.
+    function posPlatz(n, ohneId) {
         var s = W.sortiert(schlange).filter(function (x) { return x.id !== ohneId; });
-        if (s.length < 4) return W.posZwischen(s.length ? s[s.length - 1].pos : null, null);
-        return W.posZwischen(s[3].pos, s[4] ? s[4].pos : null);
+        if (s.length < n - 1) return W.posZwischen(s.length ? s[s.length - 1].pos : null, null);
+        return W.posZwischen(s[n - 2].pos, s[n - 1] ? s[n - 1].pos : null);
+    }
+    function posPlatz5(ohneId) { return posPlatz(5, ohneId); }
+    function aufPlatz3(e) {
+        var neu = Object.assign({}, e, { pos: posPlatz(3, e.id) });
+        delete neu.naechstes;
+        YT_REMOTE_NET.warteschlangeSetzen(verb, RAUM, e.id, neu).then(function () { melden('3️⃣ An 3. Stelle', 'ok'); })
+            .catch(function (err) { melden(err.message, 'nein'); });
     }
     function aufPlatz5(e) {
         var neu = Object.assign({}, e, { pos: posPlatz5(e.id) });
@@ -707,8 +715,10 @@
             box.appendChild(b);
         }
         if (abHier) knopf('⤵ Ab hier abspielen', false, abHier);
-        if (t.videoId || eintrag) knopf('▶ Sofort spielen', false, function () { sofortSpielen(t, eintrag); });
+        // "Sofort spielen" gibt es im Radio-Mix-Menue nicht mehr (Betreiber 07.12.2026)
+        if ((t.videoId || eintrag) && !ausMix) knopf('▶ Sofort spielen', false, function () { sofortSpielen(t, eintrag); });
         knopf('⏭ Als Nächstes abspielen', false, function () { if (eintrag) alsNaechstes(eintrag); else einreihen(t, 'naechstes'); });
+        knopf('3️⃣ An 3. Stelle', false, function () { if (eintrag) aufPlatz3(eintrag); else einreihen(t, 'platz3'); });
         knopf('5️⃣ An 5. Stelle', false, function () { if (eintrag) aufPlatz5(eintrag); else einreihen(t, 'platz5'); });
         if (t.videoId) knopf('📻 Radio-Mix starten', false, function () { radioStarten(t); });
         if (!eintrag) knopf('➕ Ans Ende', true, function () { einreihen(t, 'ende'); });
@@ -1059,7 +1069,18 @@
             return '<div class="eintrag"><span class="nr">♪</span><div class="text"><div class="t">' + esc(t.songtitel || t.titel)
                 + '</div><div class="k">' + esc(t.kuenstler || t.kanal || '') + '</div></div></div>';
         }).join('');
-        if (istChef) radioTitel(RADIO_ZEILEN).forEach(function (t, i) { box.children[i].appendChild(mehrKnopf(t, null, null, true)); });
+        if (istChef) radioTitel(RADIO_ZEILEN).forEach(function (t, i) {
+            var zeile = box.children[i];
+            zeile.appendChild(mehrKnopf(t, null, null, true));
+            // links statt der Note: Titel aus dem Mix loeschen (Betreiber 07.12.2026)
+            var nr = zeile.querySelector('.nr');
+            if (nr) {
+                var weg = document.createElement('button');
+                weg.type = 'button'; weg.className = 'nr loesch'; weg.textContent = '🗑'; weg.title = 'Titel aus dem Mix löschen';
+                weg.addEventListener('click', function (ev) { ev.stopPropagation(); musik('radioEntfernen', { videoId: t.videoId }); melden('🗑️ Aus dem Mix gelöscht', 'ok'); });
+                zeile.replaceChild(weg, nr);
+            }
+        });
         el('k-mix-holen').hidden = !istChef || !radioTitel(1).length;
         passtZeigen();
     }
