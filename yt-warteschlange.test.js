@@ -379,6 +379,18 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
        W.radioFiltern([eintrag(610, 'radio', null, { kuenstler: 'Laufend' }), eintrag(611, 'radio', null, { kuenstler: 'Anders' })],
                       [], 'x', T0, '', { laufendKuenstler: 'LaufendVEVO' })[0].kuenstler, 'Anders');
 
+    // Betreiber 07.12.2026: "zu viele Songs von Peter Fox und Seeed" - Solo + Band zaehlen als einer
+    eq('Peter Fox und Seeed sind ein Interpret', W.kuenstlerSet({ kuenstler: 'Peter Fox' }).indexOf('seeed') >= 0 && W.kuenstlerSet({ kanal: 'Seeed' }).indexOf('peterfox') >= 0, true);
+    var pf = leer(); pf.modus = 'radio'; pf.letzterWunschTs = T0;
+    pf.jetzt = eintrag(800, 'wunsch', 'g', { kuenstler: 'Peter Fox' });
+    pf.radio = { seed: pf.jetzt.videoId, titel: [] };
+    var andere = ['Robin Schulz', 'Dua Lipa', 'Bruno Mars', 'Harry Styles', 'Ofenbach'];
+    for (var q = 0; q < 20; q++) pf.radio.titel.push(eintrag(810 + q, 'radio', null, { kuenstler: q % 2 ? 'Seeed' : 'Peter Fox' }));
+    andere.forEach(function (a, i) { pf.radio.titel.splice(i * 3, 0, eintrag(840 + i, 'radio', null, { kuenstler: a })); });
+    var reihe = [], sx = pf;
+    for (var z2 = 0; z2 < 10; z2++) { var r2 = W.weiter(sx, T0 + z2 * 1000); reihe.push(r2.eintrag.kuenstler); sx = r2.state; }
+    var famPos = reihe.map(function (x, i) { return /Peter Fox|Seeed/.test(x) ? i : -1; }).filter(function (i) { return i >= 0; });
+    check('Peter-Fox-Mix: unter den ersten 6 Songs hoechstens 1 von Peter Fox/Seeed, erst die anderen Interpreten', famPos.filter(function (p) { return p < 6; }).length <= 1 && famPos[0] >= 5, reihe.join(' | '));
     // Nur ein einziger Interpret im Mix: Radio laeuft trotzdem weiter
     var nurEiner = [1, 2, 3].map(function (i) { return eintrag(620 + i, 'radio', null, { kuenstler: 'Solo' }); });
     eq('ein Interpret allein: nichts geht verloren', W.radioFiltern(nurEiner, [], null, T0).length, 3);

@@ -231,6 +231,17 @@
     function abwechslungGueltig(stufe) { return ABWECHSLUNG[stufe] != null ? stufe : ABWECHSLUNG_STANDARD; }
 
     /** Alle Interpreten eines Titels, normalisiert ("Pitbull feat. Ne-Yo" -> pitbull, neyo). */
+    // Kuenstler, die fuer den Radio-Mix als EINER zaehlen (Solo + Band, Kuenstlername + Gruppe).
+    // Betreiber 07.12.2026: "zu viele Songs von Peter Fox und Seeed". Namen normalisiert (klein, ohne Leerzeichen).
+    var KUENSTLER_GRUPPEN = [
+        ['peterfox', 'seeed'],
+        ['rammstein', 'tilllindemann', 'lindemann'],
+        ['kraftklub', 'felixkummer'],
+        ['diefantastischenvier', 'fantastischenvier', 'smudo', 'michihebeisen'],
+        ['wirsindhelden', 'judithholofernes'],
+        ['dietotenhosen', 'campino'],
+        ['andreagabalier', 'gabalier']
+    ];
     function kuenstlerSet(t) {
         var roh = String((t && (t.kuenstler || t.kanal)) || '').toLowerCase();
         roh = roh.replace(/\s*[-–]\s*topic\s*$/, '').replace(/\bvevo\b/g, '').replace(/vevo$/, '')
@@ -240,6 +251,11 @@
         teile.forEach(function (p) {
             p = p.replace(/[^a-z0-9äöüß]+/g, '');
             if (p.length >= 1 && aus.indexOf(p) < 0) aus.push(p);
+        });
+        KUENSTLER_GRUPPEN.forEach(function (g) {
+            if (g.some(function (x) { return aus.indexOf(x) >= 0; })) {
+                g.forEach(function (x) { if (aus.indexOf(x) < 0) aus.push(x); });
+            }
         });
         return aus;
     }
@@ -313,22 +329,28 @@
             return s;
         }
         var stufe1 = gesperrteInterpreten(abwechslungSperre(opt.abwechslung));
+        var stufeHalb = gesperrteInterpreten(Math.ceil(abwechslungSperre(opt.abwechslung) / 2));
         var stufe2 = gesperrteInterpreten(2);
         var benutzt = [];
-        var t1 = [], t2 = [], t3 = [];
+        var t1 = [], t2 = [], t3 = [], t4 = [], t5 = [];
         (titel || []).forEach(function (t) {
             if (!t || gesperrt[t.videoId]) return;
             gesperrt[t.videoId] = true;
             var k = kuenstlerSet(t);
             if (!k.length) { t1.push(t); return; }               // Interpret unbekannt: nicht sperren
-            if (!ueberschneidet(k, stufe1) && !ueberschneidet(k, benutzt)) { t1.push(t); benutzt = benutzt.concat(k); }
-            else if (!ueberschneidet(k, stufe2)) t2.push(t);
-            else t3.push(t);
+            // 1 frischer Interpret (einmal je Mix), 2 frisch aber schon einmal im Mix, 3 nicht in der
+            // letzten halben Sperre, 4 nicht in den letzten 2, 5 alles uebrige (Radio geht nie aus)
+            if (!ueberschneidet(k, stufe1)) {
+                if (!ueberschneidet(k, benutzt)) { t1.push(t); benutzt = benutzt.concat(k); } else t2.push(t);
+            }
+            else if (!ueberschneidet(k, stufeHalb)) t3.push(t);
+            else if (!ueberschneidet(k, stufe2)) t4.push(t);
+            else t5.push(t);
         });
         // Nie zweimal derselbe Interpret direkt hintereinander (auch nicht nach dem
         // zuletzt gespielten), soweit die Titel dafuer reichen.
         var ergebnis = [];
-        var rest = t1.concat(t2, t3);
+        var rest = t1.concat(t2, t3, t4, t5);
         var davor = verlauf.length ? verlauf[verlauf.length - 1] : [];
         while (rest.length) {
             var i = 0;
