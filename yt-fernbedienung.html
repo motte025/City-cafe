@@ -93,6 +93,13 @@
         display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 19px; font-weight: 600;
     }
     nav.reiterleiste button span { font-size: 34px; line-height: 1; }
+    /* Gaeste (Betreiber 07.12.2026): nur Suche und "Passt dazu". Chef-Geraete (angemeldet oder
+       einmal mit ?chef=1 geoeffnet) sehen alles. */
+    body:not(.ist-chef):not(.chef-geraet) nav.reiterleiste button[data-reiter="jetzt"],
+    body:not(.ist-chef):not(.chef-geraet) nav.reiterleiste button[data-reiter="listen"],
+    body:not(.ist-chef):not(.chef-geraet) nav.reiterleiste button[data-reiter="mehr"] { display: none; }
+    .kontingent { background: #10234a; border: 1px solid #27478f; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #cfe0ff; }
+    .kontingent.leer { background: #3a1620; border-color: #8a2f45; color: #ffd3dc; }
     nav.reiterleiste button.aktiv { color: #6ea8ff; font-weight: 800; }
 
     /* --- Jetzt ---------------------------------------------------------- */
@@ -342,6 +349,7 @@
 
 <!-- ============================ SUCHE ============================ -->
 <section class="reiter-inhalt" id="reiter-suche">
+    <div class="kontingent nur-gast"></div>
     <div class="chips" id="such-art" style="margin-bottom:12px">
         <button type="button" data-art="" class="an">🎵 Songs</button>
         <button type="button" data-art="playlist">📃 Playlists</button>
@@ -365,8 +373,9 @@
 
 <!-- ============================ PASST DAZU ============================ -->
 <section class="reiter-inhalt" id="reiter-passt">
+    <div class="kontingent nur-gast"></div>
     <div class="feldname" id="passt-kopf">Passt dazu</div>
-    <div class="hinweis nur-gast">＋ wünscht den Song.</div>
+    <div class="hinweis nur-gast">＋ wünscht den Song – er kommt ab Platz 3 in die Wiedergabeliste.</div>
     <div class="hinweis nur-chef">＋ hängt ans Ende · lange drücken: als Nächstes · ⋯ Radio-Mix starten.</div>
     <div id="passt-liste"></div>
 </section>
@@ -584,15 +593,35 @@
     function musik(was, extra) { return senden(Object.assign({ aktion: 'musik', was: was }, extra || {})); }
 
     // Gast: Wunsch nach yt/wuensche, Rueckmeldung (angenommen / abgelehnt) abwarten.
+    // Kontingent (Spiegel des TV): 5 Wuensche je Stunde, Fenster ab dem ersten angenommenen Wunsch.
+    function kontingentLesen() { try { return JSON.parse(localStorage.getItem('ytWunsch:' + RAUM) || '{}') || {}; } catch (e) { return {}; } }
+    function kontingentStand() { return W.wunschKontingent(kontingentLesen(), 'ich', Date.now()); }
+    function kontingentBuchen() {
+        try { localStorage.setItem('ytWunsch:' + RAUM, JSON.stringify(W.wunschBuchen(kontingentLesen(), 'ich', Date.now()))); } catch (e) {}
+        kontingentZeigen();
+    }
+    function kontingentZeigen() {
+        var kt = kontingentStand(), max = W.WUNSCH_PRO_FENSTER, min = Math.max(1, Math.ceil(kt.resetInMs / 60000));
+        var text = kt.n === 0 ? '🙋 Du darfst diese Stunde ' + max + ' Songs wünschen'
+            : kt.rest > 0 ? '🙋 Noch ' + kt.rest + ' von ' + max + ' Wünschen · in ' + min + ' Min wieder ' + max
+            : '⏳ Alle ' + max + ' Wünsche verbraucht · in ' + min + ' Min darfst du wieder ' + max + ' wünschen';
+        [].forEach.call(document.querySelectorAll('.kontingent'), function (k) { k.textContent = text; k.classList.toggle('leer', kt.rest <= 0); });
+    }
+    setInterval(kontingentZeigen, 20000);
+
     function wuenschen(t) {
         if (!verb) { melden('Keine Verbindung zum Screen.', 'nein'); return; }
+        if (!istChef) {
+            var kt = kontingentStand();
+            if (kt.rest <= 0) { melden('⏳ ' + W.kontingentGrund(kt), 'nein'); return; }
+        }
         YT_REMOTE_NET.wunschSenden(verb, RAUM, t).then(function (id) {
             melden('🙋 Wunsch gesendet: ' + (t.songtitel || t.titel || ''), '');
             var gesehen = false, aus = null;
             aus = YT_REMOTE_NET.aufWunschHoeren(verb, RAUM, id, function (w) {
                 if (w && w.abgelehnt) { melden('✕ ' + w.abgelehnt, 'nein'); aus(); return; }
                 if (w) { gesehen = true; return; }
-                if (gesehen) { melden('✓ In der Warteschlange', 'ok'); aus(); }
+                if (gesehen) { melden('✓ In der Warteschlange', 'ok'); kontingentBuchen(); aus(); }
             });
             setTimeout(function () { if (aus) aus(); }, 60000);
         }).catch(function (e) { melden('Wunsch nicht gesendet: ' + e.message, 'nein'); });
@@ -803,7 +832,17 @@
             }, 60);
         }).observe(hg, { attributes: true, attributeFilter: ['class'] });
     })();
-    history.replaceState({ reiter: 'jetzt' }, '');
+    // Gaeste sehen nur Suche und "Passt dazu" (CSS) und starten in der Suche. Ein Geraet ist Chef-Geraet, wenn es
+    // angemeldet ist oder einmal mit ?chef=1 geoeffnet wurde (dort liegt die Chef-Anmeldung unter "Mehr").
+    var chefGeraet = false;
+    try {
+        if (new URLSearchParams(location.search).get('chef')) localStorage.setItem('ytChefGeraet', '1');
+        chefGeraet = localStorage.getItem('ytChefGeraet') === '1' || localStorage.getItem('ytChef:' + RAUM) === '1';
+    } catch (e) {}
+    document.body.classList.toggle('chef-geraet', chefGeraet);
+    history.replaceState({ reiter: chefGeraet ? 'jetzt' : 'suche' }, '');
+    if (!chefGeraet) reiterZeigen('suche', true);
+    kontingentZeigen();
     window.addEventListener('popstate', function (ev) {
         if (popIgnorieren) { popIgnorieren = false; return; }
         if (el('menue-hg').classList.contains('an')) { el('menue-hg').classList.remove('an'); return; }
@@ -1761,7 +1800,7 @@
     function chefSetzen(an) {
         istChef = !!an;
         document.body.classList.toggle('ist-chef', istChef);
-        try { localStorage.setItem('ytChef:' + RAUM, istChef ? '1' : ''); } catch (e) {}
+        try { localStorage.setItem('ytChef:' + RAUM, istChef ? '1' : ''); if (istChef) localStorage.setItem('ytChefGeraet', '1'); } catch (e) {}
         jetztZeigen();
         playlistsZeigen();
         listeZeigen();

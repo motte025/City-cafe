@@ -26,8 +26,8 @@ ursprünglichen Texts:
 
 | Abschnitt | Heute |
 |---|---|
-| 2.2 / 6.5 QR-Code | **standardmäßig aus** (`YT_QR_AN = false` in `index.html`), am Chef-Handy mit **🔳 QR-Code / QR aus** ein- und ausschaltbar (gemerkt im Browser des TV). Ohne QR zeichnet mpv einen **Kontrastrahmen** (2 px schwarz + 30 px weicher Verlauf, `RAHMEN_*` im Supervisor). |
-| 5.1 Gästewünsche | frühestens **Platz 5** der Schlange, hinter schon wartende Wünsche (`WUNSCH_AB_PLATZ`). |
+| 2.2 / 6.5 QR-Code | **standardmäßig an** seit 07.12.2026 (`YT_QR_AN = true` in `index.html`, Speicherschlüssel `ytm-qr-an2`), am Chef-Handy mit **🔳 QR-Code / QR aus** ein- und ausschaltbar (gemerkt im Browser des TV). Ohne QR zeichnet mpv einen **Kontrastrahmen** (2 px schwarz + 30 px weicher Verlauf, `RAHMEN_*` im Supervisor). |
+| 5.1 Gästewünsche | frühestens **Platz 3** der Schlange (`WUNSCH_AB_PLATZ`, seit 07.12.2026; vorher 5), hinter schon wartende Wünsche. **Kontingent:** jeder Gast (Gerät) darf **5 Titel je Stunde** wünschen (`WUNSCH_PRO_FENSTER`); das Fenster beginnt mit dem ersten angenommenen Wunsch, nach 60 min gibt es wieder 5 (QR-Code gilt dann wieder voll). Doppelte und abgelehnte Wünsche zählen nicht. Der TV zählt (`ytm-wunsch-stand`), das Handy spiegelt es und zeigt „Noch x von 5 Wünschen · in n Min wieder 5“. **Gäste sehen nur „Suche“ und „Passt dazu“**; Chef-Geräte (angemeldet oder einmal mit `?chef=1` geöffnet) sehen alle Reiter. |
 | 5.2 Lücken | Statt „< 3 s Stille“ eine **echte Überblendung, 9 s** (`XF_SEK`): zweiter mpv, gleichbleibende Gesamtlautstärke (equal power), Bild per sway-Opacity. Vorladen **40 s** vor Ende (`YT_VORLADEN_SEKUNDEN`). **Intro und Ausklang** werden nach Lautstärke abgeschnitten (ffmpeg-Pegel je 0,5 s): Start, wenn der Song 3 s fast normal laut ist (Intro ≤ 35 s), Ende, sobald er 10 dB darunter fällt. Der neue Song startet so, dass sein Musikbeginn ans Blendenende fällt. |
 | 5.3 Radio-Mix | Mix **ohne Konto-Cookies** (`CITYCAFE_MIX_COOKIES=0`). Neuer Mix **zu jedem Titel** (`MIX_JE_TITEL`); ein schon angekündigter Titel bleibt vorn. **Musikvideos bevorzugt**: Lyric/Audio/„Topic“/Visualizer fliegen raus. „Radio-Mix starten“ legt die Titel **in die Warteschlange** (verschiebbar). |
 | 5.4 Zeitgrenze | **Keine.** Musik läuft bis Stopp (`YT_RADIO_MAX_MIN = Infinity`); ist nichts da, startet die Playlist zur Uhrzeit. **Hos'n Obe ist während der Musik gesperrt**; der Dart-Abend beendet sie, außer der Chef startet sie dabei. |
@@ -217,7 +217,7 @@ Zustand rein, Zustand raus. So lässt sich das testen.
 5. **Überspringen** (Chef) beendet den aktuellen Song wie ein Songende.
 6. Wünsche von Gästen werden **vor** Radio-Titeln gespielt, aber hinter
    Chef-Einträgen mit „Als Nächstes“. In einer längeren Schlange kommen sie
-   frühestens auf **Platz 5** (hinter schon wartende Wünsche); ist sie
+   frühestens auf **Platz 3** (hinter schon wartende Wünsche); ist sie
    kürzer, hinten an (`WUNSCH_AB_PLATZ` in `yt-warteschlange.js`).
 
 ### 5.2 Lücken zwischen den Songs vermeiden

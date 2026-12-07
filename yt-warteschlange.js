@@ -28,7 +28,11 @@
     'use strict';
 
     // Vorgaben aus der Spec (Abschnitt 11) - der Betreiber kann sie aendern.
-    var MAX_OFFENE_WUENSCHE = 2;        // je Geraet (von)
+    var MAX_OFFENE_WUENSCHE = 5;        // je Geraet (von); seit 07.12.2026 = Kontingent je Stunde
+    // Gast-Kontingent (Betreiber 07.12.2026): jeder Gast darf 5 Titel je Stunde wuenschen; das Fenster
+    // beginnt mit dem ersten angenommenen Wunsch, nach 60 Minuten gibt es wieder 5.
+    var WUNSCH_PRO_FENSTER = 5;
+    var WUNSCH_FENSTER_MS = 60 * 60000;
     var MAX_WUNSCH_SEKUNDEN = 10 * 60;   // laengere Videos nur fuer den Chef
     var RADIO_MAX_MIN = 60;             // Radio ohne neuen Wunsch, dann Rotation
     var RADIO_SPERRE_MS = 2 * 3600 * 1000;   // schon gespielt: 2 h nicht wieder
@@ -41,7 +45,7 @@
     // Gaeste-Wuensche kommen fruehestens auf diesen Platz der Schlange (Wunsch
     // des Betreibers: "ab fuenf"), hinter schon wartende Wuensche und Chef-
     // "Als Naechstes". Ist die Schlange kuerzer, hinten an. 1 = ganz vorn.
-    var WUNSCH_AB_PLATZ = 5;
+    var WUNSCH_AB_PLATZ = 3;           // Betreiber 07.12.2026: ab Platz 3 (vorher 5)
 
     function liste(state) { return (state && state.eintraege) || []; }
 
@@ -100,6 +104,30 @@
         return { ok: true };
     }
 
+    /**
+     * Gast-Kontingent. stand = { <von>: { start, n } }.
+     * -> { rest, n, resetInMs } (rest = noch freie Wuensche in diesem Fenster)
+     */
+    function wunschKontingent(stand, von, jetztMs) {
+        var e = stand && stand[von];
+        if (!e || jetztMs - e.start >= WUNSCH_FENSTER_MS) return { rest: WUNSCH_PRO_FENSTER, n: 0, resetInMs: 0 };
+        return { rest: Math.max(0, WUNSCH_PRO_FENSTER - e.n), n: e.n, resetInMs: e.start + WUNSCH_FENSTER_MS - jetztMs };
+    }
+    /** Einen angenommenen Wunsch buchen -> neuer Stand (abgelaufene Fenster fallen heraus). */
+    function wunschBuchen(stand, von, jetztMs) {
+        var neu = {};
+        Object.keys(stand || {}).forEach(function (k) {
+            if (jetztMs - stand[k].start < WUNSCH_FENSTER_MS) neu[k] = stand[k];
+        });
+        var e = neu[von];
+        neu[von] = e ? { start: e.start, n: e.n + 1 } : { start: jetztMs, n: 1 };
+        return neu;
+    }
+    function kontingentGrund(kt) {
+        var min = Math.max(1, Math.ceil(kt.resetInMs / 60000));
+        return 'Du hast deine ' + WUNSCH_PRO_FENSTER + ' Wünsche für diese Stunde verbraucht – in ' + min + (min === 1 ? ' Minute' : ' Minuten') + ' darfst du wieder ' + WUNSCH_PRO_FENSTER + ' wünschen';
+    }
+
     /** Position zwischen zwei Nachbarn (Mittelwert), fuer Einfuegen und Ziehen. */
     function posZwischen(vorher, nachher) {
         if (vorher == null && nachher == null) return POS_SCHRITT;
@@ -111,7 +139,7 @@
     /**
      * Wo kommt ein neuer Eintrag hin? art:
      *   'naechstes' - Chef "Als Naechstes": ganz vorn (hinter frueheren "Als Naechstes")
-     *   'wunsch'    - Gast: fruehestens Platz 5, hinter Wuensche und "Als Naechstes"
+     *   'wunsch'    - Gast: fruehestens Platz 3, hinter Wuensche und "Als Naechstes"
      *   'ende'      - Chef "Ans Ende", Playlist anhaengen: ganz hinten
      */
     function posFuer(state, art) {
@@ -647,6 +675,11 @@
         RADIO_MAX_MIN: RADIO_MAX_MIN,
         RADIO_NACHLADEN_UNTER: RADIO_NACHLADEN_UNTER,
         WUNSCH_AB_PLATZ: WUNSCH_AB_PLATZ,
+        WUNSCH_PRO_FENSTER: WUNSCH_PRO_FENSTER,
+        WUNSCH_FENSTER_MS: WUNSCH_FENSTER_MS,
+        wunschKontingent: wunschKontingent,
+        wunschBuchen: wunschBuchen,
+        kontingentGrund: kontingentGrund,
         MIX_JE_TITEL: MIX_JE_TITEL,
         sekunden: sekunden,
         sortiert: sortiert,

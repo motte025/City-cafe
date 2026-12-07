@@ -8620,12 +8620,12 @@
         // laeuft weiter, bis der Chef stoppt. Infinity = Radio ohne Zeitgrenze.
         const YT_RADIO_MAX_MIN = 120;
         const YT_VOLLBILD_STANDARD = false;   // Ansicht beim Start der Musik
-        const YT_QR_AN = false;               // QR "Song wuenschen" im Video: Standard, solange der Chef am Handy nichts umgeschaltet hat
+        const YT_QR_AN = true;                // QR "Song wuenschen" im Video: Standard AN (Betreiber 07.12.2026); neuer Speicherschluessel ytm-qr-an2, damit ein frueher gespeichertes "aus" nicht mehr gilt
         // Der Chef schaltet den QR am Handy ein/aus (Musik-Fernbedienung, Befehl "qr"); die
         // Wahl bleibt im Browser-Speicher des Screens und gilt auch nach einem Neustart.
         let ytmQrAn = YT_QR_AN;
         try {
-            const gespeichertQr = localStorage.getItem('ytm-qr-an');
+            const gespeichertQr = localStorage.getItem('ytm-qr-an2');
             if (gespeichertQr === '1' || gespeichertQr === '0') ytmQrAn = gespeichertQr === '1';
         } catch (e) {}
         const YT_VORLADEN_SEKUNDEN = 40;      // so lange vor Songende den naechsten aufloesen (reicht fuer 9 s Ueberblendung, yt-dlp braucht <= 25 s)
@@ -9531,7 +9531,7 @@
                         const j = ytm.jetzt || {};
                         const neu = YTW.radioFiltern(liste, ytm.gespielt, j.videoId, Date.now(), j.songtitel, { laufendKuenstler: j.kuenstler || j.kanal })
                             .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, 25);
-                        ytmPlaylistEinreihen(neu, 'anhaengen', null, 'Radio-Mix');   // als Playlist-Titel: Wuensche ab Platz 5
+                        ytmPlaylistEinreihen(neu, 'anhaengen', null, 'Radio-Mix');   // als Playlist-Titel: Wuensche ab Platz 3
                     }
                     ytmRadioMelden();
                     ytmAnzeigen();
@@ -9684,6 +9684,8 @@
         }
 
         // --- Wuensche (Gaeste) ----------------------------------------------------
+        let ytmWunschStand = {};          // Gast-Kontingent { von: { start, n } }, bleibt ueber Neuladen erhalten
+        try { ytmWunschStand = JSON.parse(localStorage.getItem('ytm-wunsch-stand') || '{}') || {}; } catch (e) {}
         function ytmWunschBearbeiten(wunschId, w) {
             if (!w || w.abgelehnt || !nlFernVerb) return;
             const eintrag = ytmAufbereiten({
@@ -9698,6 +9700,15 @@
                 setTimeout(() => YT_REMOTE_NET.wunschErledigen(nlFernVerb, NL_FERN_RAUM, wunschId).catch(() => {}), 60000);
                 return;
             }
+            // Kontingent: 5 Wuensche je Gast und Stunde (angenommene zaehlen, Doppelte nicht)
+            const kt = YTW.wunschKontingent(ytmWunschStand, eintrag.von, Date.now());
+            if (kt.rest <= 0) {
+                YT_REMOTE_NET.wunschAblehnen(nlFernVerb, NL_FERN_RAUM, wunschId, YTW.kontingentGrund(kt)).catch(() => {});
+                setTimeout(() => YT_REMOTE_NET.wunschErledigen(nlFernVerb, NL_FERN_RAUM, wunschId).catch(() => {}), 60000);
+                return;
+            }
+            ytmWunschStand = YTW.wunschBuchen(ytmWunschStand, eintrag.von, Date.now());
+            try { localStorage.setItem('ytm-wunsch-stand', JSON.stringify(ytmWunschStand)); } catch (e) {}
             ytm = YTW.einreihen(ytm, eintrag, 'wunsch');
             const gesetzt = ytm.eintraege.find(e => e.id === eintrag.id);
             YT_REMOTE_NET.warteschlangeSetzen(nlFernVerb, NL_FERN_RAUM, gesetzt.id, gesetzt)
@@ -9804,7 +9815,7 @@
             }
             if (was === 'qr') {             // Chef: QR "Song wuenschen" im Video ein/aus
                 ytmQrAn = !!b.an;
-                try { localStorage.setItem('ytm-qr-an', ytmQrAn ? '1' : '0'); } catch (e) {}
+                try { localStorage.setItem('ytm-qr-an2', ytmQrAn ? '1' : '0'); } catch (e) {}
                 ytmQrAnwenden();
                 ytmAnzeigen();
                 ytmMelden();
@@ -10328,7 +10339,7 @@
             // Nur die Musik-Fernbedienung, nicht die Sammel-Fernbedienung mit DJ,
             // Roulette und Hos'n Obe: Gaeste sollen per QR genau das bekommen,
             // was der Code verspricht (Wunsch Betreiber 15.10.2026). Als Gast
-            // geht dort nur Suchen, Wuenschen (2 je Geraet) und eigene Wuensche
+            // geht dort nur Suchen und "Passt dazu", Wuenschen (5 je Stunde) und eigene Wuensche
             // zurueckziehen; alles andere braucht die Chef-PIN.
             const ziel = 'https://motte025.github.io/City-cafe/yt-fernbedienung.html?raum=' + encodeURIComponent(NL_FERN_RAUM);
             const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&data=' + encodeURIComponent(ziel);

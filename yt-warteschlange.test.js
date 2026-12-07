@@ -34,24 +34,24 @@ function leer() { return { eintraege: [], gespielt: [], modus: 'aus', radio: { s
 (function () {
     var s = leer();
     s = W.einreihen(s, eintrag(1, 'wunsch', 'handyA'), 'wunsch');
-    s = W.einreihen(s, eintrag(2, 'wunsch', 'handyA'), 'wunsch');
-    var dritter = W.wunschPruefen(s, eintrag(3, 'wunsch', 'handyA'));
-    eq('dritter Wunsch desselben Handys abgelehnt', dritter.ok, false);
-    check('Ablehnung nennt den Grund', /2 Wünsche/.test(dritter.grund), dritter.grund);
-    eq('anderes Handy darf noch', W.wunschPruefen(s, eintrag(4, 'wunsch', 'handyB')).ok, true);
-    eq('Chef darf ueber die Grenze', W.wunschPruefen(s, eintrag(5, 'chef', 'handyA'), { istChef: true }).ok, true);
-    eq('offene Wuensche zaehlen', W.offeneWuensche(s, 'handyA'), 2);
+    for (var w = 2; w <= 5; w++) s = W.einreihen(s, eintrag(w, 'wunsch', 'handyA'), 'wunsch');
+    var sechster = W.wunschPruefen(s, eintrag(6, 'wunsch', 'handyA'));
+    eq('sechster offener Wunsch desselben Handys abgelehnt', sechster.ok, false);
+    check('Ablehnung nennt den Grund', /5 Wünsche/.test(sechster.grund), sechster.grund);
+    eq('anderes Handy darf noch', W.wunschPruefen(s, eintrag(8, 'wunsch', 'handyB')).ok, true);
+    eq('Chef darf ueber die Grenze', W.wunschPruefen(s, eintrag(9, 'chef', 'handyA'), { istChef: true }).ok, true);
+    eq('offene Wuensche zaehlen', W.offeneWuensche(s, 'handyA'), 5);
 })();
 
 (function () {
     // Erster Wunsch laeuft sofort an: zaehlt trotzdem als offen.
     var s = leer();
     s.jetzt = eintrag(20, 'wunsch', 'handyA');
-    s = W.einreihen(s, eintrag(21, 'wunsch', 'handyA'), 'wunsch');
-    eq('laufender Wunsch zaehlt mit', W.offeneWuensche(s, 'handyA'), 2);
-    eq('dritter abgelehnt, obwohl einer schon laeuft', W.wunschPruefen(s, eintrag(22, 'wunsch', 'handyA')).ok, false);
+    for (var w2 = 21; w2 <= 24; w2++) s = W.einreihen(s, eintrag(w2, 'wunsch', 'handyA'), 'wunsch');
+    eq('laufender Wunsch zaehlt mit', W.offeneWuensche(s, 'handyA'), 5);
+    eq('sechster abgelehnt, obwohl einer schon laeuft', W.wunschPruefen(s, eintrag(25, 'wunsch', 'handyA')).ok, false);
     s.jetzt = eintrag(23, 'radio', null);
-    eq('Radio-Titel zaehlt nicht', W.offeneWuensche(s, 'handyA'), 1);
+    eq('Radio-Titel zaehlt nicht', W.offeneWuensche(s, 'handyA'), 4);
 })();
 
 (function () {
@@ -80,9 +80,9 @@ function leer() { return { eintraege: [], gespielt: [], modus: 'aus', radio: { s
     var p = leer();
     for (var i = 10; i < 18; i++) p = W.einreihen(p, eintrag(i, 'playlist', 'chef1'), 'ende');
     p = W.einreihen(p, eintrag(30, 'wunsch', 'gast'), 'wunsch');
-    eq('Wunsch auf Platz 5', ids(p).indexOf(vid(30)), 4);
+    eq('Wunsch auf Platz 3', ids(p).indexOf(vid(30)), 2);
     p = W.einreihen(p, eintrag(31, 'wunsch', 'gast2'), 'wunsch');
-    eq('zweiter Wunsch dahinter (Platz 6)', ids(p).indexOf(vid(31)), 5);
+    eq('zweiter Wunsch dahinter (Platz 4)', ids(p).indexOf(vid(31)), 3);
     p = W.einreihen(p, eintrag(5, 'chef', 'chef1'), 'naechstes');
     eq('Chef "Als Naechstes" ganz vorn', ids(p)[0], vid(5));
     p = W.einreihen(p, eintrag(6, 'chef', 'chef1'), 'naechstes');
@@ -345,6 +345,24 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
         if (doppelt) { check('Mischen: Kuenstler Q nicht doppelt hintereinander (Lauf ' + lauf + ')', false); break; }
     }
     check('Mischen: Kuenstler-Abstand eingehalten (50 Laeufe)', true);
+})();
+
+// --- Gast-Kontingent: 5 Wuensche je Stunde (07.12.2026) --------------------------------
+(function () {
+    var jetzt = T0, stand = {};
+    eq('neuer Gast: 5 frei', W.wunschKontingent(stand, 'g1', jetzt).rest, 5);
+    for (var i = 0; i < 5; i++) stand = W.wunschBuchen(stand, 'g1', jetzt + i * 60000);
+    var kt = W.wunschKontingent(stand, 'g1', jetzt + 10 * 60000);
+    eq('nach 5 Wuenschen: 0 frei', kt.rest, 0);
+    eq('Zuruecksetzen 60 min nach dem ERSTEN Wunsch (noch 50 min)', Math.round(kt.resetInMs / 60000), 50);
+    check('Grund nennt Minuten', /50 Minuten/.test(W.kontingentGrund(kt)) && /5 Wünsche/.test(W.kontingentGrund(kt)), W.kontingentGrund(kt));
+    eq('anderer Gast unberuehrt', W.wunschKontingent(stand, 'g2', jetzt + 10 * 60000).rest, 5);
+    eq('4 Wuensche -> 1 frei', W.wunschKontingent(W.wunschBuchen(W.wunschBuchen(W.wunschBuchen(W.wunschBuchen({}, 'a', jetzt), 'a', jetzt), 'a', jetzt), 'a', jetzt), 'a', jetzt).rest, 1);
+    eq('nach 60 min wieder 5', W.wunschKontingent(stand, 'g1', jetzt + 60 * 60000).rest, 5);
+    var neu = W.wunschBuchen(stand, 'g1', jetzt + 61 * 60000);
+    eq('neues Fenster beginnt mit dem naechsten Wunsch', [neu.g1.n, neu.g1.start], [1, jetzt + 61 * 60000]);
+    eq('abgelaufene Fenster fallen heraus', Object.keys(W.wunschBuchen({ alt: { start: jetzt - 2 * 3600000, n: 5 } }, 'g1', jetzt)), ['g1']);
+    eq('Stand wird nicht veraendert', stand.g1.n, 5);
 })();
 
 W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stufe "Mehr"
