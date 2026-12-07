@@ -2805,8 +2805,8 @@
             color: #ffffff; background: #c026d3; border-radius: 8px; letter-spacing: 1px; text-transform: uppercase;
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
         #nl-untertitel:has(.nl-wunsch), #ytv-unter:has(.nl-wunsch) { overflow: visible; }
-        #nl-untertitel .nl-wunsch { font-size: 24px; line-height: 30px; padding: 0 12px; margin: -9px 0 -6px 8px; top: -1px; }
-        #ytv-unter .nl-wunsch { font-size: 26px; line-height: 32px; padding: 0 14px; margin: -12px 0 -4px 10px; top: -5px; }
+        #nl-untertitel .nl-wunsch { font-size: 24px; line-height: 30px; padding: 0 14px; margin: -9px 0 -6px 8px; top: -1px; }
+        #ytv-unter .nl-wunsch { font-size: 26px; line-height: 32px; padding: 0 16px; margin: -12px 0 -4px 10px; top: -5px; }
         .ytv-kopf-text { position: relative; display: inline-block; }
         .ytv-kopf-text .kb { display: none; position: absolute; left: 0; top: 0; white-space: nowrap; color: #ffd84a; text-shadow: 0 0 14px rgba(255, 216, 74, 0.55); }
         .ytv-gleich.wunsch .ytv-kopf-text .kb { display: inline-block; opacity: 0; animation: ytvKopfB 12s infinite; }
@@ -10160,7 +10160,7 @@
             const ut = document.getElementById('nl-untertitel');
             if (ut) {
                 // Wurde der laufende Song vom Gast gewuenscht, steht das dahinter (Betreiber 07.12.2026)
-                const utHtml = ytmEsc(unter) + (j && j.quelle === 'wunsch' ? (unter ? ' · ' : '') + '<span class="nl-wunsch">📱 Wunsch</span>' : '');
+                const utHtml = ytmEsc(unter) + (j && j.quelle === 'wunsch' ? (unter ? ' · ' : '') + '<span class="nl-wunsch">Wunsch</span>' : '');
                 ut.innerHTML = utHtml;
             }
             // 6.7 Ticker
@@ -10206,7 +10206,7 @@
             if (vt && vt.textContent !== ytmKopfzeile(j)) vt.textContent = ytmKopfzeile(j);
             const vu = document.getElementById('ytv-unter');
             // auch im Vollbild: "📱 Wunsch" hinter Genre und Jahr, wenn der laufende Song gewuenscht wurde
-            if (vu) vu.innerHTML = ytmEsc(unter) + (j && j.quelle === 'wunsch' ? (unter ? ' · ' : '') + '<span class="nl-wunsch">📱 Wunsch</span>' : '');
+            if (vu) vu.innerHTML = ytmEsc(unter) + (j && j.quelle === 'wunsch' ? (unter ? ' · ' : '') + '<span class="nl-wunsch">Wunsch</span>' : '');
             const vor = YTW.vorschau(ytm, 8, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN });
             const gt = document.getElementById('ytv-gleich-titel'), gk = document.getElementById('ytv-gleich-kuenstler');
             if (gt) gt.textContent = vor[0] ? (vor[0].songtitel || vor[0].titel) : '—';
