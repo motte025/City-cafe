@@ -9070,6 +9070,7 @@
                 shorts: ytmSeite === 'shorts' ? ytmShorts.status : '',   // ok | suche | leer (Hinweis am Handy)
                 ambi: ytmAmbi,
                 qr: ytmQrAn,
+                abwechslung: YTW.abwechslungStufe(),
                 letzterWunschTs: ytm.letzterWunschTs || 0,
                 gespielt: (ytm.gespielt || []).slice(-40),
                 spielPause: ytmSpielPause,
@@ -9491,7 +9492,9 @@
             if (!seed) return;
             const id = ytmId();
             ytmMixLaeuft = { id, seed, schritt: 'mix' };
-            window.nlMixAuftrag = { id, videoId: seed, anzahl: 25 };
+            // Mix nicht nur zum letzten Song, sondern auch zu den letzten anderen Interpreten:
+            // der Supervisor mischt sie reihum (Abwechslung, 07.12.2026).
+            window.nlMixAuftrag = { id, videoId: seed, weitere: YTW.mixSeeds(ytm, seed, 3), anzahl: 25 };
         }
 
         async function ytmRadioRueckfallLastFm(seedEintrag) {
@@ -9526,7 +9529,7 @@
                     if (ytmMixInSchlange && ytmMixInSchlange === auftrag.seed) {
                         ytmMixInSchlange = null;
                         const j = ytm.jetzt || {};
-                        const neu = YTW.radioFiltern(liste, ytm.gespielt, j.videoId, Date.now(), j.songtitel)
+                        const neu = YTW.radioFiltern(liste, ytm.gespielt, j.videoId, Date.now(), j.songtitel, { laufendKuenstler: j.kuenstler || j.kanal })
                             .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, 25);
                         ytmPlaylistEinreihen(neu, 'anhaengen', null, 'Radio-Mix');   // als Playlist-Titel: Wuensche ab Platz 5
                     }
@@ -9792,6 +9795,13 @@
                 ytmMelden();
                 return;
             }
+            if (was === 'abwechslung') {    // Chef: Abwechslung im Radio-Mix (normal | hoch)
+                const stufe = YTW.abwechslungSetzen(b.stufe);
+                try { localStorage.setItem('ytm-abwechslung', stufe); } catch (e) {}
+                ytmAnzeigen();
+                ytmMelden();
+                return;
+            }
             if (was === 'qr') {             // Chef: QR "Song wuenschen" im Video ein/aus
                 ytmQrAn = !!b.an;
                 try { localStorage.setItem('ytm-qr-an', ytmQrAn ? '1' : '0'); } catch (e) {}
@@ -10014,7 +10024,8 @@
         }
         function ytmRadioListeRoh(n) {
             return YTW.radioFiltern((ytm.radio && ytm.radio.titel) || [], ytm.gespielt, ytm.jetzt && ytm.jetzt.videoId,
-                                    Date.now(), ytm.jetzt && ytm.jetzt.songtitel)
+                                    Date.now(), ytm.jetzt && ytm.jetzt.songtitel,
+                                    { laufendKuenstler: ytm.jetzt && (ytm.jetzt.kuenstler || ytm.jetzt.kanal) })
                 .filter(t => !ytm.eintraege.some(e => e.videoId === t.videoId)).slice(0, n);
         }
         // Kleines Cover: YouTube-Vorschaubild, sonst das Cover aus der Songs-Datenbank
@@ -10399,6 +10410,7 @@
                 const q = JSON.parse(localStorage.getItem('cityCafeYtmQualitaet') || 'null');
                 if (q && typeof q === 'object') ytmQualitaet = { hoehe: Number(q.hoehe) || 0, fps: Number(q.fps) || 0 };
             } catch (e) {}
+            try { YTW.abwechslungSetzen(localStorage.getItem('ytm-abwechslung')); } catch (e) {}
             ytmPlaylistsLaden();
             if (!window.YT_REMOTE_NET || !YT_REMOTE_NET.istEingerichtet()) return;
             YT_REMOTE_NET.bereit().then(async verb => {

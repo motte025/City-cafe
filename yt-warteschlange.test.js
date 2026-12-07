@@ -161,9 +161,9 @@ function leer() { return { eintraege: [], gespielt: [], modus: 'aus', radio: { s
     var gleich = [1, 2, 3, 4].map(function (n) { return eintrag(90 + n, 'radio', null, { kuenstler: 'Helene' }); });
     gleich.splice(3, 0, eintrag(99, 'radio', null, { kuenstler: 'Andrea' }));
     var f = W.radioFiltern(gleich, [], null, T0).map(function (t) { return t.kuenstler; });
-    var maxFolge = 0, akt = 0, vorher = '';
-    f.forEach(function (k) { akt = (k === vorher) ? akt + 1 : 1; vorher = k; maxFolge = Math.max(maxFolge, akt); });
-    check('hoechstens 2 vom selben Kuenstler in Folge', maxFolge <= 2, JSON.stringify(f));
+    // Neu 07.12.2026: Abwechslung. Im Mix zaehlt jeder Interpret zuerst nur einmal.
+    check('Mix: Andrea vor dem zweiten Helene, Radio geht aber nicht aus (5 Titel)',
+          f[0] === 'Helene' && f[1] === 'Andrea' && f.length === 5, JSON.stringify(f));
     var folge = [{ videoId: 'g1_________', kuenstler: 'Helene', ts: T0 - 1000 }, { videoId: 'g2_________', kuenstler: 'Helene', ts: T0 - 500 }];
     eq('Folge zaehlt ab den zuletzt gespielten', W.radioFiltern(gleich, folge, null, T0)[0].kuenstler, 'Andrea');
     // Anderer Upload desselben Songs (am W1 gesehen: "Me at the zoo" im eigenen Mix)
@@ -345,6 +345,69 @@ eq('ohne Angabe 0', W.sekunden({}), 0);
         if (doppelt) { check('Mischen: Kuenstler Q nicht doppelt hintereinander (Lauf ' + lauf + ')', false); break; }
     }
     check('Mischen: Kuenstler-Abstand eingehalten (50 Laeufe)', true);
+})();
+
+// --- Abwechslung im Radio-Mix (07.12.2026) -------------------------------------------
+(function () {
+    var k = W.kuenstlerSet;
+    eq('Interpreten: VEVO/Topic/Official fallen weg', [k({ kuenstler: 'AdeleVEVO' }), k({ kanal: 'Adele - Topic' }), k({ kuenstler: 'ADELE' })],
+       [['adele'], ['adele'], ['adele']]);
+    eq('Interpreten: feat./&/Komma getrennt', k({ kuenstler: 'Pitbull feat. Ne-Yo & Afrojack' }), ['pitbull', 'neyo', 'afrojack']);
+    eq('Interpreten: unbekannt = leer', k({ kuenstler: '' }), []);
+
+    // Mix, in dem Adele (in drei Schreibweisen) die Haelfte stellt
+    var adele = ['Adele', 'AdeleVEVO', 'Adele - Topic'];
+    var mix = [];
+    for (var n = 0; n < 25; n++) {
+        mix.push(n % 2 === 0 ? eintrag(500 + n, 'radio', null, { kuenstler: adele[n % 3] })
+                             : eintrag(500 + n, 'radio', null, { kuenstler: 'Band ' + n }));
+    }
+    var f = W.radioFiltern(mix, [], null, T0).map(function (t) { return k(t)[0]; });
+    check('Mix: Adele (alle Schreibweisen) nur einmal vorn', f.slice(0, 13).filter(function (x) { return x === 'adele'; }).length === 1, JSON.stringify(f.slice(0, 13)));
+    check('Mix: keine Titel gehen verloren', f.length === 25, String(f.length));
+
+    // Zuletzt gespielte Interpreten sind gesperrt: normal 6, hoch 12
+    var verlauf = [];
+    for (var v = 0; v < 12; v++) verlauf.push({ videoId: 'v' + String(v).padStart(10, '0'), kuenstler: 'Alt ' + v, ts: T0 - (13 - v) * 60000 });
+    var kandidaten = [eintrag(600, 'radio', null, { kuenstler: 'Alt 0' }), eintrag(601, 'radio', null, { kuenstler: 'Alt 11' }),
+                      eintrag(602, 'radio', null, { kuenstler: 'Neu' })];
+    eq('normal: Interpret von vor 12 Songs ist wieder erlaubt, Neu zuerst', 
+       W.radioFiltern(kandidaten, verlauf, null, T0).map(function (t) { return t.kuenstler; }), ['Alt 0', 'Neu', 'Alt 11']);
+    eq('hoch: auch der von vor 12 Songs noch gesperrt', 
+       W.radioFiltern(kandidaten, verlauf, null, T0, '', { abwechslung: 'hoch' }).map(function (t) { return t.kuenstler; }), ['Neu', 'Alt 0', 'Alt 11']);
+    eq('laufender Interpret zaehlt mit (noch nicht im Verlauf)',
+       W.radioFiltern([eintrag(610, 'radio', null, { kuenstler: 'Laufend' }), eintrag(611, 'radio', null, { kuenstler: 'Anders' })],
+                      [], 'x', T0, '', { laufendKuenstler: 'LaufendVEVO' })[0].kuenstler, 'Anders');
+
+    // Nur ein einziger Interpret im Mix: Radio laeuft trotzdem weiter
+    var nurEiner = [1, 2, 3].map(function (i) { return eintrag(620 + i, 'radio', null, { kuenstler: 'Solo' }); });
+    eq('ein Interpret allein: nichts geht verloren', W.radioFiltern(nurEiner, [], null, T0).length, 3);
+
+    // Durchlauf ueber weiter(): Mix aus 3 Interpreten, je 8 Titel - nie derselbe zweimal hintereinander
+    var s = leer();
+    s.modus = 'radio';
+    s.letzterWunschTs = T0;
+    s.jetzt = eintrag(630, 'wunsch', 'g', { kuenstler: 'A' });
+    s.radio = { seed: s.jetzt.videoId, titel: [] };
+    var namen = ['A', 'B', 'C'];
+    for (var m = 0; m < 24; m++) s.radio.titel.push(eintrag(640 + m, 'radio', null, { kuenstler: namen[m % 3] }));
+    var folge = [], st = s;
+    for (var z = 0; z < 15; z++) {
+        var r = W.weiter(st, T0 + z * 1000);
+        if (r.aktion !== 'spielen') break;
+        folge.push(r.eintrag.kuenstler); st = r.state;
+    }
+    var doppelt = folge.some(function (x, i) { return i > 0 && x === folge[i - 1]; });
+    check('Durchlauf: nie derselbe Interpret zweimal hintereinander', !doppelt && folge.length === 15, folge.join(''));
+
+    // Seeds fuer den Mix: laufender Song + letzte andere Interpreten
+    var ms = leer();
+    ms.jetzt = eintrag(700, 'radio', null, { kuenstler: 'A' });
+    ms.gespielt = [{ videoId: vid(701), kuenstler: 'B', ts: T0 }, { videoId: vid(702), kuenstler: 'AVEVO', ts: T0 }, { videoId: vid(703), kuenstler: 'C', ts: T0 },
+                   { videoId: vid(704), kuenstler: 'B', ts: T0 }, { videoId: vid(705), kuenstler: 'D', ts: T0 }];
+    eq('Seeds: neueste je anderer Interpret, nicht der eigene', W.mixSeeds(ms, vid(700), 3), [vid(705), vid(704), vid(703)]);
+    eq('Seeds: bei fremdem Seed zaehlt der laufende Song mit', W.mixSeeds(ms, vid(705), 2), [vid(700), vid(704)]);
+    eq('Abwechslung: unbekannte Stufe -> normal', [W.abwechslungGueltig('hoch'), W.abwechslungGueltig('quatsch'), W.abwechslungGueltig(undefined)], ['hoch', 'normal', 'normal']);
 })();
 
 if (failed.length) {

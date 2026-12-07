@@ -423,6 +423,9 @@
         <div class="hinweis">Alle Songs bringt der Screen automatisch auf dieselbe Lautstärke (ohne Übersteuern).</div>
         <div class="feldname">Limiter (sehr leise Songs bis 2 dB mehr)</div>
         <div class="zeiten" id="limiter"></div>
+        <div class="feldname nur-chef">Abwechslung im Radio-Mix</div>
+        <div class="zeiten nur-chef" id="abwechslung"></div>
+        <div class="hinweis nur-chef">Normal: derselbe Interpret kommt erst nach 6 anderen Songs wieder. Hoch: erst nach 12.</div>
     </details>
     <details class="nur-chef">
         <summary>⏩ Vor- und zurückspulen</summary>
@@ -840,6 +843,7 @@
         el('k-shorts').textContent = jetzt && jetzt.seite === 'shorts' ? '📱 Shorts aus' : '📱 Shorts rechts';
         el('k-ambi').textContent = jetzt && jetzt.ambi ? '🌈 Ambi aus' : '🌈 Ambilight';
         el('k-qr').textContent = jetzt && jetzt.qr ? '🔳 QR aus' : '🔳 QR-Code';
+        if (jetzt && jetzt.abwechslung) tonReiheZeigen('abwechslung', jetzt.abwechslung);
         var hinweis = '';
         if (status && status.spielLaeuft) hinweis = '🃏 Hos’n Obe läuft gerade – Wünsche warten, bis die Runde vorbei ist.';
         else if (istChef && jetzt && jetzt.seite === 'shorts' && jetzt.shorts === 'leer') hinweis = '📱 Keine passenden Shorts gefunden – der Screen sucht weiter.';
@@ -1673,6 +1677,10 @@
           function (w) { senden({ aktion: 'ton', limiter: w }); });
     // Ueberblendung: seit 21.10.2026 fest 9 s, genau berechnet (Supervisor) - keine Einstellung mehr.
     [].forEach.call(el('limiter').children, function (k, i) { k.dataset.wert = String([true, false][i]); });
+    // Abwechslung im Radio-Mix (07.12.2026): Normal = 6, Hoch = 12 Interpreten Pause. Befehl an den TV, Anzeige folgt dessen Status.
+    reihe('abwechslung', [{ wert: 'normal', text: 'Normal' }, { wert: 'hoch', text: 'Hoch' }], 'normal',
+          function (w) { musik('abwechslung', { stufe: w }); melden('🔀 Abwechslung: ' + (w === 'hoch' ? 'hoch' : 'normal'), 'ok'); });
+    [].forEach.call(el('abwechslung').children, function (k, i) { k.dataset.wert = ['normal', 'hoch'][i]; });
     // Lautstaerke-Stufen: bis 70 % in 5er-, darueber in 3er-Schritten (70, 73 ... 97, 100).
     var LAUT_STUFEN = [];
     for (var ls = 0; ls < 70; ls += 5) LAUT_STUFEN.push(ls);

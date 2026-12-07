@@ -243,7 +243,16 @@ nach jedem Song eine Pause. Deshalb:
   video"`. Höchstens 5 Suchen, nacheinander.
 - **Rückfall 2:** das heutige `aehnliche()` (Titelsuche).
 - Bereits gespielte Titel der letzten 2 Stunden und das laufende Video
-  werden herausgefiltert, höchstens 2 Titel pro Künstler in Folge.
+  werden herausgefiltert.
+- **Abwechslung (07.12.2026):** Vorher kam im Mix fast nur derselbe Interpret.
+  (1) Interpreten werden normalisiert (`kuenstlerSet`: „AdeleVEVO“, „Adele - Topic“,
+  „Pitbull feat. Ne-Yo“ → adele / pitbull, neyo). (2) Im Mix zählt jeder Interpret
+  zuerst nur einmal; die zuletzt gespielten 6 Interpreten („Normal“) bzw. 12 („Hoch“)
+  sind gesperrt; was übrig bleibt, kommt hinten dran, damit das Radio nie ausgeht.
+  (3) Der Mix wird zu den letzten bis zu 4 verschiedenen Interpreten geholt
+  (`mix_reihum` im Supervisor, `mixSeeds` in `yt-warteschlange.js`) und reihum
+  gemischt; Mixe werden 30 min gemerkt. (4) Regler „Abwechslung“ (Normal/Hoch) unter
+  „Mehr“ am Handy, Befehl `abwechslung`, gespeichert am TV (`ytm-abwechslung`).
 - Der Mix wird neu geholt, wenn ein **Wunsch** gespielt wurde (dann ist der
   Wunsch der neue `seed`), sonst erst, wenn weniger als 5 Titel übrig sind.
 

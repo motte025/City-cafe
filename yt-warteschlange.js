@@ -213,17 +213,78 @@
         return String((t && (t.kuenstler || t.kanal)) || '').toLowerCase().trim();
     }
 
+    // --- Abwechslung im Radio-Mix (07.12.2026) --------------------------------------
+    // Vorher kam im Mix fast nur derselbe Interpret: YouTube-Mixe bestehen oft zur
+    // Haelfte aus einem Interpreten, und "AdeleVEVO" / "Adele - Topic" / "Adele"
+    // galten als drei verschiedene. Jetzt: Interpreten werden normalisiert, im Mix
+    // zaehlt jeder nur einmal, und die zuletzt gespielten Interpreten sind gesperrt.
+    // Stufen (Regler "Abwechslung" am Handy): so viele zuletzt gespielte Interpreten
+    // duerfen nicht gleich wieder kommen.
+    var ABWECHSLUNG = { normal: 6, hoch: 12 };
+    var ABWECHSLUNG_STANDARD = 'normal';
+    var abwechslungAktuell = ABWECHSLUNG_STANDARD;   // vom Chef-Regler (TV setzt sie beim Start/Befehl)
+    function abwechslungSetzen(stufe) { abwechslungAktuell = abwechslungGueltig(stufe); return abwechslungAktuell; }
+    function abwechslungStufe() { return abwechslungAktuell; }
+    function abwechslungSperre(stufe) {
+        return ABWECHSLUNG[stufe] != null ? ABWECHSLUNG[stufe] : ABWECHSLUNG[abwechslungAktuell];
+    }
+    function abwechslungGueltig(stufe) { return ABWECHSLUNG[stufe] != null ? stufe : ABWECHSLUNG_STANDARD; }
+
+    /** Alle Interpreten eines Titels, normalisiert ("Pitbull feat. Ne-Yo" -> pitbull, neyo). */
+    function kuenstlerSet(t) {
+        var roh = String((t && (t.kuenstler || t.kanal)) || '').toLowerCase();
+        roh = roh.replace(/\s*[-–]\s*topic\s*$/, '').replace(/\bvevo\b/g, '').replace(/vevo$/, '')
+                 .replace(/\bofficial\b|\boffiziell\w*\b/g, ' ');
+        var teile = roh.split(/\s*(?:,|;|&|\+|\bfeat\.?|\bft\.?|\bfeaturing\b|\bx\b|\bvs\.?|\bwith\b)\s*/);
+        var aus = [];
+        teile.forEach(function (p) {
+            p = p.replace(/[^a-z0-9äöüß]+/g, '');
+            if (p.length >= 1 && aus.indexOf(p) < 0) aus.push(p);
+        });
+        return aus;
+    }
+    function ueberschneidet(a, b) { return a.some(function (x) { return b.indexOf(x) >= 0; }); }
+
     /**
-     * Radio-Titel ohne kuerzlich Gespieltes, ohne das laufende Video, und
-     * hoechstens MAX_JE_KUENSTLER_IN_FOLGE gleiche Kuenstler hintereinander
-     * (gezaehlt ab den zuletzt gespielten Songs).
+     * Welche Songs als Ausgangspunkt fuer den Mix? Der laufende Song zuerst, dann
+     * die zuletzt gespielten mit anderen Interpreten (hoechstens max weitere).
+     * -> [videoId] ohne den Seed selbst.
+     */
+    function mixSeeds(state, seedId, max) {
+        max = max == null ? 3 : max;
+        var j = state && state.jetzt;
+        var gespielt = ((state && state.gespielt) || []).slice().reverse();
+        var kandidaten = (j && j.videoId !== seedId ? [j] : []).concat(gespielt);
+        var seedEintrag = (j && j.videoId === seedId) ? j
+            : (((state && state.gespielt) || []).filter(function (g) { return g.videoId === seedId; })[0] || null);
+        var benutzt = seedEintrag ? kuenstlerSet(seedEintrag) : [];
+        var aus = [];
+        kandidaten.forEach(function (g) {
+            if (aus.length >= max || !g || !g.videoId || g.videoId === seedId) return;
+            if (!/^[A-Za-z0-9_-]{11}$/.test(g.videoId)) return;
+            var k = kuenstlerSet(g);
+            if (!k.length || ueberschneidet(k, benutzt)) return;
+            benutzt = benutzt.concat(k);
+            aus.push(g.videoId);
+        });
+        return aus;
+    }
+
+    /**
+     * Radio-Titel ohne kuerzlich Gespieltes und ohne das laufende Video, mit
+     * Abwechslung bei den Interpreten. Die besten Titel stehen vorn:
+     *   1. Interpret nicht unter den letzten N gespielten, im Mix nur einmal je Interpret
+     *   2. Interpret nicht unter den letzten 2 gespielten
+     *   3. alles uebrige (damit das Radio nie ausgeht), nie zweimal derselbe in Folge
+     * opt: { abwechslung: 'normal' | 'hoch', laufendKuenstler: Interpret des laufenden Songs }
      */
     function titelNorm(t) {
         return String((t && (t.songtitel || t.titel)) || '').toLowerCase()
             .replace(/\(.*?\)|\[.*?\]/g, '').replace(/[^a-z0-9äöüß]+/g, '');
     }
 
-    function radioFiltern(titel, gespielt, laufendId, jetztMs, laufendTitel) {
+    function radioFiltern(titel, gespielt, laufendId, jetztMs, laufendTitel, opt) {
+        opt = opt || {};
         var gesperrt = {};
         var titelGesperrt = {};
         (gespielt || []).forEach(function (g) {
@@ -239,28 +300,43 @@
             var n = titelNorm(t);
             return !(n && titelGesperrt[n]);
         });
-        var folge = (gespielt || []).slice(-MAX_JE_KUENSTLER_IN_FOLGE).map(kuenstlerVon);
-        var ergebnis = [];
-        var zurueck = [];
+        // Zuletzt gespielte Interpreten, neuester zuletzt; der laufende zaehlt mit.
+        var verlauf = (gespielt || []).map(kuenstlerSet);
+        if (opt.laufendKuenstler) {
+            var lk = kuenstlerSet({ kuenstler: opt.laufendKuenstler });
+            var letzter = verlauf[verlauf.length - 1];
+            if (lk.length && !(letzter && ueberschneidet(letzter, lk))) verlauf.push(lk);
+        }
+        function gesperrteInterpreten(n) {
+            var s = [];
+            verlauf.slice(-n).forEach(function (k) { s = s.concat(k); });
+            return s;
+        }
+        var stufe1 = gesperrteInterpreten(abwechslungSperre(opt.abwechslung));
+        var stufe2 = gesperrteInterpreten(2);
+        var benutzt = [];
+        var t1 = [], t2 = [], t3 = [];
         (titel || []).forEach(function (t) {
             if (!t || gesperrt[t.videoId]) return;
             gesperrt[t.videoId] = true;
-            var k = kuenstlerVon(t);
-            var letzte = folge.concat(ergebnis.map(kuenstlerVon)).slice(-MAX_JE_KUENSTLER_IN_FOLGE);
-            if (k && letzte.length >= MAX_JE_KUENSTLER_IN_FOLGE && letzte.every(function (x) { return x === k; })) {
-                zurueck.push(t);       // spaeter, nicht gar nicht
-                return;
-            }
+            var k = kuenstlerSet(t);
+            if (!k.length) { t1.push(t); return; }               // Interpret unbekannt: nicht sperren
+            if (!ueberschneidet(k, stufe1) && !ueberschneidet(k, benutzt)) { t1.push(t); benutzt = benutzt.concat(k); }
+            else if (!ueberschneidet(k, stufe2)) t2.push(t);
+            else t3.push(t);
+        });
+        // Nie zweimal derselbe Interpret direkt hintereinander (auch nicht nach dem
+        // zuletzt gespielten), soweit die Titel dafuer reichen.
+        var ergebnis = [];
+        var rest = t1.concat(t2, t3);
+        var davor = verlauf.length ? verlauf[verlauf.length - 1] : [];
+        while (rest.length) {
+            var i = 0;
+            while (i < rest.length - 1 && kuenstlerSet(rest[i]).length && ueberschneidet(kuenstlerSet(rest[i]), davor)) i++;
+            var t = rest.splice(i, 1)[0];
             ergebnis.push(t);
-        });
-        // Zurueckgestellte hinten anhaengen, sofern sie dort nicht wieder in Folge stehen.
-        zurueck.forEach(function (t) {
-            var letzte = ergebnis.slice(-MAX_JE_KUENSTLER_IN_FOLGE).map(kuenstlerVon);
-            var k = kuenstlerVon(t);
-            if (!(letzte.length >= MAX_JE_KUENSTLER_IN_FOLGE && letzte.every(function (x) { return x === k; }))) {
-                ergebnis.push(t);
-            }
-        });
+            davor = kuenstlerSet(t);
+        }
         return ergebnis;
     }
 
@@ -321,7 +397,8 @@
             && !radioAbgelaufen(st, jetztMs, opt.radioMaxMin);
         if (radioErlaubt) {
             var titel = radioFiltern(st.radio && st.radio.titel, gespielt,
-                                     st.jetzt && st.jetzt.videoId, jetztMs, st.jetzt && st.jetzt.songtitel);
+                                     st.jetzt && st.jetzt.videoId, jetztMs, st.jetzt && st.jetzt.songtitel,
+                                     { abwechslung: st.abwechslung });
             if (titel.length) {
                 var t = Object.assign({ quelle: 'radio', id: 'radio-' + titel[0].videoId }, titel[0]);
                 return {
@@ -544,6 +621,11 @@
         entfernen: entfernen,
         verschieben: verschieben,
         radioFiltern: radioFiltern,
+        kuenstlerSet: kuenstlerSet,
+        mixSeeds: mixSeeds,
+        abwechslungGueltig: abwechslungGueltig,
+        abwechslungSetzen: abwechslungSetzen,
+        abwechslungStufe: abwechslungStufe,
         vorschau: vorschau,
         radioAbgelaufen: radioAbgelaufen,
         weiter: weiter,

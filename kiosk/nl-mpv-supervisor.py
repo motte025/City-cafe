@@ -2016,6 +2016,49 @@ def mix(video_id, anzahl=MIX_ANZAHL):
     return treffer[:anzahl]
 
 
+# Radio am TV: Mix nicht nur zum letzten Song, sondern auch zu den letzten anderen
+# Interpreten, reihum gemischt (07.12.2026: "fast nur Songs des gleichen Interpreten").
+# Die Mixe der letzten Songs sind meist schon geholt - 30 Minuten gemerkt, dann kostet
+# jeder weitere Song nur noch einen neuen yt-dlp-Lauf.
+MIX_MERKEN_SEK = 1800
+MIX_WEITERE_MAX = 3          # so viele andere Interpreten zusaetzlich
+MIX_WEITERE_JE = 12          # Titel je weiterem Mix
+_MIX_GEMERKT = {}
+
+
+def mix_gemerkt(video_id, anzahl):
+    jetzt = time.time()
+    for k in [k for k, (t, _) in _MIX_GEMERKT.items() if jetzt - t > MIX_MERKEN_SEK]:
+        _MIX_GEMERKT.pop(k, None)
+    alt = _MIX_GEMERKT.get(video_id)
+    if alt and len(alt[1]) >= min(anzahl, 12):
+        return alt[1][:anzahl]
+    liste = mix(video_id, anzahl)
+    if liste:
+        _MIX_GEMERKT[video_id] = (jetzt, liste)
+    return liste
+
+
+def mix_reihum(video_id, weitere, anzahl=MIX_ANZAHL):
+    """Mix zum Song plus Mixe zu den \"weiteren\" Songs, abwechselnd einsortiert
+    (A1 B1 C1 D1 A2 B2 ...), ohne doppelte und ohne die Ausgangssongs selbst."""
+    ids = [video_id]
+    for w in (weitere or []):
+        w = str(w or "")
+        if re.fullmatch(r"[A-Za-z0-9_-]{11}", w) and w not in ids and len(ids) <= MIX_WEITERE_MAX:
+            ids.append(w)
+    listen = [mix_gemerkt(v, anzahl if i == 0 else MIX_WEITERE_JE) for i, v in enumerate(ids)]
+    if len(ids) == 1:
+        return listen[0]
+    gesehen, aus = set(ids), []
+    for runde in range(max(len(l) for l in listen) if listen else 0):
+        for l in listen:
+            if runde < len(l) and l[runde]["videoId"] not in gesehen:
+                gesehen.add(l[runde]["videoId"])
+                aus.append(l[runde])
+    return aus[:anzahl]
+
+
 # Aufrufe fuer Treffer ohne Zahl (der Radio-Mix liefert keine, 05.10.2026: "ueberall
 # Aufrufe am Handy"). Vier yt-dlp-Laeufe parallel mit je bis zu 4 Videos (~5-8 s),
 # Ergebnis gemerkt - derselbe Song kostet beim naechsten Mix nichts mehr.
@@ -4551,13 +4594,14 @@ def main():
 
                 def aufgabe(mid=mix_id, vid=str(mix_auftrag.get("videoId") or ""), seite=page_id,
                             anzahl=max(5, min(MIX_ANZAHL, int(mix_auftrag.get("anzahl") or MIX_ANZAHL))),
-                            titelsuche=str(mix_auftrag.get("titelsuche") or "")[:120]):
+                            titelsuche=str(mix_auftrag.get("titelsuche") or "")[:120],
+                            weitere=list(mix_auftrag.get("weitere") or [])[:MIX_WEITERE_MAX]):
                     # Rueckfall 2 der Spec (5.3): Titelsuche wie aehnliche()
                     if titelsuche:
                         liste = [t for t in suchen(titelsuche, anzahl + 2) if t["videoId"] != vid][:anzahl]
                     else:
-                        liste = mix(vid, anzahl)
-                    log(f"Mix zu {vid}{' (Titelsuche)' if titelsuche else ''}: {len(liste)} Titel")
+                        liste = mix_reihum(vid, weitere, anzahl)
+                    log(f"Mix zu {vid}{' (Titelsuche)' if titelsuche else ''}{' + ' + str(len(weitere)) + ' weitere' if weitere else ''}: {len(liste)} Titel")
                     zustellen(seite, "window.nlMixErgebnis = "
                               + json.dumps({"id": mid, "videoId": vid, "liste": liste}) + "; 1", "Mix")
             elif pl_auftrag.get("id") and pl_auftrag["id"] != playlist_id:

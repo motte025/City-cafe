@@ -8,6 +8,8 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 7. Dezember 2026 (Branch `radio-abwechslung`): Radio-Mix mit Abwechslung bei den Interpreten + Regler am Handy (Spec 5.3 in `YOUTUBE-MUSIK-SETUP.md`).
+
 Neu 26. November 2026: Emoji Bilderrätsel als Slot und Übergänge ohne Aufblitzen (Abschnitt „26.11.2026“).
 Letzte Durchsicht: 12. November 2026 (Wetter-Grafik neu mit Nachtbildern, Fußball- und Veranstaltungen-
 Hintergrund, Schnaps-Maschine nach dem Quiz, Quiz-Statistik und 12er-Runde, Notbremse der Musik behoben – alles im
