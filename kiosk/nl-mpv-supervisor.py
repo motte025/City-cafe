@@ -4699,6 +4699,7 @@ def main():
                 started, last_pos, last_progress, embed_paused = time.time(), None, None, False
                 cam_tempo.update(naechste=0.0, speed=1.0)
                 next_place_check, window_seen = 0, True
+                qr_lage = None      # 07.12.2026: neuer mpv nach der Blende hat noch kein QR-Overlay - neu setzen
                 if pausiert:
                     mpv_befehl("set_property", "pause", True)
                 mpv_dauer.clear()
