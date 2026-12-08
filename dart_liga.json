@@ -1,5 +1,5 @@
 {
-  "aktualisiert": "2026-12-06T11:59:38Z",
+  "aktualisiert": "2026-12-08T00:01:34Z",
   "quelle": "https://kedsv.my-darts-tournament.at/mdt/",
   "teams": {
     "chaoten": {
@@ -304,22 +304,22 @@
         },
         {
           "rang": 17,
+          "spieler": "FELLNER Johann",
+          "spiele": 10,
+          "siege": 6,
+          "niederlagen": 4,
+          "legs_plus": 22,
+          "legs_minus": 18,
+          "punkte": 22
+        },
+        {
+          "rang": 18,
           "spieler": "HOCHEGGER Martin",
           "spiele": 14,
           "siege": 7,
           "niederlagen": 7,
           "legs_plus": 22,
           "legs_minus": 21,
-          "punkte": 22
-        },
-        {
-          "rang": 18,
-          "spieler": "FELLNER Johann",
-          "spiele": 12,
-          "siege": 6,
-          "niederlagen": 6,
-          "legs_plus": 22,
-          "legs_minus": 22,
           "punkte": 22
         },
         {
@@ -364,22 +364,22 @@
         },
         {
           "rang": 23,
-          "spieler": "SATZ Klemens",
-          "spiele": 8,
-          "siege": 3,
-          "niederlagen": 5,
-          "legs_plus": 16,
-          "legs_minus": 16,
-          "punkte": 16
-        },
-        {
-          "rang": 24,
           "spieler": "SCHECK Guenther",
           "spiele": 7,
           "siege": 7,
           "niederlagen": 0,
           "legs_plus": 15,
           "legs_minus": 3,
+          "punkte": 15
+        },
+        {
+          "rang": 24,
+          "spieler": "SATZ Klemens",
+          "spiele": 7,
+          "siege": 3,
+          "niederlagen": 4,
+          "legs_plus": 15,
+          "legs_minus": 14,
           "punkte": 15
         },
         {
@@ -621,16 +621,6 @@
           "legs_plus": 2,
           "legs_minus": 6,
           "punkte": 2
-        },
-        {
-          "rang": 49,
-          "spieler": "PROVNIK Gabriele",
-          "spiele": 3,
-          "siege": 0,
-          "niederlagen": 3,
-          "legs_plus": 1,
-          "legs_minus": 6,
-          "punkte": 1
         }
       ],
       "kader": [
