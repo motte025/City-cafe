@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T17:02:45Z",
+  "checked_at": "2026-12-08T17:17:47Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "SUNSHINE LIVE Back 2 the 90s- Das Weihnachtsspecial - Mit @Chris_Nitro",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "deejayfamily",
       "name": "DEEJAYFAMILY",
       "title": "2000s vs. 2010s - All In One - Live aus Studio 2",
@@ -41,13 +48,6 @@
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "💜 4 YEARS PARTNER ANNIVERSARY | DANKE FÜR DIESE REISE!  !xmas !Pchm !Socials  #Werbung",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "SUNSHINE LIVE Back 2 the 90s- Das Weihnachtsspecial - Mit @Chris_Nitro",
       "game": "DJs"
     },
     {
