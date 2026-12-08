@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T15:32:46Z",
+  "checked_at": "2026-12-08T15:47:53Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,16 +17,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "bruebie",
-      "name": "Bruebie",
-      "title": "💜 4 YEARS PARTNER ANNIVERSARY | DANKE FÜR DIESE REISE!  !xmas !Pchm !Socials  #Werbung",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "HARDSTYLE + HARDTECHNO 🎄 !Kugel 🎄",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "colaway",
-      "name": "Colaway",
-      "title": "HARDSTYLE + HARDTECHNO 🎄 !Kugel 🎄",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "💜 4 YEARS PARTNER ANNIVERSARY | DANKE FÜR DIESE REISE!  !xmas !Pchm !Socials  #Werbung",
       "game": "DJs"
     },
     {
@@ -41,6 +41,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "🎉 Mute Marathon Tag 131 🎉| Dance Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     }
   ]
