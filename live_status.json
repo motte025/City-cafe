@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-08T22:27:45Z",
+  "checked_at": "2026-12-08T22:32:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "roice",
+      "name": "roice",
+      "title": "IM BACK & TANNED !bewbs !plus !ALT !food !merch !pattymerch !wishlist",
       "game": "DJs"
     }
   ]
