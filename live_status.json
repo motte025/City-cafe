@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-09T18:02:45Z",
+  "checked_at": "2026-12-09T18:17:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "tschessy",
       "name": "Tschessy",
       "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno und so | !holy",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "GRAVY & MASHED POTATOES",
       "game": "DJs"
     },
     {
@@ -41,13 +48,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "GRAVY & MASHED POTATOES",
       "game": "DJs"
     }
   ]
