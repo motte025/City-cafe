@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T16:52:45Z",
+  "checked_at": "2026-12-09T17:02:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -48,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Jenny allein zu Haus! Abriss ohne Aufsicht!! <3 !weak !party @just_jenny_official",
       "game": "DJs"
     }
   ]
