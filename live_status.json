@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T19:02:45Z",
+  "checked_at": "2026-12-09T19:07:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -45,6 +45,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "STUDIO SESSION | BLAME THE BOOKER (NATURE ONE 2026)",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "miss_winter_dj",
       "name": "Miss_Winter_dj",
       "title": "Bergfest- Party mit spontanen Gästen!",
@@ -52,9 +59,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "STUDIO SESSION | BLAME THE BOOKER (NATURE ONE 2026)",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵Ganz normaler Mittwoch? | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     }
   ]
