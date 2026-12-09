@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T19:07:45Z",
+  "checked_at": "2026-12-09T19:22:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -31,6 +31,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵Ganz normaler Mittwoch? | !bier | !zug | !holy | #werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "beatportofficial",
       "name": "BeatportOfficial",
       "title": "VTSS + Matrakk | El Tony Mate Selected Sessions | Lyon | Beatport Live",
@@ -55,13 +62,6 @@
       "channel": "miss_winter_dj",
       "name": "Miss_Winter_dj",
       "title": "Bergfest- Party mit spontanen Gästen!",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "ailenax",
-      "name": "Ailenax",
-      "title": "🔴🟠🟡🟢🔵Ganz normaler Mittwoch? | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     }
   ]
