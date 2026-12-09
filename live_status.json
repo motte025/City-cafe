@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T16:12:45Z",
+  "checked_at": "2026-12-09T16:23:07Z",
   "live": [
     {
       "platform": "twitch",
@@ -45,6 +45,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
@@ -52,9 +59,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧪 Outbreak in Progress",
+      "channel": "beatportofficial",
+      "name": "BeatportOfficial",
+      "title": "VTSS + Matrakk | El Tony Mate Selected Sessions | Lyon | Beatport Live",
       "game": "DJs"
     }
   ]
