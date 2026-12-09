@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T15:47:46Z",
+  "checked_at": "2026-12-09T15:52:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -48,6 +48,13 @@
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "BERGFEST 🥳 HARDSTYLE + HARDTECHNO 🎄 !Kugel 🎄",
       "game": "DJs"
     }
   ]
