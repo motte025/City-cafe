@@ -1,13 +1,6 @@
 {
-  "checked_at": "2026-12-09T18:32:45Z",
+  "checked_at": "2026-12-09T18:37:46Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "tschessy",
-      "name": "Tschessy",
-      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno und so | !holy",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "djmissshelton",
@@ -45,6 +38,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Baum 🎄 !EMP !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
@@ -52,9 +52,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Baum 🎄 !EMP !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
+      "channel": "miss_winter_dj",
+      "name": "Miss_Winter_dj",
+      "title": "Bergfest- Party mit spontanen Gästen!",
       "game": "DJs"
     }
   ]
