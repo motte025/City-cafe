@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T19:37:45Z",
+  "checked_at": "2026-12-09T19:52:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -45,6 +45,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "beatportofficial",
+      "name": "BeatportOfficial",
+      "title": "Teletech: Behind The Party | Beatport Films",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
@@ -55,13 +62,6 @@
       "channel": "miss_winter_dj",
       "name": "Miss_Winter_dj",
       "title": "Bergfest- Party mit spontanen Gästen!",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "beatportofficial",
-      "name": "BeatportOfficial",
-      "title": "Teletech: Behind The Party | Beatport Films",
       "game": "DJs"
     }
   ]
