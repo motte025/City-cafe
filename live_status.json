@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T16:27:49Z",
+  "checked_at": "2026-12-09T16:37:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,13 +24,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "jenniferleedj",
-      "name": "JenniferLeeDj",
-      "title": "🔥VIBES ARE HERE!!!🔥!DECORATING !huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "colaway",
       "name": "Colaway",
       "title": "BERGFEST 🥳 HARDSTYLE + HARDTECHNO 🎄 !Kugel 🎄",
@@ -45,16 +38,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧪 Outbreak in Progress",
+      "channel": "beatportofficial",
+      "name": "BeatportOfficial",
+      "title": "VTSS + Matrakk | El Tony Mate Selected Sessions | Lyon | Beatport Live",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "beatportofficial",
-      "name": "BeatportOfficial",
-      "title": "VTSS + Matrakk | El Tony Mate Selected Sessions | Lyon | Beatport Live",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
       "game": "DJs"
     }
   ]
