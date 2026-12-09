@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T18:52:46Z",
+  "checked_at": "2026-12-09T19:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -38,13 +38,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ R'n'B & HipHop Special - 90s-2010s | !xmas | !tip ✨",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
@@ -55,6 +48,13 @@
       "channel": "miss_winter_dj",
       "name": "Miss_Winter_dj",
       "title": "Bergfest- Party mit spontanen Gästen!",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "STUDIO SESSION | BLAME THE BOOKER (NATURE ONE 2026)",
       "game": "DJs"
     }
   ]
