@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T16:37:45Z",
+  "checked_at": "2026-12-10T16:42:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -55,6 +55,13 @@
       "channel": "roice",
       "name": "roice",
       "title": "NO MIC PJ DJ !bewbs !plus !ALT !food !merch !pattymerch !wishlist",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "The Ante Perry Radio Show @ SUNSHINE LIVE - Best Of 2026",
       "game": "DJs"
     }
   ]
