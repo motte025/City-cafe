@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-10T16:22:45Z",
+  "checked_at": "2026-12-10T16:37:45Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "linaaarr",
-      "name": "Linaaarr",
-      "title": "Happy Thursday <3 - !dc !peepo !linktree !shop",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "sintica",
       "name": "Sintica",
       "title": "🎉 Mute Marathon Tag 133 🎉|  RAW ONLY | !insta !holy !SF #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy Thursday <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     },
     {
@@ -49,6 +49,13 @@
       "name": "Anjuna",
       "title": "The Anjunadeep Edition #622 with Chris Luno",
       "game": "Music"
+    },
+    {
+      "platform": "twitch",
+      "channel": "roice",
+      "name": "roice",
+      "title": "NO MIC PJ DJ !bewbs !plus !ALT !food !merch !pattymerch !wishlist",
+      "game": "DJs"
     }
   ]
 }
