@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T18:12:46Z",
+  "checked_at": "2026-12-10T18:28:47Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,6 +17,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "beatportofficial",
+      "name": "BeatportOfficial",
+      "title": "MALUGI b2b DIFFRENT | Bring It Release Party | London | Beatport Live",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "roice",
       "name": "roice",
       "title": "NO MIC PJ DJ !bewbs !plus !ALT !food !merch !pattymerch !wishlist",
@@ -27,13 +34,6 @@
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
       "title": "The Ante Perry Radio Show @ SUNSHINE LIVE - Best Of 2026",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "beatportofficial",
-      "name": "BeatportOfficial",
-      "title": "MALUGI b2b DIFFRENT | Bring It Release Party | London | Beatport Live",
       "game": "DJs"
     },
     {
