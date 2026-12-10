@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-09T23:52:47Z",
+  "checked_at": "2026-12-10T00:02:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "✨❤️‍🔥 groovin towards the weekend ❤️‍🔥✨  |  ! PP PUSHIN 82/300  | !tip !bonus !tier3 !patreon !youtube",
       "game": "DJs"
     }
   ]
