@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-10T18:48:51Z",
+  "checked_at": "2026-12-10T19:03:33Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,9 +17,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "The Ante Perry Radio Show @ SUNSHINE LIVE - Best Of 2026",
+      "channel": "beatportofficial",
+      "name": "BeatportOfficial",
+      "title": "MALUGI b2b DIFFRENT | Bring It Release Party | London | Beatport Live",
       "game": "DJs"
     },
     {
@@ -31,9 +31,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "beatportofficial",
-      "name": "BeatportOfficial",
-      "title": "MALUGI b2b DIFFRENT | Bring It Release Party | London | Beatport Live",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "🎄 Mixed Music🎄 -  !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
       "game": "DJs"
     },
     {
@@ -41,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmikemorino",
-      "name": "DJMikeMorino",
-      "title": "🎄 Mixed Music🎄 -  !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
       "game": "DJs"
     }
   ]
