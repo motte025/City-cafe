@@ -1,13 +1,6 @@
 {
-  "checked_at": "2026-12-11T18:22:45Z",
+  "checked_at": "2026-12-11T18:37:45Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "juliaonair",
-      "name": "JULIAONAIR",
-      "title": "♥ BIRTHDAY SUBATHON STREAM !subathon ♥ !ahead !socials !kofi ♥ (🇩🇪/🇬🇧)",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "sintica",
@@ -20,6 +13,13 @@
       "channel": "djmissshelton",
       "name": "DJMissShelton",
       "title": "BUBBLE BUBBLE?",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "juliaonair",
+      "name": "JULIAONAIR",
+      "title": "♥ BIRTHDAY SUBATHON STREAM !subathon ♥ !ahead !socials !kofi ♥ (🇩🇪/🇬🇧)",
       "game": "DJs"
     },
     {
@@ -38,13 +38,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "colaway",
-      "name": "Colaway",
-      "title": "LETS ROOOCK🎄 !Kugel 🎄",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "deejayfamily",
       "name": "DEEJAYFAMILY",
       "title": "Retro Day - Best of 80s/70s/60s - Live aus Studio 2",
@@ -52,16 +45,23 @@
     },
     {
       "platform": "twitch",
-      "channel": "bruebie",
-      "name": "Bruebie",
-      "title": "Friday yeah <3 | Harderstyles  !xmas !Pchm !Socials  #Werbung",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION TV | DOLLUSHKA",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION TV | DOLLUSHKA",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "LETS ROOOCK🎄 !Kugel 🎄",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "Friday yeah <3 | Harderstyles  !xmas !Pchm !Socials  #Werbung",
       "game": "DJs"
     },
     {
