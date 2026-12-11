@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T17:02:48Z",
+  "checked_at": "2026-12-11T17:07:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "tschessy",
       "name": "Tschessy",
       "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Hardtechno, Hardstyle und so | !holy",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "BUBBLE BUBBLE?",
       "game": "DJs"
     },
     {
@@ -52,9 +59,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "BUBBLE BUBBLE?",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "FRIDAY RAVE | Let´s make some noise! <3 !weak !party @just_jenny_official",
       "game": "DJs"
     }
   ]
