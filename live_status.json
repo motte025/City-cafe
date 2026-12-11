@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T16:02:46Z",
+  "checked_at": "2026-12-11T16:17:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "linaaarr",
       "name": "Linaaarr",
       "title": "Happy Friday <3 - !dc !peepo !linktree !shop",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "🎉 Mute Marathon Tag 134 🎉|  Harder Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     },
     {
@@ -45,13 +52,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "deejayfamily",
       "name": "DEEJAYFAMILY",
       "title": "Retro Day - Best of 80s/70s/60s - Live aus Studio 2",
@@ -59,9 +59,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "sintica",
-      "name": "Sintica",
-      "title": "🎉 Mute Marathon Tag 134 🎉|  Harder Styles | !insta !holy !SF #Werbung",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧪 Outbreak in Progress",
       "game": "DJs"
     }
   ]
