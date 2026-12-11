@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T17:57:46Z",
+  "checked_at": "2026-12-11T18:02:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -38,16 +38,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "colaway",
-      "name": "Colaway",
-      "title": "LETS ROOOCK🎄 !Kugel 🎄",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "Retro Day - Best of 80s/70s/60s - Live aus Studio 2",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "Retro Day - Best of 80s/70s/60s - Live aus Studio 2",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "LETS ROOOCK🎄 !Kugel 🎄",
       "game": "DJs"
     },
     {
@@ -62,6 +62,20 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION TV | DOLLUSHKA",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵 FREITAG! 35% Rabatt auf Subs! | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     }
   ]
