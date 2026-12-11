@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T17:07:45Z",
+  "checked_at": "2026-12-11T17:22:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -45,6 +45,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "FRIDAY RAVE | Let´s make some noise! <3 !weak !party @just_jenny_official",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "Friday yeah <3 | Harderstyles  !xmas !Pchm !Socials  #Werbung",
@@ -55,13 +62,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "anastasia_rose_official",
-      "name": "Anastasia_Rose_Official",
-      "title": "FRIDAY RAVE | Let´s make some noise! <3 !weak !party @just_jenny_official",
       "game": "DJs"
     }
   ]
