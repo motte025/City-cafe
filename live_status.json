@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-11T12:17:46Z",
+  "checked_at": "2026-12-11T12:37:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "juliaonair",
       "name": "JULIAONAIR",
       "title": "♥ BIRTHDAY SUBATHON STREAM !subathon ♥ !ahead !socials !kofi ♥ (🇩🇪/🇬🇧)",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "jenniferleedj",
+      "name": "JenniferLeeDj",
+      "title": "🔥WHICH ERA WAS BETTER? 🤔🔥!DECORATING !huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
       "game": "DJs"
     },
     {
@@ -17,9 +24,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "jenniferleedj",
-      "name": "JenniferLeeDj",
-      "title": "🔥WHICH ERA WAS BETTER? 🤔🔥!DECORATING !huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy Friday <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     }
   ]
