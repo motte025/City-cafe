@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-11T16:57:46Z",
+  "checked_at": "2026-12-11T17:02:48Z",
   "live": [
     {
       "platform": "twitch",
@@ -38,13 +38,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "bendybusdriver",
-      "name": "BendyBusDriver",
-      "title": "💫 Trancend Christmas Event - ty @dirtybriefs / next: @djzandr 💫  !charity",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "Friday yeah <3 | Harderstyles  !xmas !Pchm !Socials  #Werbung",
@@ -55,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧪 Outbreak in Progress",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "BUBBLE BUBBLE?",
       "game": "DJs"
     }
   ]
