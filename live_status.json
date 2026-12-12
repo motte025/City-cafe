@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T08:02:45Z",
+  "checked_at": "2026-12-12T08:12:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "juliaonair",
       "name": "JULIAONAIR",
       "title": "♥ YOUR FAV WEEKEND STARTER ♥ !ahead !socials !kofi ♥ (🇩🇪/🇬🇧)",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "Classics mit @ericssl",
       "game": "DJs"
     }
   ]
