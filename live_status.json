@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T18:52:45Z",
+  "checked_at": "2026-12-12T19:07:47Z",
   "live": [
     {
       "platform": "twitch",
@@ -31,13 +31,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ 90s EURO DANCE SPECIAL | !xmas | !tip ✨",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "anastasia_rose_official",
       "name": "Anastasia_Rose_Official",
       "title": "WEEKEND RAVE | Let´s make some noise! <3 !weak !party @just_jenny_official",
@@ -45,16 +38,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "roice",
-      "name": "roice",
-      "title": "PJ DJ Saturday Dance Party !bewbs !plus !ALT !food !merch !pattymerch !wishlist",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ 90s EURO DANCE SPECIAL | !xmas | !tip ✨",
       "game": "DJs"
     },
     {
@@ -66,9 +52,23 @@
     },
     {
       "platform": "twitch",
+      "channel": "roice",
+      "name": "roice",
+      "title": "PJ DJ Saturday Dance Party !bewbs !plus !ALT !food !merch !pattymerch !wishlist",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "🎄 Back to the 90s🎄 Nur die Originale -  !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
