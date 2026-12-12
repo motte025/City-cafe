@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T14:42:45Z",
+  "checked_at": "2026-12-12T14:52:48Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ 90s EURO DANCE SPECIAL | !xmas | !tip ✨",
       "game": "DJs"
     }
   ]
