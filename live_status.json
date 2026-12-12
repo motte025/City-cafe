@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T22:47:45Z",
+  "checked_at": "2026-12-12T23:02:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -38,13 +38,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "djmikemorino",
-      "name": "DJMikeMorino",
-      "title": "🎄 Back to the 90s🎄 Nur die Originale -  !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "lionastone",
       "name": "LionaStone",
       "title": "Techno therapy from a new LA secret laboratory!! dopamine boost",
@@ -52,9 +45,23 @@
     },
     {
       "platform": "twitch",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "🎄 Back to the 90s🎄 Nur die Originale -  !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "SCHRANZ IS BACK | FELIX KRÖCHER",
       "game": "DJs"
     }
   ]
