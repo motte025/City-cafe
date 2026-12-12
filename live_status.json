@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T22:02:45Z",
+  "checked_at": "2026-12-12T22:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -48,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "nyybeats",
+      "name": "NyyBeats",
+      "title": "🔥♡ RISE AND SHINE BABY  🔥 !mods !mercy !tip",
       "game": "DJs"
     }
   ]
