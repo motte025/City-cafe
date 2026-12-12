@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T20:02:46Z",
+  "checked_at": "2026-12-12T20:17:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -7,6 +7,13 @@
       "name": "AmazonMusic",
       "title": "Amazon Music presents: J. Cole live from Johannesburg",
       "game": "Music"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "APRES SKI",
+      "game": "DJs"
     },
     {
       "platform": "twitch",
@@ -62,13 +69,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "APRES SKI",
       "game": "DJs"
     }
   ]
