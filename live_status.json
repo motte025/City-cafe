@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T17:37:45Z",
+  "checked_at": "2026-12-12T17:47:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -41,6 +41,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy Saturday <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     }
   ]
