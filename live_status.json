@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-12T20:57:45Z",
+  "checked_at": "2026-12-12T21:07:47Z",
   "live": [
     {
       "platform": "twitch",
@@ -55,6 +55,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "lionastone",
+      "name": "LionaStone",
+      "title": "Techno therapy from a new LA secret laboratory!! dopamine boost",
       "game": "DJs"
     }
   ]
