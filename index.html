@@ -8751,7 +8751,7 @@
                 window.kfAn = false;
                 window.kfStand = null;
                 cancelSequenceTimers();
-                mediaStateIndex = KT.testFirstInCycle ? -1 : 0;
+                mediaStateIndex = 0;         // nicht zuerst Hos'n Obe (-1): nach 30 s spielt dort der Computer und sperrt KaraFun
                 runMasterSequence();
             }
             kfVollZeigen();
@@ -8762,7 +8762,9 @@
         function kfBefehl(b) {
             const was = String(b.was || '');
             if (was === 'start' || was === 'normal' || was === 'vollbild') {
-                if (window.ktSpielLaeuft && window.ktSpielLaeuft()) {       // eine Runde Hos'n Obe hat Vorrang
+                if (window.ktNurComputer && window.ktNurComputer()) {       // niemand spielt mit: Karaoke geht vor
+                    ktResetSession('Karaoke startet');
+                } else if (window.ktSpielLaeuft && window.ktSpielLaeuft()) {       // eine Runde mit Gaesten hat Vorrang
                     kfTrefferMelden({ id: b.id, was: was, text: 'Gerade läuft eine Runde Hos’n Obe' });
                     return;
                 }
@@ -14871,6 +14873,8 @@
          */
         function ktSpielLaeuft() { return !!ktActive; }
         window.ktSpielLaeuft = ktSpielLaeuft;
+        // Der Computer spielt allein vor (kein Gast hat einen Platz oder ein Deck).
+        window.ktNurComputer = () => !!ktActive && ktIsBotGame() && ktMode() === 'botOnly';
 
         // Beide Fernbedienungen sofort auf den neuen Stand bringen: die
         // Video-Seite meldet ohnehin alle 5 s, die DJ-Seite nur bei
@@ -15559,7 +15563,7 @@
                 return;
             }
             // Karaoke laeuft: ebenso keine neue Runde, der Kartentisch wuerde das Karaoke verdecken.
-            if (!ktActive && window.kfAn && ['hostSelect', 'countSelect', 'lobby', 'botRound', 'starter'].includes(phase)) {
+            if (!ktActive && window.kfAn && phase !== 'idle') {
                 ktResetSession('Karaoke läuft – Hos’n Obe ist gesperrt, bis das Karaoke beendet wird');
                 return;
             }
