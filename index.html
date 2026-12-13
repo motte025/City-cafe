@@ -1337,6 +1337,46 @@
             display: flex; align-items: center; justify-content: center;
             box-shadow: 0 0 0 2px rgba(255, 51, 85, 0.45);
         }
+        /* ---------- KaraFun (Karaoke) ----------
+           Wie bei der Dartcam: das Bild legt der Supervisor als eigenes Fenster
+           genau ueber #kf-frame, im Vollbild ueber #kf-voll-video. */
+        /* Vollbild: grosses Video, rechts die naechsten Titel - Bausteine (.ytv-...) vom Musik-Vollbild */
+        #kf-vollbild { display: none; position: absolute; inset: 0; z-index: 520; overflow: hidden;
+            --akzent: #ff7be6; --akzent2: #a8f4ff; --leise: rgba(255, 255, 255, 0.72);
+            --metall: linear-gradient(180deg, #ffffff 0%, #ffd3f7 48%, #f355da 60%, #ffffff 100%);
+            --rand: linear-gradient(135deg, #f355da, #7c3aed 45%, #00f2fe); --balken: linear-gradient(90deg, #00f2fe, #f355da);
+            --glas: rgba(10, 4, 26, 0.62); --tint1: rgba(243, 85, 218, 0.22); --tint2: rgba(0, 242, 254, 0.10);
+            --s1: #f355da; --s2: #d565e3; --s3: #b07bea; --s4: #8a97f0; --s5: #5cb8f6; --s6: #00f2fe;
+            background: radial-gradient(1200px 700px at 8% 0%, rgba(243,85,218,0.34), transparent 65%), radial-gradient(1200px 800px at 100% 100%, rgba(0,242,254,0.24), transparent 65%), linear-gradient(160deg, #2a0f4a 0%, #0d0a24 100%); }
+        #kf-vollbild.an { display: block; }
+        #kf-vollbild .ytv-kopf { top: 24px; height: 116px; }
+        #kf-vollbild .ytv-titelblock h2 { line-height: 1.12; }
+        #kf-vollbild .ytv-titelblock p { text-transform: none; letter-spacing: 0.5px; margin-top: -2px; font-size: 42px; line-height: 1.32; font-weight: 800; color: #a8f4ff; }
+        #kf-voll-video { position: absolute; left: 40px; top: 150px; width: 1440px; height: 810px; background: #0d0a24; box-shadow: 0 0 0 2px rgba(243,85,218,0.6), 0 0 60px rgba(243,85,218,0.35); }
+        #kf-vollbild .ytv-fortschritt { top: 984px; width: 1440px; font-size: 24px; }
+        #kf-vollbild .ytv-fortschritt div { height: 10px; border-radius: 5px; }
+        #kf-vollbild .ytv-fortschritt i { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--balken); }
+        .kf-rechts { position: absolute; left: 1510px; right: 40px; top: 150px; height: 810px; display: flex; flex-direction: column; gap: 14px; }
+        .kf-rechts h3 { margin: 0; font-family: 'Orbitron', sans-serif; font-size: 25px; font-weight: 900; letter-spacing: 2px; color: var(--akzent); text-transform: uppercase; }
+        .kf-rechts .ytv-zeile { flex: 0 0 auto; padding: 15px 16px; gap: 14px; border-left-color: var(--s1); }
+        .kf-rechts .ytv-zeile > b { background: none; color: var(--akzent2); font-size: 30px; }
+        .kf-rechts .ytv-zeile strong { font-size: 27px; line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .kf-rechts .ytv-zeile small { font-size: 22px; margin-top: 3px; }
+        .kf-rechts .ytv-zeile small.wer { color: var(--akzent); font-weight: 800; }
+        .kf-rechts .ytv-zeile:first-of-type { background-color: rgba(192, 38, 211, 0.42); }
+        .kf-rechts .kf-leer { font-size: 28px; line-height: 1.4; color: var(--leise); }
+        .kf-stage { width: 1280px; height: 815px; position: relative; border-radius: 22px; overflow: hidden; padding: 24px 40px; box-sizing: border-box;
+            background: radial-gradient(900px 500px at 12% 0%, rgba(243,85,218,0.38), transparent 65%), radial-gradient(900px 500px at 92% 100%, rgba(0,242,254,0.26), transparent 65%), linear-gradient(160deg, #2a0f4a 0%, #0d0a24 100%); }
+        .kf-kopf { display: flex; justify-content: space-between; align-items: center; height: 62px; margin-bottom: 16px; }
+        .kf-kopf h2 { font-family: 'Orbitron', sans-serif; font-size: 36px; font-weight: 900; color: #fff; letter-spacing: 1px; margin: 0; text-transform: uppercase; text-shadow: 0 0 26px rgba(243,85,218,0.85);
+            flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 30px; }
+        .kf-kopf h2 span { color: #ff9af0; }
+        /* Dezember: die Weihnachtsmuetze (js/weihnacht.js) haengt ueber der linken oberen Ecke */
+        body:has(.wn-d[src*="deko-muetze"]:not(.weg)) .kf-kopf h2 { padding-left: 76px; }
+        .kf-kopf .kf-cafe { flex-shrink: 0; font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; letter-spacing: 3px; color: #fff; }
+        .kf-kopf .kf-cafe span { color: #00e5ff; }
+        .kf-frame { position: relative; width: 1200px; height: 675px; margin: 0 auto; background: #0d0a24; border-radius: 14px; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px rgba(243,85,218,0.55), 0 0 44px rgba(243,85,218,0.35); }
         .dc-hinweis { font-size: 26px; font-weight: 800; color: rgba(255,255,255,0.55); letter-spacing: 1px; }
         .sd-legs.is-nied { color: #ff6b6b; }
         .sd-kopfzeile {
@@ -2622,7 +2662,7 @@
         body.ytm-an.ytm-browser.ytm-qr-an .nl-player .ytm-qr-html { display: flex; }
 
         /* Obere Leiste: "Als Naechstes" mit zwei grossen Titeln */
-        body.ytm-an .ytm-leiste {
+        body.ytm-an .ytm-leiste, body.kf-an .ytm-leiste {
             display: flex; position: absolute; inset: 0; z-index: 10; align-items: stretch;
             background: linear-gradient(135deg, #0e1228 0%, #160c26 100%);   /* deckend: die Liga-Leiste darunter laeuft weiter */
         }
@@ -3264,6 +3304,15 @@
                     </div>
                 </div>
 
+                <!-- KaraFun: gesteuert vom Reiter "KaraFun" der Fernbedienung. Am Screen
+                     nur das Video - Suche, Listen und Warteschlange gibt es nur am Handy. -->
+                <div class="media-inner-view" id="media-view-karafun">
+                    <div class="kf-stage">
+                        <div class="kf-kopf"><h2 id="kf-titel"></h2><div class="kf-cafe">CITY <span>CAFE</span></div></div>
+                        <div class="kf-frame" id="kf-frame"><div class="dc-hinweis" id="kf-hinweis">Karaoke startet gleich …</div></div>
+                    </div>
+                </div>
+
                 <div class="media-inner-view" id="media-view-dart-table">
                     <div style="width: 1280px; height: 815px; position: relative; background: linear-gradient(160deg, #4a1230 0%, #2a0a1c 100%); border-radius: 22px; overflow: hidden; padding: 32px 40px; box-sizing: border-box;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px;">
@@ -3612,6 +3661,17 @@
             <div class="ytv-termine" id="ytv-termine"></div>
         </div>
 
+        <!-- KaraFun im Vollbild: Video gross, rechts die naechsten Titel (kfVollZeigen). -->
+        <div id="kf-vollbild">
+            <div class="ytv-kopf">
+                <div class="ytv-titelblock"><h2 id="kf-v-titel"></h2><p id="kf-v-von"></p></div>
+                <div class="ytv-marke"><span class="ytm-citycafe">CITY <span>CAFE</span></span><i></i><b id="kf-v-uhr"></b></div>
+            </div>
+            <div id="kf-voll-video"></div>
+            <div class="ytv-fortschritt"><span id="kf-v-pos"></span><div><i id="kf-v-balken"></i></div><span id="kf-v-dauer"></span></div>
+            <div class="kf-rechts" id="kf-v-liste"></div>
+        </div>
+
         <!-- DJ-Modus der YouTube-Musik (zuhause und City Cafe): das Studio (dj-studio/?tv)
              baut ytmDjRahmen() erst beim Einschalten ein; mpv liegt ueber #yt-dj-video. -->
         <div id="ytm-dj"><div id="yt-dj-video"></div></div>
@@ -3754,7 +3814,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
     <script src="hosn-obe-net.js"></script>
     <script src="dj-fernbedienung-net.js"></script>
-    <script src="yt-fernbedienung-net.js"></script>
+    <script src="yt-fernbedienung-net.js?v=2026-12-13-karafun"></script>
     <script>
         /* Selbstheilung nach dem Neustart (30.11.2026): Startet der Kiosk, bevor das
            Netz da ist, kommen die Fernbedienungs-Dateien nicht an (Status 0). Die Seite
@@ -4051,9 +4111,33 @@
         const TICKER_PIXEL_PRO_SEKUNDE = 120;
         const TICKER_ITEMS_PRO_DURCHLAUF = 25;
 
+        // Karaoke (KaraFun): was laeuft, was kommt, wer singt - bewusst kurz, damit das Band
+        // etwa alle 45 s neu gefuellt wird und die Warteschlange stimmt.
+        const KARAOKE_MELDUNGEN = ["👏 Applaus für alle, die sich trauen!", "🎶 Mitsingen ausdrücklich erlaubt!", "🍹 Stimme ölen? Cocktails gibt's an der Bar",
+            "🎤 Solo, Duett oder die ganze Runde – Hauptsache laut!", "🥂 Feiere deine Momente mit uns", "⭐ Heute bist du der Star im City Cafe"];
+        function karaokeTickerTexte() {
+            const s = window.kfStand || {}, l = s.schlange || [], voll = x => (x.s ? x.s + ' singt ' : '') + x.t + ' – ' + kfKuenstler(x.a);
+            const lose = shuffleArray(KARAOKE_MELDUNGEN), raus = [];
+            if (s.titel) raus.push('🎤 Jetzt: ' + s.titel + ' – ' + kfKuenstler(s.von));
+            raus.push(lose[0]);
+            l.slice(0, 5).forEach((x, i) => {
+                raus.push((i ? '🎵 Danach: ' : '⏭ Als Nächstes: ') + voll(x));
+                if (i % 2) raus.push(lose[1 + (i >> 1)]);
+            });
+            if (s.qr !== false) raus.push('📱 QR-Code am Screen scannen und dein Lied aussuchen!');
+            raus.push(lose[4], '☕ Karaoke im City Cafe Klagenfurt Fischl', lose[5]);
+            return raus;
+        }
+
         function generateDynamicPartyTicker() {
             const container = document.getElementById('ticker-dynamic-content');
             if (!container || dynamicPartyMessages.length === 0) return;
+            if (window.kfAn) {
+                container.innerHTML = karaokeTickerTexte().map((t, i) => `<span class="ticker-item ${i % 2 ? 'ticker-highlight-pink' : 'ticker-highlight-yellow'}">`
+                    + t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])) + '</span><span class="ticker-separator">•</span>').join('');
+                applyTickerSpeed(container);
+                return;
+            }
 
             const auswahl = shuffleArray(dynamicPartyMessages).slice(0, TICKER_ITEMS_PRO_DURCHLAUF);
             let htmlString = "";
@@ -8498,6 +8582,8 @@
                 return;
             }
 
+            if (befehl.aktion === 'karafun') { kfBefehl(befehl); return; }
+
             if (befehl.aktion === 'musik') {
                 // YouTube-Musik: Steuerung vom Chef-Handy bzw. der TV-Fernbedienung.
                 ytmBefehl(befehl);
@@ -8552,6 +8638,211 @@
             nlGeladen = null;
             mediaStateIndex = NL_SLOT_INDEX;
             runMasterSequence();
+        }
+
+        // ==================================================================
+        //  KaraFun (Karaoke, 13.12.2026)
+        // ==================================================================
+        // Das Dashboard macht nur Platz und reicht weiter: Auftraege vom Handy an
+        // den Supervisor (kfAuftraege), Stand und Treffer vom Supervisor ans Handy
+        // (Raum "<raum>-karafun", siehe yt-fernbedienung-net.js). Player und Fenster: kf_schleife in
+        // kiosk/nl-mpv-supervisor.py.
+        window.kfAn = false;
+        window.kfVoll = false;
+        window.kfAuftraege = [];
+        window.kfStand = null;
+        window.kfTreffer = null;
+        window.kfRect = () => {
+            const v = document.getElementById('media-view-karafun');
+            if (!window.kfVoll) {
+                if (!v.classList.contains('active')) return null;
+                const t = getComputedStyle(v).transform;
+                if (t !== 'none' && t !== 'matrix(1, 0, 0, 1, 0, 0)') return null;   // blendet noch ein
+            }
+            const b = document.getElementById(window.kfVoll ? 'kf-voll-video' : 'kf-frame').getBoundingClientRect();
+            return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) };
+        };
+        // Vollbild: Titel, Zeit und die naechsten Titel (mit dem Namen, wer singt).
+        let kfListeSig = '';
+        // "A Star is Born (2018 film) (Lady Gaga & Bradley Cooper)" -> nur die Saenger
+        const kfKuenstler = t => { const m = /^.+? \([^()]*\) \(([^()]+)\)$/.exec(t || ''); return m ? m[1] : t || ''; };
+        // Oben statt der Bundesliga: die naechsten zwei Titel, gleiche Leiste wie bei der Musik.
+        let kfLeisteSig = null, kfLaufband = '';
+        function kfLeisteZeigen() {
+            document.body.classList.toggle('kf-an', !!window.kfAn);
+            // Laufband: bei neuem Lied sofort neu, die Warteschlange kommt beim naechsten Durchlauf mit.
+            const lauf = window.kfAn ? 'an|' + ((window.kfStand || {}).titel || '') : '';
+            if (lauf !== kfLaufband) { kfLaufband = lauf; generateDynamicPartyTicker(); }
+            if (!window.kfAn) { kfLeisteSig = null; return; }
+            const s = window.kfStand || {}, l = (s.schlange || []).slice(0, 2), sig = JSON.stringify([l, s.qr]);
+            if (sig !== kfLeisteSig) {
+                kfLeisteSig = sig;
+                const feld = (nr, titel, unten) => '<div class="ytm-feld">' + (nr ? `<div class="ytm-feld-nr">${nr}</div>` : '')
+                    + `<div class="ytm-feld-text"><div class="ytm-feld-titel">${titel}</div><div class="ytm-feld-kuenstler">${unten}</div></div></div>`;
+                document.getElementById('ytm-leiste').innerHTML = '<div class="ytm-pille">ALS<br>NÄCHSTES</div><div class="ytm-felder">'
+                    + (l.length ? l.map((x, i) => feld(i + 1, ytmEsc(x.t), ytmEsc(kfKuenstler(x.a))
+                        + (x.s ? ` · <span class="wunsch">🎤 ${ytmEsc(x.s)}</span>` : '') + (x.b ? ' · <span class="wunsch">⚔ Battle</span>' : ''))).join('')
+                        : feld('', 'Du bist dran!', s.qr === false ? 'Noch kein Lied vorgemerkt' : 'QR-Code scannen und Lied aussuchen')) + '</div>';
+            }
+        }
+        let kfTitelSig = null;
+        function kfTitelZeigen() {               // Normalbild: oben Kuenstler und Titel
+            const s = window.kfStand || {}, sig = (s.von || '') + '|' + (s.titel || '');
+            if (sig === kfTitelSig) return;
+            kfTitelSig = sig;
+            const h = document.getElementById('kf-titel'), von = kfKuenstler(s.von);
+            h.textContent = s.titel ? '' : '🎤 Karaoke';
+            if (!s.titel) return;
+            const k = document.createElement('span');
+            k.textContent = von;
+            if (von) h.append(k, ' – ');
+            h.append(s.titel);
+            // Lange Namen: erst kleiner, dann den Kuenstler kuerzen - der Titel bleibt ganz.
+            h.style.fontSize = '';
+            for (let g = 34; g >= 28 && h.scrollWidth > h.clientWidth; g -= 2) h.style.fontSize = g + 'px';
+            for (let n = von.length - 2; n > 8 && h.scrollWidth > h.clientWidth; n--) k.textContent = von.slice(0, n).trim() + '…';
+        }
+        function kfVollZeigen() {
+            kfLeisteZeigen();
+            kfTitelZeigen();
+            document.getElementById('kf-vollbild').classList.toggle('an', window.kfAn && window.kfVoll);
+            if (!window.kfAn || !window.kfVoll) return;
+            const s = window.kfStand || {}, setz = (id, t) => { const e = document.getElementById(id); if (e.textContent !== t) e.textContent = t; };
+            const pos = kfSek(s.pos), ganz = pos + kfSek(s.rest), mm = x => Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0');
+            setz('kf-v-titel', s.titel || 'Karaoke');
+            setz('kf-v-von', s.titel ? kfKuenstler(s.von) : '');
+            setz('kf-v-uhr', new Date().toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }));
+            setz('kf-v-pos', mm(pos));
+            setz('kf-v-dauer', mm(ganz));
+            document.getElementById('kf-v-balken').style.width = (ganz ? pos / ganz * 100 : 0) + '%';
+            const l = s.schlange || [], sig = JSON.stringify([l, s.qr]);
+            if (sig === kfListeSig) return;
+            kfListeSig = sig;
+            const box = document.getElementById('kf-v-liste'), neu = (art, kl, t) => { const e = document.createElement(art); e.className = kl; e.textContent = t; return e; };
+            box.textContent = '';
+            box.appendChild(neu('h3', '', 'Nächste Titel'));
+            l.slice(0, 6).forEach((x, i) => {
+                const z = neu('div', 'ytv-zeile', ''), d = document.createElement('div');
+                z.appendChild(neu('b', '', String(i + 1)));
+                d.appendChild(neu('strong', '', x.t));
+                d.appendChild(neu('small', '', kfKuenstler(x.a)));
+                if (x.s || x.b) d.appendChild(neu('small', 'wer', (x.b ? '⚔ Battle ' : '') + (x.s ? '🎤 ' + x.s : '')));
+                z.appendChild(d);
+                box.appendChild(z);
+            });
+            if (l.length > 6) box.appendChild(neu('div', 'kf-leer', '+ ' + (l.length - 6) + ' weitere'));
+            if (!l.length) box.appendChild(neu('div', 'kf-leer', s.qr === false ? 'Noch kein Lied vorgemerkt.' : 'Noch kein Lied vorgemerkt. Scann den QR-Code und such dir eines aus!'));
+        }
+        function kfMerken() {     // ein Neuladen der Seite mitten im Abend beendet das Karaoke nicht
+            try { localStorage.setItem('kfLauf', window.kfAn ? JSON.stringify({ voll: window.kfVoll, ts: Date.now() }) : ''); } catch (e) {}
+        }
+        function kfSetzen(an, voll) {
+            const war = window.kfAn;
+            window.kfVoll = !!voll;
+            if (an && !war) {
+                window.kfStand = null;
+                document.getElementById('kf-hinweis').textContent = 'Karaoke startet gleich …';
+                if (ytmAktiv()) { ytmSpielPause = true; ytmMelden(); }     // geht danach von selbst weiter (ytmTakt)
+                window.kfAn = true;
+                kfMerken();                  // runMasterSequence kann die Seite fuer ein Update neu laden
+                cancelSequenceTimers();
+                nlFernWidgetAbraeumen();
+                runMasterSequence();
+                ytmAnzeigen();
+            } else if (!an && war) {
+                window.kfAn = false;
+                window.kfStand = null;
+                cancelSequenceTimers();
+                mediaStateIndex = KT.testFirstInCycle ? -1 : 0;
+                runMasterSequence();
+            }
+            kfVollZeigen();
+            kfMerken();
+            kfMelden(true);
+        }
+        function kfBefehl(b) {
+            const was = String(b.was || '');
+            if (was === 'start' || was === 'normal' || was === 'vollbild') {
+                if (window.ktSpielLaeuft && window.ktSpielLaeuft()) {       // eine Runde Hos'n Obe hat Vorrang
+                    kfTrefferMelden({ id: b.id, was: was, text: 'Gerade läuft eine Runde Hos’n Obe' });
+                    return;
+                }
+                kfSetzen(true, was === 'start' ? window.kfVoll : was === 'vollbild');
+                return;
+            }
+            if (was === 'ende') { kfSetzen(false, window.kfVoll); return; }
+            if (!window.kfAn) return;
+            if (was === 'anmeldeSchluessel') { kfSchluesselMachen(b.id); return; }
+            if (was === 'anmelden') { kfAnmelden(b); return; }
+            window.kfAuftraege = window.kfAuftraege.concat([b]).slice(-20);
+        }
+        // KaraFun-Anmeldung vom Chef-Handy. Die Datenbank kann jedes verbundene Geraet mitlesen,
+        // darum geht das Passwort nur verschluesselt durch: Einmal-Schluessel hier erzeugt, der
+        // oeffentliche Teil steht in yt/jetzt (schreiben darf dort nur ein Chef-Geraet, ein Gast
+        // kann also keinen falschen unterschieben), der geheime verlaesst diese Seite nie.
+        let kfSchluessel = null;
+        async function kfSchluesselMachen(id) {
+            try {
+                const paar = await crypto.subtle.generateKey({ name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, false, ['encrypt', 'decrypt']);
+                const offen = new Uint8Array(await crypto.subtle.exportKey('spki', paar.publicKey));
+                const neu = kfSchluessel = { id: id, geheim: paar.privateKey, offen: btoa(String.fromCharCode(...offen)) };
+                setTimeout(() => { if (kfSchluessel === neu) { kfSchluessel = null; ytmMelden(); } }, 2 * 60000);
+                ytmMelden();
+            } catch (e) { kfTrefferMelden({ id: id, was: 'anmelden', text: 'Anmeldung am Screen nicht möglich' }); }
+        }
+        async function kfAnmelden(b) {
+            const s = kfSchluessel;
+            kfSchluessel = null;                 // gilt genau einmal
+            ytmMelden();
+            try {
+                if (!s || s.id !== b.schluessel) throw new Error('alt');
+                const auf = async t => new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, s.geheim, Uint8Array.from(atob(t), z => z.charCodeAt(0))));
+                window.kfAuftraege = window.kfAuftraege.concat([{ id: b.id, was: 'anmelden', mail: await auf(b.mail), pw: await auf(b.pw) }]).slice(-20);
+                setTimeout(() => { window.kfAuftraege = window.kfAuftraege.filter(a => a.id !== b.id); }, 60000);
+            } catch (e) { kfTrefferMelden({ id: b.id, was: 'anmelden', text: 'Anmeldung abgelaufen – bitte noch einmal' }); }
+        }
+        function kfTrefferMelden(t) {
+            if (nlFernVerb) YT_REMOTE_NET.karafunTrefferMelden(nlFernVerb, NL_FERN_RAUM, t).catch(() => {});
+        }
+        const kfSek = z => String(z || '0').replace(/[^0-9:]/g, '').split(':').reduce((s, x) => s * 60 + (+x || 0), 0);
+        let kfGemeldet = { sig: '', pos: 0, zeit: 0 };
+        function kfMelden(sofort) {
+            if (!nlFernVerb || !window.YT_REMOTE_NET) return;
+            const s = window.kfStand || {};
+            const pos = kfSek(s.pos);
+            const daten = { an: window.kfAn, voll: window.kfVoll, laedt: window.kfAn && (!window.kfStand || !!s.laedt), fehler: s.fehler || '',
+                angemeldet: s.angemeldet !== false, titel: s.titel || '', von: s.von || '', spielt: !!s.spielt, laenge: pos + kfSek(s.rest),
+                laut: s.laut === undefined ? 100 : s.laut, gesang: s.gesang || [], hintergrund: s.hintergrund === undefined ? null : s.hintergrund,
+                tonart: s.tonart || 0, tempo: s.tempo || 0, battle: !!s.battle, qr: s.qr !== false, schlange: s.schlange || [] };
+            const sig = JSON.stringify(daten), jetzt = Date.now();
+            const erwartet = kfGemeldet.pos + (daten.spielt ? (jetzt - kfGemeldet.zeit) / 1000 : 0);
+            // Wie bei der Musik: nur Aenderungen senden, die Position zaehlt das Handy selbst.
+            if (!sofort && sig === kfGemeldet.sig && Math.abs(pos - erwartet) <= 3 && jetzt - kfGemeldet.zeit < 60000) return;
+            kfGemeldet = { sig, pos, zeit: jetzt };
+            YT_REMOTE_NET.karafunMelden(nlFernVerb, NL_FERN_RAUM, Object.assign({ pos }, daten)).catch(() => {});
+        }
+        let kfTrefferLetzteId = '';
+        setInterval(() => {
+            if (window.kfAn) {
+                kfMelden(false);
+                kfVollZeigen();
+                const s = window.kfStand;
+                document.getElementById('kf-hinweis').textContent = s && s.fehler ? s.fehler + ' – versuche es weiter …' : 'Karaoke startet gleich …';
+            }
+            const t = window.kfTreffer;
+            if (t && t.id && t.id !== kfTrefferLetzteId) {
+                kfTrefferLetzteId = t.id;
+                if (t.was === 'anmelden') window.kfAuftraege = window.kfAuftraege.filter(a => a.id !== t.id);   // Passwort sofort weg
+                kfTrefferMelden(t);
+            }
+        }, 500);
+        setInterval(() => { if (window.kfAn) kfMerken(); }, 15000);
+        function kfFortsetzen() {
+            try {
+                const l = JSON.parse(localStorage.getItem('kfLauf') || 'null');
+                // Nur nach einem Neuladen der Seite weitermachen, nicht nach dem Neustart in der Frueh.
+                if (l && Date.now() - l.ts < 45000) kfSetzen(true, l.voll); else kfMelden(true);
+            } catch (e) { kfMelden(true); }
         }
 
         // Treffer des Supervisors ans Handy weiterreichen.
@@ -8617,6 +8908,7 @@
                 nlBoxMelden(verb);
                 setInterval(() => nlBoxMelden(verb), 15 * 60 * 1000);
                 nlFernStatusMelden();
+                try { kfFortsetzen(); } catch (e) {}
                 // Eigene Intervalle: sollen den Ansichtswechsel ueberleben.
                 setInterval(nlFernStatusMelden, 5000);
                 setInterval(nlTrefferWeiterreichen, 1000);
@@ -9097,6 +9389,7 @@
                 shorts: ytmSeite === 'shorts' ? ytmShorts.status : '',   // ok | suche | leer (Hinweis am Handy)
                 ambi: ytmAmbi,
                 qr: ytmQrAn,
+                kfSchluessel: kfSchluessel ? { id: kfSchluessel.id, offen: kfSchluessel.offen } : null,
                 abwechslung: YTW.abwechslungStufe(),
                 aufl: ytmAuflInfo,
                 letzterWunschTs: ytm.letzterWunschTs || 0,
@@ -9134,8 +9427,8 @@
                 ytmFinden(eintrag, true);
                 return;
             }
-            if (window.ktSpielLaeuft && window.ktSpielLaeuft()) {
-                ytmSpielPause = true;        // startet, sobald die Runde vorbei ist
+            if (window.kfAn || (window.ktSpielLaeuft && window.ktSpielLaeuft())) {
+                ytmSpielPause = true;        // startet, sobald die Runde (bzw. das Karaoke) vorbei ist
                 ytmMelden();
                 return;
             }
@@ -9680,7 +9973,8 @@
             // Hos'n Obe und das Roulette (Vollbild, vom Handy geweckt) haben
             // Vorrang: Musik unterbrechen, danach weiter.
             const spiel = !!(window.ktSpielLaeuft && window.ktSpielLaeuft())
-                || !!(window.rouletteAmScreen && window.rouletteAmScreen());
+                || !!(window.rouletteAmScreen && window.rouletteAmScreen())
+                || !!window.kfAn;      // Karaoke (KaraFun)
             ytmShortsTakt(spiel);
 
             if (ytmAktiv() && spiel && !ytmSpielPause) {
@@ -16250,6 +16544,13 @@
             if (anheizer) anheizer.classList.remove('aktiv');
             if (mediaStateIndex === DART_ANHEIZER_INDEX && !dartAnheizerAktiv()) mediaStateIndex = QR_SLOT_INDEX;
 
+            // KaraFun laeuft: der Screen gehoert dem Karaoke, bis der Chef es beendet.
+            if (window.kfAn) {
+                rouletteVorrang = false;
+                document.getElementById('media-view-karafun').classList.add('active');
+                return;
+            }
+
             if (rouletteVorrang && mediaStateIndex === ROULETTE_SLOT_INDEX) {
                 rouletteVorrang = false;
                 runRouletteState(10);
@@ -16878,7 +17179,7 @@
             const currentChars = container.querySelectorAll('.char-particle');
             if (currentChars.length === 0) { 
                 container.innerHTML = ''; 
-                newText.split('').forEach((char, idx) => { 
+                [...newText].forEach((char, idx) => { 
                     const span = document.createElement('span'); 
                     span.className = 'char-particle assemble'; 
                     span.textContent = char === ' ' ? '\u00A0' : char; 
@@ -16898,7 +17199,7 @@
             });
             setTimeout(() => { 
                 container.innerHTML = ''; 
-                newText.split('').forEach((char, idx) => { 
+                [...newText].forEach((char, idx) => { 
                     const span = document.createElement('span'); 
                     span.className = 'char-particle assemble'; 
                     span.textContent = char === ' ' ? '\u00A0' : char; 

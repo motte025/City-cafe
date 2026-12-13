@@ -32,6 +32,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+import zlib
 
 CDP_HOST, CDP_PORT = "127.0.0.1", 9222
 YTDLP = "/opt/citycafe/bin/yt-dlp"
@@ -371,10 +372,11 @@ def bericht_text(d):
 
 
 # ---------- minimaler CDP-Client (kein externes Paket noetig) ----------
-def ws_connect(path):
-    sock = socket.create_connection((CDP_HOST, CDP_PORT), timeout=5)
+def ws_connect(path, port=None):
+    port = port or CDP_PORT
+    sock = socket.create_connection((CDP_HOST, port), timeout=5)
     key = base64.b64encode(os.urandom(16)).decode()
-    sock.sendall((f"GET {path} HTTP/1.1\r\nHost: {CDP_HOST}:{CDP_PORT}\r\n"
+    sock.sendall((f"GET {path} HTTP/1.1\r\nHost: {CDP_HOST}:{port}\r\n"
                   f"Upgrade: websocket\r\nConnection: Upgrade\r\n"
                   f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n").encode())
     resp = b""
@@ -499,6 +501,8 @@ STATE_EXPR = """JSON.stringify({
   // Fenster liegt sonst ueber dem Kartentisch.
   spiel: (typeof window.ktSpielLaeuft === 'function') ? !!window.ktSpielLaeuft() : false,
   // Bluetooth-Empfaenger an der Anlage: { id, was } (verbinden/trennen/status)
+  // KaraFun laeuft (kf_schleife): dann gehoert der Screen dem Karaoke, mpv bleibt aus.
+  kf: !!window.kfAn,
   bt: (typeof window.nlBtAuftrag !== 'undefined' && window.nlBtAuftrag) ? window.nlBtAuftrag : null,
   // Dart-Abend-Modus: RTSP-Dartcam. Die Adresse kommt vom Dashboard
   // (DART_CAM_URL in index.html), damit ein Kamerawechsel keinen Eingriff
@@ -982,6 +986,529 @@ def sway(*args):
         if socks:
             env["SWAYSOCK"] = socks[0]
     return subprocess.run(["swaymsg", *args], env=env, capture_output=True, text=True)
+
+
+# ---------- KaraFun (13.12.2026) ----------
+# Karaoke am Screen, gesteuert aus dem Reiter "KaraFun" der Fernbedienung.
+# Gespielt wird mit KaraFuns eigenem Web-Player in einem eigenen Chromium (eigenes Profil,
+# damit die Anmeldung bleibt). Am TV sieht man nur KaraFuns "Zweitbild" (Video + Liedtext):
+# normal auf #kf-frame, im Vollbild gross auf #kf-voll-video (rechts die naechsten Titel). Das Bedienfenster des
+# Players liegt unsichtbar darunter. Nicht ins Dashboard einbetten: KaraFun verbietet Framing.
+#   Dashboard -> hier: window.kfAn, window.kfVoll, window.kfAuftraege [{ id, was, ... }]
+#   hier -> Dashboard: window.kfStand, window.kfTreffer
+KF_PORT = int(os.environ.get("CITYCAFE_KF_PORT", "9223"))
+KF_PROFIL = os.path.expanduser("~/.config/chromium-karafun")
+KF_ADRESSE = "https://www.karafun.com/web/"
+KF_APPID = "chrome-www.karafun.com"
+KF_MERKER = os.path.expanduser("~/.config/citycafe-karafun.json")
+KF_SEITEN = re.compile(r"/web/(discover/(playlists|tops|styles)/\d+|discover/battles|favorites|history|search\?q=[^\s\"'<>]{1,400})")
+KF = {"seite": None, "soll": {}}
+
+# Helfer im Player. Knoepfe werden an ihren Symbolen erkannt, nicht am Text (Sprache egal).
+KF_JS = r"""(() => { if (window.__cc && window.__cc.stempel === STEMPEL) return 1;
+// Trifft ein Rechtsklick daneben, darf kein Browser-Menue aufgehen - das waere am TV zu sehen.
+addEventListener('contextmenu', e => e.preventDefault());
+const w = ms => new Promise(r => setTimeout(r, ms));
+const knopf = s => { const u = document.querySelector('button use[href="#svg-' + s + '"]'); return u && u.closest('button'); };
+const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
+const setzen = (i, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, String(v));
+  i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); };
+const regler = () => [...document.querySelectorAll('input[type=range][id]')].filter(i => /song-settings-track|_pitch$|_tempo$/.test(i.id));
+const anpassen = () => [...document.querySelectorAll('button')].find(b => b.querySelector('use[href="#svg-feature-soundcustomisation-outline"]') && txt(b).length > 1);
+const oeffnen = async () => { if (!regler().length) { const b = anpassen(); if (!b || b.disabled) return false; b.click(); await w(600); } return regler().length > 0; };
+// Spuren eines Liedes: der Hintergrundgesang heisst so (oder traegt als erste von mehreren keine
+// eigene Farbe), alles andere sind Hauptstimmen - bei Duetten je Saenger eine mit Namen und Farbe.
+// "Shallow" hat z. B. nur zwei Hauptstimmen und gar keinen Hintergrundgesang.
+const farbe = i => getComputedStyle(i).getPropertyValue('--slider-accent').trim();
+const beschriftung = i => txt(document.querySelector('label[for="' + i.id + '"]'));
+const spuren = () => { const r = regler(), sp = r.filter(i => /track/.test(i.id)), ton = r.find(i => i.id.endsWith('_pitch'));
+  let hg = sp.find(i => /back(ing|ground)|hintergrund|begleit|chor/i.test(beschriftung(i)));
+  if (!hg && sp.length > 1 && ton && farbe(sp[0]) === farbe(ton)) hg = sp[0];
+  return { hg: hg || null, stimmen: sp.filter(i => i !== hg) }; };
+const schlange = () => [...document.querySelectorAll('tr[drag-index]')].filter(r => r.closest('[role=grid]').getBoundingClientRect().x > innerWidth / 2);
+const zeilen = () => { const o = [];
+  document.querySelectorAll('li[role=option]').forEach(l => { const t = l.querySelector('time'); if (!t) return;
+    const k = [...l.querySelectorAll('.text-label-title')].find(e => e.tagName === 'SPAN');
+    o.push({ el: l, t: txt(k), a: txt(l.querySelector('p')), d: txt(t), bild: (l.querySelector('img') || {}).src || '', zu: !!l.querySelector('use[href="#svg-interface-lock-filled"]') }); });
+  document.querySelectorAll('[role=grid]').forEach(g => { if (g.getBoundingClientRect().x > innerWidth / 2) return;
+    g.querySelectorAll('tr[draggable=true]').forEach(r => { const c = [...r.children]; const i = c.findIndex(x => x.tagName === 'TH'); if (i < 0) return;
+      o.push({ el: r, t: txt(c[i].querySelector('.truncate') || c[i]), a: txt(c[i + 1]), d: txt(c[i + 2]), bild: (r.querySelector('img') || {}).src || '', zu: !!r.querySelector('use[href="#svg-interface-lock-filled"]') }); }); });
+  return o; };
+const rolle = () => { let e = (zeilen()[0] || {}).el; while (e && !(e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; return e; };
+const gleich = (z, s) => z.t === s.t && z.a === s.a && (!s.d || z.d === s.d);
+window.__cc = {
+  async gehe(pfad) { if (location.pathname + location.search === pfad) return; history.pushState({}, '', pfad);
+    dispatchEvent(new PopStateEvent('popstate', { state: {} })); await w(900); },
+  async lieder(max) { for (let i = 0; i < 20 && !zeilen().length; i++) await w(250); await w(400);
+    const r = rolle(); if (r) { r.scrollTop = 0; await w(120); }
+    const m = new Map(); for (let i = 0; i < 25; i++) { const vor = m.size;
+      zeilen().forEach(z => { const k = z.t + '|' + z.a + '|' + z.d; if (z.t && !m.has(k)) m.set(k, { t: z.t, a: z.a, d: z.d, bild: z.bild, zu: z.zu }); });
+      if (!r || m.size >= max || (i && m.size === vor && r.scrollTop + r.clientHeight >= r.scrollHeight - 5)) break;
+      r.scrollTop += r.clientHeight * 0.8; await w(220); }
+    if (r) r.scrollTop = 0; return [...m.values()].slice(0, max); },
+  async listen() { const l = new Map(); for (let i = 0; i < 16 && l.size < 4; i++) { await w(250);
+      document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href');
+        if (/^\/web\/discover\/(playlists|tops|styles)\/\d+$/.test(h)) { const im = a.querySelector('img'); const n = txt(a) || (im && im.alt) || a.title || a.getAttribute('aria-label') || txt(a.parentElement);
+          // Bei den Genres steht der Name nur im Bild - dann ohne Text weitergeben.
+          if (n || (im && im.src.startsWith('https:'))) l.set(h, { pfad: h, name: n.slice(0, 60), bild: im ? im.src : '' }); } }); }
+    return [...l.values()].slice(0, 80); },
+  async ort(s) { const r = rolle(); if (r) { r.scrollTop = 0; await w(150); }
+    for (let i = 0; i < 25; i++) { const z = zeilen().find(z => gleich(z, s)); if (z) { z.el.scrollIntoView({ block: 'center' }); await w(150);
+        const b = z.el.getBoundingClientRect(); return [b.x + Math.min(160, b.width / 3), b.y + b.height / 2]; }
+      if (!r || r.scrollTop + r.clientHeight >= r.scrollHeight - 5) break; r.scrollTop += r.clientHeight * 0.8; await w(220); } return null; },
+  schlangeZahl() { return schlange().length; },
+  schlangeOrt(i, t) { const r = schlange()[i]; if (!r || (t && !txt(r).includes(t))) return null; r.scrollIntoView({ block: 'center' });
+    const b = r.getBoundingClientRect(); return [b.x + Math.min(180, b.width / 3), b.y + b.height / 2]; },
+  async menue(symbol) { for (let i = 0; i < 12; i++) { await w(100); const m = [...document.querySelectorAll('[role=menuitem]')].find(e => e.querySelector('use[href="#svg-' + symbol + '"]'));
+      if (m) { m.click(); return true; } } return false; },
+  menueOffen() { return !!document.querySelector('[role=menuitem]'); },
+  seite() { return location.pathname + location.search; },
+  druecken(symbol) { const b = knopf(symbol); if (!b || b.disabled) return false; b.click(); return true; },
+  async springen(sek) { const b = anpassen(); if (!b) return false; const i = [...document.querySelectorAll('input[type=range]')].find(x => !x.id && x.max !== '100'); if (!i) return false;
+    // Der Balken nimmt den Wert erst an, wenn zwischen Ziehen und Loslassen etwas Zeit liegt.
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, String(sek)); i.dispatchEvent(new Event('input', { bubbles: true }));
+    await w(80); i.dispatchEvent(new Event('change', { bubbles: true })); return true; },
+  laut(v) { const i = [...document.querySelectorAll('input[type=range]')].find(x => !x.id && x.max === '100'); if (!i) return false; setzen(i, v); return true; },
+  async stellen(art, v, nr) { if (!await oeffnen()) return false; const { hg, stimmen } = spuren();
+    const ziel = art === 'hintergrund' ? [hg] : art === 'gesang' ? stimmen.filter((s, i) => nr === undefined || nr === null || i === nr)
+      : regler().filter(i => i.id.endsWith(art === 'tonart' ? '_pitch' : '_tempo'));
+    ziel.filter(Boolean).forEach(i => setzen(i, v)); return ziel.filter(Boolean).length > 0; },
+  async qr(an) { let c = null; const finde = () => [...document.querySelectorAll('input[type=checkbox]')].filter(i => /karafun\.com\/\d+/.test((i.closest('dialog,[popover],form') || document.body).innerText) && !i.id)[0];
+    c = finde(); if (!c || !c.getClientRects().length) { const b = knopf('feature-phoneremote-outline') || knopf('feature-phoneremote-filled'); if (!b) return null; b.click(); await w(700); c = finde(); }
+    if (!c) return null; if (an !== null && c.checked !== an) { c.click(); await w(250); } const s = c.checked;
+    const b2 = knopf('feature-phoneremote-outline') || knopf('feature-phoneremote-filled'); if (b2) b2.click(); return s; },
+  zweitbild() { const b = knopf('screen-duplicate-outline') || knopf('screen-duplicate-filled'); if (!b) return false; b.click(); return true; },
+  cookies() { for (const e of document.querySelectorAll('#axeptio_overlay, #axeptio_overlay *')) if (e.shadowRoot) {
+      const b = [...e.shadowRoot.querySelectorAll('button')].find(b => /^(No,? thanks|Nein,? danke)/i.test(txt(b))); if (b) { b.click(); return true; } } return false; },
+  async stand(mitReglern) { const b = anpassen(); let kopf = b; while (kopf && !kopf.querySelector('input[type=range]')) kopf = kopf.parentElement;
+    const z = kopf ? kopf.innerText.split('\n').map(x => x.trim()).filter(Boolean) : [];
+    const zeit = z.filter(x => /^[−-]?\d+:\d\d(:\d\d)?$/.test(x)); if (mitReglern && b) await oeffnen();
+    const r = regler(), { hg, stimmen } = spuren(), wert = s => { const i = r.find(i => i.id.endsWith(s)); return i ? +i.value : 0; };
+    const l = [...document.querySelectorAll('input[type=range]')].find(x => !x.id && x.max === '100');
+    return { titel: b ? (z[0] || '') : '', von: b ? (z[1] || '') : '', pos: zeit[0] || '0:00', rest: zeit[1] || '', spielt: !!knopf('musiccontrol-pause'),
+      laut: l ? +l.value : 100, regler: r.length > 0, hintergrund: hg ? +hg.value : null, gesang: stimmen.map(i => ({ n: beschriftung(i), v: +i.value, f: farbe(i) })),
+      battle: !!(kopf && kopf.querySelector('span[title] use[href="#svg-songtype-battle-outline"]')),
+      tonart: wert('_pitch'), tempo: wert('_tempo'), angemeldet: !document.querySelector('a[href*="lnk=LOGINLNK"]'),
+      schlange: schlange().map(r => { const c = [...r.children], i = c.findIndex(x => x.tagName === 'TH'); return { t: txt(c[i]), a: txt(c[i + 1]), s: txt(c[i + 2]), b: !!r.querySelector('use[href="#svg-songtype-battle-outline"]') }; })
+        // Ein geladenes, noch nicht gestartetes Lied steht auch in der Schlange - hier nicht doppelt zeigen.
+        .map((x, i) => Object.assign(x, { i })).filter(x => !(x.i === 0 && !knopf('musiccontrol-pause') && z[0] === x.t && z[1] === x.a)).slice(0, 40) }; }
+}; window.__cc.stempel = STEMPEL; return 1; })()"""
+# Der Player ueberlebt einen Neustart des Supervisors - eine neue Fassung muss die alte ersetzen.
+KF_JS = KF_JS.replace("STEMPEL", str(zlib.crc32(KF_JS.encode())))
+
+
+class KfSeite:
+    """Stehende CDP-Verbindung zum Bedienfenster des KaraFun-Players."""
+
+    def __init__(self, ziel):
+        self.id, self.nr = ziel, 0
+        self.sock = ws_connect(f"/devtools/page/{ziel}", KF_PORT)
+        self.sock.settimeout(30)
+
+    def ruf(self, methode, **werte):
+        self.nr += 1
+        ws_send_text(self.sock, json.dumps({"id": self.nr, "method": methode, "params": werte}))
+        while True:
+            obj = json.loads(ws_recv_text(self.sock))
+            if obj.get("id") == self.nr:
+                return obj.get("result") or {}
+
+    def js(self, ausdruck):
+        r = self.ruf("Runtime.evaluate", expression=ausdruck, awaitPromise=True, returnByValue=True, userGesture=True)
+        if r.get("exceptionDetails"):
+            fehler = r["exceptionDetails"].get("exception", {}).get("description") or r["exceptionDetails"].get("text")
+            raise RuntimeError(str(fehler)[:200])
+        return r.get("result", {}).get("value")
+
+    def cc(self, aufruf):
+        self.js(KF_JS)                 # nach einem Neuladen der Seite wieder da
+        return self.js(f"window.__cc.{aufruf}")
+
+    def klick(self, ort, taste="left", mal=1):
+        for n in range(1, mal + 1):
+            for art in ("mousePressed", "mouseReleased"):
+                self.ruf("Input.dispatchMouseEvent", type=art, x=ort[0], y=ort[1], button=taste, clickCount=n)
+
+    def menue(self, ort, symbol):
+        """Rechtsklick auf ort und den Menuepunkt mit diesem Symbol waehlen. -> True, wenn er da war."""
+        leer = [700, 24]                   # freie Stelle in der Kopfleiste: schliesst ein offenes Menue
+        if self.cc("menueOffen()"):
+            self.klick(leer)
+            time.sleep(0.3)
+        self.klick(ort, "right")
+        if self.cc(f"menue('{symbol}')"):
+            return True
+        self.klick(leer)
+        return False
+
+    def zu(self):
+        try:
+            self.sock.close()
+        except OSError:
+            pass
+
+
+def kf_ziele():
+    try:
+        with urllib.request.urlopen(f"http://{CDP_HOST}:{KF_PORT}/json", timeout=3) as r:
+            return [t for t in json.load(r) if t.get("type") == "page"]
+    except (OSError, ValueError):
+        return []
+
+
+def kf_fenster():
+    """Fenster des KaraFun-Chromium laut sway -> [knoten, ...]"""
+    try:
+        todo, gefunden = [json.loads(sway("-t", "get_tree").stdout or "{}")], []
+    except ValueError:
+        return []
+    while todo:
+        n = todo.pop()
+        if str(n.get("app_id") or "").startswith(KF_APPID):
+            gefunden.append(n)
+        todo += n.get("nodes", []) + n.get("floating_nodes", [])
+    return gefunden
+
+
+def kf_platzieren(ziel):
+    """Zweitbild auf die Zielflaeche, Bedienfenster unsichtbar darunter. -> True, wenn beides steht.
+    Deckkraft 0.999 statt 1: was voll verdeckt ist, bekommt von sway keine Bildtakte mehr - dann
+    stand der ganze Player (auch der Ton). So gilt das Bedienfenster darunter als sichtbar."""
+    bild = next((t["title"] for t in kf_ziele() if t["url"].startswith("blob:")), None)
+    fenster = kf_fenster()
+    zweit = next((f for f in fenster if bild and f["name"] == bild), None)
+    titel = next((t["title"] for t in kf_ziele() if "karafun.com/web" in t["url"]), None)
+    haupt = next((f for f in fenster if f is not zweit and f["name"] == titel and f.get("pid") == (zweit or f).get("pid")), None)
+    if not zweit or not haupt:
+        return False
+    for f in fenster:                      # alles andere von KaraFun (z. B. ein Werbefenster) weg vom TV
+        if f is not zweit and f is not haupt:
+            log(f"KaraFun: fremdes Fenster geschlossen: {str(f.get('name'))[:60]}")
+            sway(f"[con_id={f['id']}] kill")
+    # Das Bedienfenster braucht 1600 px: schmaler klappt KaraFun die Warteschlange weg. Mit 0.4 %
+    # Deckkraft ist es auch dort nicht zu sehen, wo es ueber das Zweitbild hinausragt.
+    innen = {"x": 160, "y": 40, "w": 1600, "h": 1000}
+    for f, z, deck in ((haupt, innen, "0.004"), (zweit, ziel, "0.999")):
+        r = f["rect"]
+        if any(abs(a - b) > 2 for a, b in ((r["x"], z["x"]), (r["y"], z["y"]), (r["width"], z["w"]), (r["height"], z["h"]))) \
+                or f["id"] not in KF.get("gesetzt", ()):
+            wahl = f"[con_id={f['id']}]"
+            sway(f"{wahl} floating enable, border none, resize set width {z['w']} px height {z['h']} px, "
+                 f"move absolute position {z['x']} {z['y']}, opacity {deck}")
+            if f is zweit:
+                sway(f"{wahl} focus")      # nach vorn, ueber das Bedienfenster
+            KF.setdefault("gesetzt", set()).add(f["id"])
+            log(f"KaraFun: {'Zweitbild' if f is zweit else 'Player'} auf {z['w']}x{z['h']} bei {z['x']}/{z['y']}")
+    return True
+
+
+def kf_merken(**werte):
+    stand = kf_gemerkt()
+    stand.update(werte)
+    try:
+        with open(KF_MERKER, "w") as f:
+            json.dump(stand, f)
+    except OSError:
+        pass
+
+
+def kf_gemerkt():
+    """Was der Chef zuletzt eingestellt hat: Gesang, Hintergrundgesang, QR (Standard: an)."""
+    try:
+        with open(KF_MERKER) as f:
+            return {"qr": True, **json.load(f)}
+    except (OSError, ValueError):
+        return {"qr": True}
+
+
+def kf_profil_einstellen():
+    """Vor dem Start ins Profil schreiben, was Chromium nicht per Schalter annimmt: Deutsch (sonst
+    steht beim Battle "Waiting for players" am TV) und kein Uebersetzen-Fenster ueber dem Video."""
+    pfad = os.path.join(KF_PROFIL, "Default", "Preferences")
+    try:
+        with open(pfad) as f:
+            p = json.load(f)
+    except (OSError, ValueError):
+        p = {}
+    p.setdefault("intl", {}).update({"accept_languages": "de-AT,de", "selected_languages": "de-AT,de"})
+    p.setdefault("translate", {})["enabled"] = False
+    try:
+        os.makedirs(os.path.dirname(pfad), exist_ok=True)
+        with open(pfad + ".neu", "w") as f:
+            json.dump(p, f)
+        os.replace(pfad + ".neu", pfad)
+    except OSError as e:
+        log(f"KaraFun: Profil nicht eingestellt: {e}")
+
+
+def kf_starten():
+    """Chromium mit dem KaraFun-Player starten, falls er nicht schon laeuft, und das Zweitbild oeffnen."""
+    if not kf_ziele():
+        # for_window greift einmal je Fenster, bevor es gezeichnet wird: nichts blitzt am TV auf.
+        # Einzeln, denn swaymsg trennt am Komma - der Rest traefe sonst das Dashboard.
+        for tun in ("floating enable", "border none", "opacity 0"):
+            sway(f'for_window [app_id="^{KF_APPID}"] {tun}')
+        KF["gesetzt"] = set()
+        kf_profil_einstellen()
+        sway("exec", f"chromium --app={KF_ADRESSE} --ozone-platform=wayland --no-first-run "
+             "--no-default-browser-check --disable-session-crashed-bubble --disable-sync --password-store=basic "
+             "'--disable-features=Translate,MediaRouter,BackForwardCache' --lang=de "
+             "--autoplay-policy=no-user-gesture-required --remote-debugging-address=127.0.0.1 "
+             f"--remote-debugging-port={KF_PORT} --user-data-dir={KF_PROFIL} "
+             + os.environ.get("CITYCAFE_KF_EXTRA", ""))
+        log("KaraFun: Player wird gestartet")
+        for _ in range(40):
+            time.sleep(0.5)
+            if any("karafun.com/web" in t["url"] for t in kf_ziele()):
+                break
+    ziel = next((t for t in kf_ziele() if "karafun.com/web" in t["url"]), None)
+    if not ziel:
+        return None
+    s = KfSeite(ziel["id"])
+    for _ in range(40):
+        try:
+            if s.js("!!document.querySelector('button use[href*=\"svg-screen-duplicate\"]')"):
+                break
+        except RuntimeError:
+            pass
+        time.sleep(0.5)
+    time.sleep(1)
+    s.cc("cookies()")
+    if not any(t["url"].startswith("blob:") for t in kf_ziele()):
+        s.cc("zweitbild()")
+        time.sleep(1.5)
+    return s
+
+
+def kf_beenden():
+    """Player schliessen (gibt ~600 MB frei). Das Profil samt Anmeldung bleibt."""
+    if KF["seite"]:
+        try:
+            KF["seite"].ruf("Browser.close")
+        except (OSError, ValueError, ConnectionError):
+            pass
+        KF["seite"].zu()
+        KF["seite"] = None
+    KF["gesetzt"] = set()
+    log("KaraFun: beendet")
+
+
+def kf_stellen(s, art, wert, nr=None):
+    s.cc(f"stellen('{art}', {int(wert)}, {json.dumps(nr)})")
+    if art == "gesang" and nr is None:
+        KF["soll"] = {k: v for k, v in KF["soll"].items() if k[0] != "gesang"}
+    elif art == "gesang" and ("gesang", None) in KF["soll"]:
+        # Eine Duett-Stimme einzeln: der gemeinsame Wert gilt nur noch fuer die anderen.
+        alle = KF["soll"].pop(("gesang", None))
+        KF["soll"].update({("gesang", i): list(alle) for i in range(8) if i != nr})
+    KF["soll"][(art, nr)] = [int(wert), 0, 0]   # Wert, wie oft er schon gehalten hat, Versuche
+
+
+def kf_nachstellen(s, stand):
+    """KaraFun setzt die Regler beim Laden eines Liedes zurueck. Deshalb jeden gewuenschten Wert
+    pruefen und neu setzen, bis er bei laufendem Lied dreimal gehalten hat."""
+    if not stand["regler"] or not stand["spielt"]:
+        return False
+    neu = False
+    for (art, nr), soll in list(KF["soll"].items()):
+        if art == "gesang":
+            ist = [g["v"] for i, g in enumerate(stand["gesang"]) if nr is None or i == nr]
+        else:
+            ist = [stand[art]] if stand.get(art) is not None else []
+        passt = all(v == soll[0] for v in ist)
+        soll[1] = soll[1] + 1 if passt else 0
+        soll[2] += 1
+        if soll[1] >= 3 or soll[2] > 15:   # haelt - oder KaraFun nimmt ihn nicht an
+            del KF["soll"][(art, nr)]
+        elif not passt:
+            s.cc(f"stellen('{art}', {soll[0]}, {json.dumps(nr)})")
+            neu = True
+    return neu
+
+
+def kf_anmelden(s, mail, pw):
+    """Den Player am W1 bei KaraFun anmelden. Das Profil behaelt die Anmeldung (KaraFuns
+    Formular steht auf "angemeldet bleiben"); die Daten selbst werden nirgends gespeichert
+    und nie ins Protokoll geschrieben."""
+    wartet = lambda frage, n: any(s.js(frage) or time.sleep(0.5) for _ in range(n))
+    adresse = s.js("(document.querySelector('a[href*=\"lnk=LOGINLNK\"]') || {}).href || ''")
+    if not adresse:
+        return "✓ Schon angemeldet"
+    s.ruf("Page.navigate", url=adresse)
+    if not wartet("!!(document.querySelector('#frm_username') && document.querySelector('#frm_password'))", 40):
+        hinweis = "Anmeldeseite von KaraFun nicht erreichbar"
+    else:
+        s.js("(() => { document.querySelector('#frm_username').value = " + json.dumps(mail) + "; "
+             "document.querySelector('#frm_password').value = " + json.dumps(pw) + "; "
+             "setTimeout(() => document.querySelector('input[name=sbm_signin]').click(), 50); })()")
+        time.sleep(2)
+        hinweis = ""
+        if not wartet("location.pathname.startsWith('/web') && !!document.querySelector('button use[href*=\"svg-screen-duplicate\"]')", 30):
+            hinweis = "E-Mail oder Passwort stimmt nicht"
+    if hinweis:
+        s.ruf("Page.navigate", url=KF_ADRESSE)
+        wartet("!!document.querySelector('button use[href*=\"svg-screen-duplicate\"]')", 40)
+    time.sleep(1.5)
+    s.cc("cookies()")
+    if not any(t["url"].startswith("blob:") for t in kf_ziele()):
+        s.cc("zweitbild()")                # beim Seitenwechsel ging das Zweitbild zu
+        time.sleep(1.5)
+    KF["qr"] = s.cc(f"qr({json.dumps(bool(kf_gemerkt()['qr']))})")
+    if not hinweis and not s.js("!document.querySelector('a[href*=\"lnk=LOGINLNK\"]')"):
+        hinweis = "Anmeldung hat nicht geklappt"
+    log("KaraFun: Anmeldung " + ("gescheitert" if hinweis else "in Ordnung"))
+    return hinweis or "✓ Bei KaraFun angemeldet"
+
+
+def kf_auftrag(s, a):
+    """Einen Auftrag vom Handy ausfuehren. -> (Trefferliste oder None, Hinweistext)"""
+    was = a.get("was")
+    if was == "suche":
+        s.cc("gehe(" + json.dumps("/web/search?q=" + urllib.parse.quote(str(a.get("text") or "")[:100])) + ")")
+        time.sleep(1.2)
+        return s.cc("lieder(60)"), ""
+    if was == "listen":
+        pfad = {"tops": "/web/discover/tops", "styles": "/web/discover/styles"}.get(a.get("art"), "/web/discover/playlists")
+        s.cc(f"gehe({json.dumps(pfad)})")
+        return s.cc("listen()"), ""
+    if was == "liste":
+        pfad = str(a.get("pfad") or "")
+        if not KF_SEITEN.fullmatch(pfad):
+            return [], "Liste nicht gefunden"
+        s.cc(f"gehe({json.dumps(pfad)})")
+        return s.cc("lieder(150)"), ""
+    if was in ("dazu", "sofort", "naechstes"):
+        lied = {k: str((a.get("lied") or {}).get(k) or "") for k in ("t", "a", "d")}
+        # Zurueck auf die Seite, von der das Lied stammt: aus der Battle-Liste wird ein Battle,
+        # aus der Suche dasselbe Lied als normales Karaoke.
+        seite = str(a.get("seite") or "")
+        if KF_SEITEN.fullmatch(seite) and seite != s.cc("seite()"):
+            s.cc(f"gehe({json.dumps(seite)})")
+            s.cc("lieder(1)")
+        ort = s.cc(f"ort({json.dumps(lied)})")
+        if not ort:                        # inzwischen ist eine andere Seite offen: gezielt suchen
+            s.cc("gehe(" + json.dumps("/web/search?q=" + urllib.parse.quote(f"{lied['t']} {lied['a']}")) + ")")
+            time.sleep(1.5)
+            ort = s.cc(f"ort({json.dumps(lied)})")
+        if not ort:
+            return None, f"„{lied['t']}“ nicht gefunden"
+        if was == "sofort":
+            ok = s.menue(ort, "musiccontrol-play")
+            return None, f"▶ {lied['t']}" if ok else "Nicht gestartet"
+        vorher = s.cc("schlangeZahl()")
+        # Ueber das Menue statt per Doppelklick: was der tut, ist in KaraFun einstellbar.
+        if not s.menue(ort, "feature-queue-add"):
+            return None, "Nicht eingereiht"
+        time.sleep(1)
+        if was == "naechstes" and vorher:
+            ort = s.cc(f"schlangeOrt({vorher}, {json.dumps(lied['t'])})")
+            if ort:
+                s.menue(ort, "songmenu-playafter-outline")
+        return None, f"✓ {lied['t']}"
+    if was == "anmelden":
+        return None, kf_anmelden(s, str(a.get("mail") or ""), str(a.get("pw") or ""))
+    if was == "schlange":
+        symbol = {"weg": "interface-delete-outline", "sofort": "musiccontrol-play",
+                  "naechstes": "songmenu-playafter-outline"}.get(a.get("tun"))
+        ort = symbol and s.cc(f"schlangeOrt({int(a.get('i') or 0)}, {json.dumps(str(a.get('t') or ''))})")
+        if not ort:
+            return None, "Die Warteschlange hat sich geändert"
+        if not s.menue(ort, symbol):
+            return None, "Das geht bei diesem Lied gerade nicht"
+    elif was == "pause":
+        s.cc("druecken('musiccontrol-pause') || window.__cc.druecken('musiccontrol-play')")
+    elif was == "weiter":
+        s.cc("druecken('musiccontrol-next')")
+    elif was == "springen":
+        s.cc(f"springen({max(0, int(a.get('sek') or 0))})")
+    elif was == "laut":
+        s.cc(f"laut({max(0, min(100, int(a.get('wert') or 0)))})")
+    elif was in ("gesang", "hintergrund"):
+        wert = max(0, min(100, int(a.get("wert") or 0)))
+        nr = a.get("nr") if isinstance(a.get("nr"), int) else None
+        kf_stellen(s, was, wert, nr)
+        if nr is None:                     # eine einzelne Duett-Stimme gilt nur fuer dieses Lied
+            kf_merken(**{was: wert})
+    elif was == "tonart":
+        kf_stellen(s, "tonart", max(-6, min(6, int(a.get("wert") or 0))))
+    elif was == "tempo":
+        kf_stellen(s, "tempo", max(-50, min(50, int(a.get("wert") or 0))))
+    elif was == "qr":
+        an = bool(a.get("an"))
+        KF["qr"] = s.cc(f"qr({json.dumps(an)})")
+        kf_merken(qr=an)
+    return None, ""
+
+
+def kf_schleife(seite_holen):
+    """Eigener Faden: haelt Player und Fenster, fuehrt Auftraege aus und meldet den Stand."""
+    erledigt, lied, zuletzt, hinweis = None, None, 0.0, ""
+    while True:
+        time.sleep(0.4)
+        try:
+            seite = seite_holen()
+            if not seite:
+                continue
+            w = json.loads(cdp_eval(seite, "JSON.stringify({an: !!window.kfAn, "
+                                           "auf: window.kfAuftraege || [], rect: window.kfRect ? window.kfRect() : null})") or "{}")
+            if erledigt is None:           # nach einem Neustart nichts Altes wiederholen
+                erledigt = {a.get("id") for a in w.get("auf") or []}
+            if not w.get("an"):
+                erledigt |= {a.get("id") for a in w.get("auf") or []}
+                if KF["seite"] or (time.time() - zuletzt > 30 and kf_ziele()):
+                    KF["seite"] = KF["seite"] or KfSeite(kf_ziele()[0]["id"])
+                    kf_beenden()
+                    lied = None
+                zuletzt = time.time()
+                continue
+            if not KF["seite"]:
+                cdp_eval(seite, "window.kfStand = { laedt: true }; 1")
+                KF["seite"] = kf_starten()
+                if not KF["seite"]:
+                    log("KaraFun: Player nicht erreichbar")
+                    cdp_eval(seite, "window.kfStand = { fehler: 'KaraFun nicht erreichbar' }; 1")
+                    time.sleep(10)
+                    continue
+                KF["qr"] = KF["seite"].cc(f"qr({json.dumps(bool(kf_gemerkt()['qr']))})")
+            s = KF["seite"]
+            # Die Flaeche misst das Dashboard (normal #kf-frame, Vollbild #kf-voll-video);
+            # waehrend es ueberblendet, gilt die letzte weiter.
+            ziel = KF["ziel"] = w.get("rect") or KF.get("ziel") or {"x": 83, "y": 248, "w": 1200, "h": 675}
+            if not kf_platzieren(ziel) and time.time() - zuletzt > 5:
+                if not any(t["url"].startswith("blob:") for t in kf_ziele()):
+                    s.cc("zweitbild()")
+            for a in w.get("auf") or []:
+                if a.get("id") in erledigt:
+                    continue
+                erledigt.add(a.get("id"))
+                try:
+                    treffer, hinweis = kf_auftrag(s, a)
+                except RuntimeError as e:
+                    treffer, hinweis = None, "Das hat KaraFun nicht angenommen"
+                    log(f"KaraFun: {a.get('was')} gescheitert: {e}")
+                cdp_eval(seite, "window.kfTreffer = " + json.dumps(
+                    {"id": a["id"], "was": a.get("was"), "liste": treffer, "text": hinweis,
+                     "seite": s.cc("seite()") if treffer else ""}) + "; 1")
+                zuletzt = 0.0
+            if time.time() - zuletzt >= 1:
+                zuletzt = time.time()
+                s.cc("cookies()")          # der Hinweis kommt oft erst nach ein paar Sekunden
+                stand = s.cc("stand(true)")
+                jetzt = (stand["titel"], stand["von"])
+                if stand["titel"] and jetzt != lied:
+                    # Neues Lied: Gesang und Hintergrund so, wie der Chef sie zuletzt wollte.
+                    lied, gemerkt = jetzt, kf_gemerkt()
+                    KF["soll"] = {(art, None): [int(gemerkt[art]), 0, 0] for art in ("gesang", "hintergrund") if art in gemerkt}
+                if kf_nachstellen(s, stand):
+                    stand = s.cc("stand(true)")
+                stand["qr"] = KF.get("qr")
+                cdp_eval(seite, "window.kfStand = " + json.dumps(stand) + "; 1")
+        except (OSError, ValueError, ConnectionError, RuntimeError, KeyError, IndexError, TypeError) as e:
+            log(f"KaraFun: {type(e).__name__}: {e}")
+            if KF["seite"]:
+                KF["seite"].zu()
+                KF["seite"] = None
+            time.sleep(3)
 
 
 _ausgabe_skala = None
@@ -4035,6 +4562,7 @@ def main():
     threading.Thread(target=ambi_schleife, daemon=True).start()
     threading.Thread(target=umschalt_waechter, daemon=True).start()
     threading.Thread(target=bt_waechter, args=(lambda: bt_seite["id"],), daemon=True).start()
+    threading.Thread(target=kf_schleife, args=(lambda: bt_seite["id"],), daemon=True).start()
     qr_karte = None       # PIL-Bild des QR-Kaertchens
     qr_karte_id = ""
     qr_lage = None        # (x, y, w, h, flaeche), fuer die das Overlay gesetzt ist
@@ -4148,8 +4676,8 @@ def main():
         dj_kanal = (state.get("djKanal") or "").lower() if state.get("dj") else ""
 
         # Was soll mpv gerade zeigen?
-        if state.get("spiel"):
-            # Kartenspiel hat Vorrang: das mpv-Fenster wuerde den Tisch zudecken.
+        if state.get("spiel") or state.get("kf"):
+            # Karaoke (KaraFun) und Kartenspiel hat Vorrang: das mpv-Fenster wuerde den Tisch zudecken.
             want = None
         elif youtube and state.get("aktiv"):
             want = "yt:" + schluessel

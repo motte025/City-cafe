@@ -40,8 +40,7 @@
                    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
     #tabs button[hidden] { display: none; }
     #tabs button .sym { font-size: 56px; line-height: 1; }
-    /* Fuenfte Kachel (Uebersicht, nur Chef) ueber die volle Breite. */
-    #tabs.mit-chef button[data-teil="zentrale"] { grid-column: 1 / -1; min-height: 110px; }
+    /* Chef: 6 Kacheln (mit KaraFun und Uebersicht) - geht in zwei Spalten genau auf. */
     #start #boxen { margin-top: 16px; }
     #kopfzeile { align-items: center; }
     #zurueck { flex: 0 0 auto; padding: 12px 18px; font-size: 24px; }
@@ -67,8 +66,7 @@
        ueber den halben Schirm gehen. */
     @media (min-width: 700px) {
         #tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 900px; margin: 0 auto; }
-        #tabs.mit-chef { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        #tabs.mit-chef button[data-teil="zentrale"] { grid-column: auto; min-height: 130px; }
+        #tabs.mit-chef { grid-template-columns: repeat(6, minmax(0, 1fr)); }
         #tabs button { font-size: 20px; min-height: 130px; }
         #titel { font-size: 20px; }
         #zurueck { font-size: 17px; padding: 8px 14px; }
@@ -125,7 +123,7 @@
     'use strict';
 
     var CFG = window.DJ_REMOTE_CONFIG || {};
-    var FASSUNG = '2026-10-19-djstreams';
+    var FASSUNG = '2026-12-13-karafun';
     var el = function (id) { return document.getElementById(id); };
     var abfrage = new URLSearchParams(location.search);
 
@@ -134,6 +132,9 @@
         { schluessel: 'dj', sym: '🎧', name: 'DJ-Streams', text: '🎧 DJ-Streams', datei: 'dj-fernbedienung.html', raumParameter: true },
         // Seit 28.09.2026 die neue Roulette-Fernbedienung (Spielmodus, aufgeräumt fürs Handy).
         { schluessel: 'roulette', sym: '🎰', name: 'Roulette', text: '🎰 Roulette', datei: 'roulette-vorschau-spiel/remote.html', raumParameter: true },
+        // KaraFun (13.12.2026): nur der Chef - Gaeste wuenschen ueber KaraFuns QR-Code am Screen.
+        { schluessel: 'karafun', sym: '🎤', name: 'KaraFun', text: '🎤 KaraFun', datei: 'karafun-fernbedienung.html', raumParameter: true,
+          nurChef: true },
         // Das Kartenspiel braucht die Kennung der laufenden Runde - dieselbe,
         // die sonst im QR-Code am Screen steht. Der Screen meldet sie im Status
         // mit, hier wird sie als ?session=... angehaengt.
@@ -264,6 +265,9 @@
         });
         el('tabs').appendChild(k);
     });
+    function nurChef(schluessel) {
+        return SEITEN.some(function (s) { return s.schluessel === schluessel && s.nurChef; });
+    }
     function zumStart() {
         aktiv = '';
         rahmenSetzen();
@@ -277,7 +281,7 @@
     });
     // ?teil=zentrale bleibt gemerkt, bis feststeht, ob dieses Geraet Chef ist.
     var gewuenscht = aktiv;
-    if (aktiv === 'zentrale') aktiv = '';
+    if (nurChef(aktiv)) aktiv = '';
     rahmenSetzen();
 
     // Die Uebersicht schaltet ueber ihre Knoepfe hier den Reiter um - wie ein
@@ -299,9 +303,9 @@
         var ref = verb.db.ref('djremote/' + raum + '/chef/geraete/' + verb.uid);
         var rueckruf = function (s) {
             istChef = s.exists();
-            el('tabs').querySelector('[data-teil="zentrale"]').hidden = !istChef;
+            SEITEN.forEach(function (s) { if (s.nurChef) el('tabs').querySelector('[data-teil="' + s.schluessel + '"]').hidden = !istChef; });
             el('tabs').classList.toggle('mit-chef', istChef);
-            if (istChef && gewuenscht === 'zentrale' && !aktiv) { aktiv = 'zentrale'; gewuenscht = ''; }
+            if (istChef && nurChef(gewuenscht) && !aktiv) { aktiv = gewuenscht; gewuenscht = ''; }
             rahmenSetzen();
         };
         ref.on('value', rueckruf, function () { istChef = false; });

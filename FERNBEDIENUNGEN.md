@@ -14,6 +14,7 @@ gibt:
 |---|---|---|
 | 🎵 Musik | `yt-fernbedienung.html` | YouTube-Musik: Reiter Jetzt, Suche, Passt dazu, Listen, Mehr; Gäste wünschen, der Chef (PIN) steuert (siehe `YOUTUBE-MUSIK-SETUP.md`) |
 | 🎧 DJ | `dj-fernbedienung.html` | Twitch-DJ auswählen, Qualität, Laufzeit |
+| 🎤 KaraFun | `karafun-fernbedienung.html` | Karaoke am Screen (nur Chef, seit 13.12.2026): Suche, Gesang je Stimme, Listen, Battle, Warteschlange, Normal/Vollbild, QR an/aus |
 | 🎰 Roulette | `roulette-vorschau-spiel/remote.html` | Roulette mit Spielmodus steuern (seit 28.09.2026; TV-Seite `roulette-vorschau-spiel/?raum=…`) |
 | 🃏 Hos'n Obe | `hosn-obe.html` | Das Kartenspiel mitspielen |
 

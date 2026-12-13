@@ -48,6 +48,10 @@
         return function () { ref.off(); };
     }
 
+    function karafunRaum(raum) {
+        return (raum || (global.DJ_REMOTE_CONFIG || {}).raum || 'city-cafe') + '-karafun';
+    }
+
     global.YT_REMOTE_NET = {
         istEingerichtet: function () {
             return !!(global.DJ_REMOTE_NET && DJ_REMOTE_NET.istEingerichtet());
@@ -85,6 +89,16 @@
         aufTrefferHoeren: function (verb, raum, rueckruf) {
             return hoeren(verb, raum, 'treffer', rueckruf);
         },
+
+        // --- KaraFun (karafun-fernbedienung.html) ----------------------------
+        //   Auftraege gehen ueber yt/befehl (aktion 'karafun', nur Chef). Zurueck meldet
+        //   der Screen in einem eigenen Raum "<raum>-karafun": dort sind status und treffer
+        //   durch die bestehenden Firebase-Regeln schon erlaubt, und die Musik-Seite
+        //   ueberschreibt sie nicht.
+        karafunMelden: function (verb, raum, stand) { return schreiben(verb, karafunRaum(raum), 'status', stand); },
+        karafunTrefferMelden: function (verb, raum, t) { return schreiben(verb, karafunRaum(raum), 'treffer', t); },
+        aufKarafunHoeren: function (verb, raum, rueckruf) { return hoeren(verb, karafunRaum(raum), 'status', rueckruf); },
+        aufKarafunTrefferHoeren: function (verb, raum, rueckruf) { return hoeren(verb, karafunRaum(raum), 'treffer', rueckruf); },
 
         // --- Eigene Dauerliste (vom Handy gepflegt) --------------------------
         // Liegt in Firebase statt im Repo: so kann das Handy Videos hinzufuegen,

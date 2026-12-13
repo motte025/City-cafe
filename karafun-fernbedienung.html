@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>City Cafe · KaraFun</title>
+<!--
+    KARAFUN-FERNBEDIENUNG (Reiter in fernbedienung.html, nur Chef)
+
+    Eine Seite, Reihenfolge vom Betreiber (13.12.2026): Suche, Gesang, Listen.
+    Unten fest: was laeuft, Pause, Weiter, Vollbild, QR. Am Screen laeuft nur das
+    Karaoke-Video. Eine KaraFun-Anmeldung braucht das Handy nicht - angemeldet ist
+    der Player am W1 (kf_schleife in kiosk/nl-mpv-supervisor.py).
+    Auftraege: yt/befehl (aktion 'karafun'), zurueck: Raum '<raum>-karafun' (status, treffer).
+-->
+<style>
+    :root { color-scheme: dark; --rosa: #f355da; --blau: #2f6bff; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; padding: 16px 16px 330px; background: #0b1020; color: #f2f5ff; font-size: 28px;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-text-size-adjust: 100%; }
+    button { font: inherit; font-weight: 700; border: 0; border-radius: 16px; padding: 16px 14px; background: #1d2647; color: #e6ecff;
+        cursor: pointer; touch-action: manipulation; }
+    button:active { filter: brightness(1.25); }
+    button:disabled { opacity: 0.4; }
+    button.an { background: var(--blau); color: #fff; }
+    h2 { font-size: 32px; margin: 30px 2px 12px; }
+    .karte { background: #131a33; border: 1px solid #27325c; border-radius: 22px; padding: 14px 20px; }
+    .start { text-align: center; padding: 44px 20px; }
+    .start .mikro { font-size: 110px; line-height: 1; }
+    .start p { color: #aebde0; margin: 14px 0 26px; line-height: 1.4; }
+    .start button { width: 100%; font-size: 34px; padding: 28px 16px; background: linear-gradient(90deg, #c026d3, var(--rosa)); color: #fff; }
+    .warnung { background: #3a2a10; border: 1px solid #8a6a2f; color: #ffe2ad; border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; font-size: 24px; line-height: 1.35; }
+    .kopfzeile { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .kopfzeile b { font-size: 36px; }
+    #k-ende { background: #4a1a27; color: #ffb3bf; font-size: 24px; }
+    #k-ende.sicher { background: #d12a45; color: #fff; }
+
+    #anmelden input { width: 100%; margin-top: 12px; padding: 18px; font: inherit; border-radius: 16px; border: 2px solid #3b4a86; background: #0f1630; color: #f2f5ff; }
+    #anmelden button { width: 100%; margin-top: 14px; background: linear-gradient(90deg, #c026d3, var(--rosa)); color: #fff; font-size: 30px; }
+    #anmelden { margin-bottom: 18px; }
+    #anmelden p { margin: 4px 0 0; font-size: 23px; color: #aebde0; line-height: 1.35; }
+
+    .suche { display: flex; gap: 10px; }
+    .suche input { flex: 1; min-width: 0; padding: 20px 18px; font: inherit; font-size: 31px; border-radius: 16px; border: 2px solid #3b4a86; background: #0f1630; color: #f2f5ff; }
+    .suche button { background: var(--blau); color: #fff; min-width: 96px; font-size: 34px; }
+    .leer { color: #8ea0c8; padding: 16px 4px; line-height: 1.4; }
+    .zurueck { width: 100%; margin: 12px 0; }
+
+    .regler { padding: 8px 0; }
+    .regler + .regler { border-top: 1px solid #222b50; }
+    .regler .kopf { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 29px; }
+    .regler .kopf b { flex-shrink: 0; white-space: nowrap; margin-left: 10px; color: #00e5ff; font-variant-numeric: tabular-nums; }
+    .regler .zug { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+    .regler .zug button { width: 76px; min-height: 66px; padding: 0; font-size: 36px; flex-shrink: 0; }
+    input[type=range] { flex: 1; min-width: 0; height: 56px; accent-color: var(--rosa); }
+    .stimme { display: inline-block; width: 20px; height: 20px; border-radius: 50%; margin-right: 12px; }
+    .battle { padding: 12px 0; line-height: 1.4; }
+    .regler.aus { opacity: 0.4; pointer-events: none; }
+    details > summary { font-weight: 700; cursor: pointer; padding: 12px 0; color: #aebde0; border-top: 1px solid #222b50; }
+    details.karte { margin-top: 14px; }
+    details.karte > summary { border: 0; padding: 6px 0; color: #f2f5ff; font-size: 30px; font-weight: 800; }
+
+    .lied { background: #131a33; border: 1px solid #27325c; border-radius: 18px; padding: 12px; margin-top: 10px; }
+    .lied .oben { display: flex; align-items: center; gap: 14px; }
+    .lied img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; background: #0b1024; flex-shrink: 0; }
+    .lied .nr { width: 40px; text-align: center; color: #00e5ff; font-weight: 900; flex-shrink: 0; }
+    .lied .text { flex: 1; min-width: 0; cursor: pointer; }
+    .lied .t { font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+    .lied .a { font-size: 23px; color: #9fb0d8; margin-top: 3px; }
+    .lied .plus { width: 84px; min-height: 76px; padding: 0; font-size: 42px; background: var(--blau); color: #fff; flex-shrink: 0; }
+    .lied .plus.ok { background: #1fa463; }
+    .lied .weg { width: 72px; min-height: 72px; padding: 0; font-size: 32px; background: transparent; color: #ff7b8a; flex-shrink: 0; }
+    .lied .mehr { display: flex; gap: 10px; margin-top: 12px; }
+    .lied .mehr button { flex: 1; }
+
+    .wahl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .wahl button { flex: 1 1 30%; padding: 16px 2px; font-size: 25px; }
+    .kacheln { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .kacheln button { padding: 0; overflow: hidden; text-align: left; background: #131a33; border: 1px solid #27325c; display: flex; flex-direction: column; }
+    .kacheln img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0b1024; }
+    .kacheln span { display: block; padding: 12px 14px; font-size: 25px; line-height: 1.2; overflow-wrap: anywhere; }
+
+    .unten { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: #151d3b; border-top: 2px solid #3b4a86;
+        padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.55); }
+    .titel { font-size: 29px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .von { display: flex; justify-content: space-between; gap: 14px; font-size: 22px; color: #cbd5f5; }
+    .von span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .von span:last-child { font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .balken { padding: 12px 0; cursor: pointer; }
+    .balken div { height: 12px; border-radius: 6px; background: #2c3768; overflow: hidden; }
+    .balken i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #00f2fe, var(--rosa)); }
+    .knoepfe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .knoepfe button { padding: 10px 2px; font-size: 21px; background: #26315f; line-height: 1.2; }
+    .knoepfe button span { display: block; font-size: 36px; line-height: 1.15; }
+    .knoepfe button.an { background: var(--blau); }
+    .knoepfe button.gruen { background: #1b7d4d; color: #fff; }
+
+    #meldung { position: fixed; left: 16px; right: 16px; bottom: 290px; z-index: 6; text-align: center; background: #1fa463; color: #fff; font-weight: 800;
+        border-radius: 16px; padding: 16px; opacity: 0; transform: translateY(12px); transition: 0.2s; pointer-events: none; }
+    #meldung.da { opacity: 1; transform: none; }
+    #meldung.fehler { background: #b3243a; }
+
+    @media (min-width: 700px) {
+        body { font-size: 18px; max-width: 760px; margin: 0 auto; padding-bottom: 210px; }
+        .kopfzeile b, h2 { font-size: 24px; } .titel, .start button, details.karte > summary { font-size: 21px; }
+        .von, .lied .a, .kacheln span, .warnung, .wahl button, #k-ende, .knoepfe button { font-size: 16px; }
+        .regler .kopf, .suche input { font-size: 19px; } .knoepfe button span { font-size: 24px; }
+        .kacheln { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .unten { padding-left: max(16px, calc(50% - 364px)); padding-right: max(16px, calc(50% - 364px)); }
+        #meldung { bottom: 190px; max-width: 728px; margin: 0 auto; }
+    }
+</style>
+</head>
+<body>
+<div class="warnung" id="hinweis">Verbindung zum Screen …</div>
+
+<section id="aus" class="karte start" hidden>
+    <div class="mikro">🎤</div>
+    <p>Karaoke am Screen. Musik und Werbung machen solange Pause.</p>
+    <button type="button" id="k-start">▶ KaraFun starten</button>
+</section>
+
+<div id="an" hidden>
+    <div class="kopfzeile"><b>🎤 KaraFun</b><button type="button" id="k-ende">■ Beenden</button></div>
+
+    <form class="karte" id="anmelden" hidden>
+        <b>🔑 KaraFun-Anmeldung</b>
+        <p>Nur einmal nötig – der Screen bleibt danach angemeldet.</p>
+        <input type="email" id="a-mail" placeholder="E-Mail" autocomplete="username" aria-label="E-Mail">
+        <input type="password" id="a-pw" placeholder="Passwort" autocomplete="current-password" aria-label="Passwort">
+        <button type="submit" id="a-knopf">Anmelden</button>
+    </form>
+
+    <form class="suche" id="suche">
+        <input type="search" id="text" placeholder="Lied, Sänger" autocomplete="off" enterkeyhint="search" aria-label="Lied oder Sänger">
+        <button type="submit" aria-label="Suchen">🔍</button>
+    </form>
+    <div id="gefunden"></div>
+
+    <h2>🎙 Gesang</h2>
+    <div class="karte">
+        <div id="reglerkarte"></div>
+        <details><summary>Lautstärke &amp; Tonart</summary><div id="reglermehr"></div></details>
+    </div>
+
+    <details class="karte" id="schlange-karte" hidden><summary id="schlange-kopf"></summary><div id="schlange"></div></details>
+
+    <h2 id="listen-kopf">🎵 Listen</h2>
+    <div class="wahl" id="wahl">
+        <button type="button" data-a="playlists">Listen</button>
+        <button type="button" data-a="tops">Top</button>
+        <button type="button" data-a="styles">Genres</button>
+        <button type="button" data-a="battle">⚔ Battle</button>
+        <button type="button" data-a="favoriten">Favoriten</button>
+    </div>
+    <div id="listen"></div>
+
+    <div class="unten">
+        <div class="titel" id="titel"></div>
+        <div class="von"><span id="von"></span><span id="zeit"></span></div>
+        <div class="balken" id="balken"><div><i></i></div></div>
+        <div class="knoepfe">
+            <button type="button" id="k-pause"></button>
+            <button type="button" id="k-weiter"><span>⏭</span>Weiter</button>
+            <button type="button" id="k-voll"></button>
+            <button type="button" id="k-qr"></button>
+        </div>
+    </div>
+</div>
+<div id="meldung" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script src="dj-fernbedienung-config.js"></script>
+<script src="dj-fernbedienung-net.js"></script>
+<script src="yt-fernbedienung-net.js?v=2026-12-13-karafun"></script>
+<script>
+(function () {
+    'use strict';
+    var el = function (id) { return document.getElementById(id); };
+    var RAUM = (new URLSearchParams(location.search).get('raum') || '').trim() || (window.DJ_REMOTE_CONFIG || {}).raum || 'city-cafe';
+    var verb = null, stand = null, standZeit = 0;
+
+    function machen(art, klasse, text) {
+        var e = document.createElement(art);
+        if (klasse) e.className = klasse;
+        if (text !== undefined) e.textContent = text;
+        return e;
+    }
+    function knopf(text, klasse, tun) {
+        var b = machen('button', klasse, text);
+        b.type = 'button';
+        b.addEventListener('click', tun);
+        return b;
+    }
+    function bildKnopf(id, zeichen, wort, klasse) {
+        var b = el(id);
+        b.textContent = '';
+        b.appendChild(machen('span', '', zeichen));
+        b.appendChild(document.createTextNode(wort));
+        b.className = klasse || '';
+    }
+    var meldungZeit = null;
+    function melden(text, fehler) {
+        el('meldung').textContent = text;
+        el('meldung').className = 'da' + (fehler ? ' fehler' : '');
+        clearTimeout(meldungZeit);
+        meldungZeit = setTimeout(function () { el('meldung').className = ''; }, 2600);
+    }
+    function zeit(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+
+    // Auftraege nacheinander: yt/befehl ist EIN Platz, zwei gleichzeitige wuerden sich ueberschreiben.
+    var kette = Promise.resolve();
+    function senden(was, mehr) {
+        if (!verb) { melden('Keine Verbindung', true); return Promise.resolve(''); }
+        var fertig = kette.then(function () {
+            return YT_REMOTE_NET.befehlSenden(verb, RAUM, Object.assign({ aktion: 'karafun', was: was }, mehr || {}));
+        }).then(function (id) { return new Promise(function (r) { setTimeout(function () { r(id); }, 250); }); })
+          .catch(function () { melden('Nicht gesendet – nur der Chef darf steuern', true); return ''; });
+        kette = fertig;
+        return fertig;
+    }
+
+    // --- Regler ------------------------------------------------------------
+    var regler = {};
+    function reglerBauen(wo, art, name, min, max, schritt, anzeige, nr, farbe) {
+        var d = machen('div', 'regler'), kopf = machen('div', 'kopf'), b = machen('b'), zug = machen('div', 'zug'), i = document.createElement('input');
+        var spaeter = null;
+        var schild = machen('span', '', name);
+        if (/^#[0-9a-f]{6,8}$/i.test(farbe || '')) {         // Duett: dieselbe Farbe wie im Liedtext
+            var punkt = machen('i', 'stimme');
+            punkt.style.background = farbe;
+            schild.insertBefore(punkt, schild.firstChild);
+        }
+        kopf.appendChild(schild); kopf.appendChild(b);
+        i.type = 'range'; i.min = min; i.max = max; i.step = 1; i.setAttribute('aria-label', name);
+        var r = { kasten: d, ruhe: 0, zeigen: function (v) { i.value = v; b.textContent = anzeige(+v); } };
+        function setzen(v) {
+            v = Math.max(min, Math.min(max, v));
+            r.ruhe = Date.now() + 4000;           // Rueckmeldung vom Screen soll den Finger nicht stoeren
+            r.zeigen(v);
+            clearTimeout(spaeter);
+            spaeter = setTimeout(function () { senden(art, nr === undefined ? { wert: v } : { wert: v, nr: nr }); }, 200);
+        }
+        i.addEventListener('input', function () { setzen(+i.value); });
+        var minus = knopf('−', '', function () { setzen(+i.value - schritt); }), plus = knopf('+', '', function () { setzen(+i.value + schritt); });
+        minus.setAttribute('aria-label', name + ' leiser'); plus.setAttribute('aria-label', name + ' lauter');
+        zug.appendChild(minus); zug.appendChild(i); zug.appendChild(plus);
+        d.appendChild(kopf); d.appendChild(zug); wo.appendChild(d);
+        regler[nr === undefined ? art : art + nr] = r;
+    }
+    var prozent = function (v) { return v === 0 ? 'aus' : v + ' %'; };
+    var mitPlus = function (einheit) { return function (v) { return (v > 0 ? '+' : '') + v + einheit; }; };
+    // Gesang: normale Lieder haben eine Stimme, Duette je Saenger eine - und nicht jedes Lied
+    // hat Hintergrundgesang. Die Karte wird nur neu gebaut, wenn sich die Stimmen aendern.
+    var stimmenSig = null;
+    function gesangZeigen(s, da) {
+        var g = da ? s.gesang || [] : [], hg = !da || (s.hintergrund !== null && s.hintergrund !== undefined);
+        var sig = JSON.stringify([!!(da && s.battle), hg, g.length > 1 ? g.map(function (x) { return [x.n, x.f]; }) : g.length]);
+        var box = el('reglerkarte');
+        if (sig !== stimmenSig) {
+            stimmenSig = sig;
+            box.textContent = '';
+            if (da && s.battle) box.appendChild(machen('div', 'battle', '⚔ Battle: Die Sänger scannen den QR-Code am Screen und machen mit. Wenn alle da sind, unten auf ▶ drücken. Gesangsregler gibt es beim Battle nicht.'));
+            else {
+                if (g.length > 1) g.forEach(function (x, i) { reglerBauen(box, 'gesang', x.n || 'Stimme ' + (i + 1), 0, 100, 10, prozent, i, x.f); });
+                else reglerBauen(box, 'gesang', 'Gesang', 0, 100, 10, prozent);
+                if (hg) reglerBauen(box, 'hintergrund', 'Hintergrund', 0, 100, 10, prozent);
+            }
+        }
+        if (da && s.battle) return;
+        if (g.length > 1) g.forEach(function (x, i) { reglerSetzen('gesang' + i, x.v, true); });
+        else reglerSetzen('gesang', g.length ? g[0].v : 0, g.length > 0);
+        if (hg) reglerSetzen('hintergrund', s.hintergrund || 0, da);
+    }
+    reglerBauen(el('reglermehr'), 'laut', 'Lautstärke gesamt', 0, 100, 5, prozent);
+    reglerBauen(el('reglermehr'), 'tonart', 'Tonart', -6, 6, 1, mitPlus(''));
+    reglerBauen(el('reglermehr'), 'tempo', 'Tempo', -50, 50, 5, mitPlus(' %'));
+    function reglerSetzen(art, v, da) {
+        var r = regler[art];
+        r.kasten.classList.toggle('aus', !da);
+        if (Date.now() > r.ruhe) r.zeigen(da ? v : 0);
+    }
+
+    // --- Stand vom Screen ----------------------------------------------------
+    var warAn = false;
+    function zeigen() {
+        var s = stand || {}, h = '';
+        if (!verb) h = 'Verbindung zum Screen …';
+        else if (s.an && s.fehler) h = s.fehler + ' – der Screen versucht es weiter.';
+        else if (s.an && s.laedt) h = 'KaraFun wird am Screen geöffnet – dauert etwa 10 Sekunden …';
+        var abgemeldet = !!s.an && !s.laedt && !s.fehler && s.angemeldet === false;
+        el('anmelden').hidden = !abgemeldet;
+        el('hinweis').textContent = h;
+        el('hinweis').hidden = !h;
+        el('aus').hidden = !verb || !!s.an;
+        el('an').hidden = !verb || !s.an;
+        if (!s.an) { warAn = false; return; }
+        // Listen erst holen, wenn der Player am Screen bereit ist.
+        if (!warAn && !s.laedt && !s.fehler) { warAn = true; if (!el('listen').children.length) listen('playlists'); }
+        var da = !!s.titel;
+        el('titel').textContent = da ? s.titel : 'Noch kein Lied';
+        el('von').textContent = da ? s.von : 'Oben suchen oder aus einer Liste nehmen';
+        bildKnopf('k-pause', s.spielt ? '⏸' : '▶', s.spielt ? 'Pause' : 'Abspielen');
+        el('k-pause').disabled = !da;
+        el('k-weiter').disabled = !(s.schlange || []).length;
+        bildKnopf('k-voll', s.voll ? '📺' : '⛶', s.voll ? 'Normal' : 'Vollbild');
+        bildKnopf('k-qr', '🔳', s.qr === false ? 'QR aus' : 'QR an', s.qr === false ? '' : 'gruen');
+        gesangZeigen(s, da);
+        reglerSetzen('laut', s.laut === undefined ? 100 : s.laut, true);
+        reglerSetzen('tonart', s.tonart || 0, da);
+        reglerSetzen('tempo', s.tempo || 0, da);
+        schlangeZeigen(s.schlange || []);
+        uhr();
+    }
+    function position() { return Math.min(stand.laenge || 0, (stand.pos || 0) + (stand.spielt ? (Date.now() - standZeit) / 1000 : 0)); }
+    function uhr() {
+        if (!stand || !stand.an) return;
+        var p = position();
+        el('zeit').textContent = stand.laenge ? zeit(p) + ' / ' + zeit(stand.laenge) : '';
+        el('balken').querySelector('i').style.width = (stand.laenge ? p / stand.laenge * 100 : 0) + '%';
+    }
+    setInterval(uhr, 500);
+
+    var schlangeSig = '';
+    function schlangeZeigen(l) {
+        var sig = JSON.stringify(l);
+        if (sig === schlangeSig) return;
+        schlangeSig = sig;
+        el('schlange-karte').hidden = !l.length;
+        el('schlange-kopf').textContent = 'Als Nächstes · ' + l.length;
+        var box = el('schlange');
+        box.textContent = '';
+        l.forEach(function (x, stelle) {
+            var d = machen('div', 'lied'), o = machen('div', 'oben'), t = machen('div', 'text'), i = x.i === undefined ? stelle : x.i;
+            t.appendChild(machen('div', 't', (x.b ? '⚔ ' : '') + x.t));
+            t.appendChild(machen('div', 'a', x.a + (x.s ? ' · 🎤 ' + x.s : '')));
+            o.appendChild(machen('div', 'nr', String(stelle + 1)));
+            o.appendChild(t);
+            var weg = knopf('✕', 'weg', function () { d.style.opacity = 0.4; senden('schlange', { tun: 'weg', i: i, t: x.t }); });
+            weg.setAttribute('aria-label', 'Entfernen');
+            o.appendChild(weg);
+            d.appendChild(o);
+            var taten = [['▶ Sofort', function () { senden('schlange', { tun: 'sofort', i: i, t: x.t }); }]];
+            if (stelle) taten.push(['⏭ Vorziehen', function () { senden('schlange', { tun: 'naechstes', i: i, t: x.t }); }]);
+            aufklappen(d, t, taten);
+            box.appendChild(d);
+        });
+    }
+    // Antippen klappt die weiteren Moeglichkeiten auf.
+    function aufklappen(d, ziel, taten) {
+        ziel.addEventListener('click', function () {
+            var m = d.querySelector('.mehr');
+            if (m) { m.remove(); return; }
+            m = machen('div', 'mehr');
+            taten.forEach(function (x) { m.appendChild(knopf(x[0], '', function () { m.remove(); x[1](); })); });
+            d.appendChild(m);
+        });
+    }
+
+    // --- Suche und Listen -------------------------------------------------------
+    // Je Bereich (gefunden, listen) zaehlt nur die letzte Frage; die Antwort kommt mit der
+    // Kennung des Auftrags zurueck - auch dann, wenn sie schneller ist als unser Absenden.
+    var offen = {}, gesehen = {}, wann = Date.now();
+    function fragen(bereich, was, mehr, text, zeigeFn) {
+        var box = el(bereich), frage = { zeige: zeigeFn };
+        offen[bereich] = frage;
+        box.textContent = '';
+        box.appendChild(machen('div', 'leer', text));
+        senden(was, mehr).then(function (id) {
+            if (offen[bereich] !== frage) return;
+            if (!id) { delete offen[bereich]; box.textContent = ''; box.appendChild(machen('div', 'leer', 'Nicht gesendet.')); return; }
+            frage.id = id;
+            if (gesehen[id]) beantworten(bereich, gesehen[id]);
+        });
+        setTimeout(function () {
+            if (offen[bereich] !== frage) return;
+            delete offen[bereich];
+            box.textContent = '';
+            box.appendChild(machen('div', 'leer', 'Keine Antwort vom Screen. Bitte noch einmal versuchen.'));
+        }, 30000);
+    }
+    function beantworten(bereich, t) {
+        var frage = offen[bereich], box = el(bereich);
+        delete offen[bereich];
+        box.textContent = '';
+        frage.zeige(box, t.liste || [], t.seite || '');
+    }
+    function trefferKommt(t) {
+        if (!t || !t.id || gesehen[t.id]) return;
+        gesehen[t.id] = t;
+        // Beim Oeffnen der Seite liefert Firebase die letzte Meldung noch einmal - nicht anzeigen.
+        if (t.was === 'anmelden') { el('a-knopf').disabled = false; el('a-knopf').textContent = 'Anmelden'; }
+        if (t.text && (t.ts || 0) > wann - 2000) melden(t.text, !/^[▶✓]/.test(t.text));
+        Object.keys(offen).forEach(function (b) { if (offen[b].id === t.id) beantworten(b, t); });
+    }
+    function liederZeigen(box, l, seite) {
+        if (!l.length) { box.appendChild(machen('div', 'leer', 'Nichts gefunden.')); return; }
+        l.forEach(function (x) { box.appendChild(liedZeile(x, seite)); });
+    }
+    function bild(adresse) {
+        var im = machen('img');
+        im.src = adresse; im.alt = ''; im.loading = 'lazy';
+        return im;
+    }
+    function liedZeile(x, seite) {          // seite: wo das Lied herkommt (Battle-Liste = als Battle)
+        var d = machen('div', 'lied'), o = machen('div', 'oben'), t = machen('div', 'text'), lied = { t: x.t, a: x.a, d: x.d };
+        if (/^https:/.test(x.bild || '')) o.appendChild(bild(x.bild));
+        t.appendChild(machen('div', 't', x.t));
+        t.appendChild(machen('div', 'a', x.a + (x.d ? ' · ' + x.d.replace(/^0/, '') : '') + (x.zu ? ' · nur Hörprobe' : '')));
+        o.appendChild(t);
+        var p = knopf('+', 'plus', function () {
+            p.textContent = '✓'; p.classList.add('ok');
+            senden('dazu', { lied: lied, seite: seite });
+            setTimeout(function () { p.textContent = '+'; p.classList.remove('ok'); }, 2500);
+        });
+        p.setAttribute('aria-label', 'In die Warteschlange');
+        o.appendChild(p);
+        d.appendChild(o);
+        aufklappen(d, t, [['▶ Sofort', function () { senden('sofort', { lied: lied, seite: seite }); }], ['⏭ Als Nächstes', function () { senden('naechstes', { lied: lied, seite: seite }); }]]);
+        return d;
+    }
+    function listeOeffnen(x, zurueck) {
+        el('listen-kopf').scrollIntoView({ block: 'start' });
+        fragen('listen', 'liste', { pfad: x.pfad }, (x.name || 'Liste') + ' wird geladen …', function (box, l, seite) {
+            if (zurueck) box.appendChild(knopf('← Zurück' + (x.name ? ' · ' + x.name : ''), 'zurueck', zurueck));
+            liederZeigen(box, l, seite);
+        });
+    }
+    function listen(art) {
+        Array.prototype.forEach.call(el('wahl').children, function (b) { b.className = b.dataset.a === art ? 'an' : ''; });
+        if (art === 'favoriten') { listeOeffnen({ pfad: '/web/favorites', name: 'Favoriten' }); return; }
+        if (art === 'battle') { listeOeffnen({ pfad: '/web/discover/battles', name: 'Battles' }); return; }
+        fragen('listen', 'listen', { art: art }, 'Wird geladen …', function kacheln(box, l) {
+            if (!l.length) { box.appendChild(machen('div', 'leer', 'Nichts gefunden.')); return; }
+            var k = machen('div', 'kacheln');
+            l.forEach(function (x) {
+                var b = knopf('', '', function () {
+                    listeOeffnen(x, function () { delete offen.listen; el('listen').textContent = ''; kacheln(el('listen'), l); });
+                });
+                if (/^https:/.test(x.bild || '')) b.appendChild(bild(x.bild));
+                if (x.name) b.appendChild(machen('span', '', x.name));
+                k.appendChild(b);
+            });
+            box.appendChild(k);
+        });
+    }
+    Array.prototype.forEach.call(el('wahl').children, function (b) { b.addEventListener('click', function () { listen(b.dataset.a); }); });
+    function sucheLeeren() { delete offen.gefunden; el('gefunden').textContent = ''; el('text').value = ''; }
+    el('suche').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var t = el('text').value.trim();
+        if (!t) { sucheLeeren(); return; }
+        el('text').blur();
+        fragen('gefunden', 'suche', { text: t }, 'Suche „' + t + '“ …', function (box, l, seite) {
+            if (l.length) box.appendChild(knopf('✕ Suche schließen', 'zurueck', sucheLeeren));
+            liederZeigen(box, l, seite);
+        });
+    });
+    el('text').addEventListener('input', function () { if (!el('text').value) sucheLeeren(); });
+
+    // --- Anmeldung am Screen ------------------------------------------------------
+    // Das Passwort verlaesst dieses Handy nur verschluesselt: der Screen schickt einen
+    // Einmal-Schluessel (yt/jetzt), nur er kann damit Verschluesseltes wieder lesen.
+    var schluesselWartet = null;
+    function schluesselHolen() {
+        return new Promise(function (gut, schlecht) {
+            var w = schluesselWartet = { id: '', da: null, pruefen: function () { if (w.id && w.da && w.da.id === w.id) { schluesselWartet = null; gut(w.da); } } };
+            senden('anmeldeSchluessel').then(function (id) { w.id = id; w.pruefen(); });
+            setTimeout(function () { if (schluesselWartet === w) { schluesselWartet = null; schlecht(new Error('Keine Antwort vom Screen')); } }, 12000);
+        });
+    }
+    function ausText(t) { return Uint8Array.from(atob(t), function (z) { return z.charCodeAt(0); }); }
+    el('anmelden').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var mail = el('a-mail').value.trim(), pw = el('a-pw').value, k = el('a-knopf');
+        if (!mail || !pw) { melden('E-Mail und Passwort eingeben', true); return; }
+        k.disabled = true; k.textContent = 'Wird angemeldet …';
+        function fertig() { k.disabled = false; k.textContent = 'Anmelden'; }
+        schluesselHolen().then(function (s) {
+            return crypto.subtle.importKey('spki', ausText(s.offen), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']).then(function (key) {
+                function zu(t) {
+                    return crypto.subtle.encrypt({ name: 'RSA-OAEP' }, key, new TextEncoder().encode(t))
+                        .then(function (b) { return btoa(String.fromCharCode.apply(null, new Uint8Array(b))); });
+                }
+                return Promise.all([zu(mail), zu(pw)]);
+            }).then(function (z) { return senden('anmelden', { schluessel: s.id, mail: z[0], pw: z[1] }); });
+        }).then(function () { el('a-pw').value = ''; setTimeout(fertig, 45000); }, function (e) { fertig(); melden(e.message || 'Anmeldung nicht möglich', true); });
+    });
+
+    // --- Knoepfe ---------------------------------------------------------------
+    function gleich(aenderung) {                     // Knopf reagiert sofort, der Screen bestaetigt danach
+        stand = Object.assign({}, stand, { pos: position() }, aenderung);
+        standZeit = Date.now();
+        zeigen();
+    }
+    el('k-start').addEventListener('click', function () {
+        el('k-start').disabled = true;
+        senden('start').then(function () { setTimeout(function () { el('k-start').disabled = false; }, 4000); });
+    });
+    el('k-pause').addEventListener('click', function () { gleich({ spielt: !stand.spielt }); senden('pause'); });
+    el('k-weiter').addEventListener('click', function () { senden('weiter'); });
+    el('k-voll').addEventListener('click', function () { var v = !stand.voll; gleich({ voll: v }); senden(v ? 'vollbild' : 'normal'); });
+    el('k-qr').addEventListener('click', function () { var an = stand.qr === false; gleich({ qr: an }); senden('qr', { an: an }); });
+    el('balken').addEventListener('click', function (ev) {
+        if (!stand || !stand.laenge) return;
+        var r = el('balken').getBoundingClientRect(), sek = Math.round((ev.clientX - r.left) / r.width * stand.laenge);
+        gleich({ pos: sek });
+        senden('springen', { sek: sek });
+    });
+    var endeZeit = null;
+    function endeRuhe() { clearTimeout(endeZeit); endeZeit = null; el('k-ende').textContent = '■ Beenden'; el('k-ende').className = ''; }
+    el('k-ende').addEventListener('click', function () {           // zweimal tippen statt Rueckfrage-Fenster
+        if (endeZeit) { endeRuhe(); senden('ende'); return; }
+        el('k-ende').textContent = 'Wirklich beenden?';
+        el('k-ende').className = 'sicher';
+        endeZeit = setTimeout(endeRuhe, 4000);
+    });
+
+    zeigen();
+    if (!window.YT_REMOTE_NET || !YT_REMOTE_NET.istEingerichtet()) { el('hinweis').textContent = 'Keine Verbindung'; return; }
+    YT_REMOTE_NET.bereit().then(function (v) {
+        if (!v) { el('hinweis').textContent = 'Keine Verbindung – Seite neu laden'; return; }
+        verb = v;
+        YT_REMOTE_NET.aufKarafunHoeren(v, RAUM, function (s) { stand = s || { an: false }; standZeit = Date.now(); zeigen(); });
+        YT_REMOTE_NET.aufKarafunTrefferHoeren(v, RAUM, trefferKommt);
+        YT_REMOTE_NET.aufJetztHoeren(v, RAUM, function (j) {
+            if (schluesselWartet && j && j.kfSchluessel) { schluesselWartet.da = j.kfSchluessel; schluesselWartet.pruefen(); }
+        });
+        zeigen();
+    });
+})();
+</script>
+</body>
+</html>

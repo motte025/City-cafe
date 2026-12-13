@@ -8,6 +8,19 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 13. Dezember 2026: **KaraFun-Karaoke** am Screen, Reiter „🎤 KaraFun“ in der Fernbedienung (nur Chef).
+- KaraFuns eigener Web-Player läuft in einem zweiten Chromium (Profil `~/.config/chromium-karafun`, CDP-Port 9223); am TV
+  liegt nur sein „Zweitbild“ (Video + Liedtext) als sway-Fenster über `#kf-frame` bzw. `#kf-voll-video`. Das Bedienfenster
+  liegt mit 0,4 % Deckkraft darunter – ganz verdeckt oder unsichtbar stünde der Player samt Ton. Nicht ins Dashboard
+  einbetten (KaraFun verbietet Framing).
+- Code: `kf_schleife` in `kiosk/nl-mpv-supervisor.py`, `kfBefehl`/`kfSetzen` in `index.html`, `karafun-fernbedienung.html`.
+  Befehle über `yt/befehl` (`aktion: 'karafun'`), Stand und Treffer im eigenen Raum `<raum>-karafun` (`yt/status`,
+  `yt/treffer`) – dort gelten die vorhandenen Firebase-Regeln, keine Änderung nötig.
+- Anmeldung einmal über die Fernbedienung; Passwort geht nur RSA-verschlüsselt (Einmal-Schlüssel in `yt/jetzt`) durch die
+  Datenbank und wird nicht gespeichert. Angemeldet bleibt das Profil.
+- Duette haben je Sänger einen Regler, nicht jedes Lied hat Hintergrundgesang; Battles starten erst, wenn Sänger per QR
+  beigetreten sind. KaraFun-Logo ausblenden gibt es nur im Pro-Tarif.
+
 Neu 7. Dezember 2026 (Betreiber: „alles raus, was mit Krampus zu tun hat“): Krampus-Block aus `nightlife.json` und Plakat aus `werbung.json` entfernt (steht in der Git-Historie), Krampus-Shorts gefiltert, Ticker/Lindi/Termin ohne Krampus. Die Galerie-Fotos rechts (auch die vom Krampuskränzchen 14.11.) bleiben auf Wunsch des Betreibers. Bilder `krampus*.webp` liegen noch im Repo (ungenutzt).
 
 Neu 7. Dezember 2026: Musik (Radio-Mix „Passend“, Gäste-Wünsche per QR, Supervisor-Fixes) – Abschnitt „07.12.2026“ unten.
