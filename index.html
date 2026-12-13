@@ -8698,10 +8698,9 @@
             k.textContent = von;
             if (von) h.append(k, ' – ');
             h.append(s.titel);
-            // Lange Namen: erst kleiner, dann den Kuenstler kuerzen - der Titel bleibt ganz.
-            h.style.fontSize = '';
-            for (let g = 34; g >= 28 && h.scrollWidth > h.clientWidth; g -= 2) h.style.fontSize = g + 'px';
-            for (let n = von.length - 2; n > 8 && h.scrollWidth > h.clientWidth; n--) k.textContent = von.slice(0, n).trim() + '…';
+            // Immer gleich gross wie bei YouTube (36 px, Wunsch Betreiber 13.12.2026). Zu lang: erst den
+            // Kuenstler kuerzen, reicht das nicht, endet der Titel mit "…" (CSS).
+            for (let n = von.length - 2; n > 4 && h.scrollWidth > h.clientWidth; n--) k.textContent = von.slice(0, n).trim() + '…';
         }
         function kfVollZeigen() {
             kfLeisteZeigen();
