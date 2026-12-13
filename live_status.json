@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13T14:47:45Z",
+  "checked_at": "2026-12-13T14:52:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -34,6 +34,13 @@
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "wittie_bln",
+      "name": "Wittie_BLN",
+      "title": "🍒✨💞🎄 Transcend Christmas by @djjasonharris - Happy 3rd Advent (joy) 🍒✨💞🎄 next @shaneboehm !care",
       "game": "DJs"
     }
   ]
