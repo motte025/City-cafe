@@ -5,6 +5,8 @@ nächste Arbeitssitzung und lässt sich auch als Ganzes in ein neues Gespräch
 kopieren. Wer hier etwas Größeres ändert, hält sie nach — sie soll den heutigen
 Stand beschreiben, nicht den von vorgestern.
 
+**Vor jeder Arbeit lesen: Abschnitt „Fehler, die nicht wieder passieren dürfen“.**
+
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
@@ -30,6 +32,9 @@ Neu 13. Dezember 2026: **KaraFun-Karaoke** am Screen, Reiter „🎤 KaraFun“ 
 - Vom Handy gestartetes Roulette (`handyRoulette()`) wird nicht unterbrochen: KaraFun, Video, DJ und Hos'n Obe sind gesperrt, Musik wartet.
   Roulette aus der Rotation bleibt unterbrechbar.
 - Laufband bei Karaoke: nur Lieder (laufendes + bis zu 10 nächste), keine Sprüche.
+- Titel im Normalbild fest 36 px wie bei YouTube; zu lang: erst den Interpreten kürzen, dann „…“.
+- KaraFun-Reiter hat A−/A+ wie der Musik-Reiter (gleicher Speicher `fbZoom`, 80–150 %); die Klassen `schmal`/`eng`
+  passen die Seite an wenig Platz an.
 - Duette haben je Sänger einen Regler, nicht jedes Lied hat Hintergrundgesang; Battles starten erst, wenn Sänger per QR
   beigetreten sind. KaraFun-Logo ausblenden gibt es nur im Pro-Tarif.
 
@@ -80,6 +85,67 @@ Davor, 5.–7. Oktober: DJ-Übergänge per Studio-Abgleich, offizielle Videos
 Bluetooth-Wächter, Tailscale, zweiter B03 Pro gekoppelt, Roulette-Werbung
 und Musik-Empfehlung entfernt, ODROID weg, Roulette-Spielmodus im Dashboard
 und wieder in der Rotation.
+
+## Fehler, die nicht wieder passieren dürfen
+
+Ältere Lehren stehen in den Abschnitten weiter unten (z. B. 27./28.10.: ein Prüfbefehl legte die Überblendungen lahm).
+
+### Vor dem Handeln
+- **Eine Frage ist kein Auftrag zum Hochladen.** 13.12.: „Geht in der Fernbedienung auch eine Vergrößerung?“ → A−/A+
+  gebaut und ohne Rückfrage auf `main` geschoben. Bauen und Vorschau zeigen: ja. Push auf `main`, Einspielen am W1 und
+  TV neu laden: erst nach dem „ja“ des Betreibers.
+- **Eine funktionierende Verbindung im Café nicht zum Testen trennen.** 13.12.: nach der B03-Reparatur Bluetooth zur
+  Gegenprobe neu gestartet → B03 lehnte wieder ab, kein Ton an der Anlage, neu koppeln nötig. Vorher ankündigen, und nach
+  jedem Eingriff prüfen, ob wirklich Ton fließt.
+- **Vor dem Einspielen und Neuladen nachsehen, was gerade läuft** (Karaoke, Hos'n Obe, Roulette, Musik).
+
+### Neue Modi
+- **Jeden neuen Modus gegen alles prüfen, was ihn unterbrechen kann.** KaraFun ging ohne Hos'n-Obe-Sperre live (bei
+  Musik gab es sie), nach „Beenden“ sperrte die Computer-Runde den Neustart, und das vom Handy gestartete Roulette war
+  kaum geschützt. Liste: Hos'n Obe (Handy und Computer-Runde), Roulette, Musik, Video, DJ, automatisches Neuladen,
+  Laufband, was danach läuft.
+- **Was es bei YouTube schon gibt, beim Karaoke genauso machen** (Titelgröße, A−/A+, Vollbild). Der Betreiber vergleicht.
+- Änderungen an der Fernbedienung bei Handybreite und 150 % ansehen: große Schrift zerriss Wörter und ragte über den Rand.
+
+### Behaupten erst nach dem Nachsehen
+- „Jemand hat Hos'n Obe am Handy gestartet“ war falsch: Es war die Computer-Runde des TV nach 30 s ohne Scan.
+  Ursache zuerst in Protokoll und Code prüfen, eine Vermutung Vermutung nennen.
+- Eine Rückfrage für „Beenden“ vorgeschlagen, die es schon gab: erst im Code nachsehen, dann vorschlagen.
+- 7 lange Videos genannt, es waren 6 (eine Protokolldatei mitgezählt): beim Zählen nur Videodateien.
+- Ein Testbild ohne Konto lag auf dem Desktop und zeigte KaraFuns Abo-Hinweis – der Betreiber hielt es für den TV.
+  Bilder für den Betreiber nur vom echten TV, Testbilder klar als Test benennen.
+
+### KaraFun-Technik
+- Regler zu schnell gesetzt → Gesang fiel alle 20 s auf 0 (siehe oben: input, 80 ms, change; über mehr als 60 s prüfen).
+- `queue.move` verschob das laufende Lied, weil Zeilen und `rawQueue` versetzt sind: Versatz ausgleichen und beim Spielen
+  und in Pause prüfen, dass das laufende Lied stehen bleibt.
+- KaraFuns Übersetzung und Cover stimmen nicht immer („Schlager Best-of“ = Crooners): alle Kacheln mit Bild und Name
+  ansehen, Wörter dürfen nicht mitten umbrechen. Maßstab ist karafun.de.
+
+### Veröffentlichen und Werkzeug
+- **Nach jedem Push prüfen, ob es wirklich online ist.** 13.12. schlug die Pages-Veröffentlichung fehl („Failed to get ID
+  Token“, Zeitüberschreitung bei GitHub), der zweite Anlauf hing in „queued“. `gh run view <id> --log-failed`,
+  `gh run rerun <id> --failed`; hängt es, nimmt die nächste Veröffentlichung die Änderung mit.
+- `pkill -f` über SSH traf den eigenen Befehl und beendete die Sitzung: über eine Skriptdatei oder die PID.
+- Am Beelink gibt es kein Python (Node nehmen); die Dateien haben Windows-Zeilenenden, Ersetz-Skripte müssen das beachten.
+
+## 13.12.2026: KaraFun live, B03, Platz am W1 (Windows-Sitzung)
+
+Stand 17:15 (Aufbau KaraFun: Block „Neu 13. Dezember 2026“ oben):
+- `main` ist online (Dashboard und beide Fernbedienungen verglichen).
+- Am TV lief noch Karaoke mit der Seite von 15:35. Sie lädt sich nach „Beenden“ selbst neu; erst dann gelten am TV die
+  Titelgröße, die Hos'n-Obe- und Roulette-Sperre und der Vorrang vor der Computer-Runde. Die Sprüche im Laufband sind
+  schon am laufenden TV entfernt.
+- W1: Steuerprogramm a623f093c seit 16:14; Rückfall `/opt/citycafe/nl-mpv-supervisor.py.vor-karafun2-2026-12-13`
+  (ganz ohne KaraFun: `.vor-karafun`).
+- B03: eigentliche Ursache der Ausfälle gefunden (W1 lehnte die Neukopplung ab). In `/etc/bluetooth/main.conf`
+  `JustWorksRepairing = always` und `AlwaysPairable = true` (Sicherung `main.conf.vor-b03-2026-12-13`); speichern lässt
+  sich die Kopplung mit `btmgmt pair`. **Noch nicht als gelöst bezeichnen.**
+- Platz: 6 lange Videos (Krampus, Eishockey) und 799 alte Paketdateien gelöscht, 60 GB frei am Systemteil. 1.430
+  Musikvideos; der W1 behält bis 2.000 (`BILD_BEHALTEN`), Playlist-Videos werden nie gelöscht.
+
+Offen (geht nur im Café): B03 ab- und anstecken, wenn niemand singt · passt der Liedtext zum Ton · Roulette- und
+Hos'n-Obe-Sperre am echten TV probieren.
 
 ## 07.12.2026: Musik – Radio-Mix „Passend“, Gäste-Wünsche per QR, Krampus raus (Windows-Sitzung)
 
