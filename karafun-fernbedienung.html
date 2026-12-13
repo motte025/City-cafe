@@ -49,7 +49,7 @@
     .zurueck { width: 100%; margin: 12px 0; }
 
     .regler { padding: 8px 0; }
-    .regler + .regler { border-top: 1px solid #222b50; }
+    .regler + .regler, #reglermehr { border-top: 1px solid #222b50; }
     .regler .kopf { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 29px; }
     .regler .kopf b { flex-shrink: 0; white-space: nowrap; margin-left: 10px; color: #00e5ff; font-variant-numeric: tabular-nums; }
     .regler .zug { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
@@ -143,7 +143,7 @@
 
     <details class="karte" id="gesang-karte" open><summary>🎙 Gesang<small id="gesang-kurz"></small></summary>
         <div id="reglerkarte"></div>
-        <details><summary>Lautstärke &amp; Tonart</summary><div id="reglermehr"></div></details>
+        <div id="reglermehr"></div>
     </details>
 
     <details class="karte" id="schlange-karte" hidden><summary id="schlange-kopf"></summary><div id="schlange"></div></details>
@@ -254,7 +254,6 @@
         regler[nr === undefined ? art : art + nr] = r;
     }
     var prozent = function (v) { return v === 0 ? 'aus' : v + ' %'; };
-    var mitPlus = function (einheit) { return function (v) { return (v > 0 ? '+' : '') + v + einheit; }; };
     // Gesang: normale Lieder haben eine Stimme, Duette je Saenger eine - und nicht jedes Lied
     // hat Hintergrundgesang. Die Karte wird nur neu gebaut, wenn sich die Stimmen aendern.
     var stimmenSig = null;
@@ -284,9 +283,7 @@
         else reglerSetzen('gesang', g.length ? g[0].v : 100, g.length > 0);
         if (hg) reglerSetzen('hintergrund', da ? s.hintergrund : 100, da);
     }
-    reglerBauen(el('reglermehr'), 'laut', 'Lautstärke gesamt', 0, 100, 5, prozent);
-    reglerBauen(el('reglermehr'), 'tonart', 'Tonart', -6, 6, 1, mitPlus(''));
-    reglerBauen(el('reglermehr'), 'tempo', 'Tempo', -50, 50, 5, mitPlus(' %'));
+    reglerBauen(el('reglermehr'), 'laut', 'Lautstärke', 0, 100, 5, prozent);
     function reglerSetzen(art, v, da) {
         var r = regler[art];
         r.kasten.classList.toggle('aus', !da);
@@ -319,8 +316,6 @@
         bildKnopf('k-qr', '🔳', s.qr === false ? 'QR aus' : 'QR an', s.qr === false ? '' : 'gruen');
         gesangZeigen(s, da);
         reglerSetzen('laut', s.laut === undefined ? 100 : s.laut, true);
-        reglerSetzen('tonart', s.tonart || 0, da);
-        reglerSetzen('tempo', s.tempo || 0, da);
         schlangeZeigen(s.schlange || []);
         uhr();
     }
