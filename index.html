@@ -4109,22 +4109,12 @@
         const TICKER_PIXEL_PRO_SEKUNDE = 120;
         const TICKER_ITEMS_PRO_DURCHLAUF = 25;
 
-        // Karaoke (KaraFun): was laeuft, was kommt, wer singt - bewusst kurz, damit das Band
-        // etwa alle 45 s neu gefuellt wird und die Warteschlange stimmt.
-        const KARAOKE_MELDUNGEN = ["👏 Applaus für alle, die sich trauen!", "🎶 Mitsingen ausdrücklich erlaubt!", "🍹 Stimme ölen? Cocktails gibt's an der Bar",
-            "🎤 Solo, Duett oder die ganze Runde – Hauptsache laut!", "🥂 Feiere deine Momente mit uns", "⭐ Heute bist du der Star im City Cafe"];
+        // Karaoke (KaraFun): nur Lieder - was laeuft und was kommt, keine Sprueche (Wunsch Betreiber 13.12.2026).
         function karaokeTickerTexte() {
-            const s = window.kfStand || {}, l = s.schlange || [], voll = x => (x.s ? x.s + ' singt ' : '') + x.t + ' – ' + kfKuenstler(x.a);
-            const lose = shuffleArray(KARAOKE_MELDUNGEN), raus = [];
-            if (s.titel) raus.push('🎤 Jetzt: ' + s.titel + ' – ' + kfKuenstler(s.von));
-            raus.push(lose[0]);
-            l.slice(0, 5).forEach((x, i) => {
-                raus.push((i ? '🎵 Danach: ' : '⏭ Als Nächstes: ') + voll(x));
-                if (i % 2) raus.push(lose[1 + (i >> 1)]);
-            });
-            if (s.qr !== false) raus.push('📱 QR-Code am Screen scannen und dein Lied aussuchen!');
-            raus.push(lose[4], '☕ Karaoke im City Cafe Klagenfurt Fischl', lose[5]);
-            return raus;
+            const s = window.kfStand || {}, voll = x => (x.s ? x.s + ' singt ' : '') + x.t + ' – ' + kfKuenstler(x.a);
+            const raus = s.titel ? ['🎤 Jetzt: ' + s.titel + ' – ' + kfKuenstler(s.von)] : [];
+            (s.schlange || []).slice(0, 10).forEach((x, i) => raus.push((i ? '🎵 Danach: ' : '⏭ Als Nächstes: ') + voll(x)));
+            return raus.length ? raus : ['🎤 Noch kein Lied vorgemerkt'];
         }
 
         function generateDynamicPartyTicker() {
@@ -7279,7 +7269,7 @@
                         // Musik, Video- oder DJ-Wunsch, Dart-Abend und Anheizer.
                         if (window.ktSpielLaeuft && window.ktSpielLaeuft()) return;
                         // Steht das Roulette schon am Screen, nichts neu laden.
-                        if (rouletteAmScreen()) return;
+                        if (rouletteAmScreen()) { rouletteVomHandy = true; rouletteMelden(); return; }
                         // Musik pausiert wie bei Hos'n Obe und laeuft danach weiter
                         // (ytmTakt); Video- und DJ-Wunsch vom Handy enden hier.
                         if (typeof ytmAktiv === 'function' && ytmAktiv() && !ytmSpielPause) {
@@ -7290,6 +7280,7 @@
                         if (djFern) { djFern = null; try { djFernStatusMelden(); } catch (e) {} }
                         rouletteVorrang = true;
                         cancelSequenceTimers();
+                        nlFernWidgetAbraeumen();     // auch den Hos'n-Obe-Countdown - sonst legt sich nach 30 s der Kartentisch darueber
                         mediaStateIndex = ROULETTE_SLOT_INDEX;
                         runMasterSequence();
                     });
@@ -7303,6 +7294,14 @@
             return !!(halter && halter.classList.contains('active'));
         }
         window.rouletteAmScreen = rouletteAmScreen;
+        // Vom Handy gestartetes Roulette wird nicht unterbrochen (Wunsch Betreiber 13.12.2026): kein KaraFun,
+        // keine Runde Hos'n Obe, kein Video, kein DJ; Musik wartet. In der Rotation gilt das nicht.
+        let rouletteVomHandy = false;
+        window.handyRoulette = () => rouletteVomHandy && rouletteAmScreen();
+        function rouletteMelden() {
+            try { nlFernStatusMelden(); } catch (e) {}
+            try { djFernStatusMelden(); } catch (e) {}
+        }
 
 /* ---------- Kaernten-Quiz "Kennst di aus?" (seit 02.11.2026) ----------
          *
@@ -7574,9 +7573,10 @@
             if (!halter) return;
             halter.classList.remove('active');
             if (halter.firstChild) halter.innerHTML = '';
+            if (rouletteVomHandy) { rouletteVomHandy = false; rouletteMelden(); }
         }
 
-        function runRouletteState(nextStateIndex) {
+        function runRouletteState(nextStateIndex, vomHandy) {
             const halter = document.getElementById('roulette-fullscreen');
             if (!rouletteAn() || !halter) {
                 mediaStateIndex = nextStateIndex;
@@ -7586,6 +7586,8 @@
             halter.innerHTML = '';
             halter.classList.add('active');
             rouletteRuheSeit = 0;
+            rouletteVomHandy = !!vomHandy;
+            if (vomHandy) rouletteMelden();
             const rahmen = document.createElement('iframe');
             rahmen.setAttribute('allow', 'autoplay');
             rahmen.setAttribute('title', 'Roulette');
@@ -8451,6 +8453,7 @@
                 // Hos'n Obe hat Vorrang: solange gespielt wird, nimmt der
                 // Screen kein Video an (siehe ktSpielLaeuft).
                 spielLaeuft: !!(window.ktSpielLaeuft && window.ktSpielLaeuft()),
+                rouletteLaeuft: window.handyRoulette(),
                 // Bluetooth-Empfaenger: { verbunden, text } vom Supervisor.
                 bluetooth: window.nlBtStatus || null,
                 abgelehnt: nlFernAbgelehnt,
@@ -8606,8 +8609,8 @@
 
             if (befehl.aktion !== 'start' || !befehl.videoId) return;
             // Waehrend einer Runde Hos'n Obe faellt kein Video dazwischen.
-            if (window.ktSpielLaeuft && window.ktSpielLaeuft()) {
-                nlFernAbgelehnt = { id: befehl.id, grund: 'spiel' };
+            if (window.handyRoulette() || (window.ktSpielLaeuft && window.ktSpielLaeuft())) {
+                nlFernAbgelehnt = { id: befehl.id, grund: window.handyRoulette() ? 'roulette' : 'spiel' };
                 nlFernStatusMelden();
                 return;
             }
@@ -8762,6 +8765,10 @@
         function kfBefehl(b) {
             const was = String(b.was || '');
             if (was === 'start' || was === 'normal' || was === 'vollbild') {
+                if (window.handyRoulette()) {
+                    kfTrefferMelden({ id: b.id, was: was, text: 'Gerade läuft Roulette' });
+                    return;
+                }
                 if (window.ktNurComputer && window.ktNurComputer()) {       // niemand spielt mit: Karaoke geht vor
                     ktResetSession('Karaoke startet');
                 } else if (window.ktSpielLaeuft && window.ktSpielLaeuft()) {       // eine Runde mit Gaesten hat Vorrang
@@ -9429,7 +9436,7 @@
                 ytmFinden(eintrag, true);
                 return;
             }
-            if (window.kfAn || (window.ktSpielLaeuft && window.ktSpielLaeuft())) {
+            if (window.kfAn || window.handyRoulette() || (window.ktSpielLaeuft && window.ktSpielLaeuft())) {
                 ytmSpielPause = true;        // startet, sobald die Runde (bzw. das Karaoke) vorbei ist
                 ytmMelden();
                 return;
@@ -10077,7 +10084,7 @@
         // Laeuft gerade keine Musik, startet der erste Eintrag sofort (5.1.2).
         function ytmStartWennFrei() {
             if (!ytmBereit || ytmAktiv() || !ytm.eintraege.length) return;
-            if (window.ktSpielLaeuft && window.ktSpielLaeuft()) { ytmStartNachSpiel = true; return; }
+            if (window.handyRoulette() || (window.ktSpielLaeuft && window.ktSpielLaeuft())) { ytmStartNachSpiel = true; return; }
             ytm.modus = 'warteschlange';
             ytmWeiter();
         }
@@ -11971,6 +11978,7 @@
                 // Hos'n Obe hat Vorrang: solange gespielt wird, nimmt der
                 // Screen keinen Stream an (siehe ktSpielLaeuft).
                 spielLaeuft: !!(window.ktSpielLaeuft && window.ktSpielLaeuft()),
+                rouletteLaeuft: window.handyRoulette(),
                 abgelehnt: djFernAbgelehnt,
                 tonAus:  djStumm,
                 // Der echte Zustand am Screen:
@@ -12036,8 +12044,8 @@
 
             if (befehl.aktion !== 'start' || !befehl.kanal) return;
             // Waehrend einer Runde Hos'n Obe faellt kein DJ-Stream dazwischen.
-            if (window.ktSpielLaeuft && window.ktSpielLaeuft()) {
-                djFernAbgelehnt = { id: befehl.id, grund: 'spiel' };
+            if (window.handyRoulette() || (window.ktSpielLaeuft && window.ktSpielLaeuft())) {
+                djFernAbgelehnt = { id: befehl.id, grund: window.handyRoulette() ? 'roulette' : 'spiel' };
                 djFernStatusMelden();
                 return;
             }
@@ -15563,6 +15571,10 @@
                 return;
             }
             // Karaoke laeuft: ebenso keine neue Runde, der Kartentisch wuerde das Karaoke verdecken.
+            if (!ktActive && window.handyRoulette() && phase !== 'idle') {
+                ktResetSession('Roulette läuft – Hos’n Obe ist gesperrt, bis das Roulette vorbei ist');
+                return;
+            }
             if (!ktActive && window.kfAn && phase !== 'idle') {
                 ktResetSession('Karaoke läuft – Hos’n Obe ist gesperrt, bis das Karaoke beendet wird');
                 return;
@@ -16563,7 +16575,7 @@
 
             if (rouletteVorrang && mediaStateIndex === ROULETTE_SLOT_INDEX) {
                 rouletteVorrang = false;
-                runRouletteState(10);
+                runRouletteState(10, true);
                 return;
             }
             rouletteVorrang = false;

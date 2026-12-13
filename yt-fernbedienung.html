@@ -948,6 +948,7 @@
         if (jetzt && jetzt.abwechslung) tonReiheZeigen('abwechslung', jetzt.abwechslung);
         var hinweis = '';
         if (status && status.spielLaeuft) hinweis = '🃏 Hos’n Obe läuft gerade – Wünsche warten, bis die Runde vorbei ist.';
+        else if (status && status.rouletteLaeuft) hinweis = '🎰 Roulette läuft gerade – Musik wartet, bis es vorbei ist.';
         else if (istChef && jetzt && jetzt.seite === 'shorts' && jetzt.shorts === 'leer') hinweis = '📱 Keine passenden Shorts gefunden – der Screen sucht weiter.';
         // Bluetooth zur Anlage weg: deutlich warnen (der W1 versucht selbst neu zu verbinden)
         if (istChef && jetzt && jetzt.bt && jetzt.bt.ok === false) {
@@ -1764,6 +1765,7 @@
     el('startknopf').addEventListener('click', function () {
         if (!gewaehlt) return;
         if (status && status.spielLaeuft) { melden('🃏 Hos’n Obe läuft gerade – das Video startet nicht.', 'nein'); return; }
+        if (status && status.rouletteLaeuft) { melden('🎰 Roulette läuft gerade – das Video startet nicht.', 'nein'); return; }
         senden({ aktion: 'start', videoId: gewaehlt.videoId, titel: gewaehlt.titel, dauerSek: dauer, hoehe: hoehe, fps: fps });
         melden('▶ Wird zum Screen geschickt …', '');
     });

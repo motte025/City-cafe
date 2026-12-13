@@ -724,6 +724,13 @@
             befundSetzen('');
             return;
         }
+        // Vom Handy gestartetes Roulette wird nicht unterbrochen.
+        if (status.rouletteLaeuft) {
+            el('starten').disabled = true;
+            standSetzen('', 'Roulette läuft gerade — kein Stream möglich');
+            befundSetzen('');
+            return;
+        }
         // Kartenspiel hat Vorrang: waehrend einer Runde nimmt der Screen keinen
         // Stream an, also den Startknopf gleich sperren.
         spielLaeuft = !!status.spielLaeuft;

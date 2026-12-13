@@ -27,6 +27,9 @@ Neu 13. Dezember 2026: **KaraFun-Karaoke** am Screen, Reiter „🎤 KaraFun“ 
 - Reiter „Deutsch“ ist fest hinterlegt. KaraFun nennt „Best of Crooners“ auf Deutsch „Schlager Best-of“ – kein Schlager.
 - Hos'n Obe und Karaoke: während KaraFun keine neue Runde; spielt nur der Computer, bricht ein KaraFun-Start die Runde ab
   (mit Gästen wird fertig gespielt). Nach „Beenden“ beginnt der Zyklus beim Plakat, nicht bei Hos'n Obe.
+- Vom Handy gestartetes Roulette (`handyRoulette()`) wird nicht unterbrochen: KaraFun, Video, DJ und Hos'n Obe sind gesperrt, Musik wartet.
+  Roulette aus der Rotation bleibt unterbrechbar.
+- Laufband bei Karaoke: nur Lieder (laufendes + bis zu 10 nächste), keine Sprüche.
 - Duette haben je Sänger einen Regler, nicht jedes Lied hat Hintergrundgesang; Battles starten erst, wenn Sänger per QR
   beigetreten sind. KaraFun-Logo ausblenden gibt es nur im Pro-Tarif.
 
