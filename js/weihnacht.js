@@ -171,7 +171,8 @@
   const DEKO = [
     // karte, bild, x/y relativ zur linken oberen Ecke der Karte, breite, drehung
     { karte: 'card-media', b: 'deko-girlande-schmal', x: -10, y: -24, w: 1300 },
-    { karte: 'card-media', b: 'deko-muetze', x: -36, y: -52, w: 190, r: -24 },
+    { karte: 'card-media', b: 'deko-muetze', x: -36, y: -52, w: 190, r: -24,
+      karaoke: { karte: 'card-rotator', x: -36, y: -52 } },   // dort steht sonst Kuenstler und Titel darunter
     { karte: 'card-weather', b: 'deko-schneerand', x: -14, y: -24, w: 548 },
     { karte: 'card-ticker', b: 'deko-girlande-schmal', x: -10, y: -50, w: 1860 },
     { karte: 'card-top-custom', b: 'deko-kugeln', x: 'rechts', dx: 0, y: -16, w: 70 }
@@ -194,7 +195,8 @@
     const sk = skalierer();
     if (deko.parentNode !== sk) sk.appendChild(deko);
     const sr = sk.getBoundingClientRect(), f = sr.width / W || 1;
-    DEKO.forEach(d => {
+    DEKO.forEach(e => {
+      const d = window.kfAn && e.karaoke ? Object.assign({}, e, e.karaoke) : e;
       const k = document.getElementById(d.karte);
       if (!sichtbar(k) || document.body.classList.contains('krampus-voll')) { d.el.classList.add('weg'); return; }
       const r = k.getBoundingClientRect();

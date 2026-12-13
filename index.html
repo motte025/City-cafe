@@ -1371,8 +1371,6 @@
         .kf-kopf h2 { font-family: 'Orbitron', sans-serif; font-size: 36px; font-weight: 900; color: #fff; letter-spacing: 1px; margin: 0; text-transform: uppercase; text-shadow: 0 0 26px rgba(243,85,218,0.85);
             flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 30px; }
         .kf-kopf h2 span { color: #ff9af0; }
-        /* Dezember: die Weihnachtsmuetze (js/weihnacht.js) haengt ueber der linken oberen Ecke */
-        body:has(.wn-d[src*="deko-muetze"]:not(.weg)) .kf-kopf h2 { padding-left: 76px; }
         .kf-kopf .kf-cafe { flex-shrink: 0; font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; letter-spacing: 3px; color: #fff; }
         .kf-kopf .kf-cafe span { color: #00e5ff; }
         .kf-frame { position: relative; width: 1200px; height: 675px; margin: 0 auto; background: #0d0a24; border-radius: 14px; overflow: hidden;
@@ -8757,6 +8755,7 @@
                 runMasterSequence();
             }
             kfVollZeigen();
+            if (window.weihnacht) window.weihnacht.deko();      // Muetze weg vom Titel bzw. zurueck
             kfMerken();
             kfMelden(true);
         }
@@ -17404,6 +17403,6 @@
     </script>
 <div id="dart-anheizer" aria-hidden="true"><div class="ah-scheibe"></div><div class="ah-inhalt" id="dart-anheizer-inhalt"></div></div>
 <!-- Weihnachts-Dashboard (20.11.-06.01. von selbst an, ?weihnacht=0 aus): Hintergruende, Deko, Lindi, 3D-Emojis, Laufband -->
-<script src="js/weihnacht.js?v=6"></script>
+<script src="js/weihnacht.js?v=7"></script>
 </body>
 </html>
