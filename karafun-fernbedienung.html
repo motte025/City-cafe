@@ -88,7 +88,7 @@
     .kacheln button { padding: 0; overflow: hidden; text-align: left; background: #131a33; border: 1px solid #27325c; display: flex; flex-direction: column; }
     /* Cover sind quadratisch und tragen einen Schriftzug: nie beschneiden. */
     .kacheln img { display: block; width: 100%; height: auto; min-height: 120px; background: #0b1024; }
-    .kacheln span { display: block; padding: 12px 14px; font-size: 25px; line-height: 1.2; overflow-wrap: anywhere; }
+    .kacheln span { display: block; padding: 11px 10px; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
 
     .unten { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: #151d3b; border-top: 2px solid #3b4a86;
         padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -14px 34px rgba(0, 0, 0, 0.55); }
@@ -499,6 +499,11 @@
             liederZeigen(box, l, seite);
         });
     }
+    // Genres kommen ohne Namen, auf dem Cover steht es englisch.
+    var GENRES = { 2: 'Rock', 28: 'Pop', 23: 'Weihnachten', 59: 'Schlager', 38: 'Filmmusik', 4: 'Synthpop', 39: 'Alternative', 52: 'Teen Pop', 15: 'Dance', 11: 'Rap',
+        14: 'Disco', 50: 'Liebeslieder', 3: 'Soft Rock', 24: 'Duette', 55: 'Punk', 6: 'Country', 5: 'Folk', 12: 'Soul', 1: 'Metal', 20: 'Jazz', 31: 'Hip-Hop', 8: 'R&B',
+        18: 'Rock ’n’ Roll', 16: 'Electro', 32: 'Latin', 21: 'Kinderlieder', 7: 'Hard Rock', 56: 'Musicals', 71: 'Blues', 19: 'Traditionell', 10: 'Reggae', 22: 'Comedy',
+        13: 'Funk', 68: 'Spirituelle Musik', 34: 'Französischer Pop', 51: 'Orientalisch' };
     // Betreiber: Schlager, Deutscher Pop usw. stehen in allen Listen ganz oben (Genres haben nur ein Bild, darum nach Adresse).
     var VORNE = ['playlists/223', 'styles/44', 'playlists/232', 'playlists/198', 'playlists/199', 'tops/24', 'styles/59'];
     function vorne(x) {
@@ -536,7 +541,11 @@
             if (!l.length) { box.appendChild(machen('div', 'leer', 'Nichts gefunden.')); return; }
             var k = machen('div', 'kacheln');
             // KaraFun nennt "Best of Crooners" (Sinatra) auf Deutsch "Schlager Best-of".
-            l.forEach(function (x) { if (/playlists\/20$/.test(x.pfad)) x.name = 'Best of Crooners'; });
+            l.forEach(function (x) {
+                if (/playlists\/20$/.test(x.pfad)) x.name = 'Best of Crooners';
+                if (/playlists\/92$/.test(x.pfad)) x.name = 'Junggesel\u00ADlinnen-Abschied';
+                var g = /styles\/(\d+)$/.exec(x.pfad); if (g && !x.name) x.name = GENRES[g[1]] || '';
+            });
             l = l.map(function (x, i) { return { x: x, i: i, d: vorne(x) }; })
                 .sort(function (a, b) { return a.d - b.d || a.i - b.i; }).map(function (e) { return e.x; });
             l.forEach(function (x) {
