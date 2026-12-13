@@ -20,6 +20,11 @@ Neu 13. Dezember 2026: **KaraFun-Karaoke** am Screen, Reiter „🎤 KaraFun“ 
   Datenbank und wird nicht gespeichert. Angemeldet bleibt das Profil.
 - Jedes Lied beginnt mit Gesang und Hintergrund auf 100 % (`KF_GESANG`); Änderungen am Handy gelten nur für das laufende
   Lied. Lädt die TV-Seite neu, bleibt KaraFun bis zu 60 s offen (`KF_HALTEN`), Lied und Warteschlange laufen weiter.
+- Regler immer langsam setzen (input, 80 ms, change): sonst merkt sich KaraFun den alten Wert und der Gesang fällt alle 20 s auf 0.
+- Sprache: karafun.com liefert fest Englisch; `kf_deutsch` stellt `fetchLanguage` vor dem Laden auf Deutsch (deutsche Listen). Nicht auf
+  karafun.de wechseln – dort gilt die Anmeldung nicht. `st_44` = „Sprache Deutsch“ (`/web/discover/styles/44`), Neuheiten = Filter `news`.
+- Warteschlange verschieben und Neuheiten laufen über KaraFuns Pinia-Speicher (`lager('queue').move`, `lager('songs')`).
+- Reiter „Deutsch“ ist fest hinterlegt. KaraFun nennt „Best of Crooners“ auf Deutsch „Schlager Best-of“ – kein Schlager.
 - Duette haben je Sänger einen Regler, nicht jedes Lied hat Hintergrundgesang; Battles starten erst, wenn Sänger per QR
   beigetreten sind. KaraFun-Logo ausblenden gibt es nur im Pro-Tarif.
 

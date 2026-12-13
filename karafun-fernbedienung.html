@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="google" content="notranslate">
 <title>City Cafe · KaraFun</title>
 <!--
     KARAFUN-FERNBEDIENUNG (Reiter in fernbedienung.html, nur Chef)
@@ -74,14 +75,19 @@
     .lied .plus { width: 84px; min-height: 76px; padding: 0; font-size: 42px; background: var(--blau); color: #fff; flex-shrink: 0; }
     .lied .plus.ok { background: #1fa463; }
     .lied .weg { width: 72px; min-height: 72px; padding: 0; font-size: 32px; background: transparent; color: #ff7b8a; flex-shrink: 0; }
-    .lied .mehr { display: flex; gap: 10px; margin-top: 12px; }
+    #schlange .lied { padding: 10px 8px; } #schlange .oben { gap: 6px; } #schlange .nr { width: 32px; } #schlange .t { font-size: 25px; } #schlange .weg { width: 56px; }
+    .lied .griff { width: 60px; min-height: 72px; padding: 0; font-size: 36px; background: transparent; color: #8fa2d6; flex-shrink: 0; touch-action: none; cursor: grab; }
+    .lied.zieht { position: relative; z-index: 5; border-color: #00e5ff; box-shadow: 0 10px 30px rgba(0,0,0,.6); opacity: .95; }
+    .lied .mehr { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .lied .mehr button { flex: 1; }
 
     .wahl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .wahl button[hidden] { display: none; }
     .wahl button { flex: 1 1 30%; padding: 16px 2px; font-size: 25px; }
     .kacheln { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .kacheln button { padding: 0; overflow: hidden; text-align: left; background: #131a33; border: 1px solid #27325c; display: flex; flex-direction: column; }
-    .kacheln img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0b1024; }
+    /* Cover sind quadratisch und tragen einen Schriftzug: nie beschneiden. */
+    .kacheln img { display: block; width: 100%; height: auto; min-height: 120px; background: #0b1024; }
     .kacheln span { display: block; padding: 12px 14px; font-size: 25px; line-height: 1.2; overflow-wrap: anywhere; }
 
     .unten { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: #151d3b; border-top: 2px solid #3b4a86;
@@ -150,6 +156,8 @@
 
     <h2 id="listen-kopf">🎵 Listen</h2>
     <div class="wahl" id="wahl">
+        <button type="button" data-a="deutsch">Deutsch</button>
+        <button type="button" data-a="neu" id="wahl-neu" hidden>🆕 Neu</button>
         <button type="button" data-a="playlists">Listen</button>
         <button type="button" data-a="tops">Top</button>
         <button type="button" data-a="styles">Genres</button>
@@ -246,8 +254,15 @@
             clearTimeout(spaeter);
             spaeter = setTimeout(function () { senden(art, nr === undefined ? { wert: v } : { wert: v, nr: nr }); }, 200);
         }
-        i.addEventListener('input', function () { setzen(+i.value); });
-        var minus = knopf('−', '', function () { setzen(+i.value - schritt); }), plus = knopf('+', '', function () { setzen(+i.value + schritt); });
+        // Gesamtlautstaerke (Betreiber): ab 70 % feine 3er-Schritte - 70, 73, 76 ... 100.
+        var fein = art === 'laut';
+        function weiter(auf) {
+            var v = +i.value;
+            if (!fein || (auf ? v < 70 : v <= 70)) return auf ? (fein ? Math.min(70, v + schritt) : v + schritt) : v - schritt;
+            return 70 + 3 * (auf ? Math.floor((v - 70) / 3) + 1 : Math.ceil((v - 70) / 3) - 1);
+        }
+        i.addEventListener('input', function () { var v = +i.value; setzen(fein && v > 70 ? 70 + 3 * Math.round((v - 70) / 3) : v); });
+        var minus = knopf('−', '', function () { setzen(weiter(false)); }), plus = knopf('+', '', function () { setzen(weiter(true)); });
         minus.setAttribute('aria-label', name + ' leiser'); plus.setAttribute('aria-label', name + ' lauter');
         zug.appendChild(minus); zug.appendChild(i); zug.appendChild(plus);
         d.appendChild(kopf); d.appendChild(zug); wo.appendChild(d);
@@ -305,7 +320,7 @@
         el('an').hidden = !verb || !s.an;
         if (!s.an) { warAn = false; return; }
         // Listen erst holen, wenn der Player am Screen bereit ist.
-        if (!warAn && !s.laedt && !s.fehler) { warAn = true; if (!el('listen').children.length) listen('playlists'); }
+        if (!warAn && !s.laedt && !s.fehler) { warAn = true; if (!el('listen').children.length) listen('deutsch'); }
         var da = !!s.titel;
         el('titel').textContent = da ? s.titel : 'Noch kein Lied';
         el('von').textContent = da ? s.von : 'Oben suchen oder aus einer Liste nehmen';
@@ -316,6 +331,8 @@
         bildKnopf('k-qr', '🔳', s.qr === false ? 'QR aus' : 'QR an', s.qr === false ? '' : 'gruen');
         gesangZeigen(s, da);
         reglerSetzen('laut', s.laut === undefined ? 100 : s.laut, true);
+        kannSchieben = (s.schlange || []).some(function (x) { return x.z; });      // kann das Steuerprogramm am W1 schon verschieben?
+        if (kannSchieben) el('wahl-neu').hidden = false;
         schlangeZeigen(s.schlange || []);
         uhr();
     }
@@ -328,10 +345,51 @@
     }
     setInterval(uhr, 500);
 
-    var schlangeSig = '';
+    var kannSchieben = false, schlangeSig = '', ziehtGerade = false, schlangeRuhe = 0;
+    // Lied verschieben: sofort am Handy zeigen, der Screen zieht nach. Danach gilt wieder sein Stand.
+    function schieben(l, von, nach) {
+        if (nach < 0 || nach >= l.length || nach === von) return;
+        var nr = function (k) { return l[k].i === undefined ? k : l[k].i; };
+        senden('schlange', { tun: 'schieben', i: nr(von), t: l[von].t, nach: nr(nach), tn: l[nach].t });
+        var plaetze = l.map(function (x, k) { return nr(k); }), neu = l.slice();
+        neu.splice(nach, 0, neu.splice(von, 1)[0]);
+        schlangeRuhe = 0; schlangeSig = '';
+        schlangeZeigen(neu.map(function (x, k) { return Object.assign({}, x, { i: plaetze[k] }); }));
+        schlangeRuhe = Date.now() + 4000;
+        setTimeout(function () { schlangeSig = ''; if (stand) zeigen(); }, 4200);
+    }
+    function ziehbar(griff, d, l, stelle) {
+        griff.addEventListener('pointerdown', function (ev) {
+            ev.preventDefault();
+            griff.setPointerCapture(ev.pointerId);
+            ziehtGerade = true;
+            var zeilen = Array.prototype.slice.call(el('schlange').children), start = ev.clientY + scrollY, ziel = stelle;
+            var mitten = zeilen.map(function (z) { var b = z.getBoundingClientRect(); return b.top + scrollY + b.height / 2; });
+            var hoehe = zeilen.length > 1 ? Math.abs(mitten[1] - mitten[0]) : 0, y = ev.clientY;
+            d.classList.add('zieht');
+            function ruecken() {
+                var weg = y + scrollY - start, m = mitten[stelle] + weg;
+                d.style.transform = 'translateY(' + weg + 'px)';
+                ziel = stelle;
+                mitten.forEach(function (x, k) { if (k > stelle && m > x - hoehe / 2 && k > ziel) ziel = k; if (k < stelle && m < x + hoehe / 2 && k < ziel) ziel = k; });
+                zeilen.forEach(function (z, k) { if (z !== d) z.style.transform = k > stelle && k <= ziel ? 'translateY(' + -hoehe + 'px)' : k < stelle && k >= ziel ? 'translateY(' + hoehe + 'px)' : ''; });
+            }
+            var rollen = setInterval(function () { var r = y < 90 ? -14 : y > innerHeight - 260 ? 14 : 0; if (r) { scrollBy(0, r); ruecken(); } }, 30);
+            function bewegt(e) { y = e.clientY; ruecken(); }
+            function fertig(e) {
+                clearInterval(rollen);
+                griff.removeEventListener('pointermove', bewegt); griff.removeEventListener('pointerup', fertig); griff.removeEventListener('pointercancel', fertig);
+                zeilen.forEach(function (z) { z.style.transform = ''; });
+                d.classList.remove('zieht');
+                ziehtGerade = false;
+                if (e.type === 'pointerup') schieben(l, stelle, ziel);
+            }
+            griff.addEventListener('pointermove', bewegt); griff.addEventListener('pointerup', fertig); griff.addEventListener('pointercancel', fertig);
+        });
+    }
     function schlangeZeigen(l) {
-        var sig = JSON.stringify(l);
-        if (sig === schlangeSig) return;
+        var sig = kannSchieben + JSON.stringify(l);
+        if (sig === schlangeSig || ziehtGerade || Date.now() < schlangeRuhe) return;
         schlangeSig = sig;
         el('schlange-karte').hidden = !l.length;
         el('schlange-kopf').textContent = 'Als Nächstes · ' + l.length;
@@ -346,9 +404,17 @@
             var weg = knopf('✕', 'weg', function () { d.style.opacity = 0.4; senden('schlange', { tun: 'weg', i: i, t: x.t }); });
             weg.setAttribute('aria-label', 'Entfernen');
             o.appendChild(weg);
+            if (l.length > 1 && kannSchieben) {
+                var griff = knopf('☰', 'griff', function () {});
+                griff.setAttribute('aria-label', x.t + ' verschieben');
+                ziehbar(griff, d, l, stelle);
+                o.appendChild(griff);
+            }
             d.appendChild(o);
             var taten = [['▶ Sofort', function () { senden('schlange', { tun: 'sofort', i: i, t: x.t }); }]];
-            if (stelle) taten.push(['⏭ Vorziehen', function () { senden('schlange', { tun: 'naechstes', i: i, t: x.t }); }]);
+            if (stelle && !kannSchieben) taten.push(['⏭ Vorziehen', function () { senden('schlange', { tun: 'naechstes', i: i, t: x.t }); }]);
+            if (stelle && kannSchieben) taten.push(['▲ Höher', function () { schieben(l, stelle, stelle - 1); }], ['⏭ Ganz vor', function () { schieben(l, stelle, 0); }]);
+            if (stelle < l.length - 1 && kannSchieben) taten.push(['▼ Tiefer', function () { schieben(l, stelle, stelle + 1); }]);
             aufklappen(d, t, taten);
             box.appendChild(d);
         });
@@ -433,13 +499,46 @@
             liederZeigen(box, l, seite);
         });
     }
+    // Betreiber: Schlager, Deutscher Pop usw. stehen in allen Listen ganz oben (Genres haben nur ein Bild, darum nach Adresse).
+    var VORNE = ['playlists/223', 'styles/44', 'playlists/232', 'playlists/198', 'playlists/199', 'tops/24', 'styles/59'];
+    function vorne(x) {
+        var k = VORNE.indexOf(String(x.pfad).split('/').slice(-2).join('/'));
+        return k >= 0 ? k : DEUTSCH.test(x.name || '') ? 50 : 99;
+    }
+    // Neuerscheinungen: deutsch und international getrennt.
+    function neuesZeigen(art) {
+        fragen('listen', 'neu', { art: art }, 'Neuerscheinungen werden geladen …', function (box, l) {
+            var um = machen('div', 'wahl');
+            [['deutsch', 'Neu · Deutsch'], ['international', 'Neu · International']].forEach(function (x) {
+                um.appendChild(knopf(x[1], x[0] === art ? 'an' : '', function () { neuesZeigen(x[0]); }));
+            });
+            box.appendChild(um);
+            if (!l.length) { box.appendChild(machen('div', 'leer', 'Nichts gefunden.')); return; }
+            // Zum Vormerken sucht der Screen das Lied ueber seinen Titel.
+            l.forEach(function (x) { box.appendChild(liedZeile(x, '/web/search?q=' + encodeURIComponent(x.t).replace(/'/g, '%27'))); });
+        });
+    }
+    var DEUTSCH = /deutsch|schlager|volksmusik|ndw|neue deutsche|german|österreich|austro|schweiz|ballermann|mallorca|après|apres|oktoberfest|wiesn|karneval|fasching/i;
+    // Reiter "Deutsch" (Betreiber: Schlager muss leicht zu finden sein): feste Auswahl, ohne Wartezeit.
+    var COVER = 'https://cdnaws.recis.io/i/api/';
+    var DEUTSCHE = [['playlists/223', 'Deutsche Schlager', '01f460ffd9bacc'], ['styles/44', 'Deutsche Hits', '0001438915ef25'],
+        ['styles/59', 'Alle Schlager', '000370f408a14d'], ['playlists/232', 'Deutscher Pop', '01f5b72ed1f561'],
+        ['playlists/198', 'Deutscher Rock', '0004c70af5b781'], ['playlists/199', 'Deutscher Hip-Hop', '0004c70bf6d0b0']]
+        .map(function (x) { return { pfad: '/web/discover/' + x[0], name: x[1], bild: COVER + x[2] + '/sq500.jpg' }; });
     function listen(art) {
         Array.prototype.forEach.call(el('wahl').children, function (b) { b.className = b.dataset.a === art ? 'an' : ''; });
         if (art === 'favoriten') { listeOeffnen({ pfad: '/web/favorites', name: 'Favoriten' }); return; }
+        if (art === 'neu') { neuesZeigen('deutsch'); return; }
         if (art === 'battle') { listeOeffnen({ pfad: '/web/discover/battles', name: 'Battles' }); return; }
-        fragen('listen', 'listen', { art: art }, 'Wird geladen …', function kacheln(box, l) {
+        if (art === 'deutsch') { delete offen.listen; el('listen').textContent = ''; kacheln(el('listen'), DEUTSCHE); return; }
+        fragen('listen', 'listen', { art: art }, 'Wird geladen …', kacheln);
+        function kacheln(box, l) {
             if (!l.length) { box.appendChild(machen('div', 'leer', 'Nichts gefunden.')); return; }
             var k = machen('div', 'kacheln');
+            // KaraFun nennt "Best of Crooners" (Sinatra) auf Deutsch "Schlager Best-of".
+            l.forEach(function (x) { if (/playlists\/20$/.test(x.pfad)) x.name = 'Best of Crooners'; });
+            l = l.map(function (x, i) { return { x: x, i: i, d: vorne(x) }; })
+                .sort(function (a, b) { return a.d - b.d || a.i - b.i; }).map(function (e) { return e.x; });
             l.forEach(function (x) {
                 var b = knopf('', '', function () {
                     listeOeffnen(x, function () { delete offen.listen; el('listen').textContent = ''; kacheln(el('listen'), l); });
@@ -449,7 +548,7 @@
                 k.appendChild(b);
             });
             box.appendChild(k);
-        });
+        }
     }
     Array.prototype.forEach.call(el('wahl').children, function (b) { b.addEventListener('click', function () { listen(b.dataset.a); }); });
     function sucheLeeren() { delete offen.gefunden; el('gefunden').textContent = ''; el('text').value = ''; }

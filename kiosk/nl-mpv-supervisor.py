@@ -1003,7 +1003,7 @@ KF_APPID = "chrome-www.karafun.com"
 KF_GESANG = 100          # Betreiber 13.12.2026: jedes Lied beginnt mit Gesang und Hintergrund auf 100 %
 KF_HALTEN = 60           # so lange bleibt KaraFun offen, wenn die TV-Seite neu laedt
 KF_MERKER = os.path.expanduser("~/.config/citycafe-karafun.json")
-KF_SEITEN = re.compile(r"/web/(discover/(playlists|tops|styles)/\d+|discover/battles|favorites|history|search\?q=[^\s\"'<>]{1,400})")
+KF_SEITEN = re.compile(r"/web/(discover/(playlists|tops|styles)/\d+|discover/battles|discover/news|favorites|history|search\?q=[^\s\"'<>]{1,400})")
 KF = {"seite": None, "soll": {}}
 
 # Helfer im Player. Knoepfe werden an ihren Symbolen erkannt, nicht am Text (Sprache egal).
@@ -1013,8 +1013,10 @@ addEventListener('contextmenu', e => e.preventDefault());
 const w = ms => new Promise(r => setTimeout(r, ms));
 const knopf = s => { const u = document.querySelector('button use[href="#svg-' + s + '"]'); return u && u.closest('button'); };
 const txt = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
-const setzen = (i, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, String(v));
-  i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); };
+// KaraFun uebernimmt den Wert erst beim Loslassen (change) - und nur, wenn seit dem Ziehen etwas Zeit verging.
+// Sonst steht der Regler zwar richtig, KaraFun merkt sich aber den alten Wert und faellt darauf zurueck.
+const setzen = async (i, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, String(v));
+  i.dispatchEvent(new Event('input', { bubbles: true })); await w(80); i.dispatchEvent(new Event('change', { bubbles: true })); };
 const regler = () => [...document.querySelectorAll('input[type=range][id]')].filter(i => /song-settings-track|_pitch$|_tempo$/.test(i.id));
 const anpassen = () => [...document.querySelectorAll('button')].find(b => b.querySelector('use[href="#svg-feature-soundcustomisation-outline"]') && txt(b).length > 1);
 const oeffnen = async () => { if (!regler().length) { const b = anpassen(); if (!b || b.disabled) return false; b.click(); await w(600); } return regler().length > 0; };
@@ -1027,6 +1029,7 @@ const spuren = () => { const r = regler(), sp = r.filter(i => /track/.test(i.id)
   let hg = sp.find(i => /back(ing|ground)|hintergrund|begleit|chor/i.test(beschriftung(i)));
   if (!hg && sp.length > 1 && ton && farbe(sp[0]) === farbe(ton)) hg = sp[0];
   return { hg: hg || null, stimmen: sp.filter(i => i !== hg) }; };
+const lager = n => { try { return document.querySelector('#app').__vue_app__.config.globalProperties.$pinia._s.get(n); } catch (e) { return null; } };
 const schlange = () => [...document.querySelectorAll('tr[drag-index]')].filter(r => r.closest('[role=grid]').getBoundingClientRect().x > innerWidth / 2);
 const zeilen = () => { const o = [];
   document.querySelectorAll('li[role=option]').forEach(l => { const t = l.querySelector('time'); if (!t) return;
@@ -1048,12 +1051,18 @@ window.__cc = {
       if (!r || m.size >= max || (i && m.size === vor && r.scrollTop + r.clientHeight >= r.scrollHeight - 5)) break;
       r.scrollTop += r.clientHeight * 0.8; await w(220); }
     if (r) r.scrollTop = 0; return [...m.values()].slice(0, max); },
-  async listen() { const l = new Map(); for (let i = 0; i < 16 && l.size < 4; i++) { await w(250);
-      document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href');
+  async listen() { const l = new Map(); let r = null;
+    const lesen = () => document.querySelectorAll('a[href]').forEach(a => { const h = a.getAttribute('href');
         if (/^\/web\/discover\/(playlists|tops|styles)\/\d+$/.test(h)) { const im = a.querySelector('img'); const n = txt(a) || (im && im.alt) || a.title || a.getAttribute('aria-label') || txt(a.parentElement);
           // Bei den Genres steht der Name nur im Bild - dann ohne Text weitergeben.
-          if (n || (im && im.src.startsWith('https:'))) l.set(h, { pfad: h, name: n.slice(0, 60), bild: im ? im.src : '' }); } }); }
-    return [...l.values()].slice(0, 80); },
+          const b = im && /^https:.*\/i\/api\//.test(im.src) ? im.src : '';      // sonst KaraFuns Platzhalter "K"
+          if (!r) { r = a; while (r && !(r.scrollHeight > r.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(r).overflowY))) r = r.parentElement; }
+          if (n || b) l.set(h, { pfad: h, name: n.slice(0, 60), bild: b || (l.get(h) || {}).bild || '' }); } });
+    for (let i = 0; i < 16 && l.size < 4; i++) { await w(250); lesen(); }
+    // Die Cover laedt KaraFun erst, wenn sie ins Bild kommen: einmal durchblaettern.
+    if (r) { r.scrollTop = 0; for (let i = 0; i < 30 && [...l.values()].some(x => !x.bild); i++) { await w(160); lesen();
+        if (r.scrollTop + r.clientHeight >= r.scrollHeight - 5) { await w(250); lesen(); break; } r.scrollTop += r.clientHeight * 0.9; } r.scrollTop = 0; }
+    return [...l.values()].slice(0, 100); },
   async ort(s) { const r = rolle(); if (r) { r.scrollTop = 0; await w(150); }
     for (let i = 0; i < 25; i++) { const z = zeilen().find(z => gleich(z, s)); if (z) { z.el.scrollIntoView({ block: 'center' }); await w(150);
         const b = z.el.getBoundingClientRect(); return [b.x + Math.min(160, b.width / 3), b.y + b.height / 2]; }
@@ -1061,20 +1070,40 @@ window.__cc = {
   schlangeZahl() { return schlange().length; },
   schlangeOrt(i, t) { const r = schlange()[i]; if (!r || (t && !txt(r).includes(t))) return null; r.scrollIntoView({ block: 'center' });
     const b = r.getBoundingClientRect(); return [b.x + Math.min(180, b.width / 3), b.y + b.height / 2]; },
+  // Lied i an die Stelle z: KaraFuns eigene Funktion (mit Maus-Ereignissen laesst sich die Liste nicht ziehen).
+  async schieben(i, t, z, tz) { const r = schlange(), q = lager('queue'); if (i === z) return true;
+    if (!q || !r[i] || !r[z] || !txt(r[i]).includes(t) || !txt(r[z]).includes(tz)) return false;
+    // Ein laufendes Lied steht in KaraFuns Liste noch vorne, in der Anzeige nicht mehr: Versatz ausgleichen,
+    // sonst wuerde das laufende Lied verschoben (und damit abgebrochen).
+    const nr = e => +e.getAttribute('drag-index'), alle = [...q.rawQueue], versatz = alle.length - 1 - Math.max(...r.map(nr));
+    const a = alle[nr(r[i]) + versatz], b = alle[nr(r[z]) + versatz]; if (versatz < 0 || versatz > 1 || !a || !b) return false;
+    if (a.content.title !== t || b.content.title !== tz) return false;
+    if (knopf('musiccontrol-pause') && q.current && [a.id, b.id].includes(q.current.id)) return false;
+    await q.move({ ids: [a.id], groupId: a.groupId || '', toIndex: nr(r[z]) + versatz + (z > i ? 1 : 0) }); await w(400);
+    const neu = schlange()[z]; return !!neu && txt(neu).includes(t); },
+  // Neuerscheinungen, getrennt nach Sprache: st_44 ist KaraFuns Filter "Deutsch".
+  async neu(art) { const s = lager('songs'); if (!s) return [];
+    const hole = async (f, n) => { const o = []; for (let k = 0; k < n; k += 500) { const r = await s.getSongQuery(f).load({ offset: k, limit: 500 }); o.push(...r.items); if (!r.items.length || o.length >= r.total) break; } return o; };
+    if (!window.__ccDeutsch) window.__ccDeutsch = (await hole('st_44', 6000)).filter(x => x.type === 'song');
+    const ids = new Set(window.__ccDeutsch.map(x => x.content.id));
+    const l = (await hole('news', 1000)).filter(x => x.type === 'song' && ids.has(x.content.id) === (art === 'deutsch'));
+    // Deutsche Neuheiten sind nur eine Handvoll: dahinter die uebrigen deutschen Lieder aus diesem und dem letzten Jahr.
+    if (art === 'deutsch') { const da = new Set(l.map(x => x.content.id)), jahr = new Date().getFullYear();
+      for (const j of [jahr, jahr - 1]) l.push(...window.__ccDeutsch.filter(x => x.content.year === j && !da.has(x.content.id))); }
+    return l.slice(0, 150).map(x => { const c = x.content;
+      return { t: c.title, a: c.artist.name, d: String(Math.floor(c.len / 60)).padStart(2, '0') + ':' + String(c.len % 60).padStart(2, '0'), bild: 'https://cdnaws.recis.io/i/api/' + c.imageId + '/sq100.jpg', zu: false }; }); },
   async menue(symbol) { for (let i = 0; i < 12; i++) { await w(100); const m = [...document.querySelectorAll('[role=menuitem]')].find(e => e.querySelector('use[href="#svg-' + symbol + '"]'));
       if (m) { m.click(); return true; } } return false; },
   menueOffen() { return !!document.querySelector('[role=menuitem]'); },
   seite() { return location.pathname + location.search; },
   druecken(symbol) { const b = knopf(symbol); if (!b || b.disabled) return false; b.click(); return true; },
   async springen(sek) { const b = anpassen(); if (!b) return false; const i = [...document.querySelectorAll('input[type=range]')].find(x => !x.id && x.max !== '100'); if (!i) return false;
-    // Der Balken nimmt den Wert erst an, wenn zwischen Ziehen und Loslassen etwas Zeit liegt.
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, String(sek)); i.dispatchEvent(new Event('input', { bubbles: true }));
-    await w(80); i.dispatchEvent(new Event('change', { bubbles: true })); return true; },
-  laut(v) { const i = [...document.querySelectorAll('input[type=range]')].find(x => !x.id && x.max === '100'); if (!i) return false; setzen(i, v); return true; },
+    await setzen(i, sek); return true; },
+  async laut(v) { const i = [...document.querySelectorAll('input[type=range]')].find(x => !x.id && x.max === '100'); if (!i) return false; await setzen(i, v); return true; },
   async stellen(art, v, nr) { if (!await oeffnen()) return false; const { hg, stimmen } = spuren();
     const ziel = art === 'hintergrund' ? [hg] : art === 'gesang' ? stimmen.filter((s, i) => nr === undefined || nr === null || i === nr)
       : regler().filter(i => i.id.endsWith(art === 'tonart' ? '_pitch' : '_tempo'));
-    ziel.filter(Boolean).forEach(i => setzen(i, v)); return ziel.filter(Boolean).length > 0; },
+    for (const i of ziel.filter(Boolean)) await setzen(i, v); return ziel.filter(Boolean).length > 0; },
   async qr(an) { let c = null; const finde = () => [...document.querySelectorAll('input[type=checkbox]')].filter(i => /karafun\.com\/\d+/.test((i.closest('dialog,[popover],form') || document.body).innerText) && !i.id)[0];
     c = finde(); if (!c || !c.getClientRects().length) { const b = knopf('feature-phoneremote-outline') || knopf('feature-phoneremote-filled'); if (!b) return null; b.click(); await w(700); c = finde(); }
     if (!c) return null; if (an !== null && c.checked !== an) { c.click(); await w(250); } const s = c.checked;
@@ -1093,7 +1122,7 @@ window.__cc = {
       tonart: wert('_pitch'), tempo: wert('_tempo'), angemeldet: !document.querySelector('a[href*="lnk=LOGINLNK"]'),
       schlange: schlange().map(r => { const c = [...r.children], i = c.findIndex(x => x.tagName === 'TH'); return { t: txt(c[i]), a: txt(c[i + 1]), s: txt(c[i + 2]), b: !!r.querySelector('use[href="#svg-songtype-battle-outline"]') }; })
         // Ein geladenes, noch nicht gestartetes Lied steht auch in der Schlange - hier nicht doppelt zeigen.
-        .map((x, i) => Object.assign(x, { i })).filter(x => !(x.i === 0 && !knopf('musiccontrol-pause') && z[0] === x.t && z[1] === x.a)).slice(0, 40) }; }
+        .map((x, i) => Object.assign(x, { i, z: 1 })).filter(x => !(x.i === 0 && !knopf('musiccontrol-pause') && z[0] === x.t && z[1] === x.a)).slice(0, 40) }; }
 }; window.__cc.stempel = STEMPEL; return 1; })()"""
 # Der Player ueberlebt einen Neustart des Supervisors - eine neue Fassung muss die alte ersetzen.
 KF_JS = KF_JS.replace("STEMPEL", str(zlib.crc32(KF_JS.encode())))
@@ -1243,6 +1272,18 @@ def kf_profil_einstellen():
         log(f"KaraFun: Profil nicht eingestellt: {e}")
 
 
+def kf_deutsch(s):
+    """karafun.com liefert fest Englisch, karafun.de fest Deutsch - die Anmeldung gilt aber nur je Adresse.
+    Darum bei karafun.com die Sprache vor dem Laden auf Deutsch stellen: deutsche Listen und Texte am TV."""
+    s.ruf("Page.enable")                   # ohne das wirkt der naechste Aufruf nicht
+    s.ruf("Page.addScriptToEvaluateOnNewDocument", source="Object.defineProperty(window, 'fetchLanguage', "
+          "{ configurable: true, get: () => () => 'de', set() {} });")
+    if s.js("window.currentLanguage") == "de" or s.js("!!document.querySelector('button use[href=\"#svg-musiccontrol-pause\"]')"):
+        return                             # passt schon, oder es laeuft gerade ein Lied
+    s.ruf("Page.reload")
+    time.sleep(1)
+
+
 def kf_starten():
     """Chromium mit dem KaraFun-Player starten, falls er nicht schon laeuft, und das Zweitbild oeffnen."""
     if not kf_ziele():
@@ -1267,6 +1308,7 @@ def kf_starten():
     if not ziel:
         return None
     s = KfSeite(ziel["id"])
+    kf_deutsch(s)
     for _ in range(40):
         try:
             if s.js("!!document.querySelector('button use[href*=\"svg-screen-duplicate\"]')"):
@@ -1374,6 +1416,8 @@ def kf_auftrag(s, a):
         pfad = {"tops": "/web/discover/tops", "styles": "/web/discover/styles"}.get(a.get("art"), "/web/discover/playlists")
         s.cc(f"gehe({json.dumps(pfad)})")
         return s.cc("listen()"), ""
+    if was == "neu":
+        return s.cc(f"neu({json.dumps('deutsch' if a.get('art') == 'deutsch' else 'international')})"), ""
     if was == "liste":
         pfad = str(a.get("pfad") or "")
         if not KF_SEITEN.fullmatch(pfad):
@@ -1410,7 +1454,11 @@ def kf_auftrag(s, a):
         return None, f"✓ {lied['t']}"
     if was == "anmelden":
         return None, kf_anmelden(s, str(a.get("mail") or ""), str(a.get("pw") or ""))
-    if was == "schlange":
+    if was == "schlange" and a.get("tun") == "schieben":
+        von, t, nach, tz = int(a.get("i") or 0), str(a.get("t") or ""), int(a.get("nach") or 0), str(a.get("tn") or "")
+        if not s.cc(f"schieben({von}, {json.dumps(t)}, {nach}, {json.dumps(tz)})"):
+            return None, "Verschieben hat nicht geklappt – die Liste hat sich geändert"
+    elif was == "schlange":
         symbol = {"weg": "interface-delete-outline", "sofort": "musiccontrol-play",
                   "naechstes": "songmenu-playafter-outline"}.get(a.get("tun"))
         ort = symbol and s.cc(f"schlangeOrt({int(a.get('i') or 0)}, {json.dumps(str(a.get('t') or ''))})")
