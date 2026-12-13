@@ -1000,6 +1000,8 @@ KF_PORT = int(os.environ.get("CITYCAFE_KF_PORT", "9223"))
 KF_PROFIL = os.path.expanduser("~/.config/chromium-karafun")
 KF_ADRESSE = "https://www.karafun.com/web/"
 KF_APPID = "chrome-www.karafun.com"
+KF_GESANG = 100          # Betreiber 13.12.2026: jedes Lied beginnt mit Gesang und Hintergrund auf 100 %
+KF_HALTEN = 60           # so lange bleibt KaraFun offen, wenn die TV-Seite neu laedt
 KF_MERKER = os.path.expanduser("~/.config/citycafe-karafun.json")
 KF_SEITEN = re.compile(r"/web/(discover/(playlists|tops|styles)/\d+|discover/battles|favorites|history|search\?q=[^\s\"'<>]{1,400})")
 KF = {"seite": None, "soll": {}}
@@ -1213,7 +1215,7 @@ def kf_merken(**werte):
 
 
 def kf_gemerkt():
-    """Was der Chef zuletzt eingestellt hat: Gesang, Hintergrundgesang, QR (Standard: an)."""
+    """Was der Chef zuletzt eingestellt hat: QR-Code am Bild (Standard: an)."""
     try:
         with open(KF_MERKER) as f:
             return {"qr": True, **json.load(f)}
@@ -1301,12 +1303,13 @@ def kf_stellen(s, art, wert, nr=None):
         # Eine Duett-Stimme einzeln: der gemeinsame Wert gilt nur noch fuer die anderen.
         alle = KF["soll"].pop(("gesang", None))
         KF["soll"].update({("gesang", i): list(alle) for i in range(8) if i != nr})
-    KF["soll"][(art, nr)] = [int(wert), 0, 0]   # Wert, wie oft er schon gehalten hat, Versuche
+    KF["soll"][(art, nr)] = [int(wert), 0]      # Wert, vergebliche Versuche am Stueck
 
 
 def kf_nachstellen(s, stand):
-    """KaraFun setzt die Regler beim Laden eines Liedes zurueck. Deshalb jeden gewuenschten Wert
-    pruefen und neu setzen, bis er bei laufendem Lied dreimal gehalten hat."""
+    """KaraFun setzt die Regler beim Laden eines Liedes zurueck - und manchmal auch mittendrin
+    (13.12.2026: "Beat It" fiel ohne Befehl von 100 auf 0). Deshalb jeden gewuenschten Wert das ganze
+    Lied lang pruefen und neu setzen; nach 15 vergeblichen Versuchen am Stueck aufgeben."""
     if not stand["regler"] or not stand["spielt"]:
         return False
     neu = False
@@ -1316,9 +1319,9 @@ def kf_nachstellen(s, stand):
         else:
             ist = [stand[art]] if stand.get(art) is not None else []
         passt = all(v == soll[0] for v in ist)
-        soll[1] = soll[1] + 1 if passt else 0
-        soll[2] += 1
-        if soll[1] >= 3 or soll[2] > 15:   # haelt - oder KaraFun nimmt ihn nicht an
+        soll[1] = 0 if passt else soll[1] + 1
+        if soll[1] > 15:                   # KaraFun nimmt ihn nicht an
+            log(f"KaraFun: {art} bleibt nicht auf {soll[0]}")
             del KF["soll"][(art, nr)]
         elif not passt:
             s.cc(f"stellen('{art}', {soll[0]}, {json.dumps(nr)})")
@@ -1426,9 +1429,7 @@ def kf_auftrag(s, a):
     elif was in ("gesang", "hintergrund"):
         wert = max(0, min(100, int(a.get("wert") or 0)))
         nr = a.get("nr") if isinstance(a.get("nr"), int) else None
-        kf_stellen(s, was, wert, nr)
-        if nr is None:                     # eine einzelne Duett-Stimme gilt nur fuer dieses Lied
-            kf_merken(**{was: wert})
+        kf_stellen(s, was, wert, nr)       # gilt fuer dieses Lied, das naechste beginnt wieder bei KF_GESANG
     elif was == "tonart":
         kf_stellen(s, "tonart", max(-6, min(6, int(a.get("wert") or 0))))
     elif was == "tempo":
@@ -1440,19 +1441,30 @@ def kf_auftrag(s, a):
     return None, ""
 
 
+# kfLauf schreibt index.html (kfMerken) alle 15 s und beim Verlassen der Seite; nicht lesbar = Seite baut noch auf.
+KF_LAEDT = ("(() => { try { const l = JSON.parse(localStorage.getItem('kfLauf') || 'null'); "
+            "return !!l && Date.now() - l.ts < 45000; } catch (e) { return true; } })()")
+
+
 def kf_schleife(seite_holen):
     """Eigener Faden: haelt Player und Fenster, fuehrt Auftraege aus und meldet den Stand."""
-    erledigt, lied, zuletzt, hinweis = None, None, 0.0, ""
+    erledigt, lied, zuletzt, hinweis, weg = None, None, 0.0, "", 0.0
     while True:
         time.sleep(0.4)
         try:
             seite = seite_holen()
             if not seite:
                 continue
-            w = json.loads(cdp_eval(seite, "JSON.stringify({an: !!window.kfAn, "
+            w = json.loads(cdp_eval(seite, "JSON.stringify({an: !!window.kfAn, laedt: " + KF_LAEDT + ", "
                                            "auf: window.kfAuftraege || [], rect: window.kfRect ? window.kfRect() : null})") or "{}")
             if erledigt is None:           # nach einem Neustart nichts Altes wiederholen
                 erledigt = {a.get("id") for a in w.get("auf") or []}
+            # Laedt die TV-Seite neu, ist kfAn kurz weg: Lied und Warteschlange weiterlaufen lassen,
+            # bis kfFortsetzen() wieder uebernimmt. "Beenden" loescht kfLauf und wirkt sofort.
+            weg = 0.0 if w.get("an") else weg or time.time()
+            KF["haelt"] = bool(weg and w.get("laedt", True) and time.time() - weg < KF_HALTEN and (KF["seite"] or kf_ziele()))
+            if KF["haelt"]:
+                continue
             if not w.get("an"):
                 erledigt |= {a.get("id") for a in w.get("auf") or []}
                 if KF["seite"] or (time.time() - zuletzt > 30 and kf_ziele()):
@@ -1496,9 +1508,9 @@ def kf_schleife(seite_holen):
                 stand = s.cc("stand(true)")
                 jetzt = (stand["titel"], stand["von"])
                 if stand["titel"] and jetzt != lied:
-                    # Neues Lied: Gesang und Hintergrund so, wie der Chef sie zuletzt wollte.
-                    lied, gemerkt = jetzt, kf_gemerkt()
-                    KF["soll"] = {(art, None): [int(gemerkt[art]), 0, 0] for art in ("gesang", "hintergrund") if art in gemerkt}
+                    # Neues Lied: Gesang und Hintergrund voll (KaraFun selbst beginnt mit Gesang 0).
+                    lied = jetzt
+                    KF["soll"] = {(art, None): [KF_GESANG, 0] for art in ("gesang", "hintergrund")}
                 if kf_nachstellen(s, stand):
                     stand = s.cc("stand(true)")
                 stand["qr"] = KF.get("qr")
@@ -4676,7 +4688,7 @@ def main():
         dj_kanal = (state.get("djKanal") or "").lower() if state.get("dj") else ""
 
         # Was soll mpv gerade zeigen?
-        if state.get("spiel") or state.get("kf"):
+        if state.get("spiel") or state.get("kf") or KF.get("haelt"):
             # Karaoke (KaraFun) und Kartenspiel hat Vorrang: das mpv-Fenster wuerde den Tisch zudecken.
             want = None
         elif youtube and state.get("aktiv"):

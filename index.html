@@ -8742,7 +8742,7 @@
                 document.getElementById('kf-hinweis').textContent = 'Karaoke startet gleich …';
                 if (ytmAktiv()) { ytmSpielPause = true; ytmMelden(); }     // geht danach von selbst weiter (ytmTakt)
                 window.kfAn = true;
-                kfMerken();                  // runMasterSequence kann die Seite fuer ein Update neu laden
+                kfMerken();
                 cancelSequenceTimers();
                 nlFernWidgetAbraeumen();
                 runMasterSequence();
@@ -8836,6 +8836,7 @@
             }
         }, 500);
         setInterval(() => { if (window.kfAn) kfMerken(); }, 15000);
+        addEventListener('pagehide', () => { if (window.kfAn) kfMerken(); });   // Neuladen: volle 45 s zum Weitermachen
         function kfFortsetzen() {
             try {
                 const l = JSON.parse(localStorage.getItem('kfLauf') || 'null');
@@ -16003,6 +16004,7 @@
         // Aus runMasterSequence(): true, wenn die Seite gerade neu laedt.
         function updateJetztNeuladen() {
             if (!updateWartet) return false;
+            if (window.kfAn) return false;       // Karaoke laeuft: erst nach "Beenden" neu laden
             if (window.ktSpielLaeuft && window.ktSpielLaeuft()) return false;
             if (typeof nlFernAktiv === 'function' && nlFernAktiv()) return false;
             if (mediaStateIndex === ROULETTE_SLOT_INDEX) return false;   // Roulette startet gleich

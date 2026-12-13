@@ -18,6 +18,8 @@ Neu 13. Dezember 2026: **KaraFun-Karaoke** am Screen, Reiter „🎤 KaraFun“ 
   `yt/treffer`) – dort gelten die vorhandenen Firebase-Regeln, keine Änderung nötig.
 - Anmeldung einmal über die Fernbedienung; Passwort geht nur RSA-verschlüsselt (Einmal-Schlüssel in `yt/jetzt`) durch die
   Datenbank und wird nicht gespeichert. Angemeldet bleibt das Profil.
+- Jedes Lied beginnt mit Gesang und Hintergrund auf 100 % (`KF_GESANG`); Änderungen am Handy gelten nur für das laufende
+  Lied. Lädt die TV-Seite neu, bleibt KaraFun bis zu 60 s offen (`KF_HALTEN`), Lied und Warteschlange laufen weiter.
 - Duette haben je Sänger einen Regler, nicht jedes Lied hat Hintergrundgesang; Battles starten erst, wenn Sänger per QR
   beigetreten sind. KaraFun-Logo ausblenden gibt es nur im Pro-Tarif.
 

@@ -60,6 +60,8 @@
     .regler.aus { opacity: 0.4; pointer-events: none; }
     details > summary { font-weight: 700; cursor: pointer; padding: 12px 0; color: #aebde0; border-top: 1px solid #222b50; }
     details.karte { margin-top: 14px; }
+    details.karte > summary small { margin-left: 12px; font-size: .68em; font-weight: 600; color: #aebde0; }
+    details.karte[open] > summary small { display: none; }
     details.karte > summary { border: 0; padding: 6px 0; color: #f2f5ff; font-size: 30px; font-weight: 800; }
 
     .lied { background: #131a33; border: 1px solid #27325c; border-radius: 18px; padding: 12px; margin-top: 10px; }
@@ -139,11 +141,10 @@
     </form>
     <div id="gefunden"></div>
 
-    <h2>🎙 Gesang</h2>
-    <div class="karte">
+    <details class="karte" id="gesang-karte" open><summary>🎙 Gesang<small id="gesang-kurz"></small></summary>
         <div id="reglerkarte"></div>
         <details><summary>Lautstärke &amp; Tonart</summary><div id="reglermehr"></div></details>
-    </div>
+    </details>
 
     <details class="karte" id="schlange-karte" hidden><summary id="schlange-kopf"></summary><div id="schlange"></div></details>
 
@@ -257,6 +258,11 @@
     // Gesang: normale Lieder haben eine Stimme, Duette je Saenger eine - und nicht jedes Lied
     // hat Hintergrundgesang. Die Karte wird nur neu gebaut, wenn sich die Stimmen aendern.
     var stimmenSig = null;
+    // Auf oder zu merkt sich das Handy.
+    try { if (localStorage.getItem('kfGesangZu') === '1') el('gesang-karte').open = false; } catch (e) {}
+    el('gesang-karte').addEventListener('toggle', function () {
+        try { localStorage.setItem('kfGesangZu', el('gesang-karte').open ? '0' : '1'); } catch (e) {}
+    });
     function gesangZeigen(s, da) {
         var g = da ? s.gesang || [] : [], hg = !da || (s.hintergrund !== null && s.hintergrund !== undefined);
         var sig = JSON.stringify([!!(da && s.battle), hg, g.length > 1 ? g.map(function (x) { return [x.n, x.f]; }) : g.length]);
@@ -271,10 +277,12 @@
                 if (hg) reglerBauen(box, 'hintergrund', 'Hintergrund', 0, 100, 10, prozent);
             }
         }
+        // Zugeklappt steht das Wichtigste neben der Ueberschrift.
+        el('gesang-kurz').textContent = !da ? '' : s.battle ? '⚔ Battle' : g.map(function (x) { return prozent(x.v); }).join(' / ');
         if (da && s.battle) return;
         if (g.length > 1) g.forEach(function (x, i) { reglerSetzen('gesang' + i, x.v, true); });
-        else reglerSetzen('gesang', g.length ? g[0].v : 0, g.length > 0);
-        if (hg) reglerSetzen('hintergrund', s.hintergrund || 0, da);
+        else reglerSetzen('gesang', g.length ? g[0].v : 100, g.length > 0);
+        if (hg) reglerSetzen('hintergrund', da ? s.hintergrund : 100, da);
     }
     reglerBauen(el('reglermehr'), 'laut', 'Lautstärke gesamt', 0, 100, 5, prozent);
     reglerBauen(el('reglermehr'), 'tonart', 'Tonart', -6, 6, 1, mitPlus(''));
@@ -282,7 +290,7 @@
     function reglerSetzen(art, v, da) {
         var r = regler[art];
         r.kasten.classList.toggle('aus', !da);
-        if (Date.now() > r.ruhe) r.zeigen(da ? v : 0);
+        if (Date.now() > r.ruhe) r.zeigen(v);
     }
 
     // --- Stand vom Screen ----------------------------------------------------
