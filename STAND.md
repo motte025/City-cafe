@@ -32,6 +32,8 @@ Neu 14. Dezember 2026: **Roulette im neuen Aussehen** (gleich wie auf der Spiele
 - Spielertafel: Schrift mit 12 Spielern rund 50 % größer (30 statt 20 px am TV). Die Breite war der Engpass: Spalte „Runde“ entfällt am
   TV, Überschriften klein, ▸ liegt frei. Lange Namen kürzt `namen.ts` auf 7 Zeichen (Vorname; nur bei zwei gleichen mit Buchstaben vom
   Nachnamen), am Siegerbildschirm steht der ganze Name. Keine Spalte „Platz“: der Platz steht im Jeton, ▸ zeigt den Nächsten. Rechtes Feld liegt im Spiel auf der Mitte vom Kessel.
+  Seit 14.12. mittags: im Spiel ist die Spielertafel 3,9 vw breiter, das rechte Feld schmaler (13,6 vw), der Kessel rückt nach rechts. Mehr Abstand
+  Name–Wurf–Rest–Aus mit, Überschriften größer und heller (Ende von `schoen.css`). Gemessen wird mit den breitesten Ziffern („8“).
 - Tischbilder: Holz, Glas und Kanten aus der W1-Hochrechnung, Filzstruktur und Goldfarbe vom Original (Real-ESRGAN glättet den Filz
   und färbt Gold orange) – bei neuen Bildern immer alt und neu nebeneinander vergleichen.
 - `tests/cycle.test.ts` prüft noch 30 statt 12 Runden und schlägt seit 02.11. fehl (nur der Test ist alt).
