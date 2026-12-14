@@ -132,3 +132,14 @@
 @media(orientation:landscape) and (min-height:561px){.display-page.match-on:not(.viele) .match-head .eyebrow{letter-spacing:.1em}}
 .display-page .match-turn .match-chip{line-height:1.1}
 @media(orientation:landscape) and (min-height:561px){.display-page.match-on .match-table thead th:last-child{padding-left:calc(var(--f)*.4)!important}.display-page.match-on .match-table tbody th{padding-left:calc(var(--f)*.45)!important}.display-page.match-on .match-table thead th:nth-child(2){padding-left:calc(var(--f)*.45)!important}}
+
+/* Keine Spalte „Platz“: Die Liste ist nach Platz sortiert, der Platz steht im Jeton (Farbe = Spieler), ▸ zeigt den Nächsten. */
+.display-page .match-table .pl{display:none}
+.display-page .match-table tbody tr[data-p] th{border-radius:9px 0 0 9px}
+.display-page .match-table tbody tr.turn[data-p]>th{box-shadow:inset calc(var(--f)*.18) 0 #ffd873,inset 0 1px #ffe2a088,inset 0 -1px #ffe2a044}
+@media(orientation:landscape) and (min-height:561px){
+ .display-page.match-on .match-table tbody tr[data-p] th,.display-page.match-on .match-table thead th:nth-child(2){padding-left:calc(var(--f)*.72)!important}
+ .display-page.match-on .match-table .match-next{left:calc(var(--f)*.16)}
+ .display-page.match-on .match-table :is(tbody td,thead th):not(.pl):not(:nth-child(2)){padding-left:calc(var(--f)*.8)!important}
+}
+@media(orientation:landscape) and (min-height:561px){.display-page.match-on .match-panel .match-turn{font-size:2.7vh}.display-page.match-on .match-panel .match-turn.split{padding-left:.7em;padding-right:.7em}}
