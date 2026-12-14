@@ -39,6 +39,7 @@
 @media(max-width:900px){.aussehen h3{font-size:21px;margin:22px 0 14px}.karten{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.karte span{font-size:24px;padding:30px 8px 10px}.karte.an:after{font-size:22px}}
 /* Schmale oder stark vergrößerte Ansicht (Handy mit 150 %): nichts ragt hinaus */
 @media(max-width:900px){body.remote-page .remote-live strong{font-size:clamp(24px,10.5vw,52px)}body.remote-page :is(.preset-grid,.match-modes){grid-template-columns:repeat(2,minmax(0,1fr))}body.remote-page :is(.match-counts,.match-round-counts){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:480px){body.remote-page .round-preset{font-size:36px;padding:12px 4px}body.remote-page .round-preset span{font-size:19px;letter-spacing:0}}
 @media(max-width:330px){
  body.remote-page .remote-live span{font-size:16px}body.remote-page .remote-live p{font-size:19px}
  body.remote-page .round-preset{font-size:32px;min-height:88px;padding:10px 4px}body.remote-page .round-preset span{font-size:16px;letter-spacing:0}

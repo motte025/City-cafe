@@ -39,6 +39,8 @@ export class Celebration {
   for(;g>3.2;g-=.2){name.style.fontSize=`${g}em`;if(text.offsetWidth<=name.clientWidth)break;}
   if(text.offsetWidth>name.clientWidth)name.classList.add('umbruch');
   const frei=this.root.clientHeight-parseFloat(getComputedStyle(this.root).paddingTop)-parseFloat(getComputedStyle(this.root).paddingBottom),z=Math.min(1,frei/b.scrollHeight,innerWidth*.97/b.scrollWidth);b.style.zoom=z<.995?z.toFixed(3):'1';
+  // Lichtstrahlen genau hinter das Podest legen (Lage ohne die Auftritts-Bewegung)
+  let x=0,y=0,e=this.root.querySelector<HTMLElement>('.feier-podest')!;x=e.offsetWidth/2;y=e.offsetHeight*.42;for(let n:HTMLElement|null=e;n&&n!==this.root;n=n.offsetParent as HTMLElement|null){x+=n.offsetLeft;y+=n.offsetTop;}const k=z<.995?z:1;this.root.style.setProperty('--lx',`${Math.round(x*k)}px`);this.root.style.setProperty('--ly',`${Math.round(y*k)}px`);
  }
  /** Feier sofort beenden (ohne onDone), z. B. bei neuem Spiel oder „Spiel beenden“. */
  hide(){this.root.hidden=true;document.body.classList.remove('feier-an');cancelAnimationFrame(this.raf);clearTimeout(this.timer);this.bits=[];}
