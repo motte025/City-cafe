@@ -120,3 +120,6 @@
 @media(orientation:portrait) and (min-width:700px){.display-page.tisch-foto.match-on .chips-table-box{display:block!important;position:fixed;right:4.5vw;top:calc(52px + 2vw + var(--kessel) - 10vw);width:17vw;height:9vw}}
 /* Runterspielen wie beim Darten: Der Rest ist die wichtigste Zahl */
 .display-page .match-table td.noch{font-weight:800;font-size:1.12em;line-height:1;color:#ffe2a0;opacity:1}.match-chip.zuviel{opacity:.55;text-decoration:line-through}
+
+/* Hochformat: auch hier beide Felder gleich hoch */
+@media(orientation:portrait){.display-page.tisch-foto :is(.cycle-panel,.result-panel){min-height:24.6dvh}}
