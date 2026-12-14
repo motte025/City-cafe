@@ -122,4 +122,4 @@
 .display-page .match-table td.noch{font-weight:800;font-size:1.12em;line-height:1;color:#ffe2a0;opacity:1}.match-chip.zuviel{opacity:.55;text-decoration:line-through}
 
 /* Hochformat: auch hier beide Felder gleich hoch */
-@media(orientation:portrait){.display-page.tisch-foto :is(.cycle-panel,.result-panel){min-height:24.6dvh}}
+@media(orientation:portrait){.display-page.tisch-foto :is(.cycle-panel,.result-panel){min-height:25.4dvh}}
