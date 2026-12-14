@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T18:22:45Z",
+  "checked_at": "2026-12-14T18:32:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -34,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "⭐️ MUTE MONDAY - Nur eure Musikwünsche ⭐️ Aktion: !Sack ⭐️ !Baum !Emp !Winter !Wolt !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     }
   ]
