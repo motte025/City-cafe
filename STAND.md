@@ -23,7 +23,7 @@ Neu 14. Dezember 2026: **Roulette im neuen Aussehen** (gleich wie auf der Spiele
 - Tischbilder sind auf dem W1 vierfach hochgerechnet (Real-ESRGAN am **Prozessor**, `~/skinarbeit/tisch.sh`) und auf 3072 × 2048
   verkleinert. Wunsch des Betreibers: Bilder immer so machen.
 - Alle bisherigen Einstellungen am TV (Kessel, Texte, Ton, Tempo) bleiben. „G. REINISCH & H. DREIER“ ist am 14.12. aus dem Kessel gelöscht
-  (leer, darunter bleibt „CITY CAFE“); hinten steht noch „LIVE MUSIK · AB 18:00 UHR“.
+  (leer, darunter bleibt „CITY CAFE“); „LIVE MUSIK · AB 18:00 UHR“ hinten ist seit 14.12. auch weg.
 - **Siegerbildschirm neu** (`celebration.ts`, `feier.css`, gleich auf der Webseite): Kessel und Tafeln blenden aus, der Sieger steht auf dem
   Filz, Goldpokal (`bilder/pokal.webp`, mit Three.js gerechnet) auf Mahagoni-Podest, rechts der Endstand. Gleichstand: jeder Sieger
   mit Pokal auf gleicher Höhe. „Letzter verliert“: ohne Pokal.
