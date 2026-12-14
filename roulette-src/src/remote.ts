@@ -47,7 +47,7 @@ export function startRemote(){
   if(pendingId&&state.lastCommand===pendingId){$('command-feedback').textContent='✓ Am TV übernommen';pendingId=null;}
  }
  const esc=(t:string)=>t.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
- function renderNames(){const box=$('match-names');const want=matchPlayers;if(box.children.length!==want){box.innerHTML=Array.from({length:want},(_,i)=>`<label><span>${i+1}</span><input type="text" maxlength="16" data-name="${i}" placeholder="Spieler ${i+1}" autocomplete="off" autocapitalize="words" list="name-archiv"></label>`).join('');}
+ function renderNames(){const box=$('match-names');const want=matchPlayers;if(box.children.length!==want){box.innerHTML=Array.from({length:want},(_,i)=>`<label><span>${i+1}</span><input type="text" maxlength="7" data-name="${i}" placeholder="Spieler ${i+1}" autocomplete="off" autocapitalize="words" list="name-archiv"></label>`).join('');}
   box.querySelectorAll<HTMLInputElement>('[data-name]').forEach(inp=>{const i=Number(inp.dataset.name);if(document.activeElement!==inp)inp.value=names[i]??'';});renderBekannte();}
  let bekannteSchluessel='';
  function renderBekannte(erzwingen=false){const belegt=new Set(names.slice(0,matchPlayers).map(n=>(n??'').trim().toLowerCase()).filter(Boolean));const liste=bekannteSortiert();

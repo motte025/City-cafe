@@ -1,10 +1,10 @@
-/** Namen für die Tafel: höchstens zehn Zeichen, damit die Schrift groß bleibt. „Waltraud-Sophie“ → „Waltraud“; gibt es zwei Sabrinas,
- *  kommt der Anfang vom Nachnamen dazu („Sabrina H“, „Sabrina K“). Am Siegerbildschirm steht immer der ganze Name. */
-export const NAME_MAX=10;
+/** Namen für die Tafel: höchstens sieben Zeichen (Wunsch vom Betreiber), damit die Schrift groß bleibt. „Maximilian“ → „Maximi.“,
+ *  „Sabrina Huber“ → „Sabrina“; gibt es zwei, kommt der Nachname dazu („Sabr. K“). „Spieler 12“ bleibt ganz. */
+export const NAME_MAX=7;
 const zeichen=(s:string)=>Array.from(s),kappen=(s:string,n:number)=>{const z=zeichen(s);return z.length<=n?s:z.slice(0,n-1).join('')+'.';};
 /** Kürzungen von schön bis eindeutig. */
 function moeglich(name:string,max:number){
- const n=name.trim();if(zeichen(n).length<=max)return [n];
+ const n=name.trim();if(zeichen(n).length<=max||/^Spieler \d{1,2}$/.test(n))return [n];
  const teile=n.split(/[\s-]+/).filter(Boolean),vor=teile[0]??'',nach=teile[teile.length-1]??'',l:string[]=[];
  if(teile.length===2&&zeichen(vor).length>3){l.push(kappen(vor,max));for(let k=1;k<=4;k++)l.push(kappen(vor,max-1-k)+' '+zeichen(nach).slice(0,k).join(''));}
  else l.push(kappen(n,max));
