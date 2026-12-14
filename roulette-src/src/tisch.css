@@ -92,3 +92,6 @@
  .display-page:not(.aufnahme) .result-strip>span{white-space:nowrap;line-height:1.2;align-self:center}.display-page .result-strip>span br{display:none}
  .display-page:not(.aufnahme) .result-strip .history-number{width:7.2vh;height:7.4vh;font-size:4vh}
 }
+
+/* Am Fernseher schauen die Knöpfe sonst hinter der Endstand-Tafel hervor */
+.display-page.feier-an .show-header nav{visibility:hidden}

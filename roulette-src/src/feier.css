@@ -67,3 +67,5 @@
 }
 @media(max-height:560px) and (orientation:landscape){.feier{padding:44px 2vw 8px}.feier-buehne{font-size:min(2.05vh,1.15vw)}.feier-los button{font-size:12px;min-height:38px;padding:.2em .4em}}
 @media(prefers-reduced-motion:reduce){.feier *{animation:none!important}.feier-licht:before{animation:none}}
+
+.feier,.feier .feier-name,.feier h2,.feier h3{font-variant-numeric:lining-nums!important}
