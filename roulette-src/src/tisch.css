@@ -54,7 +54,7 @@
  .display-page .eyebrow{font-size:clamp(11px,2vw,18px);letter-spacing:1px}.display-page .cycle-divider,.display-page .cycle-divider+.eyebrow,.display-page .result-rule,.display-page .result-rule~*{display:none}
  .display-page .remaining{display:none}.display-page #round-progress{display:block;font-size:clamp(13px,2.2vw,20px)}.display-page #latest-color{font-size:clamp(13px,2.2vw,20px)}
  #settings-dialog{inset:auto 6px 6px 6px;width:auto;height:46dvh}
- .celebration-card{flex-direction:column;gap:2vh}.celebration-side{width:auto;border-left:0;border-top:1px solid #e6c26f44;padding:1.6vh 0 0;font-size:min(2vh,26vh / var(--rows,8))}
+
 }
 @media(orientation:portrait) and (max-height:700px){.display-page{--kessel:min(100vw,42dvh);--strip:38px}.display-page .match-head{display:none}}
 /* Kleine Bildschirme: flacher Kopf und enge Zeilen, damit auch zwölf Namen lesbar groß bleiben */
@@ -82,18 +82,8 @@
 @media(max-width:1400px) and (min-height:561px) and (orientation:landscape){.display-page.match-on .result-panel{display:none}.display-page .match-panel{width:40vw}}
 @media(min-height:561px) and (max-height:850px) and (orientation:landscape){.display-page .show-header{height:13vh}}
 @media(max-width:1400px){.display-page.match-on .show-header .live-mark{display:none}}
-/* Siegerfeier auf schmalen Bildschirmen: Namen brechen um, das Treppchen bleibt in der Karte */
-@media(orientation:portrait){
- .celebration-card,.celebration-card:has(.celebration-side:not([hidden])){width:94vw;min-width:0;padding:2.4vh 4vw}
- .celebration-title{letter-spacing:.14em;font-size:clamp(13px,3.6vw,28px)}
- .celebration-card:has(.celebration-side:not([hidden])) .celebration-name{white-space:normal;font-size:clamp(26px,8vw,72px);text-wrap:balance;padding-bottom:.08em}
- .celebration-card:has(.celebration-side:not([hidden])) .celebration-detail{font-size:clamp(14px,3.8vw,30px)}
- .celebration-podium{gap:8px;width:100%}.celebration-podium li,.celebration-podium li.step-1{flex:1 1 0;min-width:0;font-size:clamp(12px,3.4vw,26px);padding-left:4px;padding-right:4px}
- .celebration-podium li b{white-space:normal;overflow-wrap:anywhere;line-height:1.15}.celebration-podium li em{font-size:.9em}
- .celebration-side{font-size:clamp(12px,min(3.6vw,26vh / var(--rows,8)),26px)}.celebration-last{justify-content:center;gap:3vw}.celebration-table td,.celebration-table th{padding:.2vh 1.5vw}
-}
-/* Siegerfeier im Querformat: Karte so breit wie ihr Inhalt, celebration.ts verkleinert sie dann als Ganzes */
-@media(orientation:landscape){.celebration-card{max-width:none;width:max-content}.celebration-side{min-width:max-content}.celebration-last :is(span,em){white-space:nowrap}.celebration-card:has(.celebration-side:not([hidden])) .celebration-name{padding-bottom:.08em}.celebration-podium li em{white-space:nowrap}}
+
+
 /* Klick gehört immer dem Knopf, nie der Beschriftung darin */
 .show-header button *{pointer-events:none}
 /* sehr breite, flache Monitore: Zahlenreihe, Beschriftung und Jetons bleiben ganz im Bild */

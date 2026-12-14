@@ -89,9 +89,7 @@
 #settings-dialog .switch input:before{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8d7a5a;transition:transform .2s,background .2s;box-shadow:0 2px 5px #000a}
 #settings-dialog .switch input:checked{background:linear-gradient(90deg,#8a6226,#d9b163)}#settings-dialog .switch input:checked:before{transform:translateX(22px);background:#fff4d8}
 #settings-dialog [data-design-reset]{margin:10px 0 6px}
-/* Siegerfeier passend dazu */
-.celebration{background:radial-gradient(ellipse at center,#1c1008cc 0,#080402ee 70%)}
-.celebration-card{background:var(--rausch),radial-gradient(100% 60% at 50% 0,#5a3a20 0,transparent 75%),linear-gradient(180deg,#26180ff5,#0d0805f5)!important}
+
 @media(orientation:portrait){.karten{grid-template-columns:repeat(5,minmax(104px,1fr));overflow-x:auto;padding:3px 3px 8px;margin:0 -3px;scrollbar-width:none}.tisch-foto .cycle-panel,.tisch-foto .result-panel{padding:10px 0;box-sizing:border-box}}
 @media(max-height:560px) and (orientation:landscape){.tisch-foto .cycle-panel,.tisch-foto .result-panel{padding:8px 6px;box-sizing:border-box}.display-page .match-panel{border-radius:10px}}
 @media(max-width:760px),(max-height:560px){.display-page .match-panel{outline-offset:-4px;box-shadow:0 0 0 2px #120a06,0 0 0 3px #a97c3499,0 10px 30px #000a}}

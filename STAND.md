@@ -22,7 +22,13 @@ Neu 14. Dezember 2026: **Roulette im neuen Aussehen** (gleich wie auf der Spiele
   `dist/*` nach `roulette-vorschau-spiel/` kopieren. Alte Dateien in `assets/` erst beim nächsten Mal löschen (offene Handys brauchen sie kurz).
 - Tischbilder sind auf dem W1 vierfach hochgerechnet (Real-ESRGAN am **Prozessor**, `~/skinarbeit/tisch.sh`) und auf 3072 × 2048
   verkleinert. Wunsch des Betreibers: Bilder immer so machen.
-- Alle bisherigen Einstellungen am TV (Kessel, Texte, Ton, Tempo) bleiben. Im Kessel steht noch „HEUTE G. REINISCH & H. DREIER 07-11-26“.
+- Alle bisherigen Einstellungen am TV (Kessel, Texte, Ton, Tempo) bleiben. „G. REINISCH & H. DREIER“ ist am 14.12. aus dem Kessel gelöscht
+  (leer, darunter bleibt „CITY CAFE“); hinten steht noch „LIVE MUSIK · AB 18:00 UHR“.
+- **Siegerbildschirm neu** (`celebration.ts`, `feier.css`, gleich auf der Webseite): Kessel und Tafeln blenden aus, der Sieger steht auf dem
+  Filz, Goldpokal (`bilder/pokal.webp`, mit Three.js gerechnet) auf Mahagoni-Podest, rechts der Endstand. Gleichstand: jeder Sieger
+  mit Pokal auf gleicher Höhe. „Letzter verliert“: ohne Pokal.
+- Tischbilder: Holz, Glas und Kanten aus der W1-Hochrechnung, Filzstruktur und Goldfarbe vom Original (Real-ESRGAN glättet den Filz
+  und färbt Gold orange) – bei neuen Bildern immer alt und neu nebeneinander vergleichen.
 - `tests/cycle.test.ts` prüft noch 30 statt 12 Runden und schlägt seit 02.11. fehl (nur der Test ist alt).
 
 Neu 13. Dezember 2026: **KaraFun-Karaoke** am Screen, Reiter „🎤 KaraFun“ in der Fernbedienung (nur Chef).

@@ -1,0 +1,69 @@
+/* Siegerfeier am Tisch: Filz und Mahagonirahmen bleiben stehen, darauf Titel, Pokal auf dem Podest und die Endtabelle.
+   Alle Maße in em, die Schriftgröße der Bühne richtet sich nach dem Bildschirm (20 px bei 1920 × 1080). */
+.feier-an :is(#wheel,.cycle-panel,.match-panel,.result-panel,.result-strip,.show-header .chips-box){opacity:0!important;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+.feier{position:fixed;inset:0;z-index:4;display:grid;place-items:center;overflow:hidden;pointer-events:none;box-sizing:border-box;padding:7.6vh 4.4vw 7vh;font-variant-numeric:lining-nums;--gold-text:linear-gradient(180deg,#fff8e2 8%,#f3d48c 42%,#c8923a 62%,#f0cf88 92%)}
+.feier[hidden]{display:none}
+.feier-gold{position:absolute;inset:0;width:100%;height:100%}
+.feier-licht{position:absolute;inset:0;background:radial-gradient(42% 62% at 32.5% 60%,#ffd98a3d,#ffc96014 55%,transparent 75%),radial-gradient(90% 90% at 40% 50%,transparent 35%,#000000b3)}
+.feier-licht:before{content:'';position:absolute;left:32.5%;top:57%;width:150vmin;height:150vmin;margin:-75vmin;background:repeating-conic-gradient(from 0deg,#ffe3a01f 0 4deg,transparent 4deg 15deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 62%);mask:radial-gradient(circle,#000 12%,transparent 62%);animation:feier-dreh 90s linear infinite}
+.feier-buehne{position:relative;width:100%;font-size:min(1.852vh,1.042vw);display:grid;grid-template-columns:minmax(0,1fr) 31em;gap:2.6em;align-items:center}
+.feier-haupt{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.feier-titel{display:flex;align-items:center;gap:1.2em;color:#f2d592;font-weight:600;letter-spacing:.34em;text-shadow:0 2px 6px #000b;white-space:nowrap}
+.feier-titel span{font-size:1.3em;margin-right:-.34em}
+.feier-titel i{width:7em;height:1px;background:linear-gradient(90deg,transparent,#e6c684);position:relative}.feier-titel i:last-child{transform:scaleX(-1)}
+.feier-titel i:after{content:'';position:absolute;right:-.2em;top:-.2em;width:.4em;height:.4em;background:#f2d592;transform:rotate(45deg)}
+.feier-name{align-self:stretch;margin:.06em 0 0;font:500 6.6em/1.14 'Playfair Display',Georgia,serif;white-space:nowrap;filter:drop-shadow(0 .03em .02em #000c) drop-shadow(0 .08em .18em #000a)}
+.feier-name span{display:inline-block;padding:0 .06em .08em;background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feier-name.umbruch{white-space:normal;text-wrap:balance}
+.feier-detail{margin:.1em 0 0;font-size:1.55em;color:#f6ecd3;text-shadow:0 2px 6px #000c}
+/* Podest: drei Stufen aus Mahagoni mit Messingkante */
+.feier-podest{list-style:none;margin:.9em 0 0;padding:0;display:flex;justify-content:center;align-items:flex-end;position:relative}
+.feier-podest:after{content:'';position:absolute;left:-7%;right:-7%;bottom:-1.6em;height:3.2em;background:radial-gradient(50% 50%,#000c,transparent);z-index:-1}
+.feier-podest li{width:13.6em;display:flex;flex-direction:column;align-items:center;min-width:0;position:relative}
+.feier-podest .rang-1{order:2;z-index:1}.feier-podest .rang-2{order:1}.feier-podest .rang-3{order:3}.feier-podest .rang-2{--maser:55%}.feier-podest .rang-3{--maser:88%}
+/* Gleichstand: der Reihe nach, zwei oder drei Pokale nebeneinander */
+.feier-podest.gleich li{order:0}.feier-podest.gleich img{height:16.6em;margin-bottom:-1.55em}
+.feier-podest img{height:18.5em;margin:-1.2em 0 -1.7em;position:relative;z-index:1;filter:drop-shadow(0 .5em .5em #0009)}
+.feier-podest .feier-jeton{font-size:2.5em;margin-bottom:.22em;position:relative;z-index:1;filter:drop-shadow(0 .16em .1em #000b)}
+.feier-podest li>div{box-sizing:border-box;width:100%;padding:1.15em .7em 0;background:linear-gradient(90deg,#000a,transparent 9% 91%,#000a),linear-gradient(180deg,#ffb86a2e,transparent 30%,#0009),var(--holz) var(--maser,20%) 30%/62em auto;border-top:.28em solid;border-image:linear-gradient(90deg,#a97c34,#fff0c4 30%,#d9ab58 60%,#a97c34) 1;box-shadow:inset 0 .5em .6em -.3em #0009,0 .6em 1.2em #0008;display:flex;flex-direction:column;gap:.1em;position:relative}
+/* Trittfläche von schräg oben */
+.feier-podest li>div:before{content:'';position:absolute;left:0;right:0;top:-1.56em;height:1.3em;background:linear-gradient(180deg,#0008,#ffc98a3a),var(--holz) var(--maser,20%) 70%/62em auto;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.feier-podest .stufe-1>div{height:9.4em}.feier-podest .stufe-2>div{height:7em}.feier-podest .stufe-3>div{height:5.4em;padding-top:.7em}
+.feier-podest b{font-size:1.5em;font-weight:600;color:#fff3d2;line-height:1.15;overflow-wrap:anywhere;text-shadow:0 2px 3px #000b}
+.feier-podest em{font-style:normal;font-size:1.2em;color:#f0cf8c;font-variant-numeric:tabular-nums}
+.feier-podest .stufe-1 b{font-size:1.75em}.feier-podest .stufe-1 em{font-size:1.35em}
+.feier-jeton{--d:2.1em;display:inline-grid;place-items:center;flex:none;box-sizing:border-box;width:var(--d);height:var(--d);border-radius:50%;font-style:normal;font-weight:800;color:#fff;text-shadow:0 1px 2px #000b;background:radial-gradient(circle,color-mix(in srgb,var(--jeton) 72%,#000) 0 54%,#f7ecd4 55% 60%,transparent 61%),repeating-conic-gradient(from -15deg,#f7ecd4 0 30deg,var(--jeton) 30deg 60deg);box-shadow:0 .08em .2em #000b,inset 0 0 2px #000a}
+/* Endtabelle: gleiches Leder wie die Spielertafel */
+.feier-tafel{box-sizing:border-box;padding:1.5em 1.5em 1.3em;border:1px solid #d9b56ecc;border-radius:16px;background:var(--rausch),radial-gradient(120% 60% at 50% -5%,#7a4522 0,transparent 75%),linear-gradient(170deg,#3a2113fa,#24140bfa 55%,#180c06fa);outline:1px dashed #d9b56e4d;outline-offset:-7px;box-shadow:0 0 0 4px #120a06,0 0 0 5px #a97c3499,0 24px 60px #000c,inset 0 1px #ffe7b02b,inset 0 0 50px #0009}
+.feier-tafel header{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:.7em;margin-bottom:.6em;border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,#e6c684 15% 85%,transparent) 1}
+.feier-tafel header b{font:500 2em/1 'Playfair Display',Georgia,serif;background:linear-gradient(180deg,#fff3cf,#e3bf76 60%,#b98a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.feier-tafel header em{font-style:normal;font-size:1.1em;color:#d9c28f;font-variant-numeric:tabular-nums}
+.feier-tafel table{width:100%;border-collapse:separate;border-spacing:0 .34em;font-size:1.36em;font-variant-numeric:tabular-nums}
+.feier-tafel :is(td,th){padding:.42em .4em;white-space:nowrap;background:linear-gradient(180deg,#ffffff0f,#ffffff05);box-shadow:inset 0 1px #ffffff12,inset 0 -1px #0007;color:#f6ecd3}
+.feier-tafel th{text-align:left;font-weight:500;width:100%;max-width:0;overflow:hidden;text-overflow:ellipsis}
+.feier-tafel th .feier-jeton{font-size:.62em;vertical-align:.1em;margin:-.5em .65em -.5em 0}
+.feier-tafel td{text-align:right;font-weight:700}.feier-tafel td:first-child{text-align:left;border-radius:9px 0 0 9px;padding-left:.65em;color:#c3a66f;font-weight:600}
+.feier-tafel td:last-child{border-radius:0 9px 9px 0;padding-right:.65em;font-size:.82em;font-weight:500;color:#d3c097}
+.feier-tafel .sieger>*{background:linear-gradient(180deg,#f9e6b4,#d2a552)!important;color:#24140a!important;font-weight:700}.feier-tafel .verlierer>*{background:#8a1f2e99}
+.feier-tafel.viele table{font-size:1.24em;border-spacing:0 .24em}.feier-tafel.viele :is(td,th){padding-top:.3em;padding-bottom:.3em}
+.feier-tafel footer{display:flex;align-items:center;gap:.9em;margin-top:.9em;padding-top:1em;border-top:1px solid #e6c68433;color:#d9c28f;font-size:1.2em}.feier-tafel footer[hidden]{display:none}
+.feier-tafel footer b{display:grid;place-items:center;min-width:2em;height:1.75em;font:500 1.75em/1.75 'Playfair Display',Georgia,serif;font-variant-numeric:lining-nums;color:#fff7e2;border:1.5px solid #d9b56e;border-radius:.3em;box-shadow:inset 0 1px #ffffff38,0 2px 8px #0009}
+.feier-tafel footer b.red{background:linear-gradient(170deg,#d0324a,#8c1529)}.feier-tafel footer b.black{background:linear-gradient(170deg,#35332f,#0b0a09)}.feier-tafel footer b.green{background:linear-gradient(170deg,#17a064,#075e39)}
+.feier-tafel footer em{font-style:normal;color:#f6ecd3;font-weight:600}
+.feier-los{display:flex;gap:.8em;margin-top:1.2em;pointer-events:auto}
+.feier-los button{flex:1;min-height:max(44px,3em);font-size:max(15px,1.1em);font-weight:700;border-radius:999px;padding:.4em .8em;border:1px solid #d9b56e88;background:linear-gradient(180deg,#3a2718,#22160d);color:#f3dfb2;box-shadow:inset 0 1px #ffe7b022,0 6px 18px #0008}
+.feier-los #feier-nochmal{background:linear-gradient(180deg,#fff0c4,#e5c27a 45%,#c08f3f);color:#24140a;border-color:#fff0c4}
+/* Einmaliger, ruhiger Auftritt */
+.feier.play :is(.feier-titel,.feier-name,.feier-detail){animation:feier-auf .9s .25s cubic-bezier(.2,.8,.3,1) both}.feier.play .feier-name{animation-delay:.4s}.feier.play .feier-detail{animation-delay:.6s}
+.feier.play .feier-podest li{animation:feier-hoch .9s cubic-bezier(.2,.85,.3,1) both}.feier.play .feier-podest .rang-3{animation-delay:.3s}.feier.play .feier-podest .rang-2{animation-delay:.55s}.feier.play .feier-podest .rang-1{animation-delay:.85s}
+.feier.play .feier-tafel{animation:feier-rein .9s .5s cubic-bezier(.2,.8,.3,1) both}
+@keyframes feier-auf{from{opacity:0;transform:translateY(1em)}}
+@keyframes feier-hoch{from{opacity:0;transform:translateY(5em)}}
+@keyframes feier-rein{from{opacity:0;transform:translateX(3em)}}
+@keyframes feier-dreh{to{transform:rotate(360deg)}}
+@media(orientation:portrait){
+ .feier{padding:max(64px,7vh) 5vw 4vh}.feier-licht{background:radial-gradient(80% 45% at 50% 38%,#ffd98a3d,transparent 75%),radial-gradient(110% 80% at 50% 45%,transparent 35%,#000000b3)}.feier-licht:before{left:50%;top:36%}
+ .feier-buehne{grid-template-columns:minmax(0,1fr);gap:1.8em;font-size:min(2.2vw,1.2vh)}.feier-titel i{width:3.5em}.feier-tafel{font-size:max(1em,9.5px)}.feier-titel span{font-size:1.5em}.feier-detail{font-size:1.9em}
+}
+@media(max-height:560px) and (orientation:landscape){.feier{padding:44px 2vw 8px}.feier-buehne{font-size:min(2.05vh,1.15vw)}.feier-los button{font-size:12px;min-height:38px;padding:.2em .4em}}
+@media(prefers-reduced-motion:reduce){.feier *{animation:none!important}.feier-licht:before{animation:none}}
