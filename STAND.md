@@ -27,6 +27,8 @@ Neu 14. Dezember 2026: **Roulette im neuen Aussehen** (gleich wie auf der Spiele
 - **Siegerbildschirm neu** (`celebration.ts`, `feier.css`, gleich auf der Webseite): Kessel und Tafeln blenden aus, der Sieger steht auf dem
   Filz, Goldpokal (`bilder/pokal.webp`, mit Three.js gerechnet) auf Mahagoni-Podest, rechts der Endstand. Gleichstand: jeder Sieger
   mit Pokal auf gleicher Höhe. „Letzter verliert“: ohne Pokal.
+- Spielt der Computer selbst, liegen linkes und rechtes Feld auf einer Linie und sind gleich hoch (`schoen.css`, 20,4vh / 51,8vh).
+  Ziffern in Playfair immer mit `lining-nums`, sonst sitzen 3, 4, 5, 7, 9 tiefer.
 - Tischbilder: Holz, Glas und Kanten aus der W1-Hochrechnung, Filzstruktur und Goldfarbe vom Original (Real-ESRGAN glättet den Filz
   und färbt Gold orange) – bei neuen Bildern immer alt und neu nebeneinander vergleichen.
 - `tests/cycle.test.ts` prüft noch 30 statt 12 Runden und schlägt seit 02.11. fehl (nur der Test ist alt).
