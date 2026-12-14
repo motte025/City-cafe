@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-14T16:02:45Z",
+  "checked_at": "2026-12-14T16:17:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "tschessy",
       "name": "Tschessy",
       "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Mainstage und so | !holy",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "🎉 Mute Marathon Tag 136 🎉|  Party/Malle/ApreSki | !insta !holy !SF #Werbung",
       "game": "DJs"
     },
     {
@@ -27,13 +34,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sintica",
-      "name": "Sintica",
-      "title": "🎉 Mute Marathon Tag 136 🎉|  Party/Malle/ApreSki | !insta !holy !SF #Werbung",
       "game": "DJs"
     }
   ]
