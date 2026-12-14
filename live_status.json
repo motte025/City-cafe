@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-14T00:37:45Z",
+  "checked_at": "2026-12-14T00:52:49Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "nyybeats",
       "name": "NyyBeats",
       "title": "🔥♡ EMO NYTT ALL DAD ROCK AND EMO EDM 🔥 !mods !mercy !tip",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
