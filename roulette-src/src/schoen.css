@@ -143,3 +143,10 @@
  .display-page.match-on .match-table :is(tbody td,thead th):not(.pl):not(:nth-child(2)){padding-left:calc(var(--f)*.8)!important}
 }
 @media(orientation:landscape) and (min-height:561px){.display-page.match-on .match-panel .match-turn{font-size:2.7vh}.display-page.match-on .match-panel .match-turn.split{padding-left:.7em;padding-right:.7em}}
+/* Zwischen den Zahlen ein Feld mehr Platz (Wunsch vom Betreiber) */
+@media(orientation:landscape) and (min-height:561px){
+ .display-page.match-on .match-table :is(tbody td,thead th):nth-child(4):not(.pl){padding-left:calc(var(--f)*.45)!important}
+ .display-page.match-on .match-table :is(tbody td,thead th):nth-child(n+5):not(.pl){padding-left:calc(var(--f)*1.4)!important}
+ .display-page.match-on .match-table tbody tr[data-p] th,.display-page.match-on .match-table thead th:nth-child(2){padding-left:calc(var(--f)*.6)!important}
+ .display-page.match-on .match-table .match-next{left:calc(var(--f)*.1)}
+}
