@@ -123,17 +123,18 @@ export function startDisplay(){
   if(key!==fitKey){fitKey=key;const rows=$('match-rows'),round=$('match-round'),keep=[rows.innerHTML,round.textContent];
    // Zusätzliche Zeilenhöhe der letzten Messung zuerst zurücknehmen – sonst schrumpft die Schrift bei jeder Neuberechnung weiter.
    panel.style.setProperty('--row-extra','0px');panel.style.removeProperty('--hfit');
-   const longest=kurzNamen(m.players.map(p=>p.name)).reduce((a,n)=>n.length>a.length?n:a,''),r=String(m.rounds??99),big=m.target??36*(m.rounds??10);
-   rows.innerHTML=m.players.map((_,k)=>(isKo(m.mode)?`<tr data-p="m" class="turn lead platz1"><td class="pl">${m.players.length}.</td><th><span class="match-next">▸</span><span class="match-seat">${m.players.length}</span>${longest} <span class="match-lead-star">★</span></th><td class="rnd"><span class="match-first">⚑</span>99</td><td><span class="match-chip red">36</span></td><td class="gap">Stechen</td></tr>`
-    :`<tr data-p="m" class="turn lead platz1"><td class="pl">${m.players.length}.</td><th><span class="match-next">▸</span><span class="match-seat">${m.players.length}</span>${longest} <span class="match-lead-star">★</span></th><td class="rnd"><span class="match-first">⚑</span>${r}</td><td>${m.target===null?big:'<span class="match-chip red">36</span>'}</td><td class="gap noch">${m.target===null?'−':''}${big}</td>${m.target===null?'':'<td><span class="match-chip red">36</span></td>'}</tr>`)+(SEP_AFTER.includes(k+1)&&k+1<m.players.length?SEP_ROW:'')).join('');
+   const kurz=kurzNamen(m.players.map(p=>p.name)),longest=kurz.reduce((a,n)=>n.length>a.length?n:a,''),r=String(m.rounds??99),big=String(m.target??36*(m.rounds??10)).replace(/\d/g,"8");
+   rows.innerHTML=m.players.map((_,k)=>(isKo(m.mode)?`<tr data-p="m" class="turn lead platz1"><td class="pl">${m.players.length}.</td><th><span class="match-next">▸</span><span class="match-seat">${m.players.length}</span>${kurz[k]} <span class="match-lead-star">★</span></th><td class="rnd"><span class="match-first">⚑</span>99</td><td><span class="match-chip red">28</span></td><td class="gap">Stechen</td></tr>`
+    :`<tr data-p="m" class="turn lead platz1"><td class="pl">${m.players.length}.</td><th><span class="match-next">▸</span><span class="match-seat">${m.players.length}</span>${kurz[k]} <span class="match-lead-star">★</span></th><td class="rnd"><span class="match-first">⚑</span>${r}</td><td>${m.target===null?big:'<span class="match-chip red">28</span>'}</td><td class="gap noch">${m.target===null?'−':''}${big}</td>${m.target===null?'':'<td><span class="match-chip red">28</span></td>'}</tr>`)+(SEP_AFTER.includes(k+1)&&k+1<m.players.length?SEP_ROW:'')).join('');
    round.textContent=isKo(m.mode)?'Runde 99 · Stechen':m.rounds===null?'Runde 99':`Runde ${m.rounds} von ${m.rounds}`;
    // Größte Schrift suchen, bei der der breiteste mögliche Inhalt noch ganz hineinpasst (auch größer als 100 %,
    // z. B. bei wenigen Spielern oder schmaler, hoher Tafel). Obergrenze 160 %, damit 2 Spieler nicht riesig werden.
-   const fits=(f:number)=>{panel.style.setProperty('--fit',f.toFixed(3));return panel.scrollHeight<=panel.clientHeight+1&&panel.scrollWidth<=panel.clientWidth+1;};
+   const tafel=panel.querySelector<HTMLElement>('.match-table')!,rand=getComputedStyle(panel),innen=panel.clientWidth-parseFloat(rand.paddingLeft)-parseFloat(rand.paddingRight);
+   const fits=(f:number)=>{panel.style.setProperty('--fit',f.toFixed(3));return tafel.offsetWidth<=innen+1&&panel.scrollHeight<=panel.clientHeight+1&&panel.scrollWidth<=panel.clientWidth+1;};
    const search=()=>{let lo=.3,hi=1.6;if(fits(hi))return hi;for(let i=0;i<12;i++){const mid=(lo+hi)/2;if(fits(mid))lo=mid;else hi=mid;}return lo;};
    // Spaltenköpfe groß (86 %) – sind sie aber bei schmaler Tafel der Engpass, werden nur die Köpfe kleiner, nicht die Werte.
    panel.style.setProperty('--hf','.86');let lo=search();
-   panel.style.setProperty('--fit',(lo+.03).toFixed(3));const byWidth=panel.scrollWidth>panel.clientWidth+1;
+   panel.style.setProperty('--fit',(lo+.03).toFixed(3));const byWidth=tafel.offsetWidth>innen+1||panel.scrollWidth>panel.clientWidth+1;
    if(byWidth){panel.style.setProperty('--hf','.7');const lo2=search();if(lo2>lo+.01)lo=lo2;else panel.style.setProperty('--hf','.86');}
    panel.style.setProperty('--fit',lo.toFixed(3));
    const bar=$('match-turn'),barKeep=[bar.className,bar.innerHTML];bar.className='match-turn split';bar.innerHTML=`<span class="t-name">${longest}</span><span class="t-mid">Kugel rollt …</span><span class="t-time">Pause</span>`;

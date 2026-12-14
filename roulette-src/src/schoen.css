@@ -143,10 +143,26 @@
  .display-page.match-on .match-table :is(tbody td,thead th):not(.pl):not(:nth-child(2)){padding-left:calc(var(--f)*.8)!important}
 }
 @media(orientation:landscape) and (min-height:561px){.display-page.match-on .match-panel .match-turn{font-size:2.7vh}.display-page.match-on .match-panel .match-turn.split{padding-left:.7em;padding-right:.7em}}
-/* Zwischen den Zahlen ein Feld mehr Platz (Wunsch vom Betreiber) */
+/* Abstände in der Spielertafel (Wunsch vom Betreiber): Name–Wurf 1, Wurf–Rest 2 bis 3, Rest–Aus mit 3 bis 4 Felder. 1 Feld ≈ 0,55 Schrifthöhen.
+   Dafür sind die Zahlenkästchen schmal, damit die Schrift groß bleibt. */
 @media(orientation:landscape) and (min-height:561px){
- .display-page.match-on .match-table :is(tbody td,thead th):nth-child(4):not(.pl){padding-left:calc(var(--f)*.45)!important}
- .display-page.match-on .match-table :is(tbody td,thead th):nth-child(n+5):not(.pl){padding-left:calc(var(--f)*1.4)!important}
- .display-page.match-on .match-table tbody tr[data-p] th,.display-page.match-on .match-table thead th:nth-child(2){padding-left:calc(var(--f)*.6)!important}
- .display-page.match-on .match-table .match-next{left:calc(var(--f)*.1)}
+ .display-page.match-on .match-table :is(tbody td,thead th):nth-child(4):not(.pl){padding-left:calc(var(--f)*1.45)!important}
+ .display-page.match-on .match-table :is(tbody td,thead th):nth-child(5):not(.pl){padding-left:calc(var(--f)*2.2)!important}
+ .display-page.match-on .match-table :is(tbody td,thead th):nth-child(6):not(.pl){padding-left:calc(var(--f)*2.6)!important}
+
+ .display-page.match-on .match-table tbody tr[data-p] th,.display-page.match-on .match-table thead th:nth-child(2){padding-left:calc(var(--f)*.52)!important}
+ .display-page.match-on .match-table .match-next{left:calc(var(--f)*.06)}
+ .display-page.match-on .match-table .match-chip{min-width:1.62em;padding:0 .16em}
+}
+/* Platz für die Abstände: rechtes Feld schmaler, der Kessel rückt nach rechts, die Spielertafel wird breiter (mehr als 4 Felder) */
+@media(orientation:landscape) and (min-height:561px) and (min-width:1401px){
+ .display-page.tisch-foto.match-on .result-panel{width:13.6vw;padding-left:.8vw;padding-right:.8vw}
+ .display-page.match-on .result-panel .eyebrow{font-size:1.16vw;letter-spacing:.06em;white-space:nowrap}
+ .display-page.match-on .result-panel #throw-info{font-size:1.05vw}
+ .display-page.match-on .match-panel{width:calc(clamp(340px,33vw,2400px)*var(--panel-w,1) + 3.9vw);padding-left:.75vw;padding-right:.75vw}
+}
+/* Überschriften größer und heller, ohne die Spalten breiter zu machen */
+@media(orientation:landscape) and (min-height:561px){
+ .display-page.match-on .match-table thead th:nth-child(n+2):not(.pl){font-size:calc(var(--f)*.62)!important;font-weight:600;letter-spacing:.02em;color:#f0d498;padding-bottom:calc(var(--f)*.16)}
+ .display-page.match-on .match-table thead th:nth-child(n+4):not(.pl){padding-left:calc(var(--f)*.5)!important}
 }
