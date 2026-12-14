@@ -13,6 +13,7 @@
  *   immer fertig gespielt; machen darin mehrere aus, teilen sie sich den Sieg.
  *   Eine Zahl, die über das Ziel hinausführt, zählt nicht („überworfen“).
  *   Ab 36 fehlenden Punkten gibt es genau eine Zahl, die ausmacht.
+ *   Angezeigt wird wie beim Darten rückwärts (Rest = Ziel − score, Ziel 0); gezählt wird hier weiter in score.
  *   Optional mit Rundenlimit: trifft bis dahin niemand genau, gewinnt, wer
  *   am nächsten dran ist.
  */

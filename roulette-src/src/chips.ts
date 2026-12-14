@@ -24,21 +24,25 @@ function drawFace(g:CanvasRenderingContext2D,R:number,d:number,px:number){
   chars.forEach((ch,i)=>{g.save();g.rotate(start+i*step);g.translate(0,-radius);g.fillText(ch,0,0);g.restore();});}
  g.font=`600 ${R*(k.value.length>2?.36:.46)}px 'Playfair Display',Georgia,serif`;g.fillText(k.value,0,R*(R*px>=22?.12:.04));
 }
+/** So hoch darf ein Stapel der Bank werden. */
+const BANK_MAX=9;
 interface Stack {denom:number;count:number;x:number;rot:number[];jit:number[];adding:number;removing:number}
 class ChipCanvas {
  stacks:Stack[]=[];constructor(readonly canvas:HTMLCanvasElement,readonly bank:boolean,counts:number[]){
   this.stacks=counts.map((n,i)=>({denom:i%DENOMS.length,count:n,x:0,rot:[],jit:[],adding:0,removing:0}));for(const s of this.stacks)for(let k=0;k<40;k++){s.rot.push((Math.random()-.5)*.35);s.jit.push((Math.random()-.5)*.05);}
  }
- draw(tilt:number){
+ /** Größter Jeton-Radius, der in dieses Feld passt (0 = Feld nicht sichtbar). */
+ radius(tilt:number){const w=this.canvas.clientWidth,h=this.canvas.clientHeight;if(w<=0||h<=0)return 0;const t=Math.max(.05,Math.min(1.2,tilt)),label=this.bank?Math.max(40,h*.5):0;return Math.min((w-label-6)/(this.stacks.length*2.25+(this.bank?.55:.25)),h*.88/(2*Math.cos(t)+(this.bank?BANK_MAX:8)*.38*Math.sin(t)));}
+ draw(tilt:number,r=this.radius(tilt)){
   const c=this.canvas,w=c.clientWidth,h=c.clientHeight;if(w<=0||h<=0)return;const dpr=Math.min(3,(devicePixelRatio||1)*1.5);
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
   const g=c.getContext('2d')!;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
   const n=this.stacks.length,t=Math.max(.05,Math.min(1.2,tilt)),squash=Math.cos(t),side=Math.sin(t);
-  const maxN=this.bank?11:8,label=this.bank?Math.max(40,h*.5):0;
+  const label=this.bank?Math.max(40,h*.5):0;
   // Radius so, dass alle Stapel nebeneinander und der höchste Stapel in die Höhe passen
   // Breite: n Stapel à 2,25 r, rechts und links je etwas Rand – nichts darf über den Canvas ragen (vorher rechts abgeschnitten).
-  const r=Math.min((w-label-4)/(n*2.25+.25),h*.88/(2*squash+maxN*.19*side*2)),th=r*.19*side*2,gap=r*2.25;
-  const x0=label+2+r*.125+gap/2,base=h*.9-r*squash;
+  const th=r*.19*side*2,gap=this.bank?r*2.25:Math.min(r*2.9,(w-4-2.25*r)/(n-1));
+  const x0=this.bank?label+2+r*.125+gap/2:(w-gap*(n-1))/2,base=h*.9-r*squash;
   if(this.bank){
    // Jeton-Kasten: dunkles Holz mit Goldkante, perspektivisch wie die Stapel
    const tw=gap*n+r*.5,tx=x0-gap/2-r*.25,ty=base-r*squash*1.25,tb=base+r*squash*1.15;g.fillStyle='#1b0f0a';g.strokeStyle='#b8924d';g.lineWidth=1.2;
@@ -52,7 +56,7 @@ class ChipCanvas {
     let lift=0,alpha=1;
     if(k===total-1&&s.adding>0){lift=s.adding*s.adding*h*.5;alpha=1-s.adding*.6;}
     if(k===total-1&&s.removing>0){lift=s.removing*h*.4;alpha=1-s.removing;}
-    const cy=base-k*th-lift,jx=s.jit[k%40]*r;g.globalAlpha=Math.max(0,alpha);
+    lift=Math.min(lift,Math.max(0,base-(k+1)*th-r*squash-1));const cy=base-k*th-lift,jx=s.jit[k%40]*r;g.globalAlpha=Math.max(0,alpha);
     // Seitenband mit Einlagen
     g.fillStyle=grad;g.beginPath();g.ellipse(cx+jx,cy,r,r*squash,0,0,Math.PI);g.lineTo(cx+jx-r,cy-th);g.ellipse(cx+jx,cy-th,r,r*squash,0,Math.PI,0,true);g.closePath();g.fill();
     g.fillStyle=d.edge;const rot=s.rot[k%40];
@@ -74,12 +78,14 @@ function shade(hex:string,f:number){const v=parseInt(hex.slice(1),16),ch=[v>>16,
 export class ChipScene {
  private bank:ChipCanvas;private table:ChipCanvas;private tilt=16*Math.PI/180;private raf=0;private timer=0;private moving=false;
  constructor(bankCanvas:HTMLCanvasElement,tableCanvas:HTMLCanvasElement){
-  this.bank=new ChipCanvas(bankCanvas,true,[9,7,8,6]);this.table=new ChipCanvas(tableCanvas,false,[4,3,5,3]);
+  this.bank=new ChipCanvas(bankCanvas,true,[8,6,7,5]);this.table=new ChipCanvas(tableCanvas,false,[4,3,5,3]);
   addEventListener('resize',()=>this.redraw());void document.fonts?.ready.then(()=>this.redraw());
   this.redraw();this.schedule();
  }
  setTilt(deg:number){const t=deg*Math.PI/180;if(Math.abs(t-this.tilt)<.001)return;this.tilt=t;this.redraw();}
- private redraw(){this.bank.draw(this.tilt);this.table.draw(this.tilt);}
+ /** Bank und Spieler haben dieselben Jetons: Das kleinere Feld bestimmt die Größe für beide. */
+ private mass(){const l=[this.bank.radius(this.tilt),this.table.radius(this.tilt)].filter(r=>r>0);return l.length?Math.min(...l):0;}
+ redraw(){const r=this.mass();this.bank.draw(this.tilt,r);this.table.draw(this.tilt,r);}
  private schedule(){clearTimeout(this.timer);this.timer=window.setTimeout(()=>this.move(),1400+Math.random()*2600);}
  /** Ein paar Jetons einer Farbe wandern von der Bank zum Tisch oder zurück – einer nach dem anderen. */
  private move(){
@@ -87,7 +93,7 @@ export class ChipScene {
   const d=Math.floor(Math.random()*DENOMS.length),bs=this.bank.stacks[d],ts=this.table.stacks[d];
   const toTable=ts.count<=2?true:bs.count<=4?false:Math.random()<.5,amount=1+Math.floor(Math.random()*3);
   const from=toTable?bs:ts,to=toTable?ts:bs,fromC=toTable?this.bank:this.table,toC=toTable?this.table:this.bank;
-  let left=Math.min(amount,from.count-(toTable?4:2),(toTable?8:11)-to.count);if(left<=0){this.schedule();return;}
+  let left=Math.min(amount,from.count-(toTable?4:2),(toTable?8:BANK_MAX)-to.count);if(left<=0){this.schedule();return;}
   this.moving=true;
   const step=()=>{if(left<=0){this.moving=false;this.schedule();return;}left--;
    this.animate(fromC,from,'removing',()=>{from.count--;to.count++;to.adding=1;this.animate(toC,to,'adding',()=>setTimeout(step,120));});};
@@ -96,8 +102,8 @@ export class ChipScene {
  private animate(c:ChipCanvas,s:Stack,key:'adding'|'removing',done:()=>void){
   const dur=key==='adding'?360:280,start=performance.now();if(key==='removing')s.removing=0;
   const tick=(now:number)=>{const u=Math.min(1,(now-start)/dur);if(key==='adding')s.adding=(1-u)**2;else s.removing=u;
-   c.draw(this.tilt);
-   if(u<1)this.raf=requestAnimationFrame(tick);else{s.adding=0;s.removing=0;c.draw(this.tilt);done();}};
+   c.draw(this.tilt,this.mass());
+   if(u<1)this.raf=requestAnimationFrame(tick);else{s.adding=0;s.removing=0;c.draw(this.tilt,this.mass());done();}};
   this.raf=requestAnimationFrame(tick);
  }
 }

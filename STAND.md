@@ -10,6 +10,21 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 14. Dezember 2026: **Roulette im neuen Aussehen** (gleich wie auf der Spiele-Webseite „Motte Play“).
+- Mahagoni-Tisch mit Filz in Nachtblau, Smaragd, Bordeaux oder Schwarz (oder der alte Café-Filz), Spielerfeld aus Leder und
+  Messing, Bank-Jetons oben links, Jetons am Tisch genau unter „Letzte Gewinnzahl“. Neue Einstellung `tisch` (0–4, Standard 1 = Nachtblau).
+- 51 bis 501 wird wie beim Darten **heruntergespielt**: Spalten Wurf / Rest / Aus mit, genau auf 0. Gezählt wird innen weiter
+  aufwärts (`match.ts`), nur die Anzeige rechnet `Ziel − Punkte`.
+- Fernbedienung (`remote.ts`, `fern.css`): gleiche Farben, Bildkarten für Tisch und Kessel, Rest statt Punkte, neue Spielregeln;
+  geprüft bei 390 und 260 px Breite (= Handy mit 150 %).
+- Quelle `roulette-src/`: `tisch.ts` (Tischbild), `zeichen.ts` (Zeichen), `tisch.css` + `schoen.css` (nur TV), `fern.css` (nur Handy),
+  Bilder in `public/bilder`. Bauen: `node node_modules/typescript/bin/tsc --noEmit`, `node node_modules/vite/bin/vite.js build`, dann
+  `dist/*` nach `roulette-vorschau-spiel/` kopieren. Alte Dateien in `assets/` erst beim nächsten Mal löschen (offene Handys brauchen sie kurz).
+- Tischbilder sind auf dem W1 vierfach hochgerechnet (Real-ESRGAN am **Prozessor**, `~/skinarbeit/tisch.sh`) und auf 3072 × 2048
+  verkleinert. Wunsch des Betreibers: Bilder immer so machen.
+- Alle bisherigen Einstellungen am TV (Kessel, Texte, Ton, Tempo) bleiben. Im Kessel steht noch „HEUTE G. REINISCH & H. DREIER 07-11-26“.
+- `tests/cycle.test.ts` prüft noch 30 statt 12 Runden und schlägt seit 02.11. fehl (nur der Test ist alt).
+
 Neu 13. Dezember 2026: **KaraFun-Karaoke** am Screen, Reiter „🎤 KaraFun“ in der Fernbedienung (nur Chef).
 - KaraFuns eigener Web-Player läuft in einem zweiten Chromium (Profil `~/.config/chromium-karafun`, CDP-Port 9223); am TV
   liegt nur sein „Zweitbild“ (Video + Liedtext) als sway-Fenster über `#kf-frame` bzw. `#kf-voll-video`. Das Bedienfenster

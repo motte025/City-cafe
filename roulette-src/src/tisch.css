@@ -1,0 +1,104 @@
+/* Tisch am Fernseher: Knöpfe, Einstellungsfenster und andere Bildschirmgrößen. Das Aussehen (Holz, Filz, Leder, Messing) steht in schoen.css. */
+.display-page{touch-action:manipulation}
+.show-header nav{flex:none}
+.show-header button{white-space:nowrap;background:#0b211ae6}
+.show-header .chips-box{flex:0 1 clamp(150px,17vw,420px);width:auto;margin:0 auto 0 1.2vw}
+.display-page .show-header button{font-size:clamp(13px,.85vw,22px);padding:.8em 1em;min-height:42px}
+.match-panel .match-turn{flex-shrink:0}
+/* Fenster */
+#settings-dialog{position:fixed;inset:12px 12px 12px auto;margin:0;width:min(440px,calc(100vw - 24px));max-width:none;max-height:none;height:auto;z-index:7}
+.dialog-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:14px 22px;border-bottom:1px solid #cbb58133;flex:none}
+.dialog-title h2{font:400 30px/1.1 'Playfair Display',Georgia,serif;color:#ecd39c;margin:0}
+.dialog-title button{min-width:44px;min-height:44px;padding:0}
+.rolle{overflow:auto;padding:4px 22px 18px;flex:1 1 auto;min-height:0;scrollbar-color:#cbb58166 transparent}
+.display-page :is([hidden]){display:none!important}
+#settings-dialog .picture-settings{border-top:1px solid #bda77922;margin:0}#settings-dialog .picture-settings:first-child{border-top:0}
+#settings-dialog summary{cursor:pointer;padding:13px 2px;font-size:16px;color:#f0e2bd}
+#settings-dialog .settings-grid{grid-template-columns:1fr;gap:16px;padding:4px 0 16px}
+#settings-dialog .setting-field,#settings-dialog .switch{font-size:14px}#settings-dialog p{font-size:13px;line-height:1.5;color:#b9c2ad}
+#settings-dialog input[type=range]{width:100%;min-height:30px}
+#settings-dialog [data-design-reset]{width:100%;margin-top:14px;min-height:46px}
+
+/* Schmaler als ein großer Monitor: Beschriftungen weg, Zeichen bleiben */
+@media(max-width:1500px){.show-header button span{display:none}.display-page .show-header button{min-width:44px;font-size:17px;padding:0 .6em}}
+@media(max-width:1100px){.display-page .show-header .live-mark{display:none}}
+@media(max-width:760px){.rolle{padding:0 14px 14px}.dialog-title{padding:8px 14px}.dialog-title h2{font-size:25px}}
+
+/* Niedrig und breit (Handy quer): Tafel links, Kessel rechts in voller Höhe */
+@media(max-height:560px) and (orientation:landscape){
+ .display-page .show-header{height:46px;left:8px;right:8px}.show-header .chips-box{visibility:hidden}
+ .display-page .show-header button{min-height:36px;min-width:40px;font-size:15px}
+ .display-page .show-header nav{flex-direction:row;gap:5px}
+ .display-page .match-panel{top:48px;bottom:6px;left:8px;width:min(50vw,calc(100vw - 100dvh + 30px));padding:6px 10px;gap:4px}
+ .display-page .result-strip,.display-page.match-on .result-panel{display:none!important}
+ .display-page .cycle-panel{top:54px;left:10px;width:150px}.display-page .result-panel{top:54px;right:10px;width:150px}
+ .display-page .count-ring{width:96px;height:96px;margin:8px auto}.display-page .count-ring strong{font-size:48px}.display-page .count-ring span{font-size:9px}
+ .display-page .cycle-divider{margin:8px 0}.display-page .eyebrow{font-size:11px}.display-page .remaining strong{font-size:30px}.display-page .remaining span{font-size:10px}.display-page #round-progress{margin:4px 0;font-size:12px}
+ .display-page .latest{width:84px;height:84px;font-size:46px;margin:8px auto}.display-page .result-rule,.display-page .result-rule~*{display:none}
+ .dialog-title{padding:4px 14px}.dialog-title h2{font-size:21px}.dialog-title button{min-height:36px}
+}
+/* Hochformat: Kessel oben, Tafel darunter */
+@media(orientation:portrait){
+ .display-page{--kessel:min(100vw,50dvh)}
+ .display-page .show-header{height:54px;left:8px;right:8px}.show-header .chips-box{display:none}.display-page .show-header .live-mark{display:none}
+ .display-page .show-header nav{gap:6px}.display-page .show-header button{min-height:42px}
+ .display-page .match-panel{left:10px;right:10px;width:auto;top:calc(58px + var(--kessel));bottom:calc(6px + var(--strip));padding:10px 12px;gap:7px}
+ .display-page{--strip:clamp(44px,6dvh,84px)}
+ .display-page:not(.aufnahme) .result-strip{display:flex;left:8px;right:8px;bottom:0;height:var(--strip);justify-content:center;align-items:center;padding:0}
+ .display-page .result-strip>span,.display-page .result-strip .chips-table-box{display:none!important}
+ .display-page:not(.aufnahme) .history-number{width:clamp(28px,8vw,62px);height:clamp(30px,4.4dvh,62px);font-size:clamp(16px,4.2vw,32px)}
+ .display-page:not(.aufnahme) #history{gap:clamp(4px,1vw,12px)}.display-page #history:empty:after{font-size:14px}
+ .display-page.match-on .result-panel{display:none}
+ .display-page .cycle-panel,.display-page .result-panel{top:calc(64px + var(--kessel));width:46vw}.display-page .cycle-panel{left:2vw}.display-page .result-panel{right:2vw}
+ .display-page .count-ring,.display-page .latest{width:min(27vw,15dvh);height:min(27vw,15dvh);margin:10px auto;font-size:min(14vw,8dvh)}.display-page .count-ring strong{font-size:min(13vw,7.4dvh)}.display-page .count-ring span{font-size:clamp(8px,1.6vw,14px);letter-spacing:.5px;margin-top:4px}
+ .display-page .eyebrow{font-size:clamp(11px,2vw,18px);letter-spacing:1px}.display-page .cycle-divider,.display-page .cycle-divider+.eyebrow,.display-page .result-rule,.display-page .result-rule~*{display:none}
+ .display-page .remaining{display:none}.display-page #round-progress{display:block;font-size:clamp(13px,2.2vw,20px)}.display-page #latest-color{font-size:clamp(13px,2.2vw,20px)}
+ #settings-dialog{inset:auto 6px 6px 6px;width:auto;height:46dvh}
+ .celebration-card{flex-direction:column;gap:2vh}.celebration-side{width:auto;border-left:0;border-top:1px solid #e6c26f44;padding:1.6vh 0 0;font-size:min(2vh,26vh / var(--rows,8))}
+}
+@media(orientation:portrait) and (max-height:700px){.display-page{--kessel:min(100vw,42dvh);--strip:38px}.display-page .match-head{display:none}}
+/* Kleine Bildschirme: flacher Kopf und enge Zeilen, damit auch zwölf Namen lesbar groß bleiben */
+@media(orientation:portrait) and (max-width:760px),(max-height:560px) and (orientation:landscape){
+ .display-page .match-head{align-items:center;padding-bottom:3px}.display-page .match-head .eyebrow{display:none}.display-page .match-head strong{margin:0;font-size:22px}
+ .display-page .match-right{flex-direction:row;align-items:baseline;gap:12px}.display-page #match-round{font-size:16px}.display-page .match-timer{font-size:14px}
+ .display-page .match-turn{font-size:17px;padding:4px 10px}.display-page .match-table{border-spacing:0 calc(var(--f)*.1)}
+ .display-page :is(.match-table tbody th,.match-table td){padding-top:calc(var(--f)*.06 + var(--row-extra,0px));padding-bottom:calc(var(--f)*.06 + var(--row-extra,0px))}
+ .display-page .match-panel .match-last{font-size:13px;-webkit-line-clamp:1;padding-top:3px}
+ .display-page .match-table tr.sep td{padding:0}
+ .display-page.viele .match-head{display:none}
+}
+@media(orientation:portrait) and (max-width:760px){.display-page.viele{--kessel:min(100vw,40dvh)}}
+@media(orientation:portrait) and (max-height:700px){.display-page.viele{--kessel:min(100vw,34dvh)}.display-page.viele .match-last{display:none}}
+@media(max-height:560px) and (orientation:landscape){.display-page.viele .match-last{display:none}}
+#settings-dialog .picture-settings{padding:0}#settings-dialog summary{margin:0}
+@media(orientation:portrait),(max-height:850px){
+ .display-page.viele .match-table{border-spacing:0 calc(var(--f)*.12)}
+ .display-page.viele :is(.match-table tbody th,.match-table td){padding-top:calc(var(--f)*.08 + var(--row-extra,0px));padding-bottom:calc(var(--f)*.08 + var(--row-extra,0px))}
+ .display-page.viele .match-table tr.sep td{padding:0}
+}
+@media(orientation:portrait) and (min-width:761px){.display-page.viele{--kessel:40dvh}.display-page .match-panel .match-turn{font-size:24px}}
+@media(min-width:701px) and (min-height:561px) and (max-height:800px) and (orientation:landscape){.display-page :is(.cycle-panel,.result-panel){top:19%}.display-page .latest{width:130px;height:130px;font-size:76px;margin:14px auto}.display-page .result-rule{margin:16px 0}}
+/* Laptop und Tablet quer: breitere Tafel, dafür ohne die rechte Spalte (die letzte Zahl steht im goldenen Balken und unten) */
+@media(max-width:1400px) and (min-height:561px) and (orientation:landscape){.display-page.match-on .result-panel{display:none}.display-page .match-panel{width:40vw}}
+@media(min-height:561px) and (max-height:850px) and (orientation:landscape){.display-page .show-header{height:13vh}}
+@media(max-width:1400px){.display-page.match-on .show-header .live-mark{display:none}}
+/* Siegerfeier auf schmalen Bildschirmen: Namen brechen um, das Treppchen bleibt in der Karte */
+@media(orientation:portrait){
+ .celebration-card,.celebration-card:has(.celebration-side:not([hidden])){width:94vw;min-width:0;padding:2.4vh 4vw}
+ .celebration-title{letter-spacing:.14em;font-size:clamp(13px,3.6vw,28px)}
+ .celebration-card:has(.celebration-side:not([hidden])) .celebration-name{white-space:normal;font-size:clamp(26px,8vw,72px);text-wrap:balance;padding-bottom:.08em}
+ .celebration-card:has(.celebration-side:not([hidden])) .celebration-detail{font-size:clamp(14px,3.8vw,30px)}
+ .celebration-podium{gap:8px;width:100%}.celebration-podium li,.celebration-podium li.step-1{flex:1 1 0;min-width:0;font-size:clamp(12px,3.4vw,26px);padding-left:4px;padding-right:4px}
+ .celebration-podium li b{white-space:normal;overflow-wrap:anywhere;line-height:1.15}.celebration-podium li em{font-size:.9em}
+ .celebration-side{font-size:clamp(12px,min(3.6vw,26vh / var(--rows,8)),26px)}.celebration-last{justify-content:center;gap:3vw}.celebration-table td,.celebration-table th{padding:.2vh 1.5vw}
+}
+/* Siegerfeier im Querformat: Karte so breit wie ihr Inhalt, celebration.ts verkleinert sie dann als Ganzes */
+@media(orientation:landscape){.celebration-card{max-width:none;width:max-content}.celebration-side{min-width:max-content}.celebration-last :is(span,em){white-space:nowrap}.celebration-card:has(.celebration-side:not([hidden])) .celebration-name{padding-bottom:.08em}.celebration-podium li em{white-space:nowrap}}
+/* Klick gehört immer dem Knopf, nie der Beschriftung darin */
+.show-header button *{pointer-events:none}
+/* sehr breite, flache Monitore: Zahlenreihe, Beschriftung und Jetons bleiben ganz im Bild */
+@media(min-aspect-ratio:12/5) and (min-width:1401px){
+ .display-page:not(.aufnahme) .result-strip{height:14vh;padding-top:4.4vh;box-sizing:border-box;grid-template-rows:100%;align-items:center}
+ .display-page:not(.aufnahme) .result-strip>span{white-space:nowrap;line-height:1.2;align-self:center}.display-page .result-strip>span br{display:none}
+ .display-page:not(.aufnahme) .result-strip .history-number{width:7.2vh;height:7.4vh;font-size:4vh}
+}
