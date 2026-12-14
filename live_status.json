@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T14:02:45Z",
+  "checked_at": "2026-12-14T14:12:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,20 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Mainstage und so | !holy",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "QuickyMonday <3 (Harderstyles) !xmas !Pchm !Socials  #Werbung",
       "game": "DJs"
     }
   ]
