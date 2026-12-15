@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-15T13:17:48Z",
+  "checked_at": "2026-12-15T13:37:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "l4uchm3ld3r",
       "name": "L4uchm3ld3r",
       "title": "Moinzeen! Just-Mixing! Come in and enjoy! @l4uchsw0rld Zweitkanal für gaming, just chatting etc.",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "2000s vs. 2010s - All In One - Live aus Studio 2",
       "game": "DJs"
     },
     {
@@ -17,9 +24,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "2000s vs. 2010s - All In One - Live aus Studio 2",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Wilder Dienstag <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     }
   ]
