@@ -750,7 +750,7 @@ async function run() {
         const el = document.querySelector('.kt-fan-card.is-back');
         return el ? getComputedStyle(el).backgroundColor : null;
     });
-    check('Rückseiten liegen auf Weiß', backBg === 'rgb(255, 255, 255)', String(backBg));
+    check('Rückseiten haben transparente Ecken', backBg === 'rgba(0, 0, 0, 0)', String(backBg));
 
     const skews = await tv.evaluate(() =>
         Array.from(document.querySelectorAll('.kt-middle-card')).map(c => c.style.transform));

@@ -156,7 +156,7 @@ welches Widget gerade läuft.
 
 ## Spielregeln, wie sie umgesetzt sind
 
-- 32er-Skat-Blatt, 2–6 Spieler, je 3 Handkarten, 3 offene Karten in der Mitte.
+- Doppeldeutsches Blatt mit 32 Karten (Sieben bis Ass, blaue Rückseite), 2–6 Spieler, je 3 Handkarten, 3 offene Karten in der Mitte.
 - **Wer beginnt, wird ausgespielt:** vor jeder Runde zieht jeder Platz eine
   offene Karte, die **höchste** tauscht als Erste. So fängt nicht immer
   derselbe an — unabhängig von der Spieleranzahl.

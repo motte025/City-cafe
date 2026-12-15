@@ -14,6 +14,7 @@ Neu 15. Dezember 2026: **Doppeldeutsche Karten** bei Hos'n Obe (Fernseher und Ha
 - Bilder in `cards/doppeldeutsch/` (32 Karten, blaue Rückseite, Herkunft in `QUELLE.txt`), z. B. `laub-ober.webp`. Gleiche Karten wie auf „Motte Play“.
 - Pik = Laub, Karo = Schelle, Kreuz = Eichel, Dame = Ober, Bube = Unter. Die Kartencodes (H, S, D, C / J, Q, K, A) bleiben gleich,
   weil Fernseher und Handys sie über Firebase austauschen. Regeln und Punkte unverändert.
+- Fernseher und Handy zeigen die Karten vollständig im Format 488 × 742. Die runden Ecken der WebP-Dateien bleiben transparent.
 - Am Handy steht bei den Punkten der Name der Farbe („25 Laub“). Auswertung am Handy läuft bei schmalen Geräten nicht mehr über den Rand.
 - Alte französische Karten liegen noch in `cards/`. Zurück: `cardImage`, `CARD_BACKS`, `SUIT_NAME`, `RANK_NAME` in
   `hosn-obe-engine.js` und `getCardFilename` in `index.html` zurückstellen.

@@ -1842,11 +1842,11 @@
             width: 71px; height: 108px;
         }
         .kt-deck-card {
-            position: absolute; inset: 0; border-radius: 8px; overflow: hidden;
-            background: #0a1426;
+            position: absolute; inset: 0; border-radius: 5.53% / 3.64%; overflow: visible;
+            background: transparent;
             box-shadow: 0 5px 11px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.14);
         }
-        .kt-deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .kt-deck-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .kt-deck-card:nth-child(1) { transform: translate(-4px, -3px) rotate(-3.5deg); }
         .kt-deck-card:nth-child(2) { transform: translate(2px, 2px) rotate(2deg); }
         .kt-deck-card:nth-child(3) { transform: none; }
@@ -1858,15 +1858,11 @@
         .kt-fan { position: relative; width: 200px; height: 175px; }
         .kt-fan-card {
             position: absolute; top: 6px; left: 50%; width: 99px; height: 150px;
-            margin-left: -49.5px; border-radius: 10px; overflow: hidden;
-            background: #0a1426;
+            margin-left: -49.5px; border-radius: 5.53% / 3.64%; overflow: visible;
+            background: transparent;
             box-shadow: 0 6px 12px rgba(0,0,0,0.55);
         }
-        .kt-fan-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        /* Die Rueckseiten-SVGs sind durchsichtig (fill="none"), ohne weisse
-           Flaeche dahinter schiene das dunkle Kartenelement durch und das
-           Motiv wirkt schwarz. */
-        .kt-fan-card.is-back { background: #ffffff; }
+        .kt-fan-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .kt-seat-name {
             margin-top: 4px; text-align: center; line-height: 1.15;
             font-family: 'Orbitron', sans-serif; font-size: 25px; font-weight: 900;
@@ -1939,20 +1935,20 @@
            ktTalonZumGeber). */
         .kt-middle { position: absolute; left: 50%; top: 350px; transform: translateX(-50%); z-index: 12; display: flex; gap: 16px; }
         .kt-middle-card {
-            width: 103px; height: 156px; border-radius: 10px; overflow: hidden;
-            background: #0a1426; box-shadow: 0 8px 16px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.14);
+            width: 103px; height: 156px; border-radius: 5.53% / 3.64%; overflow: visible;
+            background: transparent; box-shadow: 0 8px 16px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.14);
         }
-        .kt-middle-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .kt-middle-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
         /* Fliegende Karte beim Tausch: liegt ueber allem und wird per
            Web Animations API von A nach B bewegt. */
         .kt-flyer {
             position: absolute; z-index: 40; width: 128px; height: 195px;
-            border-radius: 11px; overflow: hidden; background: #fff;
+            border-radius: 5.53% / 3.64%; overflow: visible; background: transparent;
             box-shadow: 0 8px 18px rgba(0,0,0,0.7), 0 0 0 2px rgba(255,255,255,0.2);
             pointer-events: none;
         }
-        .kt-flyer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .kt-flyer img { width: 100%; height: 100%; object-fit: contain; display: block; }
         /* Hinweis ueber der Mitte - erscheint nur, wenn dort ein Drilling oder
            drei gleiche Farben liegen und deshalb nur "alle oder keine" gilt. */
         .kt-middle-hint {
@@ -2026,10 +2022,10 @@
         }
         .kt-starter-card {
             position: relative; margin: 0 auto;
-            width: 103px; height: 156px; border-radius: 10px; overflow: hidden;
-            background: #0a1426; box-shadow: 0 8px 16px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.14);
+            width: 103px; height: 156px; border-radius: 5.53% / 3.64%; overflow: visible;
+            background: transparent; box-shadow: 0 8px 16px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.14);
         }
-        .kt-starter-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .kt-starter-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
         .kt-starter-name {
             margin-top: 6px; font-family: 'Orbitron', sans-serif; font-size: 16px;
             font-weight: 900; color: #cbd5e1; letter-spacing: 0.6px;
@@ -2045,9 +2041,7 @@
             50%      { transform: scale(1.06); }
         }
         .kt-starter-item.is-winner .kt-starter-name { color: #00f2fe; }
-        /* Der coole Smiley liegt gross mitten auf der Gewinnerkarte - aber
-           NICHT in der Karte: .kt-starter-card schneidet mit overflow:hidden
-           ab, dort waere er angeschnitten. Er haengt deshalb am Item darueber
+        /* Der coole Smiley liegt gross mitten auf der Gewinnerkarte - als eigenes Element am Item darueber
            und wird nie beschnitten, auch wenn er breiter ist als die Karte.
            Bezugspunkt ist die Kartenmitte (Karte 156px hoch, darunter steht
            noch der Name). */
@@ -5984,7 +5978,7 @@
             scoresRow.innerHTML = '';
             scoresRow.style.display = 'none';
 
-            const CARD_W = 145, CARD_H = 220, CENTER_X = 640, CENTER_Y = 407.5;
+            const CARD_H = 220, CARD_W = CARD_H * 488 / 742, CENTER_X = 640, CENTER_Y = 407.5;
             const slots = getCardSlotPositions(1280, CARD_W, CARD_H);
 
             slots.forEach(slot => {
