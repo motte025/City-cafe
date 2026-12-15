@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-15T17:32:45Z",
+  "checked_at": "2026-12-15T17:47:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sintica",
       "name": "Sintica",
       "title": "🎉 Mute Marathon Tag 137 🎉|  Dance Dienstag | !insta !holy !SF #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "Verstelltretung 2 The 90s mit @ericssl",
       "game": "DJs"
     },
     {
@@ -26,7 +33,7 @@
       "platform": "twitch",
       "channel": "wittie_bln",
       "name": "Wittie_BLN",
-      "title": "🍒✨💞🎄 After Work Stream on Tuesday from the Cherry Corner 🍒✨💞🎄 !care",
+      "title": "🍒✨💞🎄 After Work Stream on Tuesday from the Cherry Corner B2B @alexvaganza 🍒✨💞🎄 !care",
       "game": "DJs"
     },
     {
@@ -34,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "Verstelltretung 2 The 90s mit @ericssl",
       "game": "DJs"
     }
   ]
