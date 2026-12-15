@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T18:32:46Z",
+  "checked_at": "2026-12-15T18:52:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,16 +17,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "colaway",
-      "name": "Colaway",
-      "title": "NEW WEEK BEST VIBE - HARDSTYLE / HARDTECHNO🎄 !Kugel 🎄",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "wittie_bln",
-      "name": "Wittie_BLN",
-      "title": "🍒✨💞🎄 After Work Stream on Tuesday from the Cherry Corner B2B @alexvaganza 🍒✨💞🎄 !care | TY Raiders: @jimbopbob",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵 Ruhiger Mittwoch? ! 35% Rabatt auf Subs! | !bier | !zug | !holy | #werbung",
       "game": "DJs"
     },
     {
@@ -38,9 +31,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "ailenax",
-      "name": "Ailenax",
-      "title": "🔴🟠🟡🟢🔵 Ruhiger Mittwoch? ! 35% Rabatt auf Subs! | !bier | !zug | !holy | #werbung",
+      "channel": "wittie_bln",
+      "name": "Wittie_BLN",
+      "title": "🍒✨💞🎄 After Work Stream on Tuesday from the Cherry Corner B2B @alexvaganza 🍒✨💞🎄 !care | TY Raiders: @jimbopbob",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "NEW WEEK BEST VIBE - HARDSTYLE / HARDTECHNO🎄 !Kugel 🎄",
       "game": "DJs"
     },
     {
