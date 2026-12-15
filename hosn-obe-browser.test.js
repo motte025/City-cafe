@@ -727,7 +727,7 @@ async function run() {
 
     const facesUp = await tv.evaluate(() =>
         Array.from(document.querySelectorAll('.kt-fan-card img'))
-            .filter(i => !/back_(lightblue|red)\.webp/.test(i.getAttribute('src'))).length);
+            .filter(i => !/rueckseite-blau\.webp/.test(i.getAttribute('src'))).length);
     check('TV zeigt die offenen Karten', facesUp === 3, String(facesUp));
 
     const tvTag = await tv.evaluate(() => {
@@ -738,11 +738,11 @@ async function run() {
 
     const backsUsed = await tv.evaluate(() => {
         const s = new Set(Array.from(document.querySelectorAll('.kt-fan-card img'))
-            .map(i => i.getAttribute('src')).filter(x => /back_(lightblue|red)\.webp/.test(x)));
+            .map(i => i.getAttribute('src')).filter(x => /rueckseite-blau\.webp/.test(x)));
         return Array.from(s);
     });
     check('Verdeckte Karten nutzen die neuen Rückseiten',
-        backsUsed.length > 0 && backsUsed.every(s => /back_(lightblue|red)\.webp$/.test(s)),
+        backsUsed.length > 0 && backsUsed.every(s => /rueckseite-blau\.webp$/.test(s)),
         JSON.stringify(backsUsed));
     check('Genau EINE Rückseiten-Farbe pro Runde', backsUsed.length === 1, JSON.stringify(backsUsed));
 

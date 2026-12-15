@@ -10,6 +10,16 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 15. Dezember 2026: **Doppeldeutsche Karten** bei Hos'n Obe (Fernseher und Handy) und im älteren Trinkspiel V2 „Hosen obe“.
+- Bilder in `cards/doppeldeutsch/` (32 Karten, blaue Rückseite, Herkunft in `QUELLE.txt`), z. B. `laub-ober.webp`. Gleiche Karten wie auf „Motte Play“.
+- Pik = Laub, Karo = Schelle, Kreuz = Eichel, Dame = Ober, Bube = Unter. Die Kartencodes (H, S, D, C / J, Q, K, A) bleiben gleich,
+  weil Fernseher und Handys sie über Firebase austauschen. Regeln und Punkte unverändert.
+- Am Handy steht bei den Punkten der Name der Farbe („25 Laub“). Auswertung am Handy läuft bei schmalen Geräten nicht mehr über den Rand.
+- Alte französische Karten liegen noch in `cards/`. Zurück: `cardImage`, `CARD_BACKS`, `SUIT_NAME`, `RANK_NAME` in
+  `hosn-obe-engine.js` und `getCardFilename` in `index.html` zurückstellen.
+- `hosn-obe-engine.test.js`: „Runden bleiben kurz genug“ schlägt selten zufällig an (32 statt 30 Züge), auch im alten Stand.
+  `hosn-obe-browser.test.js`: die zwei Cool-Smiley-Prüfungen schlagen im Dezember an (Weihnachts-Smileys).
+
 Neu 14. Dezember 2026: **Roulette im neuen Aussehen** (gleich wie auf der Spiele-Webseite „Motte Play“).
 - Mahagoni-Tisch mit Filz in Nachtblau, Smaragd, Bordeaux oder Schwarz (oder der alte Café-Filz), Spielerfeld aus Leder und
   Messing, Bank-Jetons oben links, Jetons am Tisch genau unter „Letzte Gewinnzahl“. Neue Einstellung `tisch` (0–4, Standard 1 = Nachtblau).

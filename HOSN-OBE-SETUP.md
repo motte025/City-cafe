@@ -168,7 +168,7 @@ welches Widget gerade läuft.
   Spieler bleibt, um doch noch aufzugehen.
 - Eine Runde dauert rund **1:30 bis 2:00**. Läuft die Zeit ab
   (`roundTargetSeconds`), wird aufgedeckt, egal wie weit gespielt wurde.
-- Wertung: gleiche Farbe wird addiert (Bube/Dame/König = 10, Ass = 11).
+- Wertung: gleiche Farbe wird addiert (Unter/Ober/König = 10, Ass = 11).
 - **Drei gleiche Ränge** (z. B. drei Asse) = **30,5 Punkte** — knapp unter
   einem echten Feuer-Flush, aber ausdrücklich *kein* Feuer: es wird ganz
   normal weitergespielt.
@@ -189,7 +189,7 @@ welches Widget gerade läuft.
   decken sofort auf. Das gilt auch dann, wenn die Mitte erst durch einen
   Tausch auf 31 kommt, nicht nur beim Austeilen.
 - **Wer zahlt:** die niedrigste Hand. Bei Gleichstand entscheidet die
-  höchste Einzelkarte, danach die Farbrangfolge **Herz > Pik > Karo > Kreuz**.
+  höchste Einzelkarte, danach die Farbrangfolge **Herz > Laub > Schelle > Eichel**.
   Da jede Karte im Deck einmalig ist, gibt es immer genau einen Verlierer.
 - **Bei Feuer oder Tischfeuer** gilt dasselbe: es zahlt **nur der Schwächste**.
   Feuer ändert also allein das Tempo (die Runde endet sofort), nicht die
@@ -251,7 +251,7 @@ Runden darauf, dass immer genau ein Verlierer feststeht.
 | `hosn-obe-engine.test.js` | Regel-Checks (`node hosn-obe-engine.test.js`) |
 | `hosn-obe-net.js` | Firebase-Anbindung, anonyme Anmeldung, Sitzplatzvergabe |
 | `hosn-obe.html` | Handy-Seite (Ziel des QR-Codes) |
-| `cards/back_red.webp` | Kartenrückseite für alle verdeckten Karten |
+| `cards/doppeldeutsch/` | 32 doppeldeutsche Karten und die blaue Rückseite (`rueckseite-blau.webp`), Herkunft in `QUELLE.txt` |
 | `smiley-cool.svg` | Status-Smiley: höchste Karte beim Rundenstart |
 | `smiley-weinend.svg` | Status-Smiley: wer die Runde zahlt |
 | `hosn-obe-browser.test.js` | Browsertests (Handy + TV, `node hosn-obe-browser.test.js`) |

@@ -14,24 +14,27 @@
     'use strict';
 
     // Kartencode = Farbbuchstabe + Rang, z. B. "H7", "D10", "SA", "HK".
-    var SUITS = ['H', 'S', 'D', 'C'];                                  // Herz, Pik, Karo, Kreuz
+    var SUITS = ['H', 'S', 'D', 'C'];                                  // Herz, Laub, Schelle, Eichel
     var RANKS = ['7', '8', '9', '10', 'J', 'Q', 'K', 'A'];             // 32er-Skat-Blatt
 
     var CARD_VALUE = { '7': 7, '8': 8, '9': 9, '10': 10, 'J': 10, 'Q': 10, 'K': 10, 'A': 11 };
 
     // Für den Tie-Break wird nach Rang-Reihenfolge verglichen, nicht nach
-    // Punktwert: sonst wären Bube/Dame/König/Zehn alle gleich "10" und zwei
+    // Punktwert: sonst wären Unter/Ober/König/Zehn alle gleich "10" und zwei
     // Spieler könnten unauflösbar gleichstehen. Rang + Farbe ist pro Deck
     // eindeutig, also gibt es immer genau einen Verlierer.
     var RANK_ORDER = { '7': 0, '8': 1, '9': 2, '10': 3, 'J': 4, 'Q': 5, 'K': 6, 'A': 7 };
-    var SUIT_ORDER = { 'H': 3, 'S': 2, 'D': 1, 'C': 0 };               // Herz > Pik > Karo > Kreuz
+    var SUIT_ORDER = { 'H': 3, 'S': 2, 'D': 1, 'C': 0 };               // Herz > Laub > Schelle > Eichel
 
-    var SUIT_NAME = { H: 'Herz', S: 'Pik', D: 'Karo', C: 'Kreuz' };
+    // Doppeldeutsche Karten seit 15.12.2026. Die Kartencodes (H, S, D, C / J, Q, K, A)
+    // bleiben wie sie sind - Fernseher und Handys tauschen sie ueber Firebase aus.
+    var SUIT_NAME = { H: 'Herz', S: 'Laub', D: 'Schelle', C: 'Eichel' };
+    // Nur noch fuer Handys, die kurz eine aeltere hosn-obe.html im Speicher haben.
     var SUIT_SYMBOL = { H: '♥', S: '♠', D: '♦', C: '♣' };
-    var RANK_NAME = { '7': '7', '8': '8', '9': '9', '10': '10', 'J': 'Bube', 'Q': 'Dame', 'K': 'König', 'A': 'Ass' };
+    var RANK_NAME = { '7': '7', '8': '8', '9': '9', '10': '10', 'J': 'Unter', 'Q': 'Ober', 'K': 'König', 'A': 'Ass' };
 
-    var SUIT_FILE = { H: 'hearts', S: 'spades', D: 'diamonds', C: 'clubs' };
-    var RANK_FILE = { '7': '7', '8': '8', '9': '9', '10': '10', 'J': 'jack', 'Q': 'queen', 'K': 'king', 'A': 'ace' };
+    var SUIT_FILE = { H: 'herz', S: 'laub', D: 'schelle', C: 'eichel' };
+    var RANK_FILE = { '7': '7', '8': '8', '9': '9', '10': '10', 'J': 'unter', 'Q': 'ober', 'K': 'koenig', 'A': 'ass' };
 
     var FIRE_TOTAL = 31;          // gleichfarbiger Flush mit exakt 31 = "Feuer"
 
@@ -242,7 +245,7 @@
      * Rundenauswertung.
      *
      * Niedrigste Punktzahl verliert. Bei Gleichstand entscheidet die höchste
-     * Einzelkarte (Rang, dann Herz > Pik > Karo > Kreuz) — wer die niedrigste
+     * Einzelkarte (Rang, dann Herz > Laub > Schelle > Eichel) — wer die niedrigste
      * davon hat, verliert. Ergebnis ist immer genau ein Verlierer.
      *
      * Feuer aendert daran nur das Tempo, nicht die Zahlung: die Runde endet
@@ -314,13 +317,13 @@
         return (currentSeat + 1) % playerCount;
     }
 
-    // Dateinamen im Repo sind uneinheitlich gewachsen: Bildkarten und Pik-Ass
-    // tragen ein "2" am Ende, die übrigen Asse und alle Zahlenkarten nicht.
+    // Doppeldeutsche Karten, z. B. cards/doppeldeutsch/laub-ober.webp
+    var CARD_FOLDER = 'doppeldeutsch/';
+
     function cardImage(code, basePath) {
         var p = parseCard(code);
-        var needsSuffix = p.rank === 'J' || p.rank === 'Q' || p.rank === 'K' || (p.rank === 'A' && p.suit === 'S');
         var prefix = basePath === undefined ? 'cards/' : basePath;
-        return prefix + RANK_FILE[p.rank] + '_of_' + SUIT_FILE[p.suit] + (needsSuffix ? '2' : '') + '.webp';
+        return prefix + CARD_FOLDER + SUIT_FILE[p.suit] + '-' + RANK_FILE[p.rank] + '.webp';
     }
 
     /*
@@ -347,14 +350,14 @@
 
     function cardLabel(code) {
         var p = parseCard(code);
-        return SUIT_SYMBOL[p.suit] + ' ' + RANK_NAME[p.rank];
+        return SUIT_NAME[p.suit] + ' ' + RANK_NAME[p.rank];
     }
 
-    // Einheitliche rote Rueckseite fuer alle verdeckten Karten.
+    // Einheitliche blaue Rueckseite fuer alle verdeckten Karten.
     // Raster statt SVG: die SVG-Rueckseiten enthalten ein Linienmuster, das der
     // Browser bei jeder Groessenaenderung neu zeichnen muss - 18-mal gleichzeitig
     // auf der Odroid-Box war das der teuerste Posten im Bild.
-    var CARD_BACKS = ['back_red.webp'];
+    var CARD_BACKS = [CARD_FOLDER + 'rueckseite-blau.webp'];
 
     function cardBackImage(basePath, rng) {
         var random = rng || Math.random;

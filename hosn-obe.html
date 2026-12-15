@@ -89,7 +89,7 @@
         flex: 1 1 0;
         min-width: 0;
         max-width: 32vh;
-        aspect-ratio: 2 / 3;
+        aspect-ratio: 488 / 742;
         border-radius: 12px; overflow: hidden;
         border: 3px solid transparent;
         background: #0a1426;
@@ -274,9 +274,15 @@
     .kt-reveal-row.is-paying { border-color: #ff3344; background: rgba(255,51,68,0.14); }
     .kt-reveal-row.is-fire { border-color: #ff8a3d; background: rgba(255,138,61,0.14); }
     .kt-reveal-name { font-weight: 800; font-size: 20px; min-width: 104px; text-align: left; }
-    .kt-reveal-cards { display: flex; gap: 4px; flex: 1; justify-content: center; }
-    .kt-reveal-cards img { width: 58px; border-radius: 6px; display: block; }
+    .kt-reveal-cards { display: flex; gap: 4px; flex: 1; min-width: 0; justify-content: center; }
+    .kt-reveal-cards img { flex: 0 1 58px; min-width: 0; width: 58px; height: auto; align-self: center; border-radius: 4px; display: block; }
     .kt-reveal-score { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 24px; }
+    /* Schmale Handys: Name und Punkte kleiner, damit die drei Karten Platz haben. */
+    @media (max-width: 420px) {
+        .kt-reveal-row { gap: 7px; padding: 10px 9px; }
+        .kt-reveal-name { font-size: 16px; min-width: 74px; }
+        .kt-reveal-score { font-size: 20px; }
+    }
 
     /* Notausstieg fuer den Host. Liegt unter dem Bildschirmrand, damit ihn
        niemand im Spielverlauf versehentlich trifft. */
@@ -604,7 +610,7 @@
         els.handScore.className = 'kt-score-line' + (r.fire ? ' is-fire' : '');
         var suffix = r.fire ? ' 🔥 FEUER'
             : r.threeOfAKind ? ' <span class="kt-score-suit">Drilling</span>'
-            : r.suit ? ' <span class="kt-score-suit">' + E.SUIT_SYMBOL[r.suit] + '</span>' : '';
+            : r.suit ? ' <span class="kt-score-suit">' + E.SUIT_NAME[r.suit] + '</span>' : '';
         els.handScore.innerHTML = E.formatScore(r.score) + suffix;
     }
 

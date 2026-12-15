@@ -1839,7 +1839,7 @@
            Blatt des Gebers und soll dort nichts verdecken. */
         .kt-deck {
             position: absolute; z-index: 11; left: 897px; top: 350px;
-            width: 72px; height: 108px;
+            width: 71px; height: 108px;
         }
         .kt-deck-card {
             position: absolute; inset: 0; border-radius: 8px; overflow: hidden;
@@ -1857,8 +1857,8 @@
            Bande liegt. */
         .kt-fan { position: relative; width: 200px; height: 175px; }
         .kt-fan-card {
-            position: absolute; top: 6px; left: 50%; width: 100px; height: 150px;
-            margin-left: -50px; border-radius: 10px; overflow: hidden;
+            position: absolute; top: 6px; left: 50%; width: 99px; height: 150px;
+            margin-left: -49.5px; border-radius: 10px; overflow: hidden;
             background: #0a1426;
             box-shadow: 0 6px 12px rgba(0,0,0,0.55);
         }
@@ -1939,7 +1939,7 @@
            ktTalonZumGeber). */
         .kt-middle { position: absolute; left: 50%; top: 350px; transform: translateX(-50%); z-index: 12; display: flex; gap: 16px; }
         .kt-middle-card {
-            width: 104px; height: 156px; border-radius: 10px; overflow: hidden;
+            width: 103px; height: 156px; border-radius: 10px; overflow: hidden;
             background: #0a1426; box-shadow: 0 8px 16px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.14);
         }
         .kt-middle-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1947,7 +1947,7 @@
         /* Fliegende Karte beim Tausch: liegt ueber allem und wird per
            Web Animations API von A nach B bewegt. */
         .kt-flyer {
-            position: absolute; z-index: 40; width: 130px; height: 195px;
+            position: absolute; z-index: 40; width: 128px; height: 195px;
             border-radius: 11px; overflow: hidden; background: #fff;
             box-shadow: 0 8px 18px rgba(0,0,0,0.7), 0 0 0 2px rgba(255,255,255,0.2);
             pointer-events: none;
@@ -2025,8 +2025,8 @@
             100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
         }
         .kt-starter-card {
-            position: relative;
-            width: 104px; height: 156px; border-radius: 10px; overflow: hidden;
+            position: relative; margin: 0 auto;
+            width: 103px; height: 156px; border-radius: 10px; overflow: hidden;
             background: #0a1426; box-shadow: 0 8px 16px rgba(0,0,0,0.6), 0 0 0 2px rgba(255,255,255,0.14);
         }
         .kt-starter-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -5900,10 +5900,11 @@
         const CARD_VALUES = { '7': 7, '8': 8, '9': 9, '10': 10, 'jack': 10, 'queen': 10, 'king': 10, 'ace': 11 };
         const CARD_ASSET_BASE = 'cards/';
 
-        // Bildkarten (Bube/Dame/König) und Ass-Pik haben ein "2" im Dateinamen, der Rest nicht
+        // Doppeldeutsche Karten (wie bei Hos'n Obe), z. B. doppeldeutsch/laub-ober.webp
+        const CARD_SUIT_FILES = { hearts: 'herz', spades: 'laub', diamonds: 'schelle', clubs: 'eichel' };
+        const CARD_RANK_FILES = { jack: 'unter', queen: 'ober', king: 'koenig', ace: 'ass' };
         function getCardFilename(rank, suit) {
-            const needsSuffix = (rank === 'jack' || rank === 'queen' || rank === 'king') || (rank === 'ace' && suit === 'spades');
-            return `${rank}_of_${suit}${needsSuffix ? '2' : ''}.webp`;
+            return `doppeldeutsch/${CARD_SUIT_FILES[suit]}-${CARD_RANK_FILES[rank] || rank}.webp`;
         }
         function buildFullDeck() {
             const deck = [];
@@ -5926,7 +5927,7 @@
         }
 
         // Kein Unentschieden: bei gleicher Punktzahl entscheidet die höchste Einzelkarte,
-        // bei gleichem Rang die Farbe (Herz > Pik > Karo > Kreuz)
+        // bei gleichem Rang die Farbe (Herz > Laub > Schelle > Eichel)
         const RANK_ORDER = { '7': 7, '8': 8, '9': 9, '10': 10, 'jack': 11, 'queen': 12, 'king': 13, 'ace': 14 };
         const SUIT_PRIORITY = { hearts: 4, spades: 3, diamonds: 2, clubs: 1 };
 
@@ -5983,7 +5984,7 @@
             scoresRow.innerHTML = '';
             scoresRow.style.display = 'none';
 
-            const CARD_W = 150, CARD_H = 220, CENTER_X = 640, CENTER_Y = 407.5;
+            const CARD_W = 145, CARD_H = 220, CENTER_X = 640, CENTER_Y = 407.5;
             const slots = getCardSlotPositions(1280, CARD_W, CARD_H);
 
             slots.forEach(slot => {
@@ -13904,8 +13905,8 @@
          * Welcher Sitz traegt gerade den coolen Smiley?
          *
          * Quelle ist allein ktPub.starterSeat aus dem Austeilen - dort wird die
-         * hoechste gezogene Karte bestimmt (Rang, dann Herz > Pik > Karo >
-         * Kreuz), also immer genau ein Sitz. Sichtbar bleibt die Markierung,
+         * hoechste gezogene Karte bestimmt (Rang, dann Herz > Laub >
+         * Schelle > Eichel), also immer genau ein Sitz. Sichtbar bleibt die Markierung,
          * bis der erste Zug durch ist (turnsPlayed >= 1): sie zeigt an, wer
          * anfaengt, und ist danach erledigt - kein Dauerabzeichen.
          *
