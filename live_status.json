@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T17:42:52Z",
+  "checked_at": "2026-12-16T18:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -41,6 +41,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "HEY SNOWFLAKE",
       "game": "DJs"
     }
   ]
