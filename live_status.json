@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T13:12:45Z",
+  "checked_at": "2026-12-16T13:22:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "HAPPY HARDCORE Quicky <3  !xmas !Pchm !Socials  #Werbung",
       "game": "DJs"
     }
   ]
