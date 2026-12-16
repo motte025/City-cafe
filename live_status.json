@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-16T18:32:45Z",
+  "checked_at": "2026-12-16T18:47:47Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "djmissshelton",
       "name": "DJMissShelton",
       "title": "HEY SNOWFLAKE",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Baum 🎄 !EMP !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     },
     {
@@ -17,16 +24,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "colaway",
-      "name": "Colaway",
-      "title": "BERGFEST WITH HARDTECHNO🎄 !Kugel 🎄",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ TRANCE MUSIC - New & Old School Trance | !xmas | !tip ✨",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ TRANCE MUSIC - New & Old School Trance | !xmas | !tip ✨",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "BERGFEST WITH HARDTECHNO🎄 !Kugel 🎄",
       "game": "DJs"
     },
     {
@@ -41,13 +48,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Baum 🎄 !EMP !Wolt !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     }
   ]
