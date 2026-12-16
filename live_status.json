@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T18:47:47Z",
+  "checked_at": "2026-12-16T19:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,16 +24,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ TRANCE MUSIC - New & Old School Trance | !xmas | !tip ✨",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "BERGFEST WITH HARDTECHNO🎄 !Kugel 🎄",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "colaway",
-      "name": "Colaway",
-      "title": "BERGFEST WITH HARDTECHNO🎄 !Kugel 🎄",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ TRANCE MUSIC - New & Old School Trance | !xmas | !tip ✨",
       "game": "DJs"
     },
     {
@@ -48,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "Live December 16",
       "game": "DJs"
     }
   ]
