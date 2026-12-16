@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-16T13:57:45Z",
+  "checked_at": "2026-12-16T14:02:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Mainstage und so | !LogitechG |  !holy | #Werbung",
       "game": "DJs"
     }
   ]
