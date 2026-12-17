@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T17:12:46Z",
+  "checked_at": "2026-12-17T17:27:47Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,16 +24,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "COLLECTIVE CHEMISTRY  TAUSENDNAMEN",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "COLLECTIVE CHEMISTRY  TAUSENDNAMEN",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
