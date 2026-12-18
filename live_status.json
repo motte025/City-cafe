@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T15:17:45Z",
+  "checked_at": "2026-12-18T15:32:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ 90s SPECIAL - Techno & HappyHardcore | !xmas | !tip ✨",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "jenniferleedj",
       "name": "JenniferLeeDj",
       "title": "💚THE GRINCH STOLE THE DECKS 🎧!game  VIBES ARE HERE!!!🔥!DECORATING !huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
@@ -34,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ 90s SPECIAL - Techno & HappyHardcore | !xmas | !tip ✨",
       "game": "DJs"
     }
   ]
