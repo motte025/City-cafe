@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-18T17:02:45Z",
+  "checked_at": "2026-12-18T17:17:47Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "tschessy",
-      "name": "Tschessy",
-      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Hardtechno, Hardstyle und so | !LogitechG |  !holy | #Werbung",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "sintica",
       "name": "Sintica",
       "title": "🎉 Mute Marathon Tag 138 🎉|  Harder Styles | !insta !holy !SF #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Hardtechno, Hardstyle und so | !LogitechG |  !holy | #Werbung",
       "game": "DJs"
     },
     {
@@ -31,6 +31,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Sweet Caroline! Releaseparty! <3 !weak !party @just_jenny_official",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "dj_maaho",
       "name": "DJ_Maaho",
       "title": "✨ 90s SPECIAL - Techno & HappyHardcore | !xmas | !tip ✨",
@@ -41,13 +48,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "anastasia_rose_official",
-      "name": "Anastasia_Rose_Official",
-      "title": "Sweet Caroline! Releaseparty! <3 !weak !party @just_jenny_official",
       "game": "DJs"
     }
   ]
