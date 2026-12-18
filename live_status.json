@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T16:17:45Z",
+  "checked_at": "2026-12-18T16:32:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,9 +24,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ 90s SPECIAL - Techno & HappyHardcore | !xmas | !tip ✨",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "🎉 Mute Marathon Tag 138 🎉|  Harder Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     },
     {
@@ -34,6 +34,13 @@
       "channel": "colaway",
       "name": "Colaway",
       "title": "ROCK IS NO STONE - ROCK/METAL🎄 !Kugel 🎄",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ 90s SPECIAL - Techno & HappyHardcore | !xmas | !tip ✨",
       "game": "DJs"
     },
     {
@@ -48,13 +55,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sintica",
-      "name": "Sintica",
-      "title": "🎉 Mute Marathon Tag 138 🎉|  Harder Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     }
   ]
