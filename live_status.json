@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-18T07:52:46Z",
+  "checked_at": "2026-12-18T07:57:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "juliaonair",
+      "name": "JULIAONAIR",
+      "title": "BOUNCE INTO THE WEEKEND ♥ !ahead !ZuGutSchein !socials !kofi ♥ (🇩🇪/🇬🇧)",
       "game": "DJs"
     }
   ]
