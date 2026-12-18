@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T18:02:46Z",
+  "checked_at": "2026-12-18T18:22:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,16 +24,23 @@
     },
     {
       "platform": "twitch",
-      "channel": "colaway",
-      "name": "Colaway",
-      "title": "ROCK IS NO STONE - ROCK/METAL🎄 !Kugel 🎄",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "Studio-1-Comeback nach einem Jahr! Retro Day - Best of 80s/70s/60s",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "Studio-1-Comeback nach einem Jahr! Retro Day - Best of 80s/70s/60s",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "🔴🟠🟡🟢🔵 Ganz normaler Freitag? ! 35% Rabatt auf Subs! | !bier | !zug | !holy | #werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "ROCK IS NO STONE - ROCK/METAL🎄 !Kugel 🎄",
       "game": "DJs"
     },
     {
@@ -45,13 +52,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
       "title": "MIX MISSION TV | A.N.I.",
@@ -59,9 +59,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "ailenax",
-      "name": "Ailenax",
-      "title": "🔴🟠🟡🟢🔵 Ganz normaler Freitag? ! 35% Rabatt auf Subs! | !bier | !zug | !holy | #werbung",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "🎄 WKND - Vibes🎄!single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
       "game": "DJs"
     }
   ]
