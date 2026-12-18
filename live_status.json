@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T16:07:45Z",
+  "checked_at": "2026-12-18T16:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -48,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "🎉 Mute Marathon Tag 138 🎉|  Harder Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     }
   ]
