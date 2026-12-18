@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T10:37:47Z",
+  "checked_at": "2026-12-18T10:57:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "jenniferleedj",
+      "name": "JenniferLeeDj",
+      "title": "💚THE GRINCH STOLE THE DECKS 🎧!game  VIBES ARE HERE!!!🔥!DECORATING !huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
       "game": "DJs"
     }
   ]
