@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T19:02:47Z",
+  "checked_at": "2026-12-18T19:23:00Z",
   "live": [
     {
       "platform": "twitch",
@@ -66,17 +66,17 @@
     },
     {
       "platform": "twitch",
-      "channel": "djmikemorino",
-      "name": "DJMikeMorino",
-      "title": "🎄 WKND - Vibes🎄!single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "anjuna",
       "name": "Anjuna",
       "title": "Above & Beyond Group Therapy #708 with Dan Stone",
       "game": "Music"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "🎄 WKND - Vibes🎄!single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
     }
   ]
 }
