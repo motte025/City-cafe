@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-18T14:52:45Z",
+  "checked_at": "2026-12-18T14:57:46Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "linaaarr",
-      "name": "Linaaarr",
-      "title": "Happy Friday <3 - !dc !peepo !linktree !shop",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "tschessy",
       "name": "Tschessy",
       "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Hardtechno, Hardstyle und so | !LogitechG |  !holy | #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy Friday <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     },
     {
@@ -34,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ 90s SPECIAL - Techno & HappyHardcore | !xmas | !tip ✨",
       "game": "DJs"
     }
   ]
