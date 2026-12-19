@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-19T18:07:46Z",
+  "checked_at": "2026-12-19T18:27:53Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sintica",
       "name": "Sintica",
       "title": "🎉 Mute Marathon Tag 139 🎉|  Mixed Styles | !insta !holy !SF #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "SAMSTAG! Wer feiert mit uns? <3 !release !party @just_jenny_official",
       "game": "DJs"
     },
     {
@@ -34,13 +41,6 @@
       "channel": "miss_winter_dj",
       "name": "Miss_Winter_dj",
       "title": "1 Jahr Twitch und 1000 Follower, lasst uns feiern :)",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "anastasia_rose_official",
-      "name": "Anastasia_Rose_Official",
-      "title": "SAMSTAG! Wer feiert mit uns? <3 !release !party @just_jenny_official",
       "game": "DJs"
     }
   ]
