@@ -4664,7 +4664,20 @@ def main():
         if key.startswith("cam:"):
             cdp_eval(page_id, "window.dartCamLaeuft = false; 1")
         elif key.startswith("yt:"):
-            cdp_eval(page_id, "window.nlExternBis = 0; try { nlPlayer.playVideo(); } catch (e) {} 1")
+            # Die gemessene Lautheit gilt auch im Browser-Player (19.12.2026: bei Netzproblemen
+            # liefen Songs nach dem Rueckfall in YouTube-Lautstaerke). Der Player kann nur leiser,
+            # nicht lauter: zu laute Songs werden abgesenkt, die anderen laufen normal.
+            vid = key[3:].split("|", 1)[0]
+            try:
+                stille_von_platte(vid)
+            except Exception:
+                pass
+            g = min(0.0, gain_von(vid))
+            vol = max(1, round(ton_vol * 10 ** (g / 20))) if ton_vol > 0 else 0
+            if g < 0:
+                log(f"Browser-Player {vid}: {g:+.1f} dB -> Lautstaerke {vol} statt {ton_vol}")
+            cdp_eval(page_id, "window.nlExternBis = 0; try { nlPlayer.setVolume(" + str(vol)
+                     + "); nlPlayer.playVideo(); } catch (e) {} 1")
         else:
             cdp_eval(page_id, "window.djExternBis = 0; window.djExternLaeuft = false; 1")
 
@@ -5477,7 +5490,10 @@ def main():
                     if last_pos is not None and window_seen and art == "yt" and not embed_paused:
                         # Fenster sitzt und die Position waechst = mpv spielt
                         # sichtbar; ab da muss Chromium nicht mehr mitdekodieren.
-                        cdp_eval(page_id, "try { nlPlayer.pauseVideo(); } catch (e) {} 1")
+                        # Browser-Player wieder auf die normale Lautstaerke (nach einem Rueckfall
+                        # war sie evtl. fuer einen zu lauten Song abgesenkt).
+                        cdp_eval(page_id, "try { nlPlayer.pauseVideo(); nlPlayer.setVolume(" + str(ton_vol)
+                                 + "); } catch (e) {} 1")
                         embed_paused = True
                         # Laenge an das Dashboard melden: das angehaltene Embed kennt sie
                         # nicht, ohne Laenge startete jedes Video bei 0 (nlStartSekunde).
