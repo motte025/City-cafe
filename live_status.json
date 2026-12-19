@@ -1,18 +1,11 @@
 {
-  "checked_at": "2026-12-19T01:32:47Z",
+  "checked_at": "2026-12-19T01:52:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "djmissshelton",
       "name": "DJMissShelton",
       "title": "SLEIGH MY NAME",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Baum !Emp !Medizen !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     },
     {
@@ -24,6 +17,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Baum !Emp !Medizen !Winter !Shakes !Holy !Moumint !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "jessu",
       "name": "Jessu",
       "title": "MY LAST STREAM EVER 🎄 (until NYE) ❗tree ❗patreon",
@@ -31,16 +31,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "🇳🇿 LIVE FROM AUCKLAND NEW ZEALAND 🇳🇿 REQUESTS OPEN !request |  ! PP PUSHIN 165/300  | !tip !bonus !tier3 !patreon !youtube",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "chazz",
-      "name": "CHAZZ",
-      "title": "🇳🇿 LIVE FROM AUCKLAND NEW ZEALAND 🇳🇿 REQUESTS OPEN !request |  ! PP PUSHIN 165/300  | !tip !bonus !tier3 !patreon !youtube",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
