@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-19T18:32:46Z",
+  "checked_at": "2026-12-19T18:47:46Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sintica",
       "name": "Sintica",
       "title": "🎉 Mute Marathon Tag 139 🎉|  Mixed Styles | !insta !holy !SF #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "🎸 X-MAS ROCKFESTIVAL powered by !EMP 🎸 !Baum !Medizen !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     },
     {
@@ -41,13 +48,6 @@
       "channel": "miss_winter_dj",
       "name": "Miss_Winter_dj",
       "title": "1 Jahr Twitch und 1000 Follower, lasst uns feiern :)",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "🎸 X-MAS ROCKFESTIVAL powered by !EMP 🎸 !Baum !Medizen !Winter !Shakes !Holy !Moumint !Shop !Socials",
       "game": "DJs"
     },
     {
