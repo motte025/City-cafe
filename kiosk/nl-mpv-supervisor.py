@@ -53,10 +53,10 @@ def ytdlp_programme():
 
 
 def ytdlp_versuche():
-    """Fuer Downloads: jedes Programm, dann noch ein Versuch - jeder Lauf holt eine neue Adresse,
+    """Fuer Downloads: jedes Programm, dann noch zwei Versuche - jeder Lauf holt eine neue Adresse,
     meist von einem anderen Server (20.12.2026: einzelne YouTube-Server antworteten nicht)."""
     p = ytdlp_programme()
-    return p + p[:1]
+    return p + p[:1] + p[:1]
 
 
 # CITYCAFE_COOKIES: anderes Browser-Profil (Test im Fenster auf dem PC)
@@ -1908,7 +1908,7 @@ def ton_laden(vid, audio_url):
             for programm in ytdlp_versuche():
                 try:
                     r = subprocess.run(
-                        ["nice", "-n", "10", programm, "--js-runtimes", JS_RUNTIME, "--socket-timeout", "10", "--cookies-from-browser",
+                        ["nice", "-n", "10", programm, "--js-runtimes", JS_RUNTIME, "--socket-timeout", "10", "--retries", "2", "--cookies-from-browser",
                          COOKIES_FROM, "-f", m.group(1) if m else "bestaudio", "--no-progress", "-q",
                          "--no-playlist", "-o", os.path.join(TON_ORDNER, vid + ".%(ext)s"),
                          f"https://www.youtube.com/watch?v={vid}"],
@@ -2104,7 +2104,7 @@ def _mess_ton_laden(vid, audio_url, dauerhaft):
     os.makedirs(ordner, exist_ok=True)
     for programm in ytdlp_versuche():
         try:
-            subprocess.run(["nice", "-n", "19", programm, "-q", "--no-warnings", "--socket-timeout", "10", "--js-runtimes", JS_RUNTIME,
+            subprocess.run(["nice", "-n", "19", programm, "-q", "--no-warnings", "--socket-timeout", "10", "--retries", "2", "--js-runtimes", JS_RUNTIME,
                             "--cookies-from-browser", COOKIES_FROM, "-f", itag.group(1) if itag else "bestaudio",
                             "-S", "abr", "--no-playlist",
                             "-o", os.path.join(ordner, vid + ".%(ext)s"), f"https://www.youtube.com/watch?v={vid}"],
@@ -2201,7 +2201,7 @@ def bild_laden(vid, video_url):
             for programm in ytdlp_versuche():
                 try:
                     r = subprocess.run(
-                        ["nice", "-n", "10", programm, "--js-runtimes", JS_RUNTIME, "--socket-timeout", "10", "--cookies-from-browser",
+                        ["nice", "-n", "10", programm, "--js-runtimes", JS_RUNTIME, "--socket-timeout", "10", "--retries", "2", "--cookies-from-browser",
                          COOKIES_FROM, "-f", m.group(1), "-N", "4", "--no-progress", "-q", "--no-warnings",
                          "--no-playlist", "-o", os.path.join(BILD_ORDNER, vid + ".%(ext)s"),
                          f"https://www.youtube.com/watch?v={vid}"],
