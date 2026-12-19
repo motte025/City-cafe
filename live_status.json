@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T20:02:45Z",
+  "checked_at": "2026-12-19T20:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "dirkneuenfels",
       "name": "DirkNeuenfels",
       "title": "🎸 X-MAS ROCKFESTIVAL powered by !EMP 🎸 !Baum !Medizen !Winter !Shakes !Holy !Moumint !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "CRACKIN' NUTS",
       "game": "DJs"
     },
     {
@@ -31,6 +38,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "bendybusdriver",
+      "name": "BendyBusDriver",
+      "title": "💫 🌗LUNA We bid farewell to the year '26.🌓 next: @sauce084 💫  !charity !charity2 ty: @harmony_swiss",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "🎄 Schlager & Party🎄Das legendäre Original - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
@@ -45,23 +59,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "bendybusdriver",
-      "name": "BendyBusDriver",
-      "title": "💫 🌗LUNA We bid farewell to the year '26.🌓 next: @sauce084 💫  !charity !charity2 ty: @harmony_swiss",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "miss_winter_dj",
       "name": "Miss_Winter_dj",
       "title": "1 Jahr Twitch und 1000 Follower, lasst uns feiern :)",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "CRACKIN' NUTS",
       "game": "DJs"
     }
   ]
