@@ -172,7 +172,7 @@ und wieder in der Rotation.
 - **Netz am 19.12.:** Der W1 erreichte YouTube immer wieder nicht (08:39–15:08 „Failed to resolve“ ×37, 20:33–23:28 „Network is unreachable“ ×12). Das Kabel war durchgehend verbunden, Ping zum Router war danach sauber. Folge: 6× „kein Bild nach 15 s“, Rückfall auf den Browser-Player, Aussetzer bis ~1 min (z. B. 22:14:25–22:15:33). Zuletzt so am 10./11.11.
 - **Tailscale** schlägt seit 05.10. die Adressen nach (100.100.100.100 → Router 192.168.0.1). Lief 2½ Monate ohne Fehler, ist nicht die Ursache.
 - **`b89ce8028`:** Beim Rückfall auf den Browser-Player gilt jetzt die gemessene Lautheit (nur absenken; der Player kann nicht lauter). Sobald mpv wieder übernimmt, wird der Browser-Player auf die normale Lautstärke zurückgesetzt. Am 19.12. um 23:59 am W1 eingespielt: Lautstärke vorher ausgeblendet, Neustart per PID mit der Umgebung des alten Prozesses, Lücke ~8 s, Lautstärke danach wieder 65 %. Sicherung: `/opt/citycafe/nl-mpv-supervisor.py.vor-rueckfall-2026-12-19`.
-- **Offen:** Aussetzer überbrücken. Fehlt das Video, den Ton von der Platte weiterspielen, statt 35 s zu warten.
+- **Keine Überbrückung gewünscht** (Betreiber 20.12.): Die Ursache war der Router bzw. der Anbieter, nicht der W1. Tailscale, Handy und Tablet waren nicht beteiligt.
 
 ## 13.12.2026: KaraFun live, B03, Platz am W1 (Windows-Sitzung)
 
