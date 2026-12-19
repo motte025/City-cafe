@@ -52,6 +52,13 @@ def ytdlp_programme():
     return [YTDLP]
 
 
+def ytdlp_versuche():
+    """Fuer Downloads: jedes Programm, dann noch ein Versuch - jeder Lauf holt eine neue Adresse,
+    meist von einem anderen Server (20.12.2026: einzelne YouTube-Server antworteten nicht)."""
+    p = ytdlp_programme()
+    return p + p[:1]
+
+
 # CITYCAFE_COOKIES: anderes Browser-Profil (Test im Fenster auf dem PC)
 COOKIES_FROM = os.environ.get("CITYCAFE_COOKIES", "chromium:/home/citycafe/.config/chromium-kiosk")
 # CITYCAFE_JS_RUNTIME: JavaScript fuer yt-dlp (W1: node; geht auch deno)
@@ -1611,7 +1618,55 @@ YT_BREMSE_PAUSE = 15 * 60
 YT_GEBREMST = {"bis": 0.0}
 
 
+# Tote YouTube-Server (19./20.12.2026): YouTube teilte zeitweise Server (Gruppe sn-2oh0j5) zu, die gar
+# nicht antworteten - auch nicht von einem anderen Anschluss. Die YouTube-App weicht dann still auf einen
+# anderen Server aus, yt-dlp und mpv nicht: Ueberblendungen warteten vergeblich auf Ton/Bild ("kein Bild
+# nach 15 s"), Downloads gaben nach 10 Versuchen auf. Darum neue Adressen kurz pruefen (TCP 443, 3 s)
+# und bei totem Server sofort neu fragen - eine neue Anfrage bekommt meist einen anderen Server.
+SERVER_TOT = {}            # Host -> bis wann er als tot gilt
+SERVER_OK = {}             # Host -> letzte erfolgreiche Pruefung
+SERVER_SPERRE = threading.Lock()
+
+
+def server_antwortet(url, frist=3.0):
+    """googlevideo-Adresse: nimmt der Server Verbindungen an? Andere Adressen: immer True."""
+    host = urllib.parse.urlsplit(url or "").hostname or ""
+    if not host.endswith(".googlevideo.com") or host.startswith("manifest."):
+        return True
+    jetzt = time.time()
+    with SERVER_SPERRE:
+        if SERVER_TOT.get(host, 0) > jetzt:
+            return False
+        if jetzt - SERVER_OK.get(host, 0) < 120:
+            return True
+    try:
+        socket.create_connection((host, 443), timeout=frist).close()
+        ok = True
+    except OSError:
+        ok = False
+    with SERVER_SPERRE:
+        if ok:
+            SERVER_OK[host] = time.time()
+        else:
+            SERVER_TOT[host] = time.time() + 600
+    return ok
+
+
 def resolve(video_id, fmt=FORMAT, sortierung=None, vorab=False):
+    """Wie _resolve_einmal; antwortet der zugeteilte Server nicht, bis zu dreimal neu fragen."""
+    for versuch in range(4):
+        r = _resolve_einmal(video_id, fmt, sortierung, vorab)
+        if not r:
+            return r
+        tot = [u for u in r[:2] if u and not server_antwortet(u)]
+        if not tot:
+            return r
+        log(f"Server {urllib.parse.urlsplit(tot[0]).hostname} antwortet nicht ({video_id}) - "
+            + ("neue Adresse" if versuch < 3 else "nehme sie trotzdem"))
+    return r
+
+
+def _resolve_einmal(video_id, fmt=FORMAT, sortierung=None, vorab=False):
     """-> (video_url, audio_url|None, laenge_sek|None) oder None.
     Mit sortierung (Musik) wird die tatsaechlich gewaehlte Qualitaet geloggt.
     vorab=True: Messen/Vorladen - waehrend einer YouTube-Bremse gar nicht erst fragen."""
@@ -1850,10 +1905,10 @@ def ton_laden(vid, audio_url):
         t0 = time.time()
         try:
             os.makedirs(TON_ORDNER, exist_ok=True)
-            for programm in ytdlp_programme():
+            for programm in ytdlp_versuche():
                 try:
                     r = subprocess.run(
-                        ["nice", "-n", "10", programm, "--js-runtimes", JS_RUNTIME, "--cookies-from-browser",
+                        ["nice", "-n", "10", programm, "--js-runtimes", JS_RUNTIME, "--socket-timeout", "10", "--cookies-from-browser",
                          COOKIES_FROM, "-f", m.group(1) if m else "bestaudio", "--no-progress", "-q",
                          "--no-playlist", "-o", os.path.join(TON_ORDNER, vid + ".%(ext)s"),
                          f"https://www.youtube.com/watch?v={vid}"],
@@ -2047,9 +2102,9 @@ def _mess_ton_laden(vid, audio_url, dauerhaft):
     itag = re.search(r"[?&]itag=(\d+)", audio_url or "")     # dasselbe Format wie beim Abspielen
     ordner = TON_ORDNER if dauerhaft else tempfile.mkdtemp(prefix="citycafe-messen-")
     os.makedirs(ordner, exist_ok=True)
-    for programm in ytdlp_programme():
+    for programm in ytdlp_versuche():
         try:
-            subprocess.run(["nice", "-n", "19", programm, "-q", "--no-warnings", "--js-runtimes", JS_RUNTIME,
+            subprocess.run(["nice", "-n", "19", programm, "-q", "--no-warnings", "--socket-timeout", "10", "--js-runtimes", JS_RUNTIME,
                             "--cookies-from-browser", COOKIES_FROM, "-f", itag.group(1) if itag else "bestaudio",
                             "-S", "abr", "--no-playlist",
                             "-o", os.path.join(ordner, vid + ".%(ext)s"), f"https://www.youtube.com/watch?v={vid}"],
@@ -2143,10 +2198,10 @@ def bild_laden(vid, video_url):
         t0 = time.time()
         try:
             os.makedirs(BILD_ORDNER, exist_ok=True)
-            for programm in ytdlp_programme():
+            for programm in ytdlp_versuche():
                 try:
                     r = subprocess.run(
-                        ["nice", "-n", "10", programm, "--js-runtimes", JS_RUNTIME, "--cookies-from-browser",
+                        ["nice", "-n", "10", programm, "--js-runtimes", JS_RUNTIME, "--socket-timeout", "10", "--cookies-from-browser",
                          COOKIES_FROM, "-f", m.group(1), "-N", "4", "--no-progress", "-q", "--no-warnings",
                          "--no-playlist", "-o", os.path.join(BILD_ORDNER, vid + ".%(ext)s"),
                          f"https://www.youtube.com/watch?v={vid}"],
