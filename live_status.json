@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-19T12:57:45Z",
+  "checked_at": "2026-12-19T13:07:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "ailenax",
       "name": "Ailenax",
       "title": "🔴🟠🟡🟢🔵 VERZWEIFLUNG ! 35% Rabatt auf Subs! | !bier | !zug | !holy | #werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy Saturday <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     },
     {
@@ -31,9 +38,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "linaaarr",
-      "name": "Linaaarr",
-      "title": "Happy Saturday <3 - !dc !peepo !linktree !shop",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Mainstage und so | !LogitechG |  !holy | #Werbung",
       "game": "DJs"
     }
   ]
