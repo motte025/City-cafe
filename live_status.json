@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T23:17:45Z",
+  "checked_at": "2026-12-19T23:22:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -31,13 +31,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
       "title": "SCHRANZ IS BACK | FELIX KRÖCHER",
@@ -45,9 +38,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "miss_winter_dj",
-      "name": "Miss_Winter_dj",
-      "title": "1 Jahr Twitch und 1000 Follower, lasst uns feiern :)",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
