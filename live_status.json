@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-19T01:17:45Z",
+  "checked_at": "2026-12-19T01:32:47Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "jessu",
+      "name": "Jessu",
+      "title": "MY LAST STREAM EVER 🎄 (until NYE) ❗tree ❗patreon",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
@@ -31,9 +38,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "jessu",
-      "name": "Jessu",
-      "title": "MY LAST STREAM EVER 🎄 (until NYE) ❗tree ❗patreon",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "🇳🇿 LIVE FROM AUCKLAND NEW ZEALAND 🇳🇿 REQUESTS OPEN !request |  ! PP PUSHIN 165/300  | !tip !bonus !tier3 !patreon !youtube",
       "game": "DJs"
     }
   ]
