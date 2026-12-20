@@ -164,6 +164,9 @@
     .eintrag .t { font-size: 29px; font-weight: 800; line-height: 1.2; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .eintrag .k { font-size: 24px; color: #9fb0d8; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .eintrag .k .wunsch { color: #f9a8e8; background: rgba(192, 38, 211, 0.22); border-radius: 999px; padding: 1px 10px; }
+    .handy { color: var(--f) !important; background: color-mix(in srgb, var(--f) 20%, transparent) !important; border: 1px solid var(--f);
+        border-radius: 999px; padding: 1px 10px; font-weight: 800; white-space: nowrap; }
+    #handy-uebersicht .handy { display: inline-block; margin: 4px 4px 0 0; }
     .eintrag .k .in { color: #00e5ff; }
     .eintrag .weg { background: transparent; color: #ff7b8a; font-size: 40px; padding: 6px 12px; line-height: 1; }
     .eintrag.zieht { opacity: 0.95; border-color: #2f6bff; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); z-index: 5; }
@@ -293,7 +296,7 @@
 <body>
 
 <div class="kopf"><h1>🎵 Musik</h1><span class="chef-abzeichen">👑 Chef</span>
-    <span class="schrift-knoepfe"><button type="button" id="schrift-klein" aria-label="Schrift kleiner">A−</button><button type="button" id="schrift-gross" aria-label="Schrift größer">A+</button></span></div>
+    <span class="schrift-knoepfe"><button type="button" id="schrift-klein" aria-label="Schrift kleiner">A−</button><button type="button" id="schrift-gross" aria-label="Schrift größer">A+</button><button type="button" id="vollbild" aria-label="Vollbild" hidden>⛶</button></span></div>
 <div class="raum" id="raum">City Cafe</div>
 <div class="warnung" id="warnung" role="alert"><span id="warnung-text"></span><button type="button" id="warnung-ok">OK</button></div>
 
@@ -384,6 +387,7 @@
     <div class="werbung-gross" id="werbung-gross"><img alt="Silvester im City Cafe" src="werbung/silvester-2026.jpg"></div>
     <div class="schlange-kopfzeile"><div class="feldname" id="schlange-kopf">Warteschlange</div>
         <button type="button" class="still nur-chef" id="k-leeren">🧹 Bereinigen</button></div>
+    <div class="hinweis nur-chef" id="handy-uebersicht" hidden></div>
     <div id="schlange"></div>
     <div class="radio-hinweis">📻 Danach: Radio-Mix</div>
     <button type="button" class="still breit nur-chef" id="k-mix-holen" hidden style="margin-top:8px">📥 Mix in die Warteschlange (verschieben / löschen)</button>
@@ -553,6 +557,21 @@
         setzen(z);
         document.getElementById('schrift-klein').addEventListener('click', function () { setzen(z - 0.1); });
         document.getElementById('schrift-gross').addEventListener('click', function () { setzen(z + 0.1); });
+    })();
+    // Vollbild fuer Gaeste und Chef (Betreiber 20.12.2026): Browserleisten weg. iPhone kann das fuer Seiten nicht -
+    // dort und als App vom Startbildschirm (laeuft schon ohne Leisten) bleibt der Knopf verborgen.
+    (function () {
+        var k = document.getElementById('vollbild'), d = document.documentElement;
+        var app = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        if (!document.fullscreenEnabled || !d.requestFullscreen || app) return;
+        k.hidden = false;
+        function zeigen() { k.textContent = document.fullscreenElement ? '✕' : '⛶'; k.setAttribute('aria-label', document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild'); }
+        k.addEventListener('click', function () {
+            if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+            else d.requestFullscreen({ navigationUI: 'hide' }).catch(function () {});
+        });
+        document.addEventListener('fullscreenchange', zeigen);
+        zeigen();
     })();
     var CFG = window.DJ_REMOTE_CONFIG || {};
     var W = window.YtWarteschlange;
@@ -1251,6 +1270,7 @@
     setInterval(uhrTakt, 1000);
 
     var schlangeSig = '';
+    var HANDY_FARBEN = ['#ff6b9a', '#4fd1ff', '#ffd166', '#7ee787', '#c39bff', '#ff9f43'];
     function schlangeZeigen() {
         var s = W.sortiert(schlange);
         // Nur neu zeichnen, wenn sich wirklich etwas geaendert hat - sonst
@@ -1261,7 +1281,21 @@
         schlangeSig = sig;
         el('schlange-kopf').textContent = 'Warteschlange · ' + s.length;
         var box = el('schlange');
-        if (!s.length) { box.innerHTML = '<div class="hinweis">Leer – danach läuft der Radio-Mix.</div>'; return; }
+        if (!s.length) { box.innerHTML = '<div class="hinweis">Leer – danach läuft der Radio-Mix.</div>'; el('handy-uebersicht').hidden = true; return; }
+        // Chef (Betreiber 20.12.2026): welche Wuensche vom selben Handy kommen - je Handy Buchstabe + Farbe,
+        // zum Nachmischen von Hand (Ziehen am ☰). Gaeste sehen das nicht.
+        var handys = {}, handyReihe = [];
+        if (istChef) s.forEach(function (e) {
+            if (e.quelle !== 'wunsch' || !e.von) return;
+            if (!handys[e.von]) { handys[e.von] = { buchstabe: String.fromCharCode(65 + handyReihe.length % 26), farbe: HANDY_FARBEN[handyReihe.length % HANDY_FARBEN.length], n: 0 }; handyReihe.push(e.von); }
+            handys[e.von].n++;
+        });
+        var ueb = el('handy-uebersicht');
+        ueb.hidden = !handyReihe.length;
+        ueb.innerHTML = handyReihe.length ? 'Gäste-Wünsche je Handy: ' + handyReihe.map(function (u) {
+            var h = handys[u];
+            return '<span class="handy" style="--f:' + h.farbe + '">📱 ' + h.buchstabe + ' · ' + h.n + '</span>';
+        }).join(' ') : '';
         listeRendern(box, s, function (e, i) {
             var d = document.createElement('div');
             d.className = 'eintrag';
@@ -1269,7 +1303,10 @@
             var meins = verb && e.von === verb.uid;
             var zusatz = '';
             if (i === 0 && jetzt && jetzt.modus !== 'aus') zusatz += ' · <span class="in"></span>';
-            if (e.quelle === 'wunsch') zusatz += ' <span class="wunsch">📱 Wunsch</span>';
+            var h = handys[e.von];
+            if (e.quelle === 'wunsch') zusatz += h
+                ? ' <span class="wunsch handy" style="--f:' + h.farbe + '">📱 Handy ' + h.buchstabe + (h.n > 1 ? ' (' + h.n + ')' : '') + '</span>'
+                : ' <span class="wunsch">📱 Wunsch</span>';
             // Griff zum Umsortieren rechts aussen (Daumen), Nummer links.
             // ✕ links aussen, Griff zum Umsortieren rechts aussen.
             d.innerHTML = ((istChef || (meins && e.quelle === 'wunsch')) ? '<button type="button" class="weg" aria-label="Entfernen">🗑</button>' : '')
