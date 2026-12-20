@@ -181,7 +181,7 @@ und wieder in der Rotation.
 - **Gast-Schutz (`c26da8ca9`):** QR „Song wünschen“ trägt eine Kennung `k`, die alle 30 min wechselt (voriger Code gilt 5 min nach).
   Das Gast-Handy meldet sich damit einmal an (`yt/wuensche` mit `anmelden: true`); der TV merkt es sich bis 04:00 (`ytm-gast-frei`).
   Jeder Wunsch schickt nur den Abstand zum Lokal (≤ 30 m, bis 30 m Messfehler zählen zugunsten des Gasts). Den Punkt legt der Chef
-  einmal fest: Fernbedienung → Mehr → „📍 Standort hier festlegen“ (TV: `ytm-lokal-ort`, steht auch in `yt/jetzt.lokal`). Ohne
+  einmal fest (seit 20.12. OpenStreetMap, Knopf in der Fernbedienung entfernt; TV: `ytm-lokal-ort`, steht auch in `yt/jetzt.lokal`). Ohne
   festgelegten Punkt wird der Standort nicht geprüft. Chef-Handys sind ausgenommen (schreiben direkt in die Warteschlange).
 - **Musikerkennung:** TV → `window.nlMusikPruefAuftrag` → Supervisor `musik_info()` (yt-dlp, ~3 s) → `nlMusikPruefFertig`; Urteil
   `YtWarteschlange.musikUrteil`. Musik = Kategorie „Music“, sonst iTunes-Song im Titel, „Interpret - Song“ mit bekanntem
@@ -209,7 +209,10 @@ und wieder in der Rotation.
   Getestet 06:04 von zuhause: Anmeldung → Wunsch Toto „Africa“ → Musikprüfung 3 s → Platz 3.
 - **Lokal-Standort gesetzt (06:12):** Fischlstraße 39 laut OpenStreetMap (Gebäude „City Cafe“, 46.619081 / 14.33617), direkt
   am TV in `ytm-lokal-ort` und `yt/jetzt.lokal`. Seitdem Gast-Wünsche nur noch im Lokal; von zuhause nur mit Chef-Handy.
-  Ändern: Chef-Fernbedienung → Mehr → „📍 Standort hier festlegen“ (überschreibt den Punkt).
+  Ändern nur noch am TV per CDP: `ytmLokalOrt = {lat, lon, genau: 0, ts}; ytmSpeichern('ytm-lokal-ort', ytmLokalOrt); ytmMelden()`
+  (der Knopf „Standort hier festlegen“ ist seit `20.12.` auf Wunsch des Betreibers aus der Fernbedienung raus).
+- **Chef-App (`d813adfb5`):** Chef-Geräte bekommen `musik-chef.webmanifest` („City Cafe · Chef“, startet mit `?chef=1`, eigene
+  App neben der Gäste-App); App-Tipp beim Chef oben unter „Mehr“. Pages-Weiterleiter lässt Chef-Manifest + maskierbares Icon durch.
 - **Teilen-Knopf + Silvester-Werbung (`6f82e5032`, `d2606d4bc`, `aa3fa606b`):** im Jetzt-Reiter großer pink-oranger Knopf
   „📤 Song & City Cafe teilen“ unter dem Fortschrittsbalken. Zwischen Player und Warteschlange Werbekasten mit Plakat
   `werbung/silvester-2026.jpg` (ChatGPT, Querformat 16:9, 1280×720, Original am Desktop „Silvesternacht mit Livemusik im City

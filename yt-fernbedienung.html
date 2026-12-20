@@ -472,12 +472,6 @@
         </div>
     </details>
     <details class="nur-chef">
-        <summary>📍 Gast-Wünsche: Standort vom Lokal</summary>
-        <div class="hinweis">Einmal im Lokal antippen. Gäste können dann nur im Umkreis von 30 m wünschen. Der QR-Code am TV wechselt alle 30 Minuten; um 04:00 sind alle Gast-Handys gesperrt, bis sie neu scannen. Chef-Handys sind ausgenommen.</div>
-        <div class="feldname">Stand: <span id="lokal-stand">–</span></div>
-        <button class="breit" id="lokal-knopf">📍 Standort hier festlegen</button>
-    </details>
-    <details class="nur-chef">
         <summary>🔵 Bluetooth zur Anlage</summary>
         <div class="feldname">Status: <span id="btstatus">unbekannt</span></div>
         <div class="zeiten" id="btknoepfe"></div>
@@ -797,32 +791,8 @@
         }).catch(function (e) { melden('Wunsch nicht gesendet: ' + e.message, 'nein'); });
     }
 
-    // Chef: Standort des Lokals festlegen (einmal im Lokal antippen). Bestes Ergebnis aus
-    // bis zu 20 s Messung; genauer als 15 m beendet frueher.
-    function lokalOrtFestlegen() {
-        if (!navigator.geolocation) { melden('Dieses Handy kann keinen Standort senden', 'nein'); return; }
-        var bester = null, wid = null;
-        el('lokal-knopf').disabled = true;
-        melden('📍 Standort wird gemessen (bis 20 s) …', '');
-        function ende() {
-            if (wid !== null) navigator.geolocation.clearWatch(wid);
-            wid = null;
-            el('lokal-knopf').disabled = false;
-            if (!bester) { melden('📍 Kein Standort – bitte Standort erlauben und nochmal', 'nein'); return; }
-            var g = Math.round(bester.coords.accuracy);
-            if (g > 60) { melden('📍 Zu ungenau (±' + g + ' m) – bitte nochmal, WLAN und GPS an', 'nein'); return; }
-            musik('lokalort', { lat: bester.coords.latitude, lon: bester.coords.longitude, genau: g });
-            melden('📍 Standort vom Lokal gespeichert (±' + g + ' m)', 'ok');
-        }
-        var uhr = setTimeout(ende, 20000);
-        wid = navigator.geolocation.watchPosition(function (p) {
-            if (!bester || p.coords.accuracy < bester.coords.accuracy) bester = p;
-            if (p.coords.accuracy <= 15) { clearTimeout(uhr); ende(); }
-        }, function (e) {
-            if (e && e.code === 1) { clearTimeout(uhr); ende(); }
-        }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
-    }
-    el('lokal-knopf').addEventListener('click', lokalOrtFestlegen);
+    // Standort des Lokals: seit 20.12.2026 fest aus OpenStreetMap (Fischlstrasse 39), am TV in ytm-lokal-ort.
+    // Der Knopf „Standort hier festlegen“ ist auf Wunsch des Betreibers aus der Fernbedienung raus.
     // App-Tipp fuer Gaeste (20.12.2026): "Jetzt laeuft" bleibt immer sichtbar, auch nach 04:00 und
     // ausserhalb des Lokals - nur Wuenschen braucht Scan und Standort. Auf Android bietet der Browser
     // das Hinzufuegen selbst an (beforeinstallprompt), auf dem iPhone steht die Anleitung im Text.
@@ -892,10 +862,6 @@
         kopiert.then(function () { melden('📋 Kopiert – jetzt einfügen und schicken', 'ok'); })
                .catch(function () { melden('Teilen geht auf diesem Gerät nicht', 'nein'); });
     });
-    function lokalStandZeigen() {
-        var l = jetzt && jetzt.lokal;
-        el('lokal-stand').textContent = l ? 'festgelegt (±' + (Number(l.genau) || 0) + ' m)' : 'noch nicht festgelegt – Standort wird nicht geprüft';
-    }
 
     // Ab 50 s vor Songende steht der naechste Titel fest (TV: YT_NAECHSTER_FIX_SEKUNDEN): "Als Naechstes" kommt dann dahinter.
     var NAECHSTER_FEST_TEXT = '🔒 Nächster Titel steht fest (letzte 50 s) – kommt danach';
@@ -1206,7 +1172,6 @@
     var gezogen = null;
     function jetztZeigen() {
         auflAntwort();
-        lokalStandZeigen();
         var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
         el('jetzt-titel').textContent = an ? (jetzt.songtitel || jetzt.titel || '') : 'Gerade läuft keine Musik';
         el('jetzt-kuenstler').textContent = an ? (jetzt.kuenstler || '') : (istChef ? 'Mit „▶ Musik starten" geht es los.' : 'Wünsch dir einen Song unter „Suche".');
