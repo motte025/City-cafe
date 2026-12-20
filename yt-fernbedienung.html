@@ -114,8 +114,21 @@
     /* --- Jetzt ---------------------------------------------------------- */
     .jetzt-kopf { font-size: 21px; font-weight: 800; letter-spacing: 1.5px; color: #00e5ff; padding-right: 110px; }
     .passt-zeile { display: flex; justify-content: flex-end; margin: 4px 0 6px; }
-    .teilen-zeile { display: flex; justify-content: flex-start; margin: 8px 0 6px; }
-    .teilen-zeile button { padding: 6px 14px; font-size: 16px; border-radius: 12px; background: #1d2a55; color: #cfe0ff; font-weight: 700; }
+    .teilen-gross { display: block; width: 100%; margin: 14px 0 4px; padding: 16px 12px; font-size: 24px; font-weight: 800; color: #fff;
+        border-radius: 16px; background: linear-gradient(90deg, #ff3d8b, #ff8a3d); box-shadow: 0 4px 18px rgba(255, 80, 140, 0.45);
+        animation: teilen-glanz 2.8s ease-in-out infinite; }
+    @keyframes teilen-glanz { 0%, 100% { box-shadow: 0 4px 18px rgba(255, 80, 140, 0.35); } 50% { box-shadow: 0 4px 26px rgba(255, 140, 60, 0.75); } }
+    /* Werbung zwischen Player und Warteschlange (Silvester 2026) */
+    .werbung { display: flex; gap: 14px; align-items: center; margin: 16px 0 6px; padding: 12px; border-radius: 18px; cursor: pointer;
+        background: linear-gradient(135deg, #3a1660, #12204a); border: 1px solid #8a5cf0; }
+    .werbung img, .werbung .w-leer { width: 104px; height: 130px; flex: none; border-radius: 10px; object-fit: cover; }
+    .werbung .w-leer { display: flex; align-items: center; justify-content: center; font-size: 56px; background: #1b1240; }
+    .werbung .w-titel { font-size: 25px; font-weight: 800; color: #ffd36e; line-height: 1.2; }
+    .werbung .w-zeile { font-size: 20px; color: #eef0ff; margin-top: 6px; line-height: 1.3; }
+    .werbung .w-klein { font-size: 16px; color: #b9b2e8; margin-top: 6px; }
+    .werbung-gross { position: fixed; inset: 0; z-index: 70; background: rgba(0, 0, 0, 0.85); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .werbung-gross.an { display: flex; }
+    .werbung-gross img { max-width: 100%; max-height: 100%; border-radius: 12px; }
     .passt-zeile button { padding: 6px 14px; font-size: 16px; border-radius: 12px; background: #1d2a55; color: #cfe0ff; font-weight: 700; }
     .pl-plus { position: absolute; top: 12px; right: 12px; font-size: 24px; padding: 8px 14px; border-radius: 14px; background: #1d2a55; color: #cfe0ff; }
     .jetzt-titel { font-size: 38px; font-weight: 800; line-height: 1.2; margin-top: 6px; }
@@ -289,10 +302,10 @@
         <div class="jetzt-titel" id="jetzt-titel">—</div>
         <div class="jetzt-kuenstler" id="jetzt-kuenstler"></div>
         <div class="jetzt-liste" id="jetzt-liste"></div>
-        <div class="teilen-zeile"><button type="button" id="k-teilen" title="Song und City Cafe teilen">📤 Teilen</button></div>
         <div class="passt-zeile nur-chef"><button type="button" id="k-passt" title="Passende Songs zum laufenden Titel direkt in die Warteschlange, hinter die Wünsche">✨ Passt dazu ＋</button></div>
         <div class="balken"><i id="jetzt-balken"></i></div>
         <div class="zeitzeile"><span id="jetzt-pos">0:00</span><span id="jetzt-dauer">0:00</span></div>
+        <button type="button" class="teilen-gross" id="k-teilen" title="Song und City Cafe teilen">📤 Song &amp; City Cafe teilen</button>
         <div class="steuerung nur-chef">
             <button type="button" id="k-zurueck" title="Zurück: am Songanfang zum Song davor, sonst Song von vorn">⏮</button>
             <button type="button" class="haupt" id="k-pause" title="Pause / weiter">⏸</button>
@@ -358,6 +371,13 @@
         </div>
     </div>
     <div class="hinweis" id="jetzt-hinweis"></div>
+    <div class="werbung" id="werbung" hidden>
+        <img id="werbung-bild" alt="Silvester im City Cafe" src="werbung/silvester-2026.jpg">
+        <div><div class="w-titel">🎆 Silvester im City Cafe</div>
+            <div class="w-zeile">Do 31.12. ab 18:00<br>🎸 Livemusik</div>
+            <div class="w-klein">Fischlstraße 39 · Klagenfurt</div></div>
+    </div>
+    <div class="werbung-gross" id="werbung-gross"><img alt="Silvester im City Cafe" src="werbung/silvester-2026.jpg"></div>
     <div class="schlange-kopfzeile"><div class="feldname" id="schlange-kopf">Warteschlange</div>
         <button type="button" class="still nur-chef" id="k-leeren">🧹 Bereinigen</button></div>
     <div id="schlange"></div>
@@ -814,6 +834,24 @@
     // Der Empfaenger sieht "Jetzt" und die Warteschlange, wuenschen kann er erst nach dem Scan im Lokal
     // (Link ohne QR-Kennung, ohne chef=1). Handy-Teilen-Menue, sonst in die Zwischenablage.
     var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe Klagenfurt');
+    // Werbung (Betreiber 20.12.2026): Silvester, bis Neujahr frueh. Fehlt das Plakat, steht ein Feuerwerk-Zeichen da.
+    (function () {
+        var bis = new Date('2027-01-01T06:00:00+01:00').getTime(), w = el('werbung'), b = el('werbung-bild');
+        if (Date.now() > bis) return;
+        var hatBild = true;
+        function ohneBild() {
+            if (!hatBild) return;
+            hatBild = false;
+            var leer = document.createElement('div');
+            leer.className = 'w-leer'; leer.textContent = '🎆';
+            b.replaceWith(leer);
+        }
+        b.addEventListener('error', ohneBild);
+        if (b.complete && !b.naturalWidth) ohneBild();   // Fehler kam schon vor diesem Skript
+        w.hidden = false;
+        w.addEventListener('click', function () { if (hatBild) el('werbung-gross').classList.add('an'); });
+        el('werbung-gross').addEventListener('click', function () { this.classList.remove('an'); });
+    })();
     el('k-teilen').addEventListener('click', function () {
         var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
         var song = an ? [jetzt.kuenstler, jetzt.songtitel || jetzt.titel].filter(Boolean).join(' – ') : '';
