@@ -3966,6 +3966,61 @@
                 document.addEventListener(ev, start, { passive: true }));
         })();
 
+        // W1: Weihnachtsfilm und Feuerwerksplakat sind eine durchgehende MP4.
+        // Einmal vor den festen Plakaten. Fehlende Datei oder Abbruch blockiert nie die Rotation.
+        let weihnachtsVideo = null;
+        function weihnachtsVideoStopp() {
+            const v = weihnachtsVideo;
+            if (!v) return;
+            weihnachtsVideo = null;
+            v.onplaying = v.onended = v.onerror = null;
+            v.pause();
+            v.removeAttribute('src');
+            v.load();
+            v.remove();
+        }
+        function weihnachtsVideoStart(weiter) {
+            const q = new URLSearchParams(location.search);
+            if (NL_FERN_RAUM !== 'city-cafe' || q.get('kiosk') !== '1' || SPARSTUFE >= 3 ||
+                q.get('weihnacht') === '0' || rotationIsPaused) return weiter();
+            const buhne = document.getElementById('dashboard-scaler');
+            if (!buhne) return weiter();
+            const v = document.createElement('video');
+            weihnachtsVideo = v;
+            v.id = 'weihnachtsfilm-w1';
+            v.muted = v.defaultMuted = v.playsInline = true;
+            v.disablePictureInPicture = true;
+            v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:600;pointer-events:none;opacity:0;background:#000';
+            buhne.appendChild(v);
+            const fertig = () => {
+                if (weihnachtsVideo !== v) return;
+                cancelTimer(globalMasterTimer);
+                weihnachtsVideoStopp();
+                const fortsetzen = () => {
+                    if (rotationIsPaused) globalMasterTimer = later(fortsetzen, 250);
+                    else weiter();
+                };
+                fortsetzen();
+            };
+            v.onended = v.onerror = fertig;
+            v.onplaying = () => {
+                if (weihnachtsVideo !== v) return;
+                if (rotationIsPaused) { v.pause(); return; }
+                v.style.opacity = '1';
+            };
+            let letzteZeit = -1, still = 0;
+            const pruefen = () => {
+                if (weihnachtsVideo !== v) return;
+                still = v.currentTime > letzteZeit + 0.02 ? 0 : still + 1;
+                letzteZeit = v.currentTime;
+                if (v.ended || still >= 5) return fertig();
+                globalMasterTimer = later(pruefen, 1000);
+            };
+            globalMasterTimer = later(pruefen, 1000);
+            v.src = 'http://127.0.0.1:8766/city-weihnachten-2026.mp4';
+            v.play().catch(() => { if (!rotationIsPaused) fertig(); });
+        }
+
         function later(fn, ms) {
             return trackTimer({ type: 'timeout', fn, ms, remaining: ms, partial: false, cancelled: false });
         }
@@ -3987,6 +4042,7 @@
         }
 
         function cancelSequenceTimers() {
+            weihnachtsVideoStopp();
             sequenceGeneration++;
             sequenceTimers.forEach(rec => { rec.cancelled = true; stopNative(rec); });
             sequenceTimers.clear();
@@ -4019,6 +4075,7 @@
             if (rotationIsPaused) return;
             rotationIsPaused = true;
             pauseSequenceTimers();
+            if (weihnachtsVideo) { weihnachtsVideo.pause(); weihnachtsVideo.style.visibility = 'hidden'; }
 
             document.querySelectorAll('#card-media video').forEach(v => {
                 if (!v.paused && !v.ended) {
@@ -4048,6 +4105,11 @@
             });
 
             resumeSequenceTimers();
+            if (weihnachtsVideo) {
+                const v = weihnachtsVideo;
+                v.style.visibility = '';
+                v.play().catch(() => { if (v === weihnachtsVideo && !rotationIsPaused && v.onerror) v.onerror(); });
+            }
         }
 
         // Wartet auf ein Media-Event, gibt aber nach spaetestens timeoutMs auf.
@@ -16700,7 +16762,7 @@
                     plakatZeigen(pl);
                     globalMasterTimer = later(festWeiter, plakatDauerMs(pl));
                 };
-                festWeiter();
+                weihnachtsVideoStart(festWeiter);
 
             } else if (mediaStateIndex === PLAKAT_SLOT_INDEX) {
                 // Plakate (werbung.json); ohne Plakat sofort weiter.
