@@ -1,0 +1,17 @@
+{
+  "id": "musik-city-cafe",
+  "name": "City Cafe · Musik",
+  "short_name": "City Cafe",
+  "description": "Was gerade im City Cafe läuft – und Songs wünschen im Lokal",
+  "start_url": "./yt-fernbedienung.html?raum=city-cafe",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#081020",
+  "theme_color": "#081020",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

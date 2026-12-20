@@ -6,6 +6,12 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <title>City Cafe · Musik</title>
+<!-- Gaeste koennen die Seite wie eine App auf den Startbildschirm legen und sehen dann jederzeit, was laeuft (20.12.2026) -->
+<link rel="manifest" href="musik.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="City Cafe">
+<meta name="theme-color" content="#081020">
 <script>
     /* GitHub Pages erlaubt bis zu 15 Minuten Zwischenspeicher. Kommt die Seite
        aus dem Cache (transferSize 0) und traegt noch keine Fassungsnummer, wird
@@ -93,12 +99,15 @@
         display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 19px; font-weight: 600;
     }
     nav.reiterleiste button span { font-size: 34px; line-height: 1; }
-    /* Gaeste (Betreiber 07.12.2026): nur Suche und "Passt dazu". Chef-Geraete (angemeldet oder
-       einmal mit ?chef=1 geoeffnet) sehen alles. */
-    body:not(.ist-chef):not(.chef-geraet) nav.reiterleiste button[data-reiter="jetzt"],
+    /* Gaeste (Betreiber 07.12.2026): Suche und "Passt dazu", seit 20.12.2026 auch "Jetzt" (sehen,
+       was im Cafe laeuft, ohne Chef-Knoepfe). Chef-Geraete (angemeldet oder einmal mit ?chef=1 geoeffnet) sehen alles. */
     body:not(.ist-chef):not(.chef-geraet) nav.reiterleiste button[data-reiter="listen"],
     body:not(.ist-chef):not(.chef-geraet) nav.reiterleiste button[data-reiter="mehr"] { display: none; }
     .kontingent { background: #10234a; border: 1px solid #27478f; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #cfe0ff; }
+    .app-tipp { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #10234a; border: 1px solid #27478f; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: 14px; color: #cfe0ff; }
+    .app-tipp[hidden] { display: none; }
+    .app-tipp-knoepfe { display: flex; gap: 6px; flex-shrink: 0; }
+    .app-tipp-knoepfe button { padding: 8px 10px; }
     .kontingent.leer { background: #3a1620; border-color: #8a2f45; color: #ffd3dc; }
     nav.reiterleiste button.aktiv { color: #6ea8ff; font-weight: 800; }
 
@@ -357,6 +366,10 @@
 <!-- ============================ SUCHE ============================ -->
 <section class="reiter-inhalt" id="reiter-suche">
     <div class="kontingent nur-gast"></div>
+    <div class="app-tipp nur-gast" id="app-tipp" hidden>
+        <div><b>📲 Immer sehen, was im City Cafe läuft</b><br><span id="app-tipp-text">Leg dir die Seite auf den Startbildschirm.</span></div>
+        <div class="app-tipp-knoepfe"><button type="button" id="app-tipp-installieren" hidden>Hinzufügen</button><button type="button" class="still" id="app-tipp-zu" aria-label="Schließen">✕</button></div>
+    </div>
     <div class="chips" id="such-art" style="margin-bottom:12px">
         <button type="button" data-art="" class="an">🎵 Songs</button>
         <button type="button" data-art="playlist" class="nur-chef">📃 Playlists</button>
@@ -633,10 +646,11 @@
     // den Abstand zum Lokal mit (nie die eigenen Koordinaten); erlaubt sind 30 m. Chef-Handys
     // sind davon ausgenommen. Pruefen tut der TV, hier steht es nur fuer schnelle Rueckmeldung.
     var QR_SCHLUESSEL = 'ytQrCode:' + RAUM, FREI_SCHLUESSEL = 'ytFrei:' + RAUM;
-    var anmeldungLaeuft = false;
+    var anmeldungLaeuft = false, frischGescannt = false;
     (function () {   // gescannten Code merken und aus der Adresse nehmen (Weiterschicken bringt nichts)
         var q = new URLSearchParams(location.search), k = (q.get('k') || '').trim();
         if (!k) return;
+        frischGescannt = true;
         try { localStorage.setItem(QR_SCHLUESSEL, JSON.stringify({ k: k.slice(0, 40), ts: Date.now() })); } catch (e) {}
         q.delete('k');
         var rest = q.toString();
@@ -760,6 +774,37 @@
         }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
     }
     el('lokal-knopf').addEventListener('click', lokalOrtFestlegen);
+    // App-Tipp fuer Gaeste (20.12.2026): "Jetzt laeuft" bleibt immer sichtbar, auch nach 04:00 und
+    // ausserhalb des Lokals - nur Wuenschen braucht Scan und Standort. Auf Android bietet der Browser
+    // das Hinzufuegen selbst an (beforeinstallprompt), auf dem iPhone steht die Anleitung im Text.
+    (function () {
+        var tipp = el('app-tipp'), knopf = el('app-tipp-installieren'), angebot = null;
+        var alsApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        var weg = false;
+        try { weg = localStorage.getItem('ytAppTippZu') === '1'; } catch (e) {}
+        if (alsApp || weg) return;
+        if (/iPhone|iPad|iPod/.test(navigator.userAgent)) el('app-tipp-text').textContent = 'Unten auf „Teilen“ ⬆️ tippen, dann „Zum Home-Bildschirm“.';
+        else el('app-tipp-text').textContent = 'Im Browser-Menü ⋮ auf „Zum Startbildschirm hinzufügen“ tippen.';
+        tipp.hidden = false;
+        window.addEventListener('beforeinstallprompt', function (ev) {
+            ev.preventDefault();
+            angebot = ev;
+            el('app-tipp-text').textContent = 'Mit einem Tipp auf den Startbildschirm legen.';
+            knopf.hidden = false;
+        });
+        knopf.addEventListener('click', function () {
+            if (!angebot) return;
+            angebot.prompt();
+            angebot.userChoice.then(function (w) { if (w && w.outcome === 'accepted') tipp.hidden = true; }).catch(function () {});
+            angebot = null;
+            knopf.hidden = true;
+        });
+        window.addEventListener('appinstalled', function () { tipp.hidden = true; });
+        el('app-tipp-zu').addEventListener('click', function () {
+            tipp.hidden = true;
+            try { localStorage.setItem('ytAppTippZu', '1'); } catch (e) {}
+        });
+    })();
     function lokalStandZeigen() {
         var l = jetzt && jetzt.lokal;
         el('lokal-stand').textContent = l ? 'festgelegt (±' + (Number(l.genau) || 0) + ' m)' : 'noch nicht festgelegt – Standort wird nicht geprüft';
@@ -1033,8 +1078,11 @@
         chefGeraet = localStorage.getItem('ytChefGeraet') === '1' || localStorage.getItem('ytChef:' + RAUM) === '1';
     } catch (e) {}
     document.body.classList.toggle('chef-geraet', chefGeraet);
-    history.replaceState({ reiter: chefGeraet ? 'jetzt' : 'suche' }, '');
-    if (!chefGeraet) reiterZeigen('suche', true);
+    // Gaeste: gerade gescannt oder schon freigeschaltet -> Suche (wie bisher); spaeter, nach 04:00 oder
+    // vom Startbildschirm geoeffnet -> "Jetzt" (was im Cafe laeuft, 20.12.2026).
+    var startReiter = chefGeraet ? 'jetzt' : (frischGescannt || gastFrei()) ? 'suche' : 'jetzt';
+    history.replaceState({ reiter: startReiter }, '');
+    if (startReiter !== 'jetzt') reiterZeigen(startReiter, true);
     kontingentZeigen();
     window.addEventListener('popstate', function (ev) {
         if (popIgnorieren) { popIgnorieren = false; return; }
