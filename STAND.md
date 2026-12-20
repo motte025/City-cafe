@@ -167,6 +167,26 @@ und wieder in der Rotation.
   `gh run rerun <id> --failed`; hängt es, nimmt die nächste Veröffentlichung die Änderung mit.
 - `pkill -f` über SSH traf den eigenen Befehl und beendete die Sitzung: über eine Skriptdatei oder die PID.
 - Am Beelink gibt es kein Python (Node nehmen); die Dateien haben Windows-Zeilenenden, Ersetz-Skripte müssen das beachten.
+- Leise einspielen (20.12.): `sudo -n wc -l < log` liest als sabrina (Umleitung läuft vor sudo) → leer → das Skript fand einen
+  alten „Ueberblendung“-Eintrag und startete mitten im Lied neu (Ton vorher ausgeblendet). Log mit `sudo -n cat log | wc -l` zählen.
+  Ein laufendes Skript nicht per `pgrep -f`-Muster abschießen, das trifft die eigene SSH-Sitzung.
+
+## 20.12.2026: Gast-Wünsche geschützt, Weihnachtsfilm langsamer (Windows-Sitzung)
+
+- **Gast-Schutz (`c26da8ca9`):** QR „Song wünschen“ trägt eine Kennung `k`, die alle 30 min wechselt (voriger Code gilt 5 min nach).
+  Das Gast-Handy meldet sich damit einmal an (`yt/wuensche` mit `anmelden: true`); der TV merkt es sich bis 04:00 (`ytm-gast-frei`).
+  Jeder Wunsch schickt nur den Abstand zum Lokal (≤ 30 m, bis 30 m Messfehler zählen zugunsten des Gasts). Den Punkt legt der Chef
+  einmal fest: Fernbedienung → Mehr → „📍 Standort hier festlegen“ (TV: `ytm-lokal-ort`, steht auch in `yt/jetzt.lokal`). Ohne
+  festgelegten Punkt wird der Standort nicht geprüft. Chef-Handys sind ausgenommen (schreiben direkt in die Warteschlange).
+- **Musikerkennung:** TV → `window.nlMusikPruefAuftrag` → Supervisor `musik_info()` (yt-dlp, ~3 s) → `nlMusikPruefFertig`; Urteil
+  `YtWarteschlange.musikUrteil`. Musik = Kategorie „Music“, sonst iTunes-Song im Titel, „Interpret - Song“ mit bekanntem
+  Interpret, oder Musiksendung/Auftritt im Titel (Betreiber: Fernsehshows und Liveauftritte bleiben erlaubt). Nicht bei Nachrichten,
+  Sport, Spielen usw.; über 10 min, ab 18 und laufende Livestreams nein. Test: 30/30 Café-Songs, Cover, Lyrics, Fernsehgarten,
+  The Voice, Schlagerbooom ja; Nachrichten, Sport, Tiere, Kochen, Comedy nein. Erkannte Videos merkt sich der TV 60 Tage.
+- **Weihnachtsfilm (Codex `560c88dcd`):** Original hatte keinen Übergang (harter Schnitt bei 52,6 s auf ein halb so helles Bild).
+  Neu: 1,5 s Überblendung Film → Plakat, Plakat mit 0,75-fachem Tempo, 99 s. Original: `~/raetsel-test/city-weihnachten-2026.mp4.original-2026-12-20`.
+- 05:01 eingespielt (Supervisor + TV neu, Sicherung `/opt/citycafe/nl-mpv-supervisor.py.vor-gastschutz-2026-12-20`) – durch den
+  Skriptfehler oben mitten im Lied statt beim Liedwechsel.
 
 ## 19.12.2026: Netzausfälle, Lautheit im Browser-Player (Windows-Sitzung)
 - **Netz am 19.12.:** Der W1 erreichte YouTube immer wieder nicht (08:39–15:08 „Failed to resolve“ ×37, 20:33–23:28 „Network is unreachable“ ×12). Das Kabel war durchgehend verbunden, Ping zum Router war danach sauber. Folge: 6× „kein Bild nach 15 s“, Rückfall auf den Browser-Player, Aussetzer bis ~1 min (z. B. 22:14:25–22:15:33). Zuletzt so am 10./11.11.
