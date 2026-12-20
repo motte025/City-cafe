@@ -7,6 +7,22 @@
 <meta http-equiv="Pragma" content="no-cache">
 <title>City Cafe · Musik</title>
 <!-- Gaeste koennen die Seite wie eine App auf den Startbildschirm legen und sehen dann jederzeit, was laeuft (20.12.2026) -->
+<script>
+// Gaeste auf der alten GitHub-Adresse (alte Links, alte Gaeste-App) -> citycafe.pages.dev (20.12.2026).
+// Chef-Geraete (Kellner) bleiben hier, sonst waeren sie dort abgemeldet. Nur der Raum city-cafe.
+(function () {
+    var chef = false;
+    try {
+        chef = /[?&]chef=/.test(location.search) || localStorage.getItem('ytChefGeraet') === '1'
+            || Object.keys(localStorage).some(function (k) { return k.indexOf('ytChef:') === 0 && localStorage.getItem(k) === '1'; });
+    } catch (e) {}
+    var raumQ = (new URLSearchParams(location.search).get('raum') || 'city-cafe').trim();
+    if (!chef && location.hostname === 'motte025.github.io' && raumQ === 'city-cafe') {
+        var k = new URLSearchParams(location.search).get('k');
+        location.replace('https://citycafe.pages.dev/' + (k ? '?k=' + encodeURIComponent(k) : ''));
+    }
+})();
+</script>
 <link rel="manifest" href="musik.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
