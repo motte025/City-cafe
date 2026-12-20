@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-20T03:37:46Z",
+  "checked_at": "2026-12-20T03:47:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "🇳🇿 LIVE FROM AUCKLAND NEW ZEALAND 🇳🇿 REQUESTS OPEN !request |  ! PP PUSHIN 169/300  | !tip !bonus !tier3 !patreon !youtube",
       "game": "DJs"
     }
   ]
