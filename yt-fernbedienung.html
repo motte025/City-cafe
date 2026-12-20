@@ -504,13 +504,8 @@
         <div class="feldname">Bildrate</div>
         <div class="zeiten" id="bildraten"></div>
     </details>
-    <!-- Screen-Wahl nur fuer den Chef: Gaeste kommen per QR-Code vom TV und
-         sollen nur diesen Screen steuern (Wunsch Betreiber 15.10.2026). -->
-    <div class="feldname nur-chef">Screen</div>
-    <div class="hinweis" id="raum-hinweis"></div>
-    <div class="zeiten nur-chef" id="boxen2"></div>
-    <button class="rot breit nur-chef" id="stoppknopf">■ Stopp, zurück zur normalen Rotation</button>
-    <div class="hinweis" id="fassung"></div>
+    <!-- Screen-Wahl (Testraeume), Stopp-Knopf (doppelt zu „Musik beenden“) und Fassung: am 20.12.2026 auf Wunsch
+         des Betreibers raus. Der Screen steht oben unter dem Titel. -->
 </section>
 
 <nav class="reiterleiste">
@@ -571,10 +566,13 @@
     var W = window.YtWarteschlange;
     // Raum = welcher Screen gesteuert wird: ?raum=, sonst zuletzt gewaehlt, sonst
     // Standard; im selben Netz waehlt boxenPruefen() den passenden Screen.
+    // citycafe.pages.dev ist immer das City Cafe (20.12.2026) - nie per IP in einen anderen Screen wechseln
+    var EIGENE_ADRESSE = location.hostname === 'citycafe.pages.dev';
     var RAUM = (new URLSearchParams(location.search).get('raum') || '').trim()
+        || (EIGENE_ADRESSE ? 'city-cafe' : '')
         || (function () { try { return localStorage.getItem('ytFbRaum') || ''; } catch (e) { return ''; } })()
         || CFG.raum || 'city-cafe';
-    var RAUM_FEST = !!(new URLSearchParams(location.search).get('raum') || '').trim();
+    var RAUM_FEST = EIGENE_ADRESSE || !!(new URLSearchParams(location.search).get('raum') || '').trim();
     var BLOCK = 25;                 // lange Listen in Bloecken von 25 nachladen
     var el = function (id) { return document.getElementById(id); };
     var verb = null, istChef = false, uhrVersatz = 0;
@@ -2157,7 +2155,6 @@
         b.addEventListener('click', function () { el('btstatus').textContent = 'wird ausgeführt …'; senden({ aktion: 'bluetooth', was: k[1] }); });
         el('btknoepfe').appendChild(b);
     });
-    el('stoppknopf').addEventListener('click', function () { musik('stopp'); senden({ aktion: 'stop' }); melden('■ Zurück zur Rotation', ''); });
 
     // Warnung vom W1 (Ueberwachung): { text, ts } in Sekunden. Sichtbar nur fuer den Chef
     // (CSS), hoechstens 6 h alt, bis "OK" gedrueckt wird (je Warnung, im Geraet gemerkt).
@@ -2207,8 +2204,6 @@
     // ------------------------------------------------------------------ Screens
     function raumAnzeigen(zusatz) {
         el('raum').textContent = 'Screen: ' + boxName + (zusatz ? ' · ' + zusatz : '');
-        el('raum-hinweis').textContent = 'Gesteuert wird „' + boxName + '"' + (zusatz ? ' (' + zusatz + ')' : '') + '.';
-        el('fassung').textContent = 'Fassung ' + FASSUNG;
     }
     raumAnzeigen('');
     function boxenPruefen() {
@@ -2224,19 +2219,6 @@
             var eigene = boxen.filter(function (b) { return b.raum === RAUM; })[0];
             if (eigene) boxName = eigene.name;
             raumAnzeigen(passend && passend.length ? 'im selben Netz' : '');
-            ['boxen2'].forEach(function (id) {
-                var box = el(id);
-                box.innerHTML = '';
-                if (boxen.length < 2) return;
-                boxen.forEach(function (b) {
-                    var k = document.createElement('button');
-                    k.type = 'button';
-                    k.textContent = b.name;
-                    k.className = b.raum === RAUM ? 'aktiv' : '';
-                    k.addEventListener('click', function () { raumWechseln(b); });
-                    box.appendChild(k);
-                });
-            });
         });
     }
     function raumWechseln(b) {
