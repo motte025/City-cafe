@@ -1671,6 +1671,20 @@ def server_antwortet(url, frist=3.0):
 
 
 def resolve(video_id, fmt=FORMAT, sortierung=None, vorab=False):
+    """Wie _resolve_netz; Musik (sortierung gesetzt): liefert YouTube keine Adresse, aber Bild UND Ton
+    liegen auf der Platte, von dort spielen (20.12.2026: YouTube-Bot-Sperre "Sign in to confirm
+    you're not a bot" - die Musik hing, obwohl die Playlist-Songs fertig geladen waren)."""
+    r = _resolve_netz(video_id, fmt, sortierung, vorab)
+    if r or not sortierung:
+        return r
+    bild, ton = bild_datei(video_id), ton_datei(video_id)
+    if bild and ton:
+        log(f"YouTube liefert keine Adresse fuer {video_id} - spiele von der Platte")
+        return bild, ton, None
+    return r
+
+
+def _resolve_netz(video_id, fmt=FORMAT, sortierung=None, vorab=False):
     """Wie _resolve_einmal; antwortet der zugeteilte Server nicht, bis zu dreimal neu fragen."""
     for versuch in range(4):
         r = _resolve_einmal(video_id, fmt, sortierung, vorab)
