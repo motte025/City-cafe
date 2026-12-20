@@ -843,12 +843,11 @@
     // (Link ohne QR-Kennung, ohne chef=1). Handy-Teilen-Menue, sonst in die Zwischenablage.
     var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe, Fischlstraße 39, 9020 Klagenfurt');
     // ===== VERANSTALTUNGEN (Betreiber 20.12.2026): hier eintragen, dann zeigen der Jetzt-Reiter (Plakat zwischen
-    // Player und Warteschlange) und die Teilen-Nachricht (Text als letzter Absatz + Plakat als Bild) sie automatisch -
+    // Player und Warteschlange) und die Teilen-Nachricht (Plakat als Bild, ohne eigenen Text) sie automatisch -
     // ab "ab" (leer = sofort) bis "bis". Plakat 16:9 nach werbung/ legen. Mehrere gleichzeitig: die erste laufende zaehlt.
     var VERANSTALTUNGEN = [
         { bild: 'werbung/silvester-2026.jpg', zeichen: '🎆', titel: 'Silvester im City Cafe',
           zeile: 'Do 31.12. ab 18:00 · 🎸 Livemusik',
-          teilen: '🎆 Silvester im City Cafe: Do 31.12. ab 18:00 · Livemusik',
           ab: '', bis: '2027-01-01T06:00:00+01:00' }
     ];
     function veranstaltungJetzt() {
@@ -900,8 +899,8 @@
         var text = (an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song : '🍸 Ich bin im City Cafe Klagenfurt')
                  // Betreiber 20.12.2026: Fernbedienung und Karte deutlich getrennt, je mit eigener Zeile
                  + '\n\n🎵 Live mitschauen, was läuft:\n' + link
-                 + '\n\n📍 So findest du uns (Fischlstraße 39):\n' + KARTE_LINK
-                 + (V && V.teilen ? '\n\n' + V.teilen : '');   // Veranstaltung als letzter Absatz (Betreiber 20.12.2026)
+                 + '\n\n📍 So findest du uns (Fischlstraße 39):\n' + KARTE_LINK;
+        // Veranstaltung: nur das Plakat als Bild, kein eigener Text - steht eh am Plakat (Betreiber 20.12.2026)
         if (navigator.share) {
             var nurText = function () { navigator.share({ title: 'City Cafe Klagenfurt', text: text }).catch(function () {}); };
             if (V && teilenBild) {
