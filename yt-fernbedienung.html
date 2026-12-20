@@ -541,8 +541,9 @@
     // gemerkt im Browser des Geraets (Handy und Tablet unabhaengig, Wunsch 05.10.2026).
     (function () {
         var z = 1;
-        // ohne eigene Einstellung: Tablet/PC (breiter als 700 px) 20 % groesser, Handy normal
-        z = window.innerWidth >= 700 ? 1.2 : 1;
+        // ohne eigene Einstellung: Tablet/PC (breiter als 700 px) 20 % groesser, Handy 10 % kleiner
+        // (Betreiber 20.12.2026: am Handy etwas zu gross; wer A-/A+ gedrueckt hat, behaelt seine Groesse)
+        z = window.innerWidth >= 700 ? 1.2 : 0.9;
         try { z = Number(localStorage.getItem('fbZoom')) || z; } catch (e) {}
         function setzen(n) {
             z = Math.max(0.8, Math.min(2, Math.round(n * 10) / 10));
