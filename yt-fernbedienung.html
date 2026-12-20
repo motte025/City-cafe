@@ -687,7 +687,9 @@
                     return;
                 }
                 if (w) { gesehen = true; return; }
-                if (gesehen) {
+                // Eintrag weg = angenommen (Ablehnungen bleiben 60 s mit "abgelehnt" stehen). Auch ohne
+                // "gesehen": der TV ist oft schneller, als dieser Hoerer startet (20.12.2026: Handy blieb gesperrt).
+                {
                     try { localStorage.setItem(FREI_SCHLUESSEL, String(Date.now())); } catch (e) {}
                     melden('✓ Du kannst jetzt Songs wünschen', 'ok');
                     fertig();
@@ -745,7 +747,7 @@
                     melden('✕ ' + w.abgelehnt, 'nein'); aus(); return;
                 }
                 if (w) { gesehen = true; return; }
-                if (gesehen) { melden('✓ In der Warteschlange', 'ok'); kontingentBuchen(); aus(); }
+                { melden('✓ In der Warteschlange', 'ok'); kontingentBuchen(); aus(); }
             });
             setTimeout(function () { if (aus) aus(); }, 120000);   // Musikpruefung am W1 dauert ein paar Sekunden
         }).catch(function (e) { melden('Wunsch nicht gesendet: ' + e.message, 'nein'); });
