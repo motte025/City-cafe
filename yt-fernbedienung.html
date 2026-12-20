@@ -114,6 +114,8 @@
     /* --- Jetzt ---------------------------------------------------------- */
     .jetzt-kopf { font-size: 21px; font-weight: 800; letter-spacing: 1.5px; color: #00e5ff; padding-right: 110px; }
     .passt-zeile { display: flex; justify-content: flex-end; margin: 4px 0 6px; }
+    .teilen-zeile { display: flex; justify-content: flex-start; margin: 8px 0 6px; }
+    .teilen-zeile button { padding: 6px 14px; font-size: 16px; border-radius: 12px; background: #1d2a55; color: #cfe0ff; font-weight: 700; }
     .passt-zeile button { padding: 6px 14px; font-size: 16px; border-radius: 12px; background: #1d2a55; color: #cfe0ff; font-weight: 700; }
     .pl-plus { position: absolute; top: 12px; right: 12px; font-size: 24px; padding: 8px 14px; border-radius: 14px; background: #1d2a55; color: #cfe0ff; }
     .jetzt-titel { font-size: 38px; font-weight: 800; line-height: 1.2; margin-top: 6px; }
@@ -287,6 +289,7 @@
         <div class="jetzt-titel" id="jetzt-titel">—</div>
         <div class="jetzt-kuenstler" id="jetzt-kuenstler"></div>
         <div class="jetzt-liste" id="jetzt-liste"></div>
+        <div class="teilen-zeile"><button type="button" id="k-teilen" title="Song und City Cafe teilen">📤 Teilen</button></div>
         <div class="passt-zeile nur-chef"><button type="button" id="k-passt" title="Passende Songs zum laufenden Titel direkt in die Warteschlange, hinter die Wünsche">✨ Passt dazu ＋</button></div>
         <div class="balken"><i id="jetzt-balken"></i></div>
         <div class="zeitzeile"><span id="jetzt-pos">0:00</span><span id="jetzt-dauer">0:00</span></div>
@@ -805,6 +808,23 @@
             try { localStorage.setItem('ytAppTippZu', '1'); } catch (e) {}
         });
     })();
+    // Teilen (20.12.2026): laufender Song + YouTube-Link + wo man ist (City Cafe mit Kartenlink).
+    // Handy-Teilen-Menue (WhatsApp, Instagram ...), sonst in die Zwischenablage.
+    var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe Klagenfurt');
+    el('k-teilen').addEventListener('click', function () {
+        var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
+        var song = an ? [jetzt.kuenstler, jetzt.songtitel || jetzt.titel].filter(Boolean).join(' – ') : '';
+        var link = an ? 'https://youtu.be/' + jetzt.videoId : '';
+        var text = an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song + '\n▶️ ' + link + '\n📍 ' + KARTE_LINK
+                      : '📍 Ich bin im City Cafe Klagenfurt\n' + KARTE_LINK;
+        if (navigator.share) {
+            navigator.share({ title: 'City Cafe Klagenfurt', text: text }).catch(function () {});
+            return;
+        }
+        var kopiert = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();
+        kopiert.then(function () { melden('📋 Kopiert – jetzt einfügen und schicken', 'ok'); })
+               .catch(function () { melden('Teilen geht auf diesem Gerät nicht', 'nein'); });
+    });
     function lokalStandZeigen() {
         var l = jetzt && jetzt.lokal;
         el('lokal-stand').textContent = l ? 'festgelegt (±' + (Number(l.genau) || 0) + ' m)' : 'noch nicht festgelegt – Standort wird nicht geprüft';
