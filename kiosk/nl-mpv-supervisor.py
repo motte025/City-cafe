@@ -1629,9 +1629,25 @@ SERVER_SPERRE = threading.Lock()
 
 
 def server_antwortet(url, frist=3.0):
-    """googlevideo-Adresse: nimmt der Server Verbindungen an? Andere Adressen: immer True."""
+    """googlevideo-Adresse: nimmt der Server Verbindungen an? Andere Adressen: immer True.
+    HLS (manifest.googlevideo.com): die Liste selbst kommt von einem funktionierenden Server,
+    die Stuecke aber von rr...-Servern (20.12. 01:02: Liste ok, Stuecke von sn-2oh0j5 tot) -
+    darum die Liste lesen und den ersten Stueck-Server pruefen."""
     host = urllib.parse.urlsplit(url or "").hostname or ""
-    if not host.endswith(".googlevideo.com") or host.startswith("manifest."):
+    if not host.endswith(".googlevideo.com"):
+        return True
+    if host.startswith("manifest."):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": STROM_UA}),
+                                        timeout=5) as antwort:
+                text = antwort.read(400000).decode("utf-8", "replace")
+        except (OSError, ValueError):
+            return True             # Liste nicht lesbar: nicht schlechter als bisher
+        for m in re.finditer(r"https://([a-z0-9-]+\.googlevideo\.com)/", text):
+            if not m.group(1).startswith("manifest."):
+                if m.group(1) != host:
+                    return server_antwortet("https://" + m.group(1) + "/", frist)
+                break
         return True
     jetzt = time.time()
     with SERVER_SPERRE:
@@ -1661,7 +1677,8 @@ def resolve(video_id, fmt=FORMAT, sortierung=None, vorab=False):
         tot = [u for u in r[:2] if u and not server_antwortet(u)]
         if not tot:
             return r
-        log(f"Server {urllib.parse.urlsplit(tot[0]).hostname} antwortet nicht ({video_id}) - "
+        host = urllib.parse.urlsplit(tot[0]).hostname or ""
+        log(f"Server {host}{" (Videostuecke)" if host.startswith("manifest.") else ""} antwortet nicht ({video_id}) - "
             + ("neue Adresse" if versuch < 3 else "nehme sie trotzdem"))
     return r
 
