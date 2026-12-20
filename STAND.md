@@ -170,6 +170,11 @@ und wieder in der Rotation.
 - Leise einspielen (20.12.): `sudo -n wc -l < log` liest als sabrina (Umleitung läuft vor sudo) → leer → das Skript fand einen
   alten „Ueberblendung“-Eintrag und startete mitten im Lied neu (Ton vorher ausgeblendet). Log mit `sudo -n cat log | wc -l` zählen.
   Ein laufendes Skript nicht per `pgrep -f`-Muster abschießen, das trifft die eigene SSH-Sitzung.
+- **YouTube nicht mit Serien-Abfragen testen (20.12.):** ~70 yt-dlp-Abrufe in kurzer Zeit (Test der Musikerkennung) → 05:23
+  Bot-Sperre („Sign in to confirm you’re not a bot“) für den ganzen Anschluss, Musik hing ~6 min. Nach ~12 min war sie vorbei.
+  Nur einzelne Videos prüfen, nie Listen durchlaufen lassen.
+- **Testräume wieder löschen:** ein Browser-Test legte `djremote/boxen/probe-gastschutz` an; die Sammel-Fernbedienung
+  (`fernbedienung.html`) wählt den Screen nach der öffentlichen IP und landete zuhause im Testraum. Nach dem Test entfernen.
 
 ## 20.12.2026: Gast-Wünsche geschützt, Weihnachtsfilm langsamer (Windows-Sitzung)
 
@@ -187,6 +192,22 @@ und wieder in der Rotation.
   Neu: 1,5 s Überblendung Film → Plakat, Plakat mit 0,75-fachem Tempo, 99 s. Original: `~/raetsel-test/city-weihnachten-2026.mp4.original-2026-12-20`.
 - 05:01 eingespielt (Supervisor + TV neu, Sicherung `/opt/citycafe/nl-mpv-supervisor.py.vor-gastschutz-2026-12-20`) – durch den
   Skriptfehler oben mitten im Lied statt beim Liedwechsel.
+- **Musik von der Platte bei YouTube-Sperre (`6dcfa00fb`):** `resolve()` liefert für Musik Bild + Ton von der Platte, wenn
+  yt-dlp keine Adresse bekommt und beide Dateien fertig liegen (Log „spiele von der Platte“). Vorher hing die Musik bei jeder
+  Bot-Sperre, obwohl 731/735 Playlist-Songs geladen waren. Radio-Mix-Songs und Wünsche ohne Datei gehen dann weiter nicht,
+  Gast-Wünsche werden mit „Video konnte nicht geprüft werden“ abgelehnt. 05:29 eingespielt, Sicherung
+  `/opt/citycafe/nl-mpv-supervisor.py.vor-platte-2026-12-20`.
+- **YouTube-Anmeldung am W1 ungültig:** yt-dlp meldet „account cookies are no longer valid“ (seit der Sperre 05:23). Geht ohne,
+  sperrt dann aber schneller wieder → bei Gelegenheit neu anmelden (Weg wie 16.11., Passwort tippt der Betreiber).
+- **Gast-Fernbedienung (`b0735f535`, `9ab6ed22a`, `a38c2ebef`, `a8e5945eb`):** Gäste sehen den Reiter „Jetzt“ (was läuft) und
+  können die Seite als App auf den Startbildschirm legen (`musik.webmanifest`). „📤 Teilen“ im Jetzt-Reiter schickt Song, Link
+  `yt-fernbedienung.html?raum=city-cafe` (ohne `k` = nur zuschauen) und Google-Maps-Link. Fehler behoben: der TV löschte die
+  Anmeldung, bevor das Handy zuhörte → Handy blieb gesperrt; jetzt gilt „Eintrag weg“ als angenommen (Ablehnungen bleiben 60 s).
+  Suche zeigt beim Öffnen 12 Songs „Passt zu …“ aus dem Radio-Mix statt der Urlaubsvideo-Vorschläge (keine YouTube-Abfrage mehr).
+  Getestet 06:04 von zuhause: Anmeldung → Wunsch Toto „Africa“ → Musikprüfung 3 s → Platz 3.
+- **Lokal-Standort gesetzt (06:12):** Fischlstraße 39 laut OpenStreetMap (Gebäude „City Cafe“, 46.619081 / 14.33617), direkt
+  am TV in `ytm-lokal-ort` und `yt/jetzt.lokal`. Seitdem Gast-Wünsche nur noch im Lokal; von zuhause nur mit Chef-Handy.
+  Ändern: Chef-Fernbedienung → Mehr → „📍 Standort hier festlegen“ (überschreibt den Punkt).
 
 ## 19.12.2026: Netzausfälle, Lautheit im Browser-Player (Windows-Sitzung)
 - **Netz am 19.12.:** Der W1 erreichte YouTube immer wieder nicht (08:39–15:08 „Failed to resolve“ ×37, 20:33–23:28 „Network is unreachable“ ×12). Das Kabel war durchgehend verbunden, Ping zum Router war danach sauber. Folge: 6× „kein Bild nach 15 s“, Rückfall auf den Browser-Player, Aussetzer bis ~1 min (z. B. 22:14:25–22:15:33). Zuletzt so am 10./11.11.
