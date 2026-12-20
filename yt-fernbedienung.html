@@ -428,6 +428,12 @@
         </div>
     </details>
     <details class="nur-chef">
+        <summary>📍 Gast-Wünsche: Standort vom Lokal</summary>
+        <div class="hinweis">Einmal im Lokal antippen. Gäste können dann nur im Umkreis von 30 m wünschen. Der QR-Code am TV wechselt alle 30 Minuten; um 04:00 sind alle Gast-Handys gesperrt, bis sie neu scannen. Chef-Handys sind ausgenommen.</div>
+        <div class="feldname">Stand: <span id="lokal-stand">–</span></div>
+        <button class="breit" id="lokal-knopf">📍 Standort hier festlegen</button>
+    </details>
+    <details class="nur-chef">
         <summary>🔵 Bluetooth zur Anlage</summary>
         <div class="feldname">Status: <span id="btstatus">unbekannt</span></div>
         <div class="zeiten" id="btknoepfe"></div>
@@ -608,6 +614,11 @@
         kontingentZeigen();
     }
     function kontingentZeigen() {
+        if (verb && !istChef && !gastFrei()) {
+            var zu = anmeldungLaeuft ? '⏳ Handy wird freigeschaltet …' : '🔳 Zum Wünschen den QR-Code am TV scannen';
+            [].forEach.call(document.querySelectorAll('.kontingent'), function (k) { k.textContent = zu; k.classList.toggle('leer', !anmeldungLaeuft); });
+            return;
+        }
         var kt = kontingentStand(), max = W.WUNSCH_PRO_FENSTER, min = Math.max(1, Math.ceil(kt.resetInMs / 60000));
         var text = kt.n === 0 ? '🙋 Du darfst diese Stunde ' + max + ' Songs wünschen'
             : kt.rest > 0 ? '🙋 Noch ' + kt.rest + ' von ' + max + ' Wünschen · in ' + min + ' Min wieder ' + max
@@ -616,22 +627,142 @@
     }
     setInterval(kontingentZeigen, 20000);
 
+    // --- Gast-Schutz (Betreiber 20.12.2026) ---------------------------------
+    // Der QR-Code am TV traegt eine Kennung k, die alle 30 min wechselt. Mit ihr meldet sich
+    // das Handy einmal beim TV an und bleibt bis 04:00 freigeschaltet. Jeder Wunsch schickt
+    // den Abstand zum Lokal mit (nie die eigenen Koordinaten); erlaubt sind 30 m. Chef-Handys
+    // sind davon ausgenommen. Pruefen tut der TV, hier steht es nur fuer schnelle Rueckmeldung.
+    var QR_SCHLUESSEL = 'ytQrCode:' + RAUM, FREI_SCHLUESSEL = 'ytFrei:' + RAUM;
+    var anmeldungLaeuft = false;
+    (function () {   // gescannten Code merken und aus der Adresse nehmen (Weiterschicken bringt nichts)
+        var q = new URLSearchParams(location.search), k = (q.get('k') || '').trim();
+        if (!k) return;
+        try { localStorage.setItem(QR_SCHLUESSEL, JSON.stringify({ k: k.slice(0, 40), ts: Date.now() })); } catch (e) {}
+        q.delete('k');
+        var rest = q.toString();
+        try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash); } catch (e) {}
+    })();
+    function gastFrei() {
+        try { return W.freiGueltig(Number(localStorage.getItem(FREI_SCHLUESSEL)) || 0, Date.now()); } catch (e) { return false; }
+    }
+    function gespeicherterCode() {
+        try { return JSON.parse(localStorage.getItem(QR_SCHLUESSEL) || 'null'); } catch (e) { return null; }
+    }
+    function gastAnmelden() {
+        if (!verb || istChef || gastFrei() || anmeldungLaeuft) { kontingentZeigen(); return; }
+        var q = gespeicherterCode();
+        if (!q || !q.k) { kontingentZeigen(); return; }
+        anmeldungLaeuft = true;
+        kontingentZeigen();
+        YT_REMOTE_NET.gastAnmelden(verb, RAUM, q.k).then(function (id) {
+            var gesehen = false, aus = null, uhr = null;
+            function fertig() {
+                anmeldungLaeuft = false;
+                clearTimeout(uhr);
+                if (aus) { aus(); aus = null; }
+                kontingentZeigen();
+            }
+            aus = YT_REMOTE_NET.aufWunschHoeren(verb, RAUM, id, function (w) {
+                if (w && w.abgelehnt) {
+                    try { localStorage.removeItem(QR_SCHLUESSEL); } catch (e) {}
+                    melden('✕ ' + w.abgelehnt, 'nein');
+                    fertig();
+                    return;
+                }
+                if (w) { gesehen = true; return; }
+                if (gesehen) {
+                    try { localStorage.setItem(FREI_SCHLUESSEL, String(Date.now())); } catch (e) {}
+                    melden('✓ Du kannst jetzt Songs wünschen', 'ok');
+                    fertig();
+                }
+            });
+            uhr = setTimeout(fertig, 60000);
+        }).catch(function () { anmeldungLaeuft = false; kontingentZeigen(); });
+    }
+    // -> Promise: null (Lokal ohne festgelegten Standort), { abstand, genau } oder { fehler }
+    function standortHolen() {
+        var lokal = jetzt && jetzt.lokal;
+        if (!lokal || !isFinite(Number(lokal.lat)) || !isFinite(Number(lokal.lon))) return Promise.resolve(null);
+        if (!navigator.geolocation) return Promise.resolve({ fehler: '📍 Dieses Handy kann keinen Standort senden' });
+        return new Promise(function (fertig) {
+            navigator.geolocation.getCurrentPosition(function (p) {
+                fertig({ abstand: W.abstandMeter({ lat: Number(lokal.lat), lon: Number(lokal.lon) },
+                                                 { lat: p.coords.latitude, lon: p.coords.longitude }),
+                         genau: p.coords.accuracy });
+            }, function (e) {
+                fertig({ fehler: e && e.code === 1 ? '📍 Bitte den Standort erlauben – Wünsche gehen nur im Lokal'
+                                                  : '📍 Standort nicht gefunden – bitte gleich nochmal versuchen' });
+            }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 });
+        });
+    }
+
     function wuenschen(t) {
         if (!verb) { melden('Keine Verbindung zum Screen.', 'nein'); return; }
-        if (!istChef) {
-            var kt = kontingentStand();
-            if (kt.rest <= 0) { melden('⏳ ' + W.kontingentGrund(kt), 'nein'); return; }
+        if (istChef) { wunschAbschicken(t); return; }
+        if (!gastFrei()) {
+            if (gespeicherterCode()) { gastAnmelden(); melden('⏳ Handy wird freigeschaltet – gleich nochmal ＋ tippen', ''); }
+            else melden('🔳 Zum Wünschen bitte den QR-Code am TV scannen', 'nein');
+            return;
         }
+        var kt = kontingentStand();
+        if (kt.rest <= 0) { melden('⏳ ' + W.kontingentGrund(kt), 'nein'); return; }
+        melden('📍 Standort wird geprüft …', '');
+        standortHolen().then(function (o) {
+            if (o && o.fehler) { melden(o.fehler, 'nein'); return; }
+            if (o) {
+                var ort = W.ortPruefen(o.abstand, o.genau);
+                if (!ort.ok) { melden(ort.grund, 'nein'); return; }
+                t = Object.assign({}, t, { abstand: o.abstand, genau: o.genau });
+            }
+            wunschAbschicken(t);
+        });
+    }
+    function wunschAbschicken(t) {
         YT_REMOTE_NET.wunschSenden(verb, RAUM, t).then(function (id) {
-            melden('🙋 Wunsch gesendet: ' + (t.songtitel || t.titel || ''), '');
+            melden('🙋 Wunsch gesendet – wird geprüft: ' + (t.songtitel || t.titel || ''), '');
             var gesehen = false, aus = null;
             aus = YT_REMOTE_NET.aufWunschHoeren(verb, RAUM, id, function (w) {
-                if (w && w.abgelehnt) { melden('✕ ' + w.abgelehnt, 'nein'); aus(); return; }
+                if (w && w.abgelehnt) {
+                    // TV kennt das Handy nicht (mehr): neu scannen
+                    if (/^🔳/.test(w.abgelehnt)) { try { localStorage.removeItem(FREI_SCHLUESSEL); } catch (e) {} kontingentZeigen(); }
+                    melden('✕ ' + w.abgelehnt, 'nein'); aus(); return;
+                }
                 if (w) { gesehen = true; return; }
                 if (gesehen) { melden('✓ In der Warteschlange', 'ok'); kontingentBuchen(); aus(); }
             });
-            setTimeout(function () { if (aus) aus(); }, 60000);
+            setTimeout(function () { if (aus) aus(); }, 120000);   // Musikpruefung am W1 dauert ein paar Sekunden
         }).catch(function (e) { melden('Wunsch nicht gesendet: ' + e.message, 'nein'); });
+    }
+
+    // Chef: Standort des Lokals festlegen (einmal im Lokal antippen). Bestes Ergebnis aus
+    // bis zu 20 s Messung; genauer als 15 m beendet frueher.
+    function lokalOrtFestlegen() {
+        if (!navigator.geolocation) { melden('Dieses Handy kann keinen Standort senden', 'nein'); return; }
+        var bester = null, wid = null;
+        el('lokal-knopf').disabled = true;
+        melden('📍 Standort wird gemessen (bis 20 s) …', '');
+        function ende() {
+            if (wid !== null) navigator.geolocation.clearWatch(wid);
+            wid = null;
+            el('lokal-knopf').disabled = false;
+            if (!bester) { melden('📍 Kein Standort – bitte Standort erlauben und nochmal', 'nein'); return; }
+            var g = Math.round(bester.coords.accuracy);
+            if (g > 60) { melden('📍 Zu ungenau (±' + g + ' m) – bitte nochmal, WLAN und GPS an', 'nein'); return; }
+            musik('lokalort', { lat: bester.coords.latitude, lon: bester.coords.longitude, genau: g });
+            melden('📍 Standort vom Lokal gespeichert (±' + g + ' m)', 'ok');
+        }
+        var uhr = setTimeout(ende, 20000);
+        wid = navigator.geolocation.watchPosition(function (p) {
+            if (!bester || p.coords.accuracy < bester.coords.accuracy) bester = p;
+            if (p.coords.accuracy <= 15) { clearTimeout(uhr); ende(); }
+        }, function (e) {
+            if (e && e.code === 1) { clearTimeout(uhr); ende(); }
+        }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+    }
+    el('lokal-knopf').addEventListener('click', lokalOrtFestlegen);
+    function lokalStandZeigen() {
+        var l = jetzt && jetzt.lokal;
+        el('lokal-stand').textContent = l ? 'festgelegt (±' + (Number(l.genau) || 0) + ' m)' : 'noch nicht festgelegt – Standort wird nicht geprüft';
     }
 
     // Ab 50 s vor Songende steht der naechste Titel fest (TV: YT_NAECHSTER_FIX_SEKUNDEN): "Als Naechstes" kommt dann dahinter.
@@ -926,6 +1057,7 @@
     var gezogen = null;
     function jetztZeigen() {
         auflAntwort();
+        lokalStandZeigen();
         var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
         el('jetzt-titel').textContent = an ? (jetzt.songtitel || jetzt.titel || '') : 'Gerade läuft keine Musik';
         el('jetzt-kuenstler').textContent = an ? (jetzt.kuenstler || '') : (istChef ? 'Mit „▶ Musik starten" geht es los.' : 'Wünsch dir einen Song unter „Suche".');
@@ -1986,7 +2118,7 @@
         verb = v;
         el('jetzt-hinweis').textContent = '';
         try { if (localStorage.getItem('ytChef:' + RAUM) === '1') chefSetzen(true); } catch (e) {}
-        YT_REMOTE_NET.istChef(v, RAUM).then(function (ja) { if (ja !== istChef) chefSetzen(ja); });
+        YT_REMOTE_NET.istChef(v, RAUM).then(function (ja) { if (ja !== istChef) chefSetzen(ja); gastAnmelden(); });
         v.db.ref('.info/serverTimeOffset').on('value', function (s) { uhrVersatz = Number(s.val()) || 0; });
         boxenPruefen();
         YT_REMOTE_NET.aufJetztHoeren(v, RAUM, function (j) { jetzt = j; jetztZeigen(); });

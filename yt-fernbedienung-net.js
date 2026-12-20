@@ -211,7 +211,23 @@
                 von: verb.uid,
                 ts: global.firebase.database.ServerValue.TIMESTAMP
             };
+            // Gast-Schutz (20.12.2026): nur der Abstand zum Lokal, nie die Koordinaten des Gasts
+            if (wunsch.abstand !== undefined) {
+                inhalt.abstand = Math.round(Number(wunsch.abstand) || 0);
+                inhalt.genau = Math.round(Number(wunsch.genau) || 0);
+            }
             return ref.set(inhalt).then(function () { return ref.key; });
+        },
+        // Gast meldet sich mit dem gescannten QR-Code beim TV an (20.12.2026). Der TV
+        // prueft den Code, merkt sich das Handy bis 04:00 und loescht den Eintrag.
+        gastAnmelden: function (verb, raum, code) {
+            var ref = verb.db.ref(pfad(raum) + '/wuensche').push();
+            return ref.set({
+                anmelden: true,
+                k: String(code || '').slice(0, 40),
+                von: verb.uid,
+                ts: global.firebase.database.ServerValue.TIMESTAMP
+            }).then(function () { return ref.key; });
         },
         aufWunschHoeren: function (verb, raum, wunschId, rueckruf) {
             var ref = verb.db.ref(pfad(raum) + '/wuensche/' + wunschId);

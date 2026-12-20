@@ -9011,6 +9011,12 @@
             const gespeichertQr = localStorage.getItem('ytm-qr-an2');
             if (gespeichertQr === '1' || gespeichertQr === '0') ytmQrAn = gespeichertQr === '1';
         } catch (e) {}
+        // Gast-Schutz (20.12.2026), Speicher des Screens - Erklaerung bei ytmGastAnmelden
+        let ytmQrCodes = ytmLesen('ytm-qr-codes', {});        // { <30-min-Fenster>: code }
+        let ytmGastFrei = ytmLesen('ytm-gast-frei', {});      // { <uid>: Zeitpunkt der Anmeldung }
+        let ytmLokalOrt = ytmLesen('ytm-lokal-ort', null);    // { lat, lon, genau } vom Chef-Handy
+        let ytmMusikOk = ytmLesen('ytm-musik-ok', {});        // { <videoId>: Zeitpunkt } schon als Musik erkannt
+        let ytmQrCodeGezeigt = '';
         const YT_NAECHSTER_FIX_SEKUNDEN = 50;   // ab so vielen Sekunden vor Songende ist der naechste Titel festgelegt
         const YT_VORLADEN_SEKUNDEN = 40;      // so lange vor Songende den naechsten aufloesen (reicht fuer 9 s Ueberblendung, yt-dlp braucht <= 25 s)
         const YT_CHEF_PIN = (new URLSearchParams(location.search).get('chefpin') || '').trim();
@@ -9454,6 +9460,8 @@
                 shorts: ytmSeite === 'shorts' ? ytmShorts.status : '',   // ok | suche | leer (Hinweis am Handy)
                 ambi: ytmAmbi,
                 qr: ytmQrAn,
+                // Gast-Schutz: Punkt des Lokals (das Gast-Handy rechnet daraus nur seinen Abstand)
+                lokal: ytmLokalOrt ? { lat: ytmLokalOrt.lat, lon: ytmLokalOrt.lon, genau: ytmLokalOrt.genau || 0 } : null,
                 kfSchluessel: kfSchluessel ? { id: kfSchluessel.id, offen: kfSchluessel.offen } : null,
                 abwechslung: YTW.abwechslungStufe(),
                 aufl: ytmAuflInfo,
@@ -10104,8 +10112,107 @@
         // --- Wuensche (Gaeste) ----------------------------------------------------
         let ytmWunschStand = {};          // Gast-Kontingent { von: { start, n } }, bleibt ueber Neuladen erhalten
         try { ytmWunschStand = JSON.parse(localStorage.getItem('ytm-wunsch-stand') || '{}') || {}; } catch (e) {}
+        // --- Gast-Schutz (Betreiber 20.12.2026) -----------------------------------
+        // QR-Code mit Kennung k, wechselt alle 30 min. Ein Handy meldet sich mit k an und
+        // bleibt bis 04:00 freigeschaltet. Jeder Wunsch braucht den Standort im Lokal
+        // (Umkreis 30 m um den Punkt, den der Chef festgelegt hat) und muss Musik sein
+        // (prueft der Supervisor mit yt-dlp). Chef-Handys schreiben direkt in die
+        // Warteschlange und sind davon nicht betroffen.
+        function ytmLesen(schluessel, standard) {
+            try { return JSON.parse(localStorage.getItem(schluessel) || 'null') || standard; } catch (e) { return standard; }
+        }
+        function ytmSpeichern(schluessel, wert) {
+            try { localStorage.setItem(schluessel, JSON.stringify(wert)); } catch (e) {}
+        }
+        function ytmQrCodeJetzt() {
+            const f = YTW.qrFenster(Date.now());
+            if (!ytmQrCodes[f]) {
+                const z = new Uint8Array(9);
+                crypto.getRandomValues(z);
+                ytmQrCodes[f] = Array.from(z, b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('');
+                Object.keys(ytmQrCodes).forEach(k => { if (Number(k) < f - 2) delete ytmQrCodes[k]; });
+                ytmSpeichern('ytm-qr-codes', ytmQrCodes);
+            }
+            return ytmQrCodes[f];
+        }
+        // Alle 20 s nachsehen, ob der Code gewechselt hat: dann Kaertchen und Bild neu.
+        setInterval(() => {
+            if (!ytmQrCodeGezeigt) return;
+            if (ytmQrCodeJetzt() !== ytmQrCodeGezeigt) {
+                // Alter Code nicht weiter zeigen - lieber kurz gar keiner als einer, der nicht mehr gilt.
+                ytmQrGebaut = false;
+                ytmQrKarte = null;
+                window.nlQrKarte = null;
+                if (ytmQrAn) ytmQrKarteBauen();
+                else document.querySelectorAll('.ytm-qr-html img').forEach(img => { img.removeAttribute('src'); });
+            } else if (ytmQrAn && !ytmQrGebaut) {
+                ytmQrKarteBauen();          // Bild konnte nicht geladen werden: nochmal
+            }
+        }, 20000);
+        function ytmWunschZurueck(wunschId, grund) {
+            YT_REMOTE_NET.wunschAblehnen(nlFernVerb, NL_FERN_RAUM, wunschId, grund).catch(() => {});
+            setTimeout(() => YT_REMOTE_NET.wunschErledigen(nlFernVerb, NL_FERN_RAUM, wunschId).catch(() => {}), 60000);
+        }
+        function ytmGastIstFrei(uid) {
+            return !!uid && YTW.freiGueltig(ytmGastFrei[uid], Date.now());
+        }
+        function ytmGastAnmelden(wunschId, w) {
+            const uid = String(w.von || '');
+            if (!uid) { YT_REMOTE_NET.wunschErledigen(nlFernVerb, NL_FERN_RAUM, wunschId).catch(() => {}); return; }
+            if (!ytmGastIstFrei(uid)) {
+                if (!YTW.qrCodeGueltig(ytmQrCodes, String(w.k || ''), Date.now())) {
+                    ytmWunschZurueck(wunschId, '🔳 QR-Code abgelaufen – bitte den Code am TV neu scannen');
+                    return;
+                }
+                const grenze = YTW.sperrGrenze(Date.now());
+                Object.keys(ytmGastFrei).forEach(k => { if (ytmGastFrei[k] < grenze) delete ytmGastFrei[k]; });
+                ytmGastFrei[uid] = Date.now();
+                ytmSpeichern('ytm-gast-frei', ytmGastFrei);
+            }
+            YT_REMOTE_NET.wunschErledigen(nlFernVerb, NL_FERN_RAUM, wunschId).catch(() => {});
+        }
+        // Musikerkennung ueber den Supervisor (window.nlMusikPruefAuftrag -> nlMusikPruefFertig).
+        // Immer nur ein Auftrag zur Zeit; ohne Antwort in 75 s gilt das Video als nicht geprueft.
+        let ytmPruefKette = Promise.resolve();
+        function ytmMusikPruefen(videoId) {
+            if (ytmMusikOk[videoId]) return Promise.resolve({ ok: true });
+            const lauf = ytmPruefKette.then(() => new Promise(fertig => {
+                const id = 'mp-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+                const uhr = setTimeout(() => { window.nlMusikPruefFertig = null; window.nlMusikPruefAuftrag = null; fertig({ fehler: true }); }, 75000);
+                window.nlMusikPruefFertig = info => {
+                    if (!info || info.id !== id) return;
+                    clearTimeout(uhr);
+                    window.nlMusikPruefFertig = null;
+                    window.nlMusikPruefAuftrag = null;
+                    fertig(info);
+                };
+                window.nlMusikPruefAuftrag = { id, videoId };
+            })).then(info => {
+                const urteil = YTW.musikUrteil(info);
+                console.log('Musikpruefung', videoId, JSON.stringify(info), urteil.ok ? 'ok' : urteil.grund);
+                if (urteil.ok) {
+                    ytmMusikOk[videoId] = Date.now();
+                    const alt = Date.now() - 60 * 86400000;
+                    Object.keys(ytmMusikOk).forEach(k => { if (ytmMusikOk[k] < alt) delete ytmMusikOk[k]; });
+                    ytmSpeichern('ytm-musik-ok', ytmMusikOk);
+                }
+                return urteil;
+            });
+            ytmPruefKette = lauf.catch(() => {});
+            return lauf;
+        }
+
         function ytmWunschBearbeiten(wunschId, w) {
             if (!w || w.abgelehnt || !nlFernVerb) return;
+            if (w.anmelden) { ytmGastAnmelden(wunschId, w); return; }
+            if (!ytmGastIstFrei(String(w.von || ''))) {
+                ytmWunschZurueck(wunschId, '🔳 Zum Wünschen bitte den QR-Code am TV scannen');
+                return;
+            }
+            if (ytmLokalOrt) {
+                const ort = YTW.ortPruefen(w.abstand, w.genau);
+                if (!ort.ok) { ytmWunschZurueck(wunschId, ort.grund); return; }
+            }
             const eintrag = ytmAufbereiten({
                 id: ytmId(), videoId: String(w.videoId || ''), titel: String(w.titel || ''),
                 kanal: String(w.kanal || ''), dauer: String(w.dauer || ''), dauerSek: Number(w.dauerSek) || 0,
@@ -10113,18 +10220,23 @@
             });
             if (!eintrag.videoId && w.suche) eintrag.suche = String(w.suche).slice(0, 120);   // Platzhalter-Titel
             const pruefung = YTW.wunschPruefen(ytm, eintrag, { istChef: false });
-            if (!pruefung.ok) {
-                YT_REMOTE_NET.wunschAblehnen(nlFernVerb, NL_FERN_RAUM, wunschId, pruefung.grund).catch(() => {});
-                setTimeout(() => YT_REMOTE_NET.wunschErledigen(nlFernVerb, NL_FERN_RAUM, wunschId).catch(() => {}), 60000);
-                return;
-            }
+            if (!pruefung.ok) { ytmWunschZurueck(wunschId, pruefung.grund); return; }
             // Kontingent: 5 Wuensche je Gast und Stunde (angenommene zaehlen, Doppelte nicht)
             const kt = YTW.wunschKontingent(ytmWunschStand, eintrag.von, Date.now());
-            if (kt.rest <= 0) {
-                YT_REMOTE_NET.wunschAblehnen(nlFernVerb, NL_FERN_RAUM, wunschId, YTW.kontingentGrund(kt)).catch(() => {});
-                setTimeout(() => YT_REMOTE_NET.wunschErledigen(nlFernVerb, NL_FERN_RAUM, wunschId).catch(() => {}), 60000);
-                return;
-            }
+            if (kt.rest <= 0) { ytmWunschZurueck(wunschId, YTW.kontingentGrund(kt)); return; }
+            // Musikerkennung (nur mit videoId; Platzhalter-Titel sucht der Supervisor ohnehin als Musikvideo)
+            if (!eintrag.videoId) { ytmWunschAnnehmen(wunschId, eintrag); return; }
+            ytmMusikPruefen(eintrag.videoId).then(urteil => {
+                if (!urteil.ok) { ytmWunschZurueck(wunschId, urteil.grund); return; }
+                // Waehrend der Pruefung kann derselbe Song schon gekommen sein - nochmal pruefen.
+                const nochmal = YTW.wunschPruefen(ytm, eintrag, { istChef: false });
+                if (!nochmal.ok) { ytmWunschZurueck(wunschId, nochmal.grund); return; }
+                const kt2 = YTW.wunschKontingent(ytmWunschStand, eintrag.von, Date.now());
+                if (kt2.rest <= 0) { ytmWunschZurueck(wunschId, YTW.kontingentGrund(kt2)); return; }
+                ytmWunschAnnehmen(wunschId, eintrag);
+            }).catch(() => ytmWunschZurueck(wunschId, 'Video konnte nicht geprüft werden – bitte nochmal versuchen'));
+        }
+        function ytmWunschAnnehmen(wunschId, eintrag) {
             ytmWunschStand = YTW.wunschBuchen(ytmWunschStand, eintrag.von, Date.now());
             try { localStorage.setItem('ytm-wunsch-stand', JSON.stringify(ytmWunschStand)); } catch (e) {}
             ytm = YTW.einreihen(ytm, eintrag, 'wunsch');
@@ -10231,6 +10343,16 @@
                 const stufe = YTW.abwechslungSetzen(b.stufe);
                 try { localStorage.setItem('ytm-abwechslung', stufe); } catch (e) {}
                 ytmAnzeigen();
+                ytmMelden();
+                return;
+            }
+            if (was === 'lokalort') {       // Chef: Standort des Lokals fuer die Gast-Wuensche (20.12.2026)
+                const lat = Number(b.lat), lon = Number(b.lon);
+                if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (lat || lon)) {
+                    ytmLokalOrt = { lat: Math.round(lat * 1e6) / 1e6, lon: Math.round(lon * 1e6) / 1e6,
+                                    genau: Math.round(Number(b.genau) || 0), ts: Date.now() };
+                    ytmSpeichern('ytm-lokal-ort', ytmLokalOrt);
+                }
                 ytmMelden();
                 return;
             }
@@ -10808,7 +10930,10 @@
             // was der Code verspricht (Wunsch Betreiber 15.10.2026). Als Gast
             // geht dort nur Suchen und "Passt dazu", Wuenschen (5 je Stunde) und eigene Wuensche
             // zurueckziehen; alles andere braucht die Chef-PIN.
-            const ziel = 'https://motte025.github.io/City-cafe/yt-fernbedienung.html?raum=' + encodeURIComponent(NL_FERN_RAUM);
+            // k = Kennung, die alle 30 min wechselt (Gast-Schutz 20.12.2026)
+            ytmQrCodeGezeigt = ytmQrCodeJetzt();
+            const ziel = 'https://motte025.github.io/City-cafe/yt-fernbedienung.html?raum=' + encodeURIComponent(NL_FERN_RAUM)
+                + '&k=' + ytmQrCodeGezeigt;
             const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&data=' + encodeURIComponent(ziel);
             document.querySelectorAll('.ytm-qr-html img').forEach(img => { if (img.src !== qrUrl) img.src = qrUrl; });
             if (ytmQrGebaut) return;
@@ -10905,6 +11030,11 @@
                 YT_REMOTE_NET.aufWarteschlangeHoeren(verb, NL_FERN_RAUM, ytmWarteschlangeUebernehmen);
                 YT_REMOTE_NET.aufNeueWuenscheHoeren(verb, NL_FERN_RAUM, ytmWunschBearbeiten);
                 if (jetzt) {
+                    // Browser-Speicher des TV verloren: Standort des Lokals aus dem letzten Stand
+                    if (!ytmLokalOrt && jetzt.lokal && isFinite(Number(jetzt.lokal.lat)) && isFinite(Number(jetzt.lokal.lon))) {
+                        ytmLokalOrt = { lat: Number(jetzt.lokal.lat), lon: Number(jetzt.lokal.lon), genau: Number(jetzt.lokal.genau) || 0, ts: Date.now() };
+                        ytmSpeichern('ytm-lokal-ort', ytmLokalOrt);
+                    }
                     ytmVollbild = !!jetzt.vollbild;
                     ytmDj = YTM_DJ_ERLAUBT && !!jetzt.dj;
                     if (YTM_DJ_SKINS.includes(jetzt.djSkin)) ytmDjSkin = jetzt.djSkin;

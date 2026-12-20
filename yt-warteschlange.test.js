@@ -546,6 +546,46 @@ W.abwechslungSetzen('normal');   // die folgenden Pruefungen gelten fuer die Stu
     W.abwechslungSetzen('normal');
 })();
 
+// --- Gast-Schutz (20.12.2026): Standort, 04:00-Sperre, QR-Wechsel, Musikerkennung ---
+(function () {
+    // Ortszeit des Rechners (TV und Handys laufen in Wiener Zeit)
+    var abend = new Date(2026, 11, 19, 22, 10).getTime();
+    var nacht = new Date(2026, 11, 20, 3, 59).getTime();
+    var frueh = new Date(2026, 11, 20, 4, 1).getTime();
+    eq('Sperrgrenze am Abend = heute 04:00', W.sperrGrenze(abend), new Date(2026, 11, 19, 4, 0).getTime());
+    eq('Sperrgrenze um 03:59 = gestern 04:00', W.sperrGrenze(nacht), new Date(2026, 11, 19, 4, 0).getTime());
+    check('Scan 22:10 gilt um 03:59', W.freiGueltig(abend, nacht));
+    check('Scan 22:10 gilt um 04:01 nicht mehr', !W.freiGueltig(abend, frueh));
+    check('ohne Scan nie frei', !W.freiGueltig(0, abend));
+
+    var f = W.qrFenster(abend);
+    var codes = {}; codes[f - 1] = 'alt'; codes[f] = 'neu';
+    check('aktueller Code gilt', W.qrCodeGueltig(codes, 'neu', abend));
+    var wechsel = f * W.QR_WECHSEL_MS;
+    check('voriger Code gilt 4 min nach dem Wechsel', W.qrCodeGueltig(codes, 'alt', wechsel + 4 * 60000));
+    check('voriger Code gilt 6 min nach dem Wechsel nicht', !W.qrCodeGueltig(codes, 'alt', wechsel + 6 * 60000));
+    check('unbekannter Code gilt nicht', !W.qrCodeGueltig(codes, 'foto', abend));
+    check('leerer Code gilt nicht', !W.qrCodeGueltig(codes, '', abend));
+
+    var lokal = { lat: 46.62, lon: 14.30 };
+    var d = W.abstandMeter(lokal, { lat: 46.62 + 30 / 111195, lon: 14.30 });
+    check('Abstand 30 m nach Norden', Math.abs(d - 30) < 0.5, d);
+    check('im Lokal (12 m, ±20 m)', W.ortPruefen(12, 20).ok);
+    check('am Rand (55 m, ±25 m) noch ok', W.ortPruefen(55, 25).ok);
+    check('draussen (70 m, ±20 m)', !W.ortPruefen(70, 20).ok);
+    check('weit weg mit grosser Ungenauigkeit (500 m, ±400 m)', !W.ortPruefen(500, 400).ok);
+    check('ungenau auch nah (10 m, ±300 m)', !W.ortPruefen(10, 300).ok);
+    check('ohne Standort nein', !W.ortPruefen(undefined, 10).ok && !W.ortPruefen(null, 10).ok);
+
+    check('Musik: Kategorie Music', W.musikUrteil({ kategorien: ['Music'], dauer: 210 }).ok);
+    check('Musik: Song erkannt (track)', W.musikUrteil({ kategorien: ['Entertainment'], dauer: 210, track: 'Atemlos' }).ok);
+    check('kein Musikvideo', !W.musikUrteil({ kategorien: ['Comedy'], dauer: 210 }).ok);
+    check('zu lang', !W.musikUrteil({ kategorien: ['Music'], dauer: 3600 }).ok);
+    check('ab 18', !W.musikUrteil({ kategorien: ['Music'], dauer: 200, alter: 18 }).ok);
+    check('live', !W.musikUrteil({ kategorien: ['Music'], dauer: 0, live: true }).ok);
+    check('Pruefung fehlgeschlagen', !W.musikUrteil({ fehler: true }).ok && !W.musikUrteil(null).ok);
+})();
+
 if (failed.length) {
     console.log(failed.length + ' von ' + (passed + failed.length) + ' Checks fehlgeschlagen:');
     failed.forEach(function (f) { console.log('  ✗ ' + f); });

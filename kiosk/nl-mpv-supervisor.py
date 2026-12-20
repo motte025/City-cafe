@@ -472,6 +472,8 @@ STATE_EXPR = """JSON.stringify({
   // Dashboard legt ihn hier ab, gesucht wird hier mit yt-dlp - so braucht die
   // Fernbedienung keinen YouTube-API-Schluessel.
   suche: (typeof window.nlSucheAuftrag !== 'undefined' && window.nlSucheAuftrag) ? window.nlSucheAuftrag : null,
+  // Musikerkennung fuer Gast-Wuensche (20.12.2026): { id, videoId }
+  pruef: window.nlMusikPruefAuftrag || null,
   // Wunsch-Aufloesung/-Bildrate vom Handy (0 = egal).
   wunsch: (typeof window.nlWunschFormat !== 'undefined' && window.nlWunschFormat) ? window.nlWunschFormat : null,
   // Musikbetrieb (Warteschlange/Radio/Playlist, YOUTUBE-MUSIK-SETUP.md): andere
@@ -2367,6 +2369,119 @@ def suchen(text, anzahl=None):
     if not treffer:
         log(f"Suche ohne Treffer: {text!r} {out.stderr.strip()[-120:]}")
     return treffer
+
+
+def itunes_song(titel, kanal):
+    """Ist das ein bekannter Song? iTunes-Suche nach dem Videotitel; Treffer nur, wenn
+    Songtitel UND Interpret im Videotitel/Kanal stehen. -> "Interpret - Song" oder "".
+    Fuer Musikvideos, die YouTube nicht unter "Music" fuehrt (TV-Auftritte, Fan-Uploads,
+    manche offiziellen Kanaele - 7 von 30 Cafe-Songs am 20.12.2026)."""
+    def norm(x):
+        return re.sub(r"[^a-z0-9]", "", x.lower())
+
+    def frage_aus(text):
+        f = re.sub(r"[\(\[].*?[\)\]]", " ", text)
+        f = re.sub(r"(?i)official|music video|video|offizielles|musikvideo|videoclip|lyrics?|\bHD\b|\b4K\b"
+                   r"|remaster(ed)?|ft\.|feat\.|\bcanta\b|\bda\b|\bdel\b|\bcover\b|@\S+", " ", f)
+        f = re.sub(r"[|｜\"“”„.:,]", " ", f)
+        return re.sub(r"\s+", " ", f).strip()
+
+    def itunes(begriff, art):
+        try:
+            url = "https://itunes.apple.com/search?" + urllib.parse.urlencode(
+                {"term": begriff[:100], "entity": art, "limit": 10, "country": "at"})
+            with urllib.request.urlopen(url, timeout=10) as r:
+                return json.load(r).get("results", [])
+        except (OSError, ValueError):
+            return []
+    vergleich = norm(titel + " " + kanal)
+    # erst der ganze Titel, dann nur der Teil vor "|" ("La Bomba - King Africa | Dance Party | ...")
+    fragen = []
+    for f in (frage_aus(titel), frage_aus(re.split(r"[|｜]", titel)[0])):
+        if len(f) >= 3 and f not in fragen:
+            fragen.append(f)
+    for frage in fragen:
+        for d in itunes(frage, "song"):
+            k = norm(d.get("artistName", ""))
+            s = norm(re.sub(r"\(.*?\)|\[.*?\]", "", d.get("trackName", "")))
+            kw = [norm(w) for w in re.split(r"[ ,&]+", d.get("artistName", "")) if len(norm(w)) >= 4]
+            if len(s) >= 3 and s in vergleich and ((k and k in vergleich) or any(w in vergleich for w in kw)):
+                return f"{d.get('artistName')} - {d.get('trackName')}"[:120]
+    # TV-Auftritte, Live-Mitschnitte, Lieder, die iTunes nicht fuehrt (Betreiber 20.12.2026:
+    # Fernsehshows und Liveauftritte duerfen nicht verboten werden): "Interpret - Song" oder
+    # "Song - Interpret" im Titel, und eine Seite ist genau ein bekannter Interpret.
+    vorn = re.split(r"[|｜]", titel)[0]
+    if " - " in vorn or " – " in vorn:
+        namen = []
+        for t in re.split(r" [-–] ", vorn)[:2]:
+            # Duette: "Melissa Naschenweng & Florian Silbereisen - Hochzeitsmarsch"
+            for n in re.split(r"\s*(?:&|,|\+|\bfeat\b\.?|\bft\b\.?|\bund\b|\bx\b|\bwith\b)\s*", frage_aus(t), flags=re.I):
+                if 3 <= len(n) <= 40 and n not in namen:
+                    namen.append(n)
+        for n in namen[:4]:
+            for d in itunes(n, "musicArtist"):
+                if norm(d.get("artistName", "")) == norm(n):
+                    return f"{d.get('artistName')} (Interpret)"[:120]
+    return ""
+
+
+# Musik-Sendungen und Auftritte im Titel (Betreiber 20.12.2026: Fernsehshows und Liveauftritte
+# erlaubt). Gilt nur ausserhalb von Nachrichten, Sport, Spielen usw. (KEINE_MUSIK_KATEGORIEN);
+# ganze Sendungen scheitern ohnehin an den 10 Minuten.
+MUSIK_SENDUNG = re.compile(
+    r"(?i)fernsehgarten|musikantenstadl|stadlshow|schlagerboo+m|schlagerchampions|feste der|silbereisen"
+    r"|starmania|wetten,? dass|the voice|\bdsds\b|superstar|eurovision|song ?contest|hitparade"
+    r"|immer wieder sonntags|carmen nebel|unplugged|konzert|concert|\blive\b|auftritt|festival|open ?air"
+    r"|musikvideo|music video|\bsingt\b|\bsings?\b|performance|\bkaraoke\b")
+KEINE_MUSIK_KATEGORIEN = {"News & Politics", "Gaming", "Sports", "Education", "Science & Technology",
+                          "Howto & Style", "Pets & Animals", "Autos & Vehicles", "Nonprofits & Activism"}
+
+
+def musik_info(vid):
+    """Musikerkennung fuer Gast-Wuensche (20.12.2026): was YouTube ueber das Video sagt.
+    -> {kategorien, dauer, alter, live, track, kuenstler} oder {fehler: True}.
+    track: Song laut YouTube, sonst laut iTunes (nur wenn die Kategorie nicht "Music" ist).
+    Das Urteil faellt die Seite (YtWarteschlange.musikUrteil)."""
+    for programm in ytdlp_programme():
+        try:
+            out = subprocess.run(
+                [programm, "--js-runtimes", JS_RUNTIME, "--cookies-from-browser", COOKIES_FROM,
+                 "--skip-download", "--no-playlist", "--ignore-no-formats-error", "--print",
+                 "PRUEF %(categories)j\t%(duration)s\t%(age_limit)s\t%(live_status)s\t%(track)s\t%(artist)s"
+                 "\t%(title)s\t%(channel)s",
+                 f"https://www.youtube.com/watch?v={vid}"],
+                capture_output=True, text=True, timeout=45)
+        except (subprocess.TimeoutExpired, OSError) as fehler:
+            log(f"Musikpruefung {vid} mit {os.path.basename(programm)}: {type(fehler).__name__}")
+            continue
+        zeile = next((l[6:] for l in out.stdout.splitlines() if l.startswith("PRUEF ")), "")
+        if not zeile:
+            continue
+        t = (zeile.split("\t") + [""] * 8)[:8]
+        try:
+            kategorien = json.loads(t[0]) or []
+        except ValueError:
+            kategorien = []
+
+        def zahl(s):
+            try:
+                return int(float(s))
+            except ValueError:
+                return 0
+        frei = lambda s: "" if s in ("NA", "None", "null") else s
+        info = {"kategorien": [str(k) for k in kategorien if k][:5], "dauer": zahl(t[1]), "alter": zahl(t[2]),
+                "live": t[3] in ("is_live", "is_upcoming"), "track": frei(t[4])[:120],
+                "kuenstler": frei(t[5])[:120]}
+        if "Music" not in info["kategorien"] and not info["track"]:
+            if not KEINE_MUSIK_KATEGORIEN.intersection(info["kategorien"]):
+                info["track"] = itunes_song(frei(t[6]), frei(t[7]))
+                if not info["track"] and MUSIK_SENDUNG.search(frei(t[6])):
+                    info["track"] = "Musiksendung/Auftritt"
+        log(f"Musikpruefung {vid}: {','.join(info['kategorien']) or '-'}, {info['dauer']}s, "
+            f"ab {info['alter']}, {t[3]}, Song: {info['track'] or '-'}")
+        return info
+    log(f"Musikpruefung {vid}: keine Antwort")
+    return {"fehler": True}
 
 
 def playlists_suchen(text, anzahl=20):
@@ -4678,6 +4793,7 @@ def main():
     laden_seit = None         # seit wann die Seite in readyState "loading" haengt
     laden_pruef = 0.0
     such_id = ""          # zuletzt bearbeiteter Suchauftrag
+    pruef_id = ""         # zuletzt bearbeitete Musikpruefung (Gast-Wunsch)
     mix_id = ""           # zuletzt bearbeiteter Mix-Auftrag
     aufl_id = ""          # zuletzt bearbeiteter Auftrag "Aufloesung pruefen"
     playlist_id = ""      # zuletzt bearbeiteter Playlist-Auftrag
@@ -5230,7 +5346,20 @@ def main():
             mix_auftrag = state.get("mix") or {}
             aufl_auftrag = state.get("aufl") or {}
             pl_auftrag = state.get("playlist") or {}
-            if auftrag.get("id") and auftrag["id"] != such_id:
+            pruef = state.get("pruef") or {}
+            pruef_vid = str(pruef.get("videoId") or "")
+            if (pruef.get("id") and pruef["id"] != pruef_id
+                    and re.fullmatch(r"[A-Za-z0-9_-]{11}", pruef_vid)):
+                # Gast wartet am Handy auf "In der Warteschlange" - vor allem anderen
+                pruef_id = pruef["id"]
+
+                def aufgabe(pid=str(pruef_id)[:40], vid=pruef_vid, seite=page_id):
+                    info = musik_info(vid)
+                    info.update({"id": pid, "videoId": vid})
+                    zustellen(seite, "window.nlMusikPruefErgebnis = " + json.dumps(info)
+                              + "; if (window.nlMusikPruefFertig) window.nlMusikPruefFertig(window.nlMusikPruefErgebnis); 1",
+                              "Musikpruefung")
+            elif auftrag.get("id") and auftrag["id"] != such_id:
                 such_id = auftrag["id"]
 
                 def aufgabe(sid=such_id, text=str(auftrag.get("text", ""))[:100], seite=page_id,

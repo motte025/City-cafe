@@ -47,6 +47,72 @@
     // "Als Naechstes". Ist die Schlange kuerzer, hinten an. 1 = ganz vorn.
     var WUNSCH_AB_PLATZ = 3;           // Betreiber 07.12.2026: ab Platz 3 (vorher 5)
 
+    // Gast-Schutz (Betreiber 20.12.2026): Wuensche nur im Lokal (Standort, Umkreis 30 m),
+    // QR-Code am TV wechselt alle 30 min, ein Handy bleibt nach dem Scannen bis 04:00
+    // freigeschaltet, danach ist alles gesperrt bis zum naechsten Scan. Chef-Handys nie.
+    var QR_WECHSEL_MS = 30 * 60000;
+    var QR_NACHLAUF_MS = 5 * 60000;      // der vorige Code gilt nach dem Wechsel noch so lange
+    var GAST_SPERRE_STUNDE = 4;          // 04:00 frueh: alle Freischaltungen enden
+    var ORT_RADIUS_M = 30;
+    var ORT_SPIEL_MAX_M = 30;            // Messungenauigkeit, die hoechstens zugunsten des Gasts zaehlt
+    var ORT_GENAU_MAX_M = 150;           // ungenauer gemessen: nochmal versuchen
+
+    /** Letzte 04:00-Grenze (Ortszeit) bis jetztMs. */
+    function sperrGrenze(jetztMs) {
+        var d = new Date(jetztMs);
+        d.setHours(GAST_SPERRE_STUNDE, 0, 0, 0);
+        if (d.getTime() > jetztMs) d.setDate(d.getDate() - 1);
+        return d.getTime();
+    }
+    /** Freischaltung (Zeitpunkt des Scans) gilt noch? */
+    function freiGueltig(freiTs, jetztMs) {
+        freiTs = Number(freiTs) || 0;
+        return freiTs > 0 && freiTs >= sperrGrenze(jetztMs) && freiTs <= jetztMs + 60000;
+    }
+    /** Nummer des 30-Minuten-Fensters (wechselt um :00 und :30). */
+    function qrFenster(jetztMs) { return Math.floor(jetztMs / QR_WECHSEL_MS); }
+    /** codes = { <fenster>: code } -> gilt der gescannte Code jetzt? */
+    function qrCodeGueltig(codes, k, jetztMs) {
+        if (!k || !codes) return false;
+        var f = qrFenster(jetztMs);
+        if (codes[f] === k) return true;
+        return codes[f - 1] === k && jetztMs - f * QR_WECHSEL_MS < QR_NACHLAUF_MS;
+    }
+    /** Abstand zweier Punkte { lat, lon } in Metern. */
+    function abstandMeter(a, b) {
+        var r = 6371000, rad = Math.PI / 180;
+        var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+        var h = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+              + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * r * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+    /** Ist der Gast im Lokal? abstand/genau in Metern (vom Handy gemessen). */
+    function ortPruefen(abstand, genau) {
+        if (abstand === null || abstand === undefined || abstand === '' || !isFinite(Number(abstand))) {
+            return { ok: false, grund: '📍 Standort fehlt – Wünsche gehen nur im Lokal' };
+        }
+        abstand = Number(abstand);
+        genau = Math.max(0, Number(genau) || 0);
+        if (genau > ORT_GENAU_MAX_M) return { ok: false, grund: '📍 Standort zu ungenau – bitte gleich nochmal versuchen' };
+        if (abstand - Math.min(genau, ORT_SPIEL_MAX_M) > ORT_RADIUS_M) {
+            return { ok: false, grund: '📍 Wünsche gehen nur im Lokal' };
+        }
+        return { ok: true };
+    }
+    /**
+     * Musikerkennung: info vom W1 (yt-dlp) -> { ok, grund }.
+     * info = { kategorien: [..], dauer, alter, live, track, kuenstler } oder { fehler: true }
+     */
+    function musikUrteil(info) {
+        if (!info || info.fehler) return { ok: false, grund: 'Video konnte nicht geprüft werden – bitte nochmal versuchen' };
+        if (info.live) return { ok: false, grund: 'Livestreams gehen nicht' };
+        if ((Number(info.alter) || 0) >= 18) return { ok: false, grund: 'Nicht erlaubt (ab 18)' };
+        if ((Number(info.dauer) || 0) > MAX_WUNSCH_SEKUNDEN) return { ok: false, grund: 'Zu lang (höchstens 10 Minuten)' };
+        var kat = Array.isArray(info.kategorien) ? info.kategorien : [];
+        if (kat.indexOf('Music') >= 0 || String(info.track || '').trim()) return { ok: true };
+        return { ok: false, grund: '🎵 Nur Musik – das ist kein Musikvideo' };
+    }
+
     function liste(state) { return (state && state.eintraege) || []; }
 
     function sortiert(eintraege) {
@@ -764,6 +830,15 @@
         WUNSCH_FENSTER_MS: WUNSCH_FENSTER_MS,
         wunschKontingent: wunschKontingent,
         wunschBuchen: wunschBuchen,
+        QR_WECHSEL_MS: QR_WECHSEL_MS,
+        ORT_RADIUS_M: ORT_RADIUS_M,
+        sperrGrenze: sperrGrenze,
+        freiGueltig: freiGueltig,
+        qrFenster: qrFenster,
+        qrCodeGueltig: qrCodeGueltig,
+        abstandMeter: abstandMeter,
+        ortPruefen: ortPruefen,
+        musikUrteil: musikUrteil,
         kontingentGrund: kontingentGrund,
         MIX_JE_TITEL: MIX_JE_TITEL,
         sekunden: sekunden,
