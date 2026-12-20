@@ -119,10 +119,13 @@
         animation: teilen-glanz 2.8s ease-in-out infinite; }
     @keyframes teilen-glanz { 0%, 100% { box-shadow: 0 4px 18px rgba(255, 80, 140, 0.35); } 50% { box-shadow: 0 4px 26px rgba(255, 140, 60, 0.75); } }
     /* Werbung zwischen Player und Warteschlange (Silvester 2026) */
-    .werbung { display: flex; gap: 14px; align-items: center; margin: 16px 0 6px; padding: 12px; border-radius: 18px; cursor: pointer;
+    .werbung { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 6px; padding: 12px; border-radius: 18px; cursor: pointer;
         background: linear-gradient(135deg, #3a1660, #12204a); border: 1px solid #8a5cf0; }
-    .werbung img, .werbung .w-leer { width: 104px; height: 130px; flex: none; border-radius: 10px; object-fit: cover; }
-    .werbung .w-leer { display: flex; align-items: center; justify-content: center; font-size: 56px; background: #1b1240; }
+    /* Plakat im Querformat 16:9 ueber die ganze Breite; solange es fehlt: Text mit Feuerwerk-Zeichen */
+    .werbung img { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; object-fit: cover; }
+    .werbung.mit-bild .w-text { display: none; }
+    .werbung .w-leer { font-size: 44px; flex: none; }
+    .werbung .w-text { display: flex; gap: 14px; align-items: center; }
     .werbung .w-titel { font-size: 25px; font-weight: 800; color: #ffd36e; line-height: 1.2; }
     .werbung .w-zeile { font-size: 20px; color: #eef0ff; margin-top: 6px; line-height: 1.3; }
     .werbung .w-klein { font-size: 16px; color: #b9b2e8; margin-top: 6px; }
@@ -373,9 +376,10 @@
     <div class="hinweis" id="jetzt-hinweis"></div>
     <div class="werbung" id="werbung" hidden>
         <img id="werbung-bild" alt="Silvester im City Cafe" src="werbung/silvester-2026.jpg">
-        <div><div class="w-titel">🎆 Silvester im City Cafe</div>
-            <div class="w-zeile">Do 31.12. ab 18:00<br>🎸 Livemusik</div>
-            <div class="w-klein">Fischlstraße 39 · Klagenfurt</div></div>
+        <div class="w-text"><div class="w-leer">🎆</div>
+            <div><div class="w-titel">Silvester im City Cafe</div>
+            <div class="w-zeile">Do 31.12. ab 18:00 · 🎸 Livemusik</div>
+            <div class="w-klein">Fischlstraße 39 · Klagenfurt</div></div></div>
     </div>
     <div class="werbung-gross" id="werbung-gross"><img alt="Silvester im City Cafe" src="werbung/silvester-2026.jpg"></div>
     <div class="schlange-kopfzeile"><div class="feldname" id="schlange-kopf">Warteschlange</div>
@@ -842,10 +846,10 @@
         function ohneBild() {
             if (!hatBild) return;
             hatBild = false;
-            var leer = document.createElement('div');
-            leer.className = 'w-leer'; leer.textContent = '🎆';
-            b.replaceWith(leer);
+            w.classList.remove('mit-bild');
+            b.remove();
         }
+        w.classList.add('mit-bild');
         b.addEventListener('error', ohneBild);
         if (b.complete && !b.naturalWidth) ohneBild();   // Fehler kam schon vor diesem Skript
         w.hidden = false;
