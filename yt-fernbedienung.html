@@ -1470,7 +1470,7 @@
         el('passt-kopf-suche').textContent = 'Passt zu ' + titel;
         listeRendern(el('passt-liste'), radioTitel(radioZeilen), mixZeile);
         radioMehrKnopf('passt-mehr', el('passt-liste'));
-        listeRendern(el('passt-kurz'), radioTitel(3), mixZeile);
+        listeRendern(el('passt-kurz'), radioTitel(gesucht ? 3 : 12), mixZeile);
     }
 
     // ------------------------------------------------------------------ Suche
@@ -1628,6 +1628,8 @@
     function sucheStarten(text, istVorschlag, anzahl) {
         suchText = istVorschlag ? '' : text;
         suchAnzahl = anzahl || 25;
+        el('treffer-kopf').hidden = false;
+        if (!istVorschlag && !gesucht) { gesucht = true; passtZeigen(); }
         el('such-status').textContent = istVorschlag ? 'Vorschläge werden geholt …' : 'Suche läuft …';
         el('treffer-kopf').textContent = istVorschlag ? 'Vorschläge' : (suchArt === 'playlist' ? 'Playlists' : 'Treffer');
         if (!anzahl) el('treffer').innerHTML = '';
@@ -1648,7 +1650,15 @@
             }, 25000);
         });
     }
-    function vorschlaegeHolen() { sucheStarten('nightlife 4k walk', true); }
+    // Musik-Fernbedienung: keine Urlaubsvideo-Vorschlaege mehr (Betreiber 20.12.2026), sondern die Songs,
+    // die zum laufenden passen (Radio-Mix, schon da - keine YouTube-Abfrage beim Oeffnen).
+    var gesucht = false;
+    function vorschlaegeHolen() {
+        gesucht = false;
+        el('treffer-kopf').hidden = true;
+        el('such-status').textContent = '';
+        passtZeigen();
+    }
 
     el('suchform').addEventListener('submit', function (e) {
         e.preventDefault();
