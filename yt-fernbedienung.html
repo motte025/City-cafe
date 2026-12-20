@@ -394,13 +394,13 @@
     </div>
     <div class="hinweis" id="jetzt-hinweis"></div>
     <div class="werbung" id="werbung" hidden>
-        <img id="werbung-bild" alt="Silvester im City Cafe" src="werbung/silvester-2026.jpg">
-        <div class="w-text"><div class="w-leer">🎆</div>
-            <div><div class="w-titel">Silvester im City Cafe</div>
-            <div class="w-zeile">Do 31.12. ab 18:00 · 🎸 Livemusik</div>
+        <img id="werbung-bild" alt="">
+        <div class="w-text"><div class="w-leer" id="werbung-zeichen"></div>
+            <div><div class="w-titel" id="werbung-titel"></div>
+            <div class="w-zeile" id="werbung-zeile"></div>
             <div class="w-klein">Fischlstraße 39 · Klagenfurt</div></div></div>
     </div>
-    <div class="werbung-gross" id="werbung-gross"><img alt="Silvester im City Cafe" src="werbung/silvester-2026.jpg"></div>
+    <div class="werbung-gross" id="werbung-gross"><img id="werbung-gross-bild" alt=""></div>
     <div class="schlange-kopfzeile"><div class="feldname" id="schlange-kopf">Warteschlange</div>
         <button type="button" class="still nur-chef" id="k-leeren">🧹 Bereinigen</button></div>
     <div class="hinweis nur-chef" id="handy-uebersicht" hidden></div>
@@ -842,36 +842,73 @@
     // Der Empfaenger sieht "Jetzt" und die Warteschlange, wuenschen kann er erst nach dem Scan im Lokal
     // (Link ohne QR-Kennung, ohne chef=1). Handy-Teilen-Menue, sonst in die Zwischenablage.
     var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe, Fischlstraße 39, 9020 Klagenfurt');
-    // Werbung (Betreiber 20.12.2026): Silvester, bis Neujahr frueh. Fehlt das Plakat, steht ein Feuerwerk-Zeichen da.
+    // ===== VERANSTALTUNGEN (Betreiber 20.12.2026): hier eintragen, dann zeigen der Jetzt-Reiter (Plakat zwischen
+    // Player und Warteschlange) und die Teilen-Nachricht (Text als letzter Absatz + Plakat als Bild) sie automatisch -
+    // ab "ab" (leer = sofort) bis "bis". Plakat 16:9 nach werbung/ legen. Mehrere gleichzeitig: die erste laufende zaehlt.
+    var VERANSTALTUNGEN = [
+        { bild: 'werbung/silvester-2026.jpg', zeichen: '🎆', titel: 'Silvester im City Cafe',
+          zeile: 'Do 31.12. ab 18:00 · 🎸 Livemusik',
+          teilen: '🎆 Silvester im City Cafe: Do 31.12. ab 18:00 · Livemusik',
+          ab: '', bis: '2027-01-01T06:00:00+01:00' }
+    ];
+    function veranstaltungJetzt() {
+        var t = Date.now();
+        return VERANSTALTUNGEN.filter(function (v) {
+            return t < new Date(v.bis).getTime() && (!v.ab || t >= new Date(v.ab).getTime());
+        })[0] || null;
+    }
+    var VERANSTALTUNG = veranstaltungJetzt();
+    // Plakat im Jetzt-Reiter. Fehlt das Bild, stehen Zeichen + Text da; antippen = gross.
     (function () {
-        var bis = new Date('2027-01-01T06:00:00+01:00').getTime(), w = el('werbung'), b = el('werbung-bild');
-        if (Date.now() > bis) return;
-        var hatBild = true;
+        var V = VERANSTALTUNG, w = el('werbung'), b = el('werbung-bild');
+        if (!V) return;
+        el('werbung-zeichen').textContent = V.zeichen || '🎉';
+        el('werbung-titel').textContent = V.titel || '';
+        el('werbung-zeile').textContent = V.zeile || '';
+        var hatBild = !!V.bild;
         function ohneBild() {
-            if (!hatBild) return;
             hatBild = false;
             w.classList.remove('mit-bild');
             b.remove();
         }
-        w.classList.add('mit-bild');
-        b.addEventListener('error', ohneBild);
-        if (b.complete && !b.naturalWidth) ohneBild();   // Fehler kam schon vor diesem Skript
+        if (hatBild) {
+            w.classList.add('mit-bild');
+            b.alt = el('werbung-gross-bild').alt = V.titel || '';
+            b.addEventListener('error', ohneBild);
+            b.src = el('werbung-gross-bild').src = V.bild;
+        } else ohneBild();
         w.hidden = false;
         w.addEventListener('click', function () { if (hatBild) el('werbung-gross').classList.add('an'); });
         el('werbung-gross').addEventListener('click', function () { this.classList.remove('an'); });
     })();
+    // Plakat beim Teilen mitschicken. Schon beim Laden holen: navigator.share muss gleich beim Tippen laufen.
+    var teilenBild = null;
+    if (VERANSTALTUNG && VERANSTALTUNG.bild && window.File && navigator.canShare) {
+        fetch(VERANSTALTUNG.bild).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+            if (!b) return;
+            var f = new File([b], 'city-cafe-' + VERANSTALTUNG.bild.split('/').pop(), { type: b.type || 'image/jpeg' });
+            if (navigator.canShare({ files: [f] })) teilenBild = f;
+        }).catch(function () {});
+    }
     el('k-teilen').addEventListener('click', function () {
         var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
         var song = an ? [jetzt.kuenstler, jetzt.songtitel || jetzt.titel].filter(Boolean).join(' – ') : '';
         // City Cafe: kurze eigene Adresse (Cloudflare, 20.12.2026) - auch wenn die Seite noch ueber GitHub offen ist
         var link = RAUM === 'city-cafe' ? 'https://citycafe.pages.dev'
             : location.origin + location.pathname + '?raum=' + encodeURIComponent(RAUM);
+        var V = veranstaltungJetzt();
         var text = (an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song : '🍸 Ich bin im City Cafe Klagenfurt')
                  // Betreiber 20.12.2026: Fernbedienung und Karte deutlich getrennt, je mit eigener Zeile
                  + '\n\n🎵 Live mitschauen, was läuft:\n' + link
-                 + '\n\n📍 So findest du uns (Fischlstraße 39):\n' + KARTE_LINK;
+                 + '\n\n📍 So findest du uns (Fischlstraße 39):\n' + KARTE_LINK
+                 + (V && V.teilen ? '\n\n' + V.teilen : '');   // Veranstaltung als letzter Absatz (Betreiber 20.12.2026)
         if (navigator.share) {
-            navigator.share({ title: 'City Cafe Klagenfurt', text: text }).catch(function () {});
+            var nurText = function () { navigator.share({ title: 'City Cafe Klagenfurt', text: text }).catch(function () {}); };
+            if (V && teilenBild) {
+                navigator.share({ title: 'City Cafe Klagenfurt', text: text, files: [teilenBild] }).catch(function (e) {
+                    if (!e || e.name !== 'AbortError') nurText();   // Bild geht nicht -> wenigstens der Text
+                });
+            } else nurText();
             return;
         }
         var kopiert = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();

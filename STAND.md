@@ -227,7 +227,9 @@ und wieder in der Rotation.
   „📤 Song & City Cafe teilen“ unter dem Fortschrittsbalken. Zwischen Player und Warteschlange Werbekasten mit Plakat
   `werbung/silvester-2026.jpg` (ChatGPT, Querformat 16:9, 1280×720, Original am Desktop „Silvesternacht mit Livemusik im City
   Cafe.png“); antippen = groß. Verschwindet von selbst am 01.01.2027 06:00 (`bis` im Skript bei `#werbung`). Fehlt das Bild,
-  steht Text mit 🎆 da. Nächste Werbung: Bild nach `werbung/` legen, `src`, Text und `bis` in `yt-fernbedienung.html` ändern.
+  steht Text mit 🎆 da. **Veranstaltungen (seit 20.12.):** eine Liste `VERANSTALTUNGEN` in `yt-fernbedienung.html` (Bild, Zeichen,
+  Titel, Zeile, Teilen-Text, ab, bis) – Plakat im Jetzt-Reiter UND Teilen-Nachricht (Text als letzter Absatz + Plakat als Bild,
+  `navigator.share` mit `files`) kommen von dort und laufen von selbst ab. Neue Veranstaltung: Plakat 16:9 nach `werbung/`, Eintrag dazu.
 - **Eigene Adresse https://citycafe.pages.dev (Cloudflare Pages, Betreiber 20.12.):** Pages-Projekt „citycafe“ mit
   `_worker.js`, holt die Musik-Seite von GitHub Pages (60 s Zwischenspeicher), nur die Musik-Dateien + `werbung/*`, sonst 404,
   `noindex`. Quelle `cloudflare/citycafe-pages/_worker.js` (Kopie), hochladen aus `C:\Users\motte\Tools\cloudflare\citycafe-pages`:
