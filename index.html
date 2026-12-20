@@ -10932,8 +10932,11 @@
             // zurueckziehen; alles andere braucht die Chef-PIN.
             // k = Kennung, die alle 30 min wechselt (Gast-Schutz 20.12.2026)
             ytmQrCodeGezeigt = ytmQrCodeJetzt();
-            const ziel = 'https://motte025.github.io/City-cafe/yt-fernbedienung.html?raum=' + encodeURIComponent(NL_FERN_RAUM)
-                + '&k=' + ytmQrCodeGezeigt;
+            // City Cafe: eigene Adresse ueber Cloudflare (20.12.2026, Dienst "city-cafe", holt die Seite von GitHub Pages)
+            const ziel = (NL_FERN_RAUM === 'city-cafe'
+                ? 'https://city-cafe.motte-play.workers.dev/?k='
+                : 'https://motte025.github.io/City-cafe/yt-fernbedienung.html?raum=' + encodeURIComponent(NL_FERN_RAUM) + '&k=')
+                + ytmQrCodeGezeigt;
             const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=0&data=' + encodeURIComponent(ziel);
             document.querySelectorAll('.ytm-qr-html img').forEach(img => { if (img.src !== qrUrl) img.src = qrUrl; });
             if (ytmQrGebaut) return;
