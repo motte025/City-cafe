@@ -223,6 +223,7 @@ und wieder in der Rotation.
   zeigen dorthin. Chef-Handys bleiben bei ihrer GitHub-Adresse (Chef-Anmeldung gilt je Adresse). Seitenänderungen wirken nach
   dem GitHub-Push von selbst. Zwischenschritt city-cafe.motte-play.workers.dev wieder gelöscht (Betreiber: ohne „motte-play“).
   Cloudflare-Anmeldung am 20.12. erneuert (jetzt mit Pages- und D1-Recht).
+  Live seit 07:05 (main `0179f0bb8`, TV neu geladen, Lokal zu): QR am TV zeigt `https://citycafe.pages.dev/?k=…`.
 
 ## 19.12.2026: Netzausfälle, Lautheit im Browser-Player (Windows-Sitzung)
 - **Netz am 19.12.:** Der W1 erreichte YouTube immer wieder nicht (08:39–15:08 „Failed to resolve“ ×37, 20:33–23:28 „Network is unreachable“ ×12). Das Kabel war durchgehend verbunden, Ping zum Router war danach sauber. Folge: 6× „kein Bild nach 15 s“, Rückfall auf den Browser-Player, Aussetzer bis ~1 min (z. B. 22:14:25–22:15:33). Zuletzt so am 10./11.11.
