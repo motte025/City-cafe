@@ -101,7 +101,7 @@
     nav.reiterleiste button span { font-size: 34px; line-height: 1; }
     /* Gaeste (Betreiber 07.12.2026): Suche und "Passt dazu", seit 20.12.2026 auch "Jetzt" (sehen,
        was im Cafe laeuft, ohne Chef-Knoepfe). Chef-Geraete (angemeldet oder einmal mit ?chef=1 geoeffnet) sehen alles. */
-    body:not(.ist-chef):not(.chef-geraet) nav.reiterleiste button[data-reiter="listen"],
+    /* Listen sehen seit 20.12.2026 auch Gaeste (nur ＋ = wuenschen), Mehr bleibt Chef-Sache */
     body:not(.ist-chef):not(.chef-geraet) nav.reiterleiste button[data-reiter="mehr"] { display: none; }
     .kontingent { background: #10234a; border: 1px solid #27478f; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: 15px; font-weight: 700; color: #cfe0ff; }
     .app-tipp { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: #10234a; border: 1px solid #27478f; border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: 14px; color: #cfe0ff; }
@@ -438,7 +438,7 @@
         <button type="button" id="neue-pl-knopf">➕ Neue Playlist</button>
     </div>
     <div id="playlists"></div>
-    <details id="listeBox">
+    <details id="listeBox" class="nur-chef">
         <summary>📺 Videos aus der Dauerliste</summary>
         <div class="hinweis">Die Stadt- und Nightlife-Videos der Rotation. Antippen wählt eins aus.</div>
         <div class="treffer" id="liste"></div>
