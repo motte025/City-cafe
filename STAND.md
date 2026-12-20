@@ -215,12 +215,14 @@ und wieder in der Rotation.
   `werbung/silvester-2026.jpg` (ChatGPT, Querformat 16:9, 1280×720, Original am Desktop „Silvesternacht mit Livemusik im City
   Cafe.png“); antippen = groß. Verschwindet von selbst am 01.01.2027 06:00 (`bis` im Skript bei `#werbung`). Fehlt das Bild,
   steht Text mit 🎆 da. Nächste Werbung: Bild nach `werbung/` legen, `src`, Text und `bis` in `yt-fernbedienung.html` ändern.
-- **Eigene Adresse https://city-cafe.motte-play.workers.dev (Cloudflare, Betreiber 20.12.):** Worker „city-cafe“ holt die
-  Musik-Seite von GitHub Pages (60 s Zwischenspeicher), nur die Musik-Dateien + `werbung/*`, alles andere 404, `noindex`.
-  Quelle `cloudflare/city-cafe/` (Kopie), hochladen aus `C:\Users\motte\Tools\cloudflare\citycafe-musik`:
-  `node ..\node_modules\wrangler\bin\wrangler.js deploy -c wrangler.json` (nur nach Ja). TV-QR (Raum city-cafe) und Teilen-Link
+- **Eigene Adresse https://citycafe.pages.dev (Cloudflare Pages, Betreiber 20.12.):** Pages-Projekt „citycafe“ mit
+  `_worker.js`, holt die Musik-Seite von GitHub Pages (60 s Zwischenspeicher), nur die Musik-Dateien + `werbung/*`, sonst 404,
+  `noindex`. Quelle `cloudflare/citycafe-pages/_worker.js` (Kopie), hochladen aus `C:\Users\motte\Tools\cloudflare\citycafe-pages`:
+  `node ..\node_modules\wrangler\bin\wrangler.js pages deploy seite --project-name citycafe --branch main` (nur nach Ja; ohne
+  --force, das brauchte nur das Anlegen – Wrangler leitet Pages sonst auf Workers um). TV-QR (Raum city-cafe) und Teilen-Link
   zeigen dorthin. Chef-Handys bleiben bei ihrer GitHub-Adresse (Chef-Anmeldung gilt je Adresse). Seitenänderungen wirken nach
-  dem GitHub-Push von selbst, der Worker muss dafür nicht neu.
+  dem GitHub-Push von selbst. Zwischenschritt city-cafe.motte-play.workers.dev wieder gelöscht (Betreiber: ohne „motte-play“).
+  Cloudflare-Anmeldung am 20.12. erneuert (jetzt mit Pages- und D1-Recht).
 
 ## 19.12.2026: Netzausfälle, Lautheit im Browser-Player (Windows-Sitzung)
 - **Netz am 19.12.:** Der W1 erreichte YouTube immer wieder nicht (08:39–15:08 „Failed to resolve“ ×37, 20:33–23:28 „Network is unreachable“ ×12). Das Kabel war durchgehend verbunden, Ping zum Router war danach sauber. Folge: 6× „kein Bild nach 15 s“, Rückfall auf den Browser-Player, Aussetzer bis ~1 min (z. B. 22:14:25–22:15:33). Zuletzt so am 10./11.11.

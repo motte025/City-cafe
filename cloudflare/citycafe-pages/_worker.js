@@ -1,4 +1,4 @@
-// City Cafe Musik: zeigt die Gast-Fernbedienung unter eigener Adresse (Betreiber 20.12.2026).
+// City Cafe Musik (Cloudflare Pages citycafe.pages.dev): zeigt die Gast-Fernbedienung unter eigener Adresse (Betreiber 20.12.2026).
 // Holt die Dateien von GitHub Pages; nur die Musik-Seite und was sie braucht, alles andere 404.
 const QUELLE = 'https://motte025.github.io/City-cafe';
 const ERLAUBT = new Set([

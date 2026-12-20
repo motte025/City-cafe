@@ -860,7 +860,7 @@
         var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
         var song = an ? [jetzt.kuenstler, jetzt.songtitel || jetzt.titel].filter(Boolean).join(' – ') : '';
         // City Cafe: kurze eigene Adresse (Cloudflare, 20.12.2026) - auch wenn die Seite noch ueber GitHub offen ist
-        var link = RAUM === 'city-cafe' ? 'https://city-cafe.motte-play.workers.dev'
+        var link = RAUM === 'city-cafe' ? 'https://citycafe.pages.dev'
             : location.origin + location.pathname + '?raum=' + encodeURIComponent(RAUM);
         var text = (an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song : '📍 Ich bin im City Cafe Klagenfurt')
                  + '\n👉 Live mitschauen: ' + link + '\n📍 ' + KARTE_LINK;
