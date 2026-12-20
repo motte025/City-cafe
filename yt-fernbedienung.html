@@ -841,7 +841,7 @@
     // Teilen (20.12.2026): laufender Song + Link zu dieser Fernbedienung + wo man ist (Kartenlink).
     // Der Empfaenger sieht "Jetzt" und die Warteschlange, wuenschen kann er erst nach dem Scan im Lokal
     // (Link ohne QR-Kennung, ohne chef=1). Handy-Teilen-Menue, sonst in die Zwischenablage.
-    var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe Klagenfurt');
+    var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe, Fischlstraße 39, 9020 Klagenfurt');
     // Werbung (Betreiber 20.12.2026): Silvester, bis Neujahr frueh. Fehlt das Plakat, steht ein Feuerwerk-Zeichen da.
     (function () {
         var bis = new Date('2027-01-01T06:00:00+01:00').getTime(), w = el('werbung'), b = el('werbung-bild');
@@ -866,8 +866,10 @@
         // City Cafe: kurze eigene Adresse (Cloudflare, 20.12.2026) - auch wenn die Seite noch ueber GitHub offen ist
         var link = RAUM === 'city-cafe' ? 'https://citycafe.pages.dev'
             : location.origin + location.pathname + '?raum=' + encodeURIComponent(RAUM);
-        var text = (an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song : '📍 Ich bin im City Cafe Klagenfurt')
-                 + '\n👉 Live mitschauen: ' + link + '\n📍 ' + KARTE_LINK;
+        var text = (an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song : '🍸 Ich bin im City Cafe Klagenfurt')
+                 // Betreiber 20.12.2026: Fernbedienung und Karte deutlich getrennt, je mit eigener Zeile
+                 + '\n\n🎵 Live mitschauen, was läuft:\n' + link
+                 + '\n\n📍 So findest du uns (Fischlstraße 39):\n' + KARTE_LINK;
         if (navigator.share) {
             navigator.share({ title: 'City Cafe Klagenfurt', text: text }).catch(function () {});
             return;
