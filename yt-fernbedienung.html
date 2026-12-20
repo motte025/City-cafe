@@ -808,15 +808,16 @@
             try { localStorage.setItem('ytAppTippZu', '1'); } catch (e) {}
         });
     })();
-    // Teilen (20.12.2026): laufender Song + YouTube-Link + wo man ist (City Cafe mit Kartenlink).
-    // Handy-Teilen-Menue (WhatsApp, Instagram ...), sonst in die Zwischenablage.
+    // Teilen (20.12.2026): laufender Song + Link zu dieser Fernbedienung + wo man ist (Kartenlink).
+    // Der Empfaenger sieht "Jetzt" und die Warteschlange, wuenschen kann er erst nach dem Scan im Lokal
+    // (Link ohne QR-Kennung, ohne chef=1). Handy-Teilen-Menue, sonst in die Zwischenablage.
     var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe Klagenfurt');
     el('k-teilen').addEventListener('click', function () {
         var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
         var song = an ? [jetzt.kuenstler, jetzt.songtitel || jetzt.titel].filter(Boolean).join(' – ') : '';
-        var link = an ? 'https://youtu.be/' + jetzt.videoId : '';
-        var text = an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song + '\n▶️ ' + link + '\n📍 ' + KARTE_LINK
-                      : '📍 Ich bin im City Cafe Klagenfurt\n' + KARTE_LINK;
+        var link = location.origin + location.pathname + '?raum=' + encodeURIComponent(RAUM);
+        var text = (an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song : '📍 Ich bin im City Cafe Klagenfurt')
+                 + '\n👉 Live mitschauen: ' + link + '\n📍 ' + KARTE_LINK;
         if (navigator.share) {
             navigator.share({ title: 'City Cafe Klagenfurt', text: text }).catch(function () {});
             return;
