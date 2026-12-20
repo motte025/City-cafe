@@ -4,7 +4,7 @@ const QUELLE = 'https://motte025.github.io/City-cafe';
 const ERLAUBT = new Set([
   '/yt-fernbedienung.html', '/yt-fernbedienung-net.js', '/yt-warteschlange.js',
   '/dj-fernbedienung-config.js', '/dj-fernbedienung-net.js', '/musik.webmanifest',
-  '/icon-192.png', '/icon-512.png', '/yt_playlists.json', '/nightlife.json',
+  '/icon-192.png', '/icon-512.png', '/icon-maskable-512.png', '/musik-chef.webmanifest', '/yt_playlists.json', '/nightlife.json',
 ]);
 
 export default {

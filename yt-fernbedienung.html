@@ -398,7 +398,7 @@
 <section class="reiter-inhalt" id="reiter-suche">
     <div class="kontingent nur-gast"></div>
     <div class="app-tipp nur-gast" id="app-tipp" hidden>
-        <div><b>📲 Immer sehen, was im City Cafe läuft</b><br><span id="app-tipp-text">Leg dir die Seite auf den Startbildschirm.</span></div>
+        <div><b id="app-tipp-titel">📲 Immer sehen, was im City Cafe läuft</b><br><span id="app-tipp-text">Leg dir die Seite auf den Startbildschirm.</span></div>
         <div class="app-tipp-knoepfe"><button type="button" id="app-tipp-installieren" hidden>Hinzufügen</button><button type="button" class="still" id="app-tipp-zu" aria-label="Schließen">✕</button></div>
     </div>
     <div class="chips" id="such-art" style="margin-bottom:12px">
@@ -831,10 +831,10 @@
         var alsApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
         var weg = false;
         try { weg = localStorage.getItem('ytAppTippZu') === '1'; } catch (e) {}
-        if (alsApp || weg) return;
+        if (alsApp) return;
         if (/iPhone|iPad|iPod/.test(navigator.userAgent)) el('app-tipp-text').textContent = 'Unten auf „Teilen“ ⬆️ tippen, dann „Zum Home-Bildschirm“.';
         else el('app-tipp-text').textContent = 'Im Browser-Menü ⋮ auf „Zum Startbildschirm hinzufügen“ tippen.';
-        tipp.hidden = false;
+        tipp.hidden = weg;   // Chef-Geraete: siehe unten bei chefGeraet (eigener Tipp unter „Mehr“)
         window.addEventListener('beforeinstallprompt', function (ev) {
             ev.preventDefault();
             angebot = ev;
@@ -851,7 +851,7 @@
         window.addEventListener('appinstalled', function () { tipp.hidden = true; });
         el('app-tipp-zu').addEventListener('click', function () {
             tipp.hidden = true;
-            try { localStorage.setItem('ytAppTippZu', '1'); } catch (e) {}
+            try { localStorage.setItem(document.body.classList.contains('chef-geraet') ? 'ytAppTippZuChef' : 'ytAppTippZu', '1'); } catch (e) {}
         });
     })();
     // Teilen (20.12.2026): laufender Song + Link zu dieser Fernbedienung + wo man ist (Kartenlink).
@@ -1165,6 +1165,20 @@
         chefGeraet = localStorage.getItem('ytChefGeraet') === '1' || localStorage.getItem('ytChef:' + RAUM) === '1';
     } catch (e) {}
     document.body.classList.toggle('chef-geraet', chefGeraet);
+    // Chef-Handy als eigene App (Betreiber 20.12.2026): eigenes Manifest, startet mit ?chef=1 (iPhone-Apps haben
+    // eigenen Speicher - so ist dort „Mehr“ mit der PIN gleich da). Der App-Tipp steht beim Chef oben unter „Mehr“.
+    if (chefGeraet) (function () {
+        var mf = document.querySelector('link[rel=manifest]');
+        if (mf) mf.href = 'musik-chef.webmanifest';
+        var tipp = el('app-tipp'), mehr = el('reiter-mehr');
+        var alsApp = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        var zu = false;
+        try { zu = localStorage.getItem('ytAppTippZuChef') === '1'; } catch (e) {}
+        tipp.classList.remove('nur-gast');
+        mehr.insertBefore(tipp, mehr.firstChild);
+        el('app-tipp-titel').textContent = '📲 Chef-Fernbedienung als App';
+        tipp.hidden = alsApp || zu;
+    })();
     // Gaeste: gerade gescannt oder schon freigeschaltet -> Suche (wie bisher); spaeter, nach 04:00 oder
     // vom Startbildschirm geoeffnet -> "Jetzt" (was im Cafe laeuft, 20.12.2026).
     var startReiter = chefGeraet ? 'jetzt' : (frischGescannt || gastFrei()) ? 'suche' : 'jetzt';
