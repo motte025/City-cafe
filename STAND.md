@@ -210,6 +210,13 @@ und wieder in der Rotation.
 - **Lokal-Standort gesetzt (06:12):** Fischlstraße 39 laut OpenStreetMap (Gebäude „City Cafe“, 46.619081 / 14.33617), direkt
   am TV in `ytm-lokal-ort` und `yt/jetzt.lokal`. Seitdem Gast-Wünsche nur noch im Lokal; von zuhause nur mit Chef-Handy.
   Ändern: Chef-Fernbedienung → Mehr → „📍 Standort hier festlegen“ (überschreibt den Punkt).
+- **Teilen-Knopf + Silvester-Werbung (`6f82e5032`, `d2606d4bc`, `aa3fa606b`):** im Jetzt-Reiter großer pink-oranger Knopf
+  „📤 Song & City Cafe teilen“ unter dem Fortschrittsbalken. Zwischen Player und Warteschlange Werbekasten mit Plakat
+  `werbung/silvester-2026.jpg` (ChatGPT, Querformat 16:9, 1280×720, Original am Desktop „Silvesternacht mit Livemusik im City
+  Cafe.png“); antippen = groß. Verschwindet von selbst am 01.01.2027 06:00 (`bis` im Skript bei `#werbung`). Fehlt das Bild,
+  steht Text mit 🎆 da. Nächste Werbung: Bild nach `werbung/` legen, `src`, Text und `bis` in `yt-fernbedienung.html` ändern.
+- **Offen: Adresse verschleiern.** Teilen-Link und QR zeigen `motte025.github.io/City-cafe/…`. Vorschlag eigene Domain
+  (z. B. citycafe-klagenfurt.at, Betreiber kauft) oder Cloudflare workers.dev (nur nach Freigabe); Kurzlink-Dienste abgeraten.
 
 ## 19.12.2026: Netzausfälle, Lautheit im Browser-Player (Windows-Sitzung)
 - **Netz am 19.12.:** Der W1 erreichte YouTube immer wieder nicht (08:39–15:08 „Failed to resolve“ ×37, 20:33–23:28 „Network is unreachable“ ×12). Das Kabel war durchgehend verbunden, Ping zum Router war danach sauber. Folge: 6× „kein Bild nach 15 s“, Rückfall auf den Browser-Player, Aussetzer bis ~1 min (z. B. 22:14:25–22:15:33). Zuletzt so am 10./11.11.
