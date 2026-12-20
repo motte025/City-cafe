@@ -197,8 +197,10 @@ und wieder in der Rotation.
   Bot-Sperre, obwohl 731/735 Playlist-Songs geladen waren. Radio-Mix-Songs und Wünsche ohne Datei gehen dann weiter nicht,
   Gast-Wünsche werden mit „Video konnte nicht geprüft werden“ abgelehnt. 05:29 eingespielt, Sicherung
   `/opt/citycafe/nl-mpv-supervisor.py.vor-platte-2026-12-20`.
-- **YouTube-Anmeldung am W1 ungültig:** yt-dlp meldet „account cookies are no longer valid“ (seit der Sperre 05:23). Geht ohne,
-  sperrt dann aber schneller wieder → bei Gelegenheit neu anmelden (Weg wie 16.11., Passwort tippt der Betreiber).
+- **YouTube-Anmeldung am W1 erneuert (06:21):** nach der Sperre meldete yt-dlp „account cookies are no longer valid“. Neu
+  angemeldet wie am 16.11. (Anmeldefenster per CDP + swaymsg neben dem Bild, Betreiber über `ssh -L 9223:127.0.0.1:9222 w1` und
+  chrome://inspect, Passwort tippt der Betreiber). Chromium schreibt die Cookie-Datei erst ~30–60 s danach – vorher meldet yt-dlp
+  weiter „no longer valid“. Sway-Socket liegt in `/run/user/1001` (nur per sudo sichtbar). Danach yt-dlp ohne Warnung, TV normal.
 - **Gast-Fernbedienung (`b0735f535`, `9ab6ed22a`, `a38c2ebef`, `a8e5945eb`):** Gäste sehen den Reiter „Jetzt“ (was läuft) und
   können die Seite als App auf den Startbildschirm legen (`musik.webmanifest`). „📤 Teilen“ im Jetzt-Reiter schickt Song, Link
   `yt-fernbedienung.html?raum=city-cafe` (ohne `k` = nur zuschauen) und Google-Maps-Link. Fehler behoben: der TV löschte die
