@@ -213,6 +213,16 @@ und wieder in der Rotation.
   (der Knopf „Standort hier festlegen“ ist seit `20.12.` auf Wunsch des Betreibers aus der Fernbedienung raus).
 - **Chef-App (`d813adfb5`):** Chef-Geräte bekommen `musik-chef.webmanifest` („City Cafe · Chef“, startet mit `?chef=1`, eigene
   App neben der Gäste-App); App-Tipp beim Chef oben unter „Mehr“. Pages-Weiterleiter lässt Chef-Manifest + maskierbares Icon durch.
+  Installieren klappte nicht, solange die Gäste-App auf dem Handy lag (Manifest wird erst nach dem Laden umgeschaltet). Lösung
+  „Manifest im <head> wählen + eigener scope“ liegt fertig im Zweig `chef-app-wartet` (`b22785257`), auf Wunsch NICHT gepusht:
+  Betreiber hat die Gäste-App gelöscht und nutzt die Chef-App über citycafe.pages.dev – reicht so.
+- **„Mehr“ aufgeräumt (`d2c4a8933`):** Screen-Liste mit Testräumen, doppelter Stopp-Knopf und Fassung raus. citycafe.pages.dev
+  bleibt immer Raum city-cafe (kein Wechsel per IP).
+- **Alte GitHub-Adresse (`34868fe05`):** Gäste (kein Chef-Merkmal `ytChefGeraet`/`ytChef:*` im Browser) werden von
+  motte025.github.io/…/yt-fernbedienung.html auf citycafe.pages.dev weitergeleitet (`?k=` wird mitgenommen). Chef-/Kellner-Handys
+  bleiben auf GitHub (die Kellner nutzen alle noch die GitHub-Adresse). Ein Kellner-Handy, das umspringt, war dort nie Chef:
+  einmal `…/yt-fernbedienung.html?chef=1` öffnen und unter „Mehr“ die PIN eingeben.
+- **Wer nutzt was:** Gäste + QR + Teilen → citycafe.pages.dev; Betreiber → Chef-App von citycafe.pages.dev; Kellner → GitHub-Adresse.
 - **Teilen-Knopf + Silvester-Werbung (`6f82e5032`, `d2606d4bc`, `aa3fa606b`):** im Jetzt-Reiter großer pink-oranger Knopf
   „📤 Song & City Cafe teilen“ unter dem Fortschrittsbalken. Zwischen Player und Warteschlange Werbekasten mit Plakat
   `werbung/silvester-2026.jpg` (ChatGPT, Querformat 16:9, 1280×720, Original am Desktop „Silvesternacht mit Livemusik im City
