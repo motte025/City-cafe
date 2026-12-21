@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-21T00:47:45Z",
+  "checked_at": "2026-12-21T01:02:48Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "nyybeats",
       "name": "NyyBeats",
       "title": "🔥♡ HOLIDAY JOY IN THE TRAP....HOME 🔥 !tip !yt !mods !mercy",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
