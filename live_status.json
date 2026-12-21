@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T17:02:45Z",
+  "checked_at": "2026-12-21T17:07:48Z",
   "live": [
     {
       "platform": "twitch",
@@ -34,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Montag mit Bass statt Weihnachtsstress! <3 !release !party @just_jenny_official",
       "game": "DJs"
     }
   ]
