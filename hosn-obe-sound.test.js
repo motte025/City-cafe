@@ -18,7 +18,7 @@ for (const type of ['single', 'all', 'dealerReplace']) {
     sound.cue({ type });
     const count = type === 'single' ? 1 : 3;
     assert.equal(timers.length, count * 3);
-    assert.deepEqual(timers.slice(0, 3).map(t => t.delay), [0, 1700, 3200]);
+    assert.deepEqual(timers.slice(0, 3).map(t => t.delay), [0, 1415, 2665]);
     timers.forEach(t => t.fn());
     assert.equal(played.filter(src => src === 'audio/hosn-card-click.mpeg').length, count * 3);
 }

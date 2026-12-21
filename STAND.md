@@ -13,6 +13,7 @@ und was am W1 zu tun ist.
 Neu 21. Dezember 2026: **Glanz-Karten und Puntigamer-Rückseite** bei Hos'n Obe (Fernseher und Handy), Glanz-Karten auch im älteren Trinkspiel V2.
 - Bilder in `cards/glanzkarten/` (32 Karten, `rueckseite-puntigamer.webp`, `QUELLE.txt`). Gleiche Motive wie bisher, glänzend neu gezeichnet. „Motte Play“ hat dieselben Karten, aber die blau karierte Rückseite.
 - Bilder, Prompts und Bauskripte liegen am Beelink in `Desktop\Glanz-Karten`. Das Zeichen im Schild des Löwen ist nach dem Foto der echten Karte gezeichnet, es ist kein normales B.
+- Kartentausch 20 % schneller: Flug 1250 ms (vorher 1500), Pause 165 (200), Versatz bei drei Karten 215 (260). Der Takt steht nur noch in `hosn-obe-sound.js` (`TAKT`), `index.html` übernimmt ihn, damit Bild und Ton zusammenpassen. Beim Ändern die Versionsnummer beim Laden von `hosn-obe-sound.js` erhöhen (`index.html` und `hosn-obe.html`).
 - Regeln, Punkte, Kartencodes und Abläufe unverändert.
 - Zurück zu den matten Karten: in `hosn-obe-engine.js` `CARD_FOLDER` auf `doppeldeutsch/` und `CARD_BACKS` auf `rueckseite-blau.webp`, in `index.html` `getCardFilename` auf `doppeldeutsch/` stellen und die Versionsnummer beim Laden von `hosn-obe-engine.js` ändern (`index.html` und `hosn-obe.html`).
 - Geprüft: Regeltest (178), Browser-Test mit gesperrtem Netz: 103 von 106, dieselben drei Meldungen wie vor der Änderung (zwei Weihnachts-Smileys, Kartenhöhe im Testfenster).

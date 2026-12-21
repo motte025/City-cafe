@@ -3800,7 +3800,7 @@
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
     <script src="hosn-obe-engine.js?v=2026-12-21-glanz"></script>
     <script src="yt-warteschlange.js?v=2026-12-07-passend12"></script>
-    <script src="hosn-obe-sound.js"></script>
+    <script src="hosn-obe-sound.js?v=2026-12-21-takt"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
@@ -14535,10 +14535,10 @@
          *
          * Zeitplan eines Einzeltauschs:
          *   0.0 s  abgegebene Karte startet am Faecher
-         *   0.6 s  liegt gross in der Mitte des Weges  (Haltepause 0.55 s)
-         *   1.5 s  ist in der Mitte angekommen
-         *   1.7 s  genommene Karte startet in der Mitte
-         *   3.2 s  ist am Faecher angekommen
+         *   0.4 s  liegt gross in der Mitte des Weges  (Haltepause 0.46 s)
+         *   1.25 s ist in der Mitte angekommen
+         *   1.4 s  genommene Karte startet in der Mitte
+         *   2.7 s  ist am Faecher angekommen
          * Das passt in die Denkpause des Computers (botMoveSeconds).
          */
         // Hohe Karten kommen seltener ins Spiel - siehe aceDrawChance in der
@@ -14547,8 +14547,11 @@
             return { ace: KT.aceDrawChance, high: KT.highCardDrawChance };
         }
 
-        const KT_FLY_MS = 1500;        // Flugdauer einer einzelnen Karte
-        const KT_FLY_GAP = 200;        // Pause zwischen Abgeben und Nehmen
+        // Der Takt steht in hosn-obe-sound.js, damit die Toene mitlaufen.
+        const KT_TAKT = (KtSound && KtSound.TAKT) || { flug: 1250, pause: 165, versatz: 215 };
+        const KT_FLY_MS = KT_TAKT.flug;        // Flugdauer einer einzelnen Karte
+        const KT_FLY_GAP = KT_TAKT.pause;      // Pause zwischen Abgeben und Nehmen
+        const KT_FLY_STEP = KT_TAKT.versatz;   // Versatz bei drei Karten
 
         /*
          * ---------- Warum die Landung frueher zuckte ----------
@@ -14782,7 +14785,7 @@
              */
             if (move.type === 'single' || move.type === 'all' ||
                 move.type === 'dealerReplace' || move.type === 'dealerKeep') {
-                ktFliegtBis = Date.now() + KT_FLY_MS * 2 + KT_FLY_GAP + 2 * 260 + 300;
+                ktFliegtBis = Date.now() + KT_FLY_MS * 2 + KT_FLY_GAP + 2 * KT_FLY_STEP + 300;
             }
 
             /*
@@ -14889,7 +14892,7 @@
 
             } else if (move.type === 'dealerKeep') {
                 const deck = ktStageGeom(ktEl('kt-deck'));
-                const step = 260;
+                const step = KT_FLY_STEP;
                 totalMs = KT_FLY_MS + 2 * step;
                 for (let i = 0; i < 3; i++) ktMiddleHide[i] = true;
                 ktRenderMiddle();
@@ -14903,7 +14906,7 @@
             } else if (move.type === 'dealerReplace') {
                 const deck = ktStageGeom(ktEl('kt-deck'));
                 const gave = move.gave || [];
-                const step = 260;
+                const step = KT_FLY_STEP;
                 totalMs = KT_FLY_MS * 2 + KT_FLY_GAP + 2 * step;
                 for (let i = 0; i < 3; i++) {
                     ktSeatHide[seat + ':' + i] = true;
@@ -14929,7 +14932,7 @@
                  */
                 const gave = move.gave || [];
                 const took = move.took || [];
-                const step = 260;
+                const step = KT_FLY_STEP;
                 totalMs = KT_FLY_MS * 2 + KT_FLY_GAP + 2 * step;
                 for (let i = 0; i < 3; i++) swapAt(i, gave[i], took[i], i, i * step);
                 ktRenderMiddle();
