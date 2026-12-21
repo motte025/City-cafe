@@ -10,6 +10,13 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 21. Dezember 2026: **Glanz-Karten und Puntigamer-Rückseite** bei Hos'n Obe (Fernseher und Handy), Glanz-Karten auch im älteren Trinkspiel V2.
+- Bilder in `cards/glanzkarten/` (32 Karten, `rueckseite-puntigamer.webp`, `QUELLE.txt`). Gleiche Motive wie bisher, glänzend neu gezeichnet. „Motte Play“ hat dieselben Karten, aber die blau karierte Rückseite.
+- Bilder, Prompts und Bauskripte liegen am Beelink in `Desktop\Glanz-Karten`. Das Zeichen im Schild des Löwen ist nach dem Foto der echten Karte gezeichnet, es ist kein normales B.
+- Regeln, Punkte, Kartencodes und Abläufe unverändert.
+- Zurück zu den matten Karten: in `hosn-obe-engine.js` `CARD_FOLDER` auf `doppeldeutsch/` und `CARD_BACKS` auf `rueckseite-blau.webp`, in `index.html` `getCardFilename` auf `doppeldeutsch/` stellen und die Versionsnummer beim Laden von `hosn-obe-engine.js` ändern (`index.html` und `hosn-obe.html`).
+- Geprüft: Regeltest (178), Browser-Test mit gesperrtem Netz: 103 von 106, dieselben drei Meldungen wie vor der Änderung (zwei Weihnachts-Smileys, Kartenhöhe im Testfenster).
+
 Neu 15. Dezember 2026: **Doppeldeutsche Karten** bei Hos'n Obe (Fernseher und Handy) und im älteren Trinkspiel V2 „Hosen obe“.
 - Bilder in `cards/doppeldeutsch/` (32 Karten, blaue Rückseite, Herkunft in `QUELLE.txt`), z. B. `laub-ober.webp`. Gleiche Karten wie auf „Motte Play“.
 - Pik = Laub, Karo = Schelle, Kreuz = Eichel, Dame = Ober, Bube = Unter. Die Kartencodes (H, S, D, C / J, Q, K, A) bleiben gleich,

@@ -156,7 +156,7 @@ welches Widget gerade läuft.
 
 ## Spielregeln, wie sie umgesetzt sind
 
-- Doppeldeutsches Blatt mit 32 Karten (Sieben bis Ass, blaue Rückseite), 2–6 Spieler, je 3 Handkarten, 3 offene Karten in der Mitte.
+- Doppeldeutsches Blatt mit 32 Karten (Sieben bis Ass, Puntigamer-Rückseite), 2–6 Spieler, je 3 Handkarten, 3 offene Karten in der Mitte.
 - **Wer beginnt, wird ausgespielt:** vor jeder Runde zieht jeder Platz eine
   offene Karte, die **höchste** tauscht als Erste. So fängt nicht immer
   derselbe an — unabhängig von der Spieleranzahl.
@@ -251,7 +251,8 @@ Runden darauf, dass immer genau ein Verlierer feststeht.
 | `hosn-obe-engine.test.js` | Regel-Checks (`node hosn-obe-engine.test.js`) |
 | `hosn-obe-net.js` | Firebase-Anbindung, anonyme Anmeldung, Sitzplatzvergabe |
 | `hosn-obe.html` | Handy-Seite (Ziel des QR-Codes) |
-| `cards/doppeldeutsch/` | 32 doppeldeutsche Karten und die blaue Rückseite (`rueckseite-blau.webp`), Herkunft in `QUELLE.txt` |
+| `cards/glanzkarten/` | 32 doppeldeutsche Glanz-Karten und die Puntigamer-Rückseite (`rueckseite-puntigamer.webp`), Herkunft in `QUELLE.txt` |
+| `cards/doppeldeutsch/` | Vorgänger: 32 matte doppeldeutsche Karten und die blaue Rückseite (`rueckseite-blau.webp`), Herkunft in `QUELLE.txt` |
 | `smiley-cool.svg` | Status-Smiley: höchste Karte beim Rundenstart |
 | `smiley-weinend.svg` | Status-Smiley: wer die Runde zahlt |
 | `hosn-obe-browser.test.js` | Browsertests (Handy + TV, `node hosn-obe-browser.test.js`) |
