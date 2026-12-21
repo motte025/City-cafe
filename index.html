@@ -3798,7 +3798,7 @@
     <script src="js/gewitter.js"></script>
     <script src="js/wetter-objekte.js?v=2026-11-16a"></script>
     <script src="js/wetter-szene.js?v=2026-11-16b"></script>
-    <script src="hosn-obe-engine.js?v=2026-12-15-karten"></script>
+    <script src="hosn-obe-engine.js?v=2026-12-21-glanz"></script>
     <script src="yt-warteschlange.js?v=2026-12-07-passend12"></script>
     <script src="hosn-obe-sound.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
@@ -5956,11 +5956,11 @@
         const CARD_VALUES = { '7': 7, '8': 8, '9': 9, '10': 10, 'jack': 10, 'queen': 10, 'king': 10, 'ace': 11 };
         const CARD_ASSET_BASE = 'cards/';
 
-        // Doppeldeutsche Karten (wie bei Hos'n Obe), z. B. doppeldeutsch/laub-ober.webp
+        // Doppeldeutsche Glanz-Karten (wie bei Hos'n Obe), z. B. glanzkarten/laub-ober.webp
         const CARD_SUIT_FILES = { hearts: 'herz', spades: 'laub', diamonds: 'schelle', clubs: 'eichel' };
         const CARD_RANK_FILES = { jack: 'unter', queen: 'ober', king: 'koenig', ace: 'ass' };
         function getCardFilename(rank, suit) {
-            return `doppeldeutsch/${CARD_SUIT_FILES[suit]}-${CARD_RANK_FILES[rank] || rank}.webp`;
+            return `glanzkarten/${CARD_SUIT_FILES[suit]}-${CARD_RANK_FILES[rank] || rank}.webp`;
         }
         function buildFullDeck() {
             const deck = [];

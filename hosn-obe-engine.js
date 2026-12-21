@@ -317,8 +317,9 @@
         return (currentSeat + 1) % playerCount;
     }
 
-    // Doppeldeutsche Karten, z. B. cards/doppeldeutsch/laub-ober.webp
-    var CARD_FOLDER = 'doppeldeutsch/';
+    // Doppeldeutsche Glanz-Karten, z. B. cards/glanzkarten/laub-ober.webp
+    // (die matten Karten davor liegen in cards/doppeldeutsch/)
+    var CARD_FOLDER = 'glanzkarten/';
 
     function cardImage(code, basePath) {
         var p = parseCard(code);
@@ -353,11 +354,11 @@
         return SUIT_NAME[p.suit] + ' ' + RANK_NAME[p.rank];
     }
 
-    // Einheitliche blaue Rueckseite fuer alle verdeckten Karten.
+    // Einheitliche Puntigamer-Rueckseite fuer alle verdeckten Karten.
     // Raster statt SVG: die SVG-Rueckseiten enthalten ein Linienmuster, das der
     // Browser bei jeder Groessenaenderung neu zeichnen muss - 18-mal gleichzeitig
     // auf der Odroid-Box war das der teuerste Posten im Bild.
-    var CARD_BACKS = [CARD_FOLDER + 'rueckseite-blau.webp'];
+    var CARD_BACKS = [CARD_FOLDER + 'rueckseite-puntigamer.webp'];
 
     function cardBackImage(basePath, rng) {
         var random = rng || Math.random;

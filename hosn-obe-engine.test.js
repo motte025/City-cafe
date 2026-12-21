@@ -32,18 +32,18 @@ eq('Deck ist duplikatfrei', new Set(deck).size, 32);
 check('Deck enthält keine 2-6', deck.every(function (c) { return !/^.[2-6]$/.test(c); }));
 
 // ---------- Kartenbilder gegen die echten Dateien im Repo ----------
-var cardsDir = path.join(__dirname, 'cards', 'doppeldeutsch');
-var onDisk = new Set(fs.readdirSync(cardsDir).map(function (f) { return 'doppeldeutsch/' + f; }));
+var cardsDir = path.join(__dirname, 'cards', 'glanzkarten');
+var onDisk = new Set(fs.readdirSync(cardsDir).map(function (f) { return 'glanzkarten/' + f; }));
 var missing = deck.map(function (c) { return E.cardImage(c, ''); }).filter(function (f) { return !onDisk.has(f); });
-eq('Alle 32 Kartenbilder existieren im Ordner cards/doppeldeutsch/', missing, []);
+eq('Alle 32 Kartenbilder existieren im Ordner cards/glanzkarten/', missing, []);
 var missingBacks = E.CARD_BACKS.filter(function (f) { return !onDisk.has(f); });
 eq('Kartenrückseite liegt bereit', missingBacks, []);
-// 32 Vorderseiten + blaue Rückseite + QUELLE.txt
-eq('Keine überzähligen Dateien im Ordner cards/doppeldeutsch/', onDisk.size, 34);
-eq('cardImage nutzt cards/ als Standardpfad', E.cardImage('H7'), 'cards/doppeldeutsch/herz-7.webp');
-eq('Pik ist Laub', E.cardImage('SA', ''), 'doppeldeutsch/laub-ass.webp');
-eq('Karo ist Schelle, Dame ist Ober', E.cardImage('DQ', ''), 'doppeldeutsch/schelle-ober.webp');
-eq('Kreuz ist Eichel, Bube ist Unter', E.cardImage('CJ', ''), 'doppeldeutsch/eichel-unter.webp');
+// 32 Vorderseiten + Puntigamer-Rückseite + QUELLE.txt
+eq('Keine überzähligen Dateien im Ordner cards/glanzkarten/', onDisk.size, 34);
+eq('cardImage nutzt cards/ als Standardpfad', E.cardImage('H7'), 'cards/glanzkarten/herz-7.webp');
+eq('Pik ist Laub', E.cardImage('SA', ''), 'glanzkarten/laub-ass.webp');
+eq('Karo ist Schelle, Dame ist Ober', E.cardImage('DQ', ''), 'glanzkarten/schelle-ober.webp');
+eq('Kreuz ist Eichel, Bube ist Unter', E.cardImage('CJ', ''), 'glanzkarten/eichel-unter.webp');
 eq('Kartenname in Worten', E.cardLabel('SQ'), 'Laub Ober');
 
 // ---------- Status-Smileys ----------
@@ -353,9 +353,9 @@ eq('Zwei gleiche Farben reichen nicht', E.middleWorthTakingAll(['H7', 'H8', 'D9'
 eq('Unvollstaendige Mitte erlaubt keinen Rundumtausch', E.middleWorthTakingAll(['H7', 'H8']), false);
 
 // ---------- Kartenrueckseiten ----------
-eq('Genau eine (blaue) Rueckseite', E.CARD_BACKS, ['doppeldeutsch/rueckseite-blau.webp']);
+eq('Genau eine Rueckseite (Puntigamer)', E.CARD_BACKS, ['glanzkarten/rueckseite-puntigamer.webp']);
 eq('Rueckseite mit Basispfad', E.cardBackImage('cards/', function () { return 0; }),
-   'cards/doppeldeutsch/rueckseite-blau.webp');
+   'cards/glanzkarten/rueckseite-puntigamer.webp');
 
 // ---------- Computer-Spieler ----------
 var botAll = E.botDecide(['C7', 'S8', 'D9'], ['H7', 'HK', 'HA'], { canKnock: false, canPass: true });
