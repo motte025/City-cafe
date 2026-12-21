@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T14:07:45Z",
+  "checked_at": "2026-12-21T14:12:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "tschessy",
       "name": "Tschessy",
       "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Mainstage, bisschen Schranz und so | !LogitechG | !holy | #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "6 Jahre Twitch nachfeiern! <3   !xmas !Pchm !Socials  #Werbung",
       "game": "DJs"
     }
   ]
