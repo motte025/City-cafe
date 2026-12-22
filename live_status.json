@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-22T06:12:45Z",
+  "checked_at": "2026-12-22T06:27:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "Live December 22",
       "game": "DJs"
     }
   ]
