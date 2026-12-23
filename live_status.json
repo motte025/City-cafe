@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T17:22:46Z",
+  "checked_at": "2026-12-23T17:42:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Ani allein zu Haus <3 !release !party @just_jenny_official",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "Musik Quicky Ballern <3 (Harderstyles)  !xmas !Pchm !Socials  #Werbung",
@@ -34,13 +41,6 @@
       "channel": "dj_maaho",
       "name": "DJ_Maaho",
       "title": "✨XMAS PARTY - from 80s to now | !xmas | !tip ✨",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "anastasia_rose_official",
-      "name": "Anastasia_Rose_Official",
-      "title": "Ani allein zu Haus <3 !release !party @just_jenny_official",
       "game": "DJs"
     },
     {
