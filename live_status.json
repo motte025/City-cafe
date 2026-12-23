@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T18:47:45Z",
+  "checked_at": "2026-12-23T19:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,6 +17,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Baum !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "anastasia_rose_official",
       "name": "Anastasia_Rose_Official",
       "title": "Ani allein zu Haus <3 !release !party @just_jenny_official",
@@ -27,13 +34,6 @@
       "channel": "colaway",
       "name": "Colaway",
       "title": "HARDTECHNO BERGFEST 🎄 !Kugel 🎄",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "🎄 X-MAS FESTIVAL - Mixed Music (🇩🇪 / 🇺🇸) 🎄 !Baum !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
       "game": "DJs"
     },
     {
