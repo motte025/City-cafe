@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-23T18:12:45Z",
+  "checked_at": "2026-12-23T18:27:46Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION l TAG 1 l SUNNY",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "djmissshelton",
       "name": "DJMissShelton",
       "title": "HO HO HOLY SH!T",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION l TAG 1 l SUNNY",
       "game": "DJs"
     },
     {
