@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T07:47:45Z",
+  "checked_at": "2026-12-23T08:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "juliaonair",
+      "name": "JULIAONAIR",
+      "title": "♥ ALMOST-CHRISTMAS RAVE ♥ !ahead !ZuGutschein !socials !kofi ♥ (🇩🇪/🇬🇧)",
       "game": "DJs"
     }
   ]
