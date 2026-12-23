@@ -1,18 +1,11 @@
 {
-  "checked_at": "2026-12-23T18:02:46Z",
+  "checked_at": "2026-12-23T18:07:46Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "tschessy",
-      "name": "Tschessy",
-      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Mainstage, bisschen Schranz und so | !LogitechG | !holy | #Werbung",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
-      "title": "MIX MISSION l TAG 1 l LOUISA PITZ",
+      "title": "MIX MISSION l TAG 1 l SUNNY",
       "game": "DJs"
     },
     {
@@ -27,6 +20,13 @@
       "channel": "colaway",
       "name": "Colaway",
       "title": "HARDTECHNO BERGFEST 🎄 !Kugel 🎄",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "HO HO HOLY SH!T",
       "game": "DJs"
     },
     {
@@ -48,13 +48,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "HO HO HOLY SH!T",
       "game": "DJs"
     },
     {
