@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T21:32:45Z",
+  "checked_at": "2026-12-23T21:47:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -31,9 +31,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨XMAS PARTY - from 80s to now | !xmas | !tip ✨",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "🎄 Mixed Music🎄End-Of-The-Year Marathon 1/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
       "game": "DJs"
     },
     {
@@ -41,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmikemorino",
-      "name": "DJMikeMorino",
-      "title": "🎄 Mixed Music🎄End-Of-The-Year Marathon 1/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
       "game": "DJs"
     }
   ]
