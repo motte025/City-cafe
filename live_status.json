@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T16:52:46Z",
+  "checked_at": "2026-12-23T17:07:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -12,7 +12,7 @@
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
-      "title": "MIX MISSION l TAG 1 l KOS:MO",
+      "title": "MIX MISSION l TAG 1 l LOUISA PITZ",
       "game": "DJs"
     },
     {
@@ -41,6 +41,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Ani allein zu Haus <3 !release !party @just_jenny_official",
       "game": "DJs"
     }
   ]
