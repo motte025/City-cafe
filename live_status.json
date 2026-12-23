@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-23T18:07:46Z",
+  "checked_at": "2026-12-23T18:12:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
       "title": "MIX MISSION l TAG 1 l SUNNY",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "HO HO HOLY SH!T",
       "game": "DJs"
     },
     {
@@ -20,20 +27,6 @@
       "channel": "colaway",
       "name": "Colaway",
       "title": "HARDTECHNO BERGFEST 🎄 !Kugel 🎄",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "HO HO HOLY SH!T",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "bruebie",
-      "name": "Bruebie",
-      "title": "Musik Quicky Ballern <3 (Harderstyles)  !xmas !Pchm !Socials  #Werbung",
       "game": "DJs"
     },
     {
