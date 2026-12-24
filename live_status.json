@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T17:02:45Z",
+  "checked_at": "2026-12-24T17:17:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "dirkneuenfels",
       "name": "DirkNeuenfels",
       "title": "🥚 SPONTANLIVE - EIERKOPP EDITION 🥚 !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION 2026 | TAG 2 | CLASSIC DJ SHOWCASE",
       "game": "DJs"
     },
     {
@@ -48,13 +55,6 @@
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "Rein in die WeihnachtsTage <3 (Harderstyles) !xmas !Pchm !Socials  #Werbung",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION 2026 | TAG 2 | CLASSIC DJ SHOWCASE",
       "game": "DJs"
     }
   ]
