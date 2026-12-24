@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T23:02:45Z",
+  "checked_at": "2026-12-24T23:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "🎅🏼🎄 MERRY AUSSIE CHRISTMAS 🎄🎅🏼 REQUESTS OPEN !tip !request |  ! PP PUSHIN 169/300  | !bonus !tier3 !patreon !youtube",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "🎄 Merry X-Mas🎄Mixed Music - End-Of-The-Year Marathon 2/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
@@ -34,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "chazz",
-      "name": "CHAZZ",
-      "title": "🎅🏼🎄 MERRY AUSSIE CHRISTMAS 🎄🎅🏼 REQUESTS OPEN !tip !request |  ! PP PUSHIN 169/300  | !bonus !tier3 !patreon !youtube",
       "game": "DJs"
     }
   ]
