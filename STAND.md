@@ -17,7 +17,7 @@ Neu 24. Dezember 2026: **Christbaum-Film** im Vollbild mit Ton (1:30, 1920 × 10
 - Lautstärke folgt dem Regler der Fernbedienung (`nlTon.vol`, kubisch wie mpv), auch mitten im Film; 0 = stumm. Bei Musik, Karaoke und DJ
   steht der Zyklus, der Film kommt also nicht dazwischen. Abschalten: `CHRISTBAUM_AN = false` oder `?christbaum=0`.
 - Der Server auf Port 8766 kann nicht spulen: Filmende im Test mit `playbackRate` prüfen, nicht mit `currentTime`.
-- Film-Projekt (Blender) am Beelink: `Desktop\christbaum\Projekt\TV`.
+- Film-Projekt (Blender) am Beelink: `Desktop\christbaum\Projekt\TV`. Messwerte, Lehren und Offenes: Abschnitt „24.12.2026“.
 
 Neu 21. Dezember 2026: **Glanz-Karten und Puntigamer-Rückseite** bei Hos'n Obe (Fernseher und Handy), Glanz-Karten auch im älteren Trinkspiel V2.
 - Bilder in `cards/glanzkarten/` (32 Karten, `rueckseite-puntigamer.webp`, `QUELLE.txt`). Gleiche Motive wie bisher, glänzend neu gezeichnet. „Motte Play“ hat dieselben Karten, aber die blau karierte Rückseite.
@@ -192,6 +192,30 @@ und wieder in der Rotation.
   Nur einzelne Videos prüfen, nie Listen durchlaufen lassen.
 - **Testräume wieder löschen:** ein Browser-Test legte `djremote/boxen/probe-gastschutz` an; die Sammel-Fernbedienung
   (`fernbedienung.html`) wählt den Screen nach der öffentlichen IP und landete zuhause im Testraum. Nach dem Test entfernen.
+
+## 24.12.2026: Christbaum-Film im Zyklus (Windows-Sitzung)
+
+**Stand:** live seit 15:37 (Commit `91325f4f1`). Der TV hat sich nach dem Roulette selbst neu geladen, am W1 wurde nichts neu gestartet.
+
+**Am TV gemessen:**
+- 1. Auftritt 15:53–15:54 (vor den Musik-Slides): bis Sekunde 85 mitgelesen, 0 Bilder ausgelassen, Ton an (Regler 55 = Pegel 0,166),
+  Bluetooth-Verbindung zum B03 „active“. Bildschirmfoto geprüft.
+- 2. Auftritt 16:11–16:12 (nach der Schnaps-Maschine): ganz durchgelaufen, Ton nicht eigens ausgelesen. Abstand 18 min.
+- Ein Durchlauf dauert heute ~37 min (vorher ~34, Quiz zu Quiz). Ab 25.12. gerechnet ~35,5 min.
+- Zeiten in diesem Durchlauf: Hos'n Obe 2,5 min · Bad-Santa-Film 1:40 · DJ live 3 · Bilderrätsel 2 · Wetter 1,5 · Fehlersuche 3 · Christbaum 1:30 ·
+  Musik-Slides 0,5 · Roulette 5 · Quiz 8 · Schnaps-Maschine 3 · Christbaum 1:30 · Fotospiel 1,25 · Berliner Luft 1.
+
+**Lehren:**
+- Test am PC mit `raum=city-cafe` nur ohne Internet (Chrome mit `--host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"`), sonst meldet
+  sich die Testseite über Firebase im echten Café-Raum. Skripte: `Desktop\christbaum\Projekt\TV\dashboard-test` (Ablauf, Ton, Mitlesen am TV).
+- Der Dienst `citycafe-raetsel` schreibt heute keine Abrufe ins Journal. Durchlaufzeiten aus `protokoll/gezeigt-JJJJ-MM.jsonl` lesen oder per CDP mitlesen.
+- Blender speichert selten ein Bild still kaputt (heute 1 von 2880): vor dem Zusammenbauen immer `pngtest_tv.js` laufen lassen.
+- Der Raum im Film ist ein Foto auf Wand und Boden: Kamera nur am Fotostandpunkt zoomen und schwenken, sonst verbiegen sich Theke und Podest.
+
+**Offen:**
+- Enddatum für den Film (Betreiber entscheidet), danach `CHRISTBAUM_AN = false`. Der Bad-Santa-Film hat auch keines.
+- Lautstärke im Lokal hat noch niemand vor Ort bestätigt.
+- 25.12.: nachsehen, ob der Film nur noch einmal pro Durchlauf kommt (am PC mit vorgestellter Uhr getestet, am TV noch nicht gesehen).
 
 ## 20.12.2026: Gast-Wünsche geschützt, Weihnachtsfilm langsamer (Windows-Sitzung)
 
