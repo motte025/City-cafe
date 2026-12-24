@@ -3979,7 +3979,12 @@
             v.load();
             v.remove();
         }
-        function weihnachtsVideoStart(weiter) {
+        // Filmton so laut wie Musik und Videos: Regler der Fernbedienung (nlTon.vol), Kurve wie bei mpv (kubisch).
+        function weihnachtsTonSetzen(v) {
+            const vol = Math.max(0, Math.min(100, Number(nlTon.vol) || 0)) / 100;
+            v.volume = vol * vol * vol;
+        }
+        function weihnachtsVideoStart(weiter, datei = 'city-weihnachten-2026.mp4', mitTon = false) {
             const q = new URLSearchParams(location.search);
             if (NL_FERN_RAUM !== 'city-cafe' || q.get('kiosk') !== '1' || SPARSTUFE >= 3 ||
                 q.get('weihnacht') === '0' || rotationIsPaused) return weiter();
@@ -3988,7 +3993,9 @@
             const v = document.createElement('video');
             weihnachtsVideo = v;
             v.id = 'weihnachtsfilm-w1';
-            v.muted = v.defaultMuted = v.playsInline = true;
+            v.muted = v.defaultMuted = !mitTon;
+            v.playsInline = true;
+            if (mitTon) weihnachtsTonSetzen(v);
             v.disablePictureInPicture = true;
             v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:600;pointer-events:none;opacity:0;background:#000';
             buhne.appendChild(v);
@@ -4011,14 +4018,42 @@
             let letzteZeit = -1, still = 0;
             const pruefen = () => {
                 if (weihnachtsVideo !== v) return;
+                if (mitTon) weihnachtsTonSetzen(v);      // Regler am Handy wirkt auch mitten im Film
                 still = v.currentTime > letzteZeit + 0.02 ? 0 : still + 1;
                 letzteZeit = v.currentTime;
                 if (v.ended || still >= 5) return fertig();
                 globalMasterTimer = later(pruefen, 1000);
             };
             globalMasterTimer = later(pruefen, 1000);
-            v.src = 'http://127.0.0.1:8766/city-weihnachten-2026.mp4';
-            v.play().catch(() => { if (!rotationIsPaused) fertig(); });
+            v.src = 'http://127.0.0.1:8766/' + datei;
+            v.play().catch(e => {
+                if (weihnachtsVideo !== v || rotationIsPaused) return;
+                // Laesst der Browser keinen Ton zu, lieber stumm zeigen als gar nicht.
+                if (mitTon && !v.muted && e && e.name === 'NotAllowedError') {
+                    v.muted = true;
+                    v.play().catch(() => { if (!rotationIsPaused) fertig(); });
+                    return;
+                }
+                fertig();
+            });
+        }
+
+        /* ---------- Christbaum-Film (Wunsch Betreiber 24.12.2026) ----------
+         * 1:30 im Vollbild, mit Ton, liegt nur auf dem W1 (~/raetsel-test/city-christbaum-2026.mp4).
+         * Am 24.12. zweimal pro Durchlauf (vor den Musik-Slides und nach der Schnaps-Maschine, etwa eine
+         * halbe Runde auseinander), ab 25.12. einmal (nach der Schnaps-Maschine).
+         * Der Bad-Santa-Film vor den festen Plakaten bleibt. Fehlt die Datei, geht es sofort weiter.
+         * Abschalten: CHRISTBAUM_AN = false oder ?christbaum=0.
+         */
+        const CHRISTBAUM_AN = true;
+        const CHRISTBAUM_ZWEIMAL_BIS = new Date(2026, 11, 25).getTime();
+        const CHRISTBAUM_EXTRA_INDEX = 8.9;    // nur bis CHRISTBAUM_ZWEIMAL_BIS
+        const CHRISTBAUM_SLOT_INDEX = 9.95;    // jeden Durchlauf
+        function runChristbaumState(nextStateIndex, nurHeute) {
+            mediaStateIndex = nextStateIndex;
+            if (!CHRISTBAUM_AN || /(?:^|[?&])christbaum=0(?:&|$)/.test(location.search) ||
+                (nurHeute && Date.now() >= CHRISTBAUM_ZWEIMAL_BIS)) { runMasterSequence(); return; }
+            weihnachtsVideoStart(runMasterSequence, 'city-christbaum-2026.mp4', true);
         }
 
         function later(fn, ms) {
@@ -16989,7 +17024,10 @@
                 }
 
             } else if (mediaStateIndex === FEHLER_SLOT_INDEX) {
-                runFehlersucheState(9); // -> Musik-Slides
+                runFehlersucheState(CHRISTBAUM_EXTRA_INDEX); // -> Christbaum-Film (nur 24.12.)
+
+            } else if (mediaStateIndex === CHRISTBAUM_EXTRA_INDEX) {
+                runChristbaumState(9, true); // -> Musik-Slides
 
             } else if (mediaStateIndex === 9) {
                 // Roulette in der Rotation (05.10.2026 kurz nur per Handy, seit 07.10.2026
@@ -17003,7 +17041,10 @@
                 runRaetselState(SCHNAPS_SLOT_INDEX); // -> Schnaps-Maschine
 
             } else if (mediaStateIndex === SCHNAPS_SLOT_INDEX) {
-                runSchnapsState(10); // -> Trinkspiel V1 (Foto)
+                runSchnapsState(CHRISTBAUM_SLOT_INDEX); // -> Christbaum-Film
+
+            } else if (mediaStateIndex === CHRISTBAUM_SLOT_INDEX) {
+                runChristbaumState(10); // -> Trinkspiel V1 (Foto)
 
             } else {
                 runPhotoTrinkspielV1(QR_SLOT_INDEX); // -> Zyklusanfang

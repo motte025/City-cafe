@@ -10,6 +10,15 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 24. Dezember 2026: **Christbaum-Film** im Vollbild mit Ton (1:30, 1920 × 1080).
+- Datei nur auf dem W1: `~/raetsel-test/city-christbaum-2026.mp4`. Code: `runChristbaumState` in `index.html`, spielt über `weihnachtsVideoStart`.
+- Am 24.12. zweimal pro Durchlauf (`CHRISTBAUM_EXTRA_INDEX` 8.9 vor den Musik-Slides, `CHRISTBAUM_SLOT_INDEX` 9.95 nach der
+  Schnaps-Maschine), ab 25.12. 0:00 nur noch nach der Schnaps-Maschine. Kein Enddatum. Der Bad-Santa-Film (ohne Ton) bleibt.
+- Lautstärke folgt dem Regler der Fernbedienung (`nlTon.vol`, kubisch wie mpv), auch mitten im Film; 0 = stumm. Bei Musik, Karaoke und DJ
+  steht der Zyklus, der Film kommt also nicht dazwischen. Abschalten: `CHRISTBAUM_AN = false` oder `?christbaum=0`.
+- Der Server auf Port 8766 kann nicht spulen: Filmende im Test mit `playbackRate` prüfen, nicht mit `currentTime`.
+- Film-Projekt (Blender) am Beelink: `Desktop\christbaum\Projekt\TV`.
+
 Neu 21. Dezember 2026: **Glanz-Karten und Puntigamer-Rückseite** bei Hos'n Obe (Fernseher und Handy), Glanz-Karten auch im älteren Trinkspiel V2.
 - Bilder in `cards/glanzkarten/` (32 Karten, `rueckseite-puntigamer.webp`, `QUELLE.txt`). Gleiche Motive wie bisher, glänzend neu gezeichnet. „Motte Play“ hat dieselben Karten, aber die blau karierte Rückseite.
 - Bilder, Prompts und Bauskripte liegen am Beelink in `Desktop\Glanz-Karten`. Das Zeichen im Schild des Löwen ist nach dem Foto der echten Karte gezeichnet, es ist kein normales B.
