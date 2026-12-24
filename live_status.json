@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T14:47:48Z",
+  "checked_at": "2026-12-24T15:07:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "bendybusdriver",
+      "name": "BendyBusDriver",
+      "title": "🎄 Wir warten auf's Christkind - Waiting for Santa 🎄 💫 !charity !charity 2",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
@@ -31,9 +38,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "bendybusdriver",
-      "name": "BendyBusDriver",
-      "title": "🎄 Wir warten auf's Christkind - Waiting for Santa 🎄 💫 !charity !charity 2",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "XMAS CELEBRATION 2026",
       "game": "DJs"
     }
   ]
