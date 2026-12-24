@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T19:52:45Z",
+  "checked_at": "2026-12-24T20:07:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -45,16 +45,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "djmikemorino",
-      "name": "DJMikeMorino",
-      "title": "🎄 Merry X-Mas🎄Mixed Music - End-Of-The-Year Marathon 2/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "🎄 Merry X-Mas🎄Mixed Music - End-Of-The-Year Marathon 2/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
       "game": "DJs"
     }
   ]
