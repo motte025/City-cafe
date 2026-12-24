@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T08:57:45Z",
+  "checked_at": "2026-12-24T09:12:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "WAYNACHTEN - HARDSTYLE/HARDTECHNO🎄 !Kugel 🎄",
       "game": "DJs"
     }
   ]
