@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T10:57:45Z",
+  "checked_at": "2026-12-25T11:02:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -34,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION 2026 | TAG 3 | VINYL SPECIAL",
       "game": "DJs"
     }
   ]
