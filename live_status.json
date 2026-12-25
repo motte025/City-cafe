@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T14:17:45Z",
+  "checked_at": "2026-12-25T14:32:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Hardtechno, Hardstyle und so | !LogitechG | !holy | #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "deejayfamily",
       "name": "DEEJAYFAMILY",
       "title": "X-Mas Retro Day Special - Best of 80s/70s/60s - Live aus Studio 1",
@@ -34,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "tschessy",
-      "name": "Tschessy",
-      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Hardtechno, Hardstyle und so | !LogitechG | !holy | #Werbung",
       "game": "DJs"
     }
   ]
