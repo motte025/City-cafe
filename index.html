@@ -4039,21 +4039,22 @@
         }
 
         /* ---------- Christbaum-Film (Wunsch Betreiber 24.12.2026) ----------
-         * 1:30 im Vollbild, mit Ton, liegt nur auf dem W1 (~/raetsel-test/city-christbaum-2026.mp4).
-         * Am 24.12. zweimal pro Durchlauf (vor den Musik-Slides und nach der Schnaps-Maschine, etwa eine
-         * halbe Runde auseinander), ab 25.12. einmal (nach der Schnaps-Maschine).
+         * 1:30 im Vollbild, mit Ton, liegt nur auf dem W1 (~/raetsel-test/city-christbaum-2026-v2.mp4,
+         * seit 25.12. die Fassung, in der der Baum Boden, Wand und Kästchen beleuchtet).
+         * Zweimal pro Durchlauf bis auf Widerruf (Betreiber 25.12.2026): vor den Musik-Slides und nach der
+         * Schnaps-Maschine, etwa eine halbe Runde auseinander. Nur einmal: CHRISTBAUM_ZWEIMAL = false.
          * Der Bad-Santa-Film vor den festen Plakaten bleibt. Fehlt die Datei, geht es sofort weiter.
          * Abschalten: CHRISTBAUM_AN = false oder ?christbaum=0.
          */
         const CHRISTBAUM_AN = true;
-        const CHRISTBAUM_ZWEIMAL_BIS = new Date(2026, 11, 25).getTime();
-        const CHRISTBAUM_EXTRA_INDEX = 8.9;    // nur bis CHRISTBAUM_ZWEIMAL_BIS
+        const CHRISTBAUM_ZWEIMAL = true;
+        const CHRISTBAUM_EXTRA_INDEX = 8.9;    // nur bei CHRISTBAUM_ZWEIMAL
         const CHRISTBAUM_SLOT_INDEX = 9.95;    // jeden Durchlauf
-        function runChristbaumState(nextStateIndex, nurHeute) {
+        function runChristbaumState(nextStateIndex, extra) {
             mediaStateIndex = nextStateIndex;
             if (!CHRISTBAUM_AN || /(?:^|[?&])christbaum=0(?:&|$)/.test(location.search) ||
-                (nurHeute && Date.now() >= CHRISTBAUM_ZWEIMAL_BIS)) { runMasterSequence(); return; }
-            weihnachtsVideoStart(runMasterSequence, 'city-christbaum-2026.mp4', true);
+                (extra && !CHRISTBAUM_ZWEIMAL)) { runMasterSequence(); return; }
+            weihnachtsVideoStart(runMasterSequence, 'city-christbaum-2026-v2.mp4', true);
         }
 
         function later(fn, ms) {
@@ -17024,7 +17025,7 @@
                 }
 
             } else if (mediaStateIndex === FEHLER_SLOT_INDEX) {
-                runFehlersucheState(CHRISTBAUM_EXTRA_INDEX); // -> Christbaum-Film (nur 24.12.)
+                runFehlersucheState(CHRISTBAUM_EXTRA_INDEX); // -> Christbaum-Film (1. Auftritt)
 
             } else if (mediaStateIndex === CHRISTBAUM_EXTRA_INDEX) {
                 runChristbaumState(9, true); // -> Musik-Slides
@@ -17041,7 +17042,7 @@
                 runRaetselState(SCHNAPS_SLOT_INDEX); // -> Schnaps-Maschine
 
             } else if (mediaStateIndex === SCHNAPS_SLOT_INDEX) {
-                runSchnapsState(CHRISTBAUM_SLOT_INDEX); // -> Christbaum-Film
+                runSchnapsState(CHRISTBAUM_SLOT_INDEX); // -> Christbaum-Film (2. Auftritt)
 
             } else if (mediaStateIndex === CHRISTBAUM_SLOT_INDEX) {
                 runChristbaumState(10); // -> Trinkspiel V1 (Foto)

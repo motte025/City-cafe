@@ -11,9 +11,9 @@ Stand beschreiben, nicht den von vorgestern.
 und was am W1 zu tun ist.
 
 Neu 24. Dezember 2026: **Christbaum-Film** im Vollbild mit Ton (1:30, 1920 × 1080).
-- Datei nur auf dem W1: `~/raetsel-test/city-christbaum-2026.mp4`. Code: `runChristbaumState` in `index.html`, spielt über `weihnachtsVideoStart`.
-- Am 24.12. zweimal pro Durchlauf (`CHRISTBAUM_EXTRA_INDEX` 8.9 vor den Musik-Slides, `CHRISTBAUM_SLOT_INDEX` 9.95 nach der
-  Schnaps-Maschine), ab 25.12. 0:00 nur noch nach der Schnaps-Maschine. Kein Enddatum. Der Bad-Santa-Film (ohne Ton) bleibt.
+- Datei nur auf dem W1: `~/raetsel-test/city-christbaum-2026-v2.mp4` (seit 25.12.: der Baum beleuchtet Boden, Wand und Kästchen). Code: `runChristbaumState` in `index.html`, spielt über `weihnachtsVideoStart`.
+- Zweimal pro Durchlauf **bis auf Widerruf** (Betreiber 25.12.2026): `CHRISTBAUM_EXTRA_INDEX` 8.9 vor den Musik-Slides und
+  `CHRISTBAUM_SLOT_INDEX` 9.95 nach der Schnaps-Maschine. Nur einmal: `CHRISTBAUM_ZWEIMAL = false`. Der Bad-Santa-Film (ohne Ton) bleibt.
 - Lautstärke folgt dem Regler der Fernbedienung (`nlTon.vol`, kubisch wie mpv), auch mitten im Film; 0 = stumm. Bei Musik, Karaoke und DJ
   steht der Zyklus, der Film kommt also nicht dazwischen. Abschalten: `CHRISTBAUM_AN = false` oder `?christbaum=0`.
 - Der Server auf Port 8766 kann nicht spulen: Filmende im Test mit `playbackRate` prüfen, nicht mit `currentTime`.
@@ -213,9 +213,12 @@ und wieder in der Rotation.
 - Der Raum im Film ist ein Foto auf Wand und Boden: Kamera nur am Fotostandpunkt zoomen und schwenken, sonst verbiegen sich Theke und Podest.
 
 **Offen:**
-- Enddatum für den Film (Betreiber entscheidet), danach `CHRISTBAUM_AN = false`. Der Bad-Santa-Film hat auch keines.
+- Kein Enddatum: Der Film läuft bis auf Widerruf (Betreiber 25.12.), danach `CHRISTBAUM_AN = false`. Der Bad-Santa-Film hat auch keines.
 - Lautstärke im Lokal hat noch niemand vor Ort bestätigt.
-- 25.12.: nachsehen, ob der Film nur noch einmal pro Durchlauf kommt (am PC mit vorgestellter Uhr getestet, am TV noch nicht gesehen).
+
+**Nachtrag 25.12.2026:** Der Betreiber sah zwei Fehler im Film: Der Baum warf kein Licht in den Raum, und die letzte Dose unter dem Stern stand
+nicht in der Mitte. Beides neu gerechnet (2 h 40 am PC zuhause, Anleitung in `Projekt\TV\SO-WIRD-GEBAUT.txt`), dazu wieder zweimal pro Durchlauf.
+Neuer Dateiname statt Überschreiben, damit der Browser am TV nichts Altes aus dem Zwischenspeicher zeigt.
 
 ## 20.12.2026: Gast-Wünsche geschützt, Weihnachtsfilm langsamer (Windows-Sitzung)
 
