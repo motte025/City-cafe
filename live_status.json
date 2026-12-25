@@ -1,6 +1,13 @@
 {
-  "checked_at": "2026-12-25T16:22:48Z",
+  "checked_at": "2026-12-25T16:42:45Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "✨ Frohe Weihnachten ✨ Wir knallen den Christbaum weg! | Harder Styles | !insta !holy !SF #Werbung",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
@@ -17,9 +24,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "sintica",
-      "name": "Sintica",
-      "title": "✨ Frohe Weihnachten ✨ Wir knallen den Christbaum weg! | Harder Styles | !insta !holy !SF #Werbung",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "X-Mas Retro Day Special - Best of 80s/70s/60s - Live aus Studio 1",
       "game": "DJs"
     },
     {
@@ -27,13 +34,6 @@
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "Frohe Weihnachten <3 (HandsUp/Harderstyles) !Pchm !Socials  #Werbung",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "X-Mas Retro Day Special - Best of 80s/70s/60s - Live aus Studio 1",
       "game": "DJs"
     },
     {
