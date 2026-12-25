@@ -1,6 +1,13 @@
 {
-  "checked_at": "2026-12-25T04:32:45Z",
+  "checked_at": "2026-12-25T04:47:45Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "amazonmusic",
+      "name": "AmazonMusic",
+      "title": "Amazon Music presents Rosalía Lux Tour 2026",
+      "game": "Music"
+    },
     {
       "platform": "twitch",
       "channel": "musikinfection",
