@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T20:02:45Z",
+  "checked_at": "2026-12-25T20:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "dirkneuenfels",
       "name": "DirkNeuenfels",
       "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "HAP HAP HAPPY CHRISTMAS",
       "game": "DJs"
     },
     {
@@ -38,13 +45,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "🎄 Schlager & Party🎄End-Of-The-Year Marathon 3/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
@@ -59,9 +59,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "HAP HAP HAPPY CHRISTMAS",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
