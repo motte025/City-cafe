@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T19:02:45Z",
+  "checked_at": "2026-12-25T19:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "dirkneuenfels",
       "name": "DirkNeuenfels",
       "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION 2026 | TAG 3 | RAVE THE PLANET SHOWCASE",
       "game": "DJs"
     },
     {
@@ -56,13 +63,6 @@
       "name": "Anjuna",
       "title": "Above & Beyond Group Therapy with the Best of 2026 - Part I",
       "game": "Music"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION 2026 | TAG 3 | RAVE THE PLANET SHOWCASE",
-      "game": "DJs"
     }
   ]
 }
