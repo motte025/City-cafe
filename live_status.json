@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T19:57:45Z",
+  "checked_at": "2026-12-25T20:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -56,6 +56,13 @@
       "name": "Anjuna",
       "title": "Above & Beyond Group Therapy with the Best of 2026 - Part I",
       "game": "Music"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "HAP HAP HAPPY CHRISTMAS",
+      "game": "DJs"
     }
   ]
 }
