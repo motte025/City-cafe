@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T18:32:45Z",
+  "checked_at": "2026-12-25T18:47:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "anastasia_rose_official",
       "name": "Anastasia_Rose_Official",
       "title": "ho ho ho... Beatlastige Weihnachten im Kreise der Familie <3 !release !party",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
       "game": "DJs"
     },
     {
@@ -48,13 +55,6 @@
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "🎄 Schlager & Party🎄End-Of-The-Year Marathon 3/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "⭐ WEEKEND STARTER - Mixed Music (🇩🇪 / 🇺🇸) ⭐ !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
       "game": "DJs"
     }
   ]
