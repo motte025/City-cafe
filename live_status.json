@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T11:42:46Z",
+  "checked_at": "2026-12-25T12:02:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -31,6 +31,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "XMAS Rave<3 - !dc !peepo !linktree !shop",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "l4uchm3ld3r",
       "name": "L4uchm3ld3r",
       "title": "Moinzeen! Just-Mixing! Come in and enjoy! @l4uchsw0rld Zweitkanal für gaming, just chatting etc.",
@@ -45,9 +52,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "linaaarr",
-      "name": "Linaaarr",
-      "title": "XMAS Rave<3 - !dc !peepo !linktree !shop",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "X-Mas Retro Day Special - Best of 80s/70s/60s - Live aus Studio 1",
       "game": "DJs"
     }
   ]
