@@ -1,6 +1,13 @@
 {
-  "checked_at": "2026-12-25T15:07:45Z",
+  "checked_at": "2026-12-25T15:22:46Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION l TAG 3 l Marc Jerome",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "tschessy",
@@ -13,13 +20,6 @@
       "channel": "linaaarr",
       "name": "Linaaarr",
       "title": "XMAS Rave<3 - !dc !peepo !linktree !shop",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION l TAG 3 l Marc Jerome",
       "game": "DJs"
     },
     {
