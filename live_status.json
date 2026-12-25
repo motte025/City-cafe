@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-25T11:02:46Z",
+  "checked_at": "2026-12-25T11:22:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "juliaonair",
       "name": "JULIAONAIR",
       "title": "♥ CHRISTMAS RAVE ♥ !ahead !ZuGutschein !socials !kofi ♥ (🇩🇪/🇬🇧)",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION 2026 | TAG 3 | VINYL SPECIAL",
       "game": "DJs"
     },
     {
@@ -34,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION 2026 | TAG 3 | VINYL SPECIAL",
       "game": "DJs"
     }
   ]
