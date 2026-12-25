@@ -1,6 +1,13 @@
 {
-  "checked_at": "2026-12-25T15:52:45Z",
+  "checked_at": "2026-12-25T16:07:45Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION l TAG 3 l Marc Jerome",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "tschessy",
@@ -10,9 +17,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION l TAG 3 l Marc Jerome",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "✨ Frohe Weihnachten ✨ Wir knallen den Christbaum weg! | Harder Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     },
     {
@@ -27,13 +34,6 @@
       "channel": "deejayfamily",
       "name": "DEEJAYFAMILY",
       "title": "X-Mas Retro Day Special - Best of 80s/70s/60s - Live aus Studio 1",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sintica",
-      "name": "Sintica",
-      "title": "✨ Frohe Weihnachten ✨ Wir knallen den Christbaum weg! | Harder Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     },
     {
