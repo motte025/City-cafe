@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T17:42:51Z",
+  "checked_at": "2026-12-25T18:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -48,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "🎄 Schlager & Party🎄End-Of-The-Year Marathon 3/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
       "game": "DJs"
     }
   ]
