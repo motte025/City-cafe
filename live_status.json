@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T00:02:45Z",
+  "checked_at": "2026-12-25T00:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "dirkneuenfels",
       "name": "DirkNeuenfels",
       "title": "🥚 SPONTANLIVE - EIERKOPP EDITION 🥚 !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "nyybeats",
+      "name": "NyyBeats",
+      "title": "🔥♡ TWAS THE BEATS AND YAPS BEFORE CHRISTMAS 🔥 !tip !yt !mods !mercy",
       "game": "DJs"
     },
     {
@@ -41,13 +48,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "nyybeats",
-      "name": "NyyBeats",
-      "title": "🔥♡ TWAS THE BEATS AND YAPS BEFORE CHRISTMAS 🔥 !tip !yt !mods !mercy",
       "game": "DJs"
     }
   ]
