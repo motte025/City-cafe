@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T19:57:46Z",
+  "checked_at": "2026-12-26T20:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -48,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "DING DONG",
       "game": "DJs"
     }
   ]
