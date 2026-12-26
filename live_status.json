@@ -1,6 +1,13 @@
 {
-  "checked_at": "2026-12-26T15:47:45Z",
+  "checked_at": "2026-12-26T16:02:45Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "✨ Frohe Weihnachten ✨ Cozy Musik! | Mixed Styles | !insta !holy !SF #Werbung",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
@@ -17,13 +24,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "sintica",
-      "name": "Sintica",
-      "title": "✨ Frohe Weihnachten ✨ Cozy Musik! | Mixed Styles | !insta !holy !SF #Werbung",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "popp_ccorn",
       "name": "popp_ccorn",
       "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
@@ -31,16 +31,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "miss_winter_dj",
+      "name": "Miss_Winter_dj",
+      "title": "Zustand nach Fresskoma? Komm rein und werde wiederbelebt xD",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "miss_winter_dj",
-      "name": "Miss_Winter_dj",
-      "title": "Zustand nach Fresskoma? Komm rein und werde wiederbelebt xD",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
