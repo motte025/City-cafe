@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T20:02:45Z",
+  "checked_at": "2026-12-26T20:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -10,9 +10,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION 2026 | TAG 4 | DANCEFIELD TECHNO SHOWCASE",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "DING DONG",
       "game": "DJs"
     },
     {
@@ -27,6 +27,13 @@
       "channel": "anastasia_rose_official",
       "name": "Anastasia_Rose_Official",
       "title": "ho ho ho... Beatlastige Weihnachten im Kreise der Familie <3 !release !party",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION 2026 | TAG 4 | DJ FALK AKA SODAFREAK",
       "game": "DJs"
     },
     {
@@ -48,13 +55,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "DING DONG",
       "game": "DJs"
     }
   ]
