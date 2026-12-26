@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T17:47:45Z",
+  "checked_at": "2026-12-26T17:57:47Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "roice",
+      "name": "roice",
+      "title": "🎄PINK PJ DJ !bewbs 🎄 | !plus !ALT !food !merch !pattymerch !wishlist",
       "game": "DJs"
     }
   ]
