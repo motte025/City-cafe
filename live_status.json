@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T10:52:45Z",
+  "checked_at": "2026-12-26T11:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION 2026 | TAG 4 | DJ HILDEGARD | NICK SCHWENDERLING | NEELIX",
       "game": "DJs"
     }
   ]
