@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T00:27:45Z",
+  "checked_at": "2026-12-27T00:37:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -27,6 +27,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "lionastone",
+      "name": "LionaStone",
+      "title": "\" Naughty Christmas Afters with Liona, jingle those bells one more time! !! dopamine boost",
       "game": "DJs"
     }
   ]
