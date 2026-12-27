@@ -1,18 +1,11 @@
 {
-  "checked_at": "2026-12-27T12:12:45Z",
+  "checked_at": "2026-12-27T12:27:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
       "title": "MIX MISSION l TAG 5 l ALICIA HAHN",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "colaway",
-      "name": "Colaway",
-      "title": "SCHLUSS MIT WAYNACHTEN - HARDSTYLE/HARDTECHNO🎄 !Kugel 🎄",
       "game": "DJs"
     },
     {
@@ -24,9 +17,23 @@
     },
     {
       "platform": "twitch",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "SCHLUSS MIT WAYNACHTEN - HARDSTYLE/HARDTECHNO🎄 !Kugel 🎄",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "l4uchm3ld3r",
       "name": "L4uchm3ld3r",
       "title": "Moinzeen! Just-Mixing! Come in and enjoy! @l4uchsw0rld Zweitkanal für gaming, just chatting etc.",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy Sunday <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     },
     {
@@ -41,13 +48,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "linaaarr",
-      "name": "Linaaarr",
-      "title": "Happy Sunday <3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     },
     {
