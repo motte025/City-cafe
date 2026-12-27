@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T12:42:45Z",
+  "checked_at": "2026-12-27T12:57:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -31,13 +31,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "jenniferleedj",
-      "name": "JenniferLeeDj",
-      "title": "🎄CHAT HAS FULL CONTROL OF MY OUTFIT TODAY !tree🎄VIBES ARE HERE!!!🔥!huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "wittie_bln",
       "name": "Wittie_BLN",
       "title": "🍒✨💞🎄 Last stream from the Cherry Corner between Christmas and New Year's 🍒✨💞🎄 !care",
@@ -48,6 +41,20 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "jenniferleedj",
+      "name": "JenniferLeeDj",
+      "title": "🎄CHAT HAS FULL CONTROL OF MY OUTFIT TODAY !tree🎄VIBES ARE HERE!!!🔥!huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "Letzter 90s Day des Jahres - Best of 1990-1999 - Live aus Studio 2",
       "game": "DJs"
     }
   ]
