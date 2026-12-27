@@ -1,6 +1,13 @@
 {
-  "checked_at": "2026-12-27T08:07:45Z",
+  "checked_at": "2026-12-27T08:22:45Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "juliaonair",
+      "name": "JULIAONAIR",
+      "title": "SUNDAY IS OUR FUNDAY ♥ !ahead !ZuGutschein !socials !kofi ♥ (🇩🇪/🇬🇧)",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "l4uchm3ld3r",
@@ -13,13 +20,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "juliaonair",
-      "name": "JULIAONAIR",
-      "title": "SUNDAY IS OUR FUNDAY ♥ !ahead !ZuGutschein !socials !kofi ♥ (🇩🇪/🇬🇧)",
       "game": "DJs"
     }
   ]
