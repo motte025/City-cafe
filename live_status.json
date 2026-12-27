@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T12:07:45Z",
+  "checked_at": "2026-12-27T12:12:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -31,6 +31,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "jenniferleedj",
+      "name": "JenniferLeeDj",
+      "title": "🎄CHAT HAS FULL CONTROL OF MY OUTFIT TODAY !tree🎄VIBES ARE HERE!!!🔥!huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
@@ -38,9 +45,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "jenniferleedj",
-      "name": "JenniferLeeDj",
-      "title": "🎄CHAT HAS FULL CONTROL OF MY OUTFIT TODAY !tree🎄VIBES ARE HERE!!!🔥!huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy Sunday <3 - !dc !peepo !linktree !shop",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "wittie_bln",
+      "name": "Wittie_BLN",
+      "title": "🍒✨💞🎄 Last stream from the Cherry Corner between Christmas and New Year's 🍒✨💞🎄 !care",
       "game": "DJs"
     }
   ]
