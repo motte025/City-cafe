@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T21:32:45Z",
+  "checked_at": "2026-12-28T21:47:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -34,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "roice",
+      "name": "roice",
+      "title": "CAN WE HIT THE PLUS GOAL PLS !bewbs | !plus !ALT !food !merch !pattymerch !wishlist",
       "game": "DJs"
     }
   ]
