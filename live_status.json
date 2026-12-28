@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-28T14:02:45Z",
+  "checked_at": "2026-12-28T14:07:47Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
       "title": "Mix Mission Tag 6 - DANCA",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Mainstage, bisschen Schranz und so | !LogitechG | !holy | #Werbung",
       "game": "DJs"
     },
     {
