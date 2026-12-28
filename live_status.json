@@ -1,18 +1,25 @@
 {
-  "checked_at": "2026-12-28T16:02:47Z",
+  "checked_at": "2026-12-28T16:22:45Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "Mix Mission Tag 6 - Clara Columna",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "tschessy",
       "name": "Tschessy",
       "title": "Du zockst, arbeitest, chillst - Ich sorge für die Musik | Techno, Mainstage, bisschen Schranz und so | !LogitechG | !holy | #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "Mix Mission Tag 6 - Kichererbsenstampf",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sintica",
+      "name": "Sintica",
+      "title": "✨ MUTE MARATHON TAG 141 ✨| Harder Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     },
     {
@@ -41,13 +48,6 @@
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "100% Freestyle - End-Of-The-Year Marathon 6/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sintica",
-      "name": "Sintica",
-      "title": "✨ MUTE MARATHON TAG 141 ✨| Harder Styles | !insta !holy !SF #Werbung",
       "game": "DJs"
     }
   ]
