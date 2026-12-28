@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-28T00:37:45Z",
+  "checked_at": "2026-12-28T00:47:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "nyybeats",
+      "name": "NyyBeats",
+      "title": "🔥♡ 2029 IS GONNA BE OUR YEAR FOR SURE!!! 🔥 !tip !yt !mods !mercy",
       "game": "DJs"
     }
   ]
