@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T15:22:46Z",
+  "checked_at": "2026-12-29T15:27:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -41,6 +41,13 @@
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "Bravo, die Hits! - End-Of-The-Year Marathon 7/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "roice",
+      "name": "roice",
+      "title": "early mernen tunies !bewbs | !plus !ALT !food !merch !pattymerch !wishlist",
       "game": "DJs"
     }
   ]
