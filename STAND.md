@@ -10,6 +10,12 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 29. Dezember 2026: **Schwarzer Bildschirm nach dem Wetter behoben** (nur auf anderen Geräten als dem W1).
+- Quiz, Bilderrätsel und Fehlersuche liegen nur auf dem W1 (127.0.0.1:8766). Andere Geräte mit offenem Dashboard warteten bei jedem dieser
+  Spiele 21 s vergeblich, nach dem Wetter vor schwarzem Bild. `spielePruefen` in `index.html` sieht jetzt jede Minute nach, ob die Spiele
+  erreichbar sind (`spieleErreichbar`), sonst werden sie übersprungen. **Nur mit `?kiosk=1`**, also auch zum Testen am PC nötig.
+- Am W1 war es nicht: Laut Browser-Speicher (`fehlerGezeigt`) lief die Fehlersuche dort bis 26.12. 10:43 lückenlos, danach lief durchgehend Musik.
+
 Neu 29. Dezember 2026: **Lautheit wird nachgeholt, gesperrte Videos werden übersprungen** (gilt ab dem Update um 8:30).
 - Eine gescheiterte Lautheits-Messung wurde als „0 dB“ gespeichert und galt für immer. „Fürstenfeld“ lief dadurch rund 7 dB leiser als die
   anderen Songs (26.12. 17:38), „Kleine Melodie“ 7,4 dB zu laut, zwei Songs von Sonia Liebing 5,6 und 3,2 dB zu laut.

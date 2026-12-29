@@ -7414,6 +7414,21 @@
         const RAETSEL_DAUER_BIS = new Date('2026-11-02T14:00:00+01:00').getTime();   // Startphase ca. 3 h
         const RAETSEL_RUNDE_MAX_MS = 15 * 60000;
         let raetselBereitTs = 0, raetselFertigTs = 0;
+        // Quiz, Bilderraetsel und Fehlersuche liegen nur auf dem W1. Jedes andere Geraet mit offenem Dashboard
+        // wartete dort 21 s auf eine Seite, die es nicht gibt: schwarzer Bildschirm nach dem Wetter (29.12.2026).
+        // Deshalb vorher im Hintergrund nachsehen und die Spiele nur beginnen, wenn sie erreichbar sind.
+        // Nur mit ?kiosk=1, sonst fragt Chrome Besucher nach dem Zugriff aufs lokale Netzwerk.
+        // Nur beim Start eines Spiels pruefen (nicht in raetselAn & Co.), damit ein Aussetzer kein laufendes abbricht.
+        let spieleErreichbar = false;
+        async function spielePruefen() {
+            try {
+                if (new URLSearchParams(location.search).get('kiosk') !== '1' || !RAETSEL_RAEUME.includes(NL_FERN_RAUM)) return;
+                await fetch('http://127.0.0.1:8766/kreide/kreide.js', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(5000) });
+                spieleErreichbar = true;
+            } catch (e) { spieleErreichbar = false; }
+        }
+        setTimeout(spielePruefen, 1500);
+        setInterval(spielePruefen, 60000);
         window.addEventListener('message', e => {
             const d = e && e.data;
             if (!d || typeof d !== 'object' || String(e.origin) !== 'http://127.0.0.1:8766') return;
@@ -7465,7 +7480,7 @@
             for (let versuch = 0; versuch < folge.length; versuch++) {
                 const s = folge[livemusikSchrittNr++ % folge.length];
                 if (s === 'quiz') {
-                    if (!raetselAn() || !document.getElementById('raetsel-fullscreen')) continue;
+                    if (!raetselAn() || !spieleErreichbar || !document.getElementById('raetsel-fullscreen')) continue;
                     mediaStateIndex = RAETSEL_SLOT_INDEX;
                     runRaetselState(10);
                     return true;
@@ -7556,7 +7571,7 @@
         }
         function runBilderraetselState(nextStateIndex) {
             const halter = document.getElementById('bilderraetsel-fullscreen');
-            if (!bilderAn() || !halter) { mediaStateIndex = nextStateIndex; runMasterSequence(); return; }
+            if (!bilderAn() || !spieleErreichbar || !halter) { mediaStateIndex = nextStateIndex; runMasterSequence(); return; }
             halter.innerHTML = '';
             halter.classList.remove('sichtbar');
             halter.classList.add('active');
@@ -7613,7 +7628,7 @@
             // nie direkt nach einem anderen Spiel (Betreiber 03.12.2026): normal liegen Wetter/Fussball dazwischen;
             // fallen die aus und ist gerade ein Spiel zu Ende gegangen, setzt die Fehlersuche diesmal aus
             const spielEben = Math.max(bilderFertigTs, raetselFertigTs, schnapsFertigTs) > Date.now() - 45000;
-            if (!fehlerAn() || !halter || spielEben) { mediaStateIndex = nextStateIndex; runMasterSequence(); return; }
+            if (!fehlerAn() || !spieleErreichbar || !halter || spielEben) { mediaStateIndex = nextStateIndex; runMasterSequence(); return; }
             halter.innerHTML = '';
             halter.classList.remove('sichtbar');
             halter.classList.add('active');
@@ -7635,7 +7650,7 @@
 
         function runRaetselState(nextStateIndex) {
             const halter = document.getElementById('raetsel-fullscreen');
-            if (!raetselAn() || !halter) { mediaStateIndex = nextStateIndex; runMasterSequence(); return; }
+            if (!raetselAn() || !spieleErreichbar || !halter) { mediaStateIndex = nextStateIndex; runMasterSequence(); return; }
             halter.innerHTML = '';
             halter.classList.add('active');
             const start = Date.now();
