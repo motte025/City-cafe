@@ -1,11 +1,18 @@
 {
-  "checked_at": "2026-12-29T08:32:45Z",
+  "checked_at": "2026-12-29T08:37:47Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MixMission Tag 7 - Marie Chain",
       "game": "DJs"
     }
   ]
