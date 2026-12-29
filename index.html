@@ -4298,6 +4298,29 @@
             'beat5.webp'
         ];
         const MUSIC_SLIDE_SECONDS = 6;
+        // Musik-Bilder einmal vorab laden und im Speicher behalten (29.12.2026). Vorher holte jeder Durchlauf sie neu
+        // aus dem Netz: War es langsam oder weg, blieb der Bildschirm bis zu 30 s schwarz (5 Bilder zu je 6 s).
+        // Was fehlt, wird jede Minute nachgeholt und bis dahin uebersprungen.
+        const musikBilder = MUSIC_SLIDES_URLS.map(() => null);
+        let musikBilderLaden = false;
+        async function musikBilderHolen() {
+            if (musikBilderLaden || musikBilder.every(Boolean)) return;
+            musikBilderLaden = true;
+            for (let i = 0; i < MUSIC_SLIDES_URLS.length; i++) {
+                if (musikBilder[i]) continue;
+                try {
+                    const res = await fetch(MUSIC_SLIDES_URLS[i], { signal: AbortSignal.timeout(30000) });
+                    if (!res.ok) continue;
+                    const url = URL.createObjectURL(await res.blob());
+                    const probe = new Image();
+                    probe.src = url;
+                    try { await probe.decode(); musikBilder[i] = url; } catch (e) { URL.revokeObjectURL(url); }
+                } catch (e) {}
+            }
+            musikBilderLaden = false;
+        }
+        setTimeout(musikBilderHolen, 2000);
+        setInterval(musikBilderHolen, 60000);
 
         const DAY_START_HOUR = 9;    // ab 09:00 -> plakat_tag.webp
         const NIGHT_START_HOUR = 19; // ab 19:00 -> plakat_nacht.webp
@@ -4351,7 +4374,8 @@
             if (!img) return;
             if (img.getAttribute('src') === url && img.complete && img.naturalWidth) { img.style.opacity = ''; return; }
             img.style.opacity = '0';
-            const zeigen = () => { if (img.getAttribute('src') === url) img.style.opacity = ''; };
+            // Geladen ist immer das aktuelle Bild, auch wenn inzwischen ein anderes gesetzt wurde - sonst bliebe die Ebene unsichtbar.
+            const zeigen = () => { img.style.opacity = ''; };
             img.addEventListener('load', zeigen, { once: true });
             img.addEventListener('error', () => { img.style.opacity = ''; }, { once: true });   // nie dauerhaft unsichtbar lassen
             img.src = url;
@@ -7719,12 +7743,14 @@
         }
 
         function runMusicSlidesState(nextStateIndex) {
+            const bilder = musikBilder.filter(Boolean);
+            if (!bilder.length) { musikBilderHolen(); mediaStateIndex = nextStateIndex; runMasterSequence(); return; }   // nie schwarz
             // Beide Ebenen sofort (ohne Ueberblendung) leeren und Bild 1 direkt zeigen - vorher stand
             // beim Einstieg kurz noch das letzte Bild vom vorigen Durchlauf da und blendete erst dann um.
             const s1 = document.getElementById('musicSlide1'), s2 = document.getElementById('musicSlide2');
             [s1, s2].forEach(sl => { sl.style.transition = 'none'; sl.classList.remove('active'); });
             s1.classList.add('active'); isMusicSlide1Active = true;
-            bildErstWennGeladen(s1, MUSIC_SLIDES_URLS[0]);
+            bildErstWennGeladen(s1, bilder[0]);
             void s1.offsetWidth; s1.style.transition = ''; s2.style.transition = '';
             document.getElementById('media-view-musicslides').classList.add('active');
             musicSlidesIndex = 0;
@@ -7732,15 +7758,15 @@
             if (musicSlidesTimer) cancelTimer(musicSlidesTimer);
             musicSlidesTimer = repeat(() => {
                 musicSlidesIndex++;
-                if (musicSlidesIndex < MUSIC_SLIDES_URLS.length) {
-                    showMusicSlide(MUSIC_SLIDES_URLS[musicSlidesIndex]);
+                if (musicSlidesIndex < bilder.length) {
+                    showMusicSlide(bilder[musicSlidesIndex]);
                 } else {
                     cancelTimer(musicSlidesTimer);
                 }
             }, MUSIC_SLIDE_SECONDS * 1000);
 
             mediaStateIndex = nextStateIndex;
-            globalMasterTimer = later(runMasterSequence, MUSIC_SLIDES_URLS.length * MUSIC_SLIDE_SECONDS * 1000);
+            globalMasterTimer = later(runMasterSequence, bilder.length * MUSIC_SLIDE_SECONDS * 1000);
         }
 
         // ==================================================================

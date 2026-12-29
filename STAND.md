@@ -10,6 +10,14 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 29. Dezember 2026: **Musik-Bilder nie mehr schwarz, Sonne aus den Wetterbildern**.
+- Der Betreiber sah das schwarze Bild (rund 30 s) nur im Café. Wahrscheinliche Ursache, am PC nachgestellt, am W1 nicht mitgeschnitten: Die
+  Musik-Slides (beat1–5, 5 × 6 s) wurden bei jedem Durchlauf neu aus dem Netz geholt; war es langsam oder weg, blieb der Slot bis zu 30 s
+  schwarz. Jetzt lädt `musikBilderHolen` sie einmal vorab in den Speicher (`musikBilder`), Fehlendes wird übersprungen.
+- `bildErstWennGeladen`: Wechselte das Bild, bevor das vorige geladen war, blieb die Ebene unsichtbar. Behoben.
+- Aus `bg-bewoelkt-tag` (auch bei Schneefall ohne Schneedecke) ist die Sonne samt Spiegelung weg, aus `bg-regen-tag` die zwei hellen
+  Wolkenlöcher, jeweils auch in `wetter/hd/`. Grund: Der Betreiber fürchtet, dass sich die hellen Flecken in den Fernseher einbrennen.
+
 Neu 29. Dezember 2026: **Schwarzer Bildschirm nach dem Wetter behoben** (nur auf anderen Geräten als dem W1).
 - Quiz, Bilderrätsel und Fehlersuche liegen nur auf dem W1 (127.0.0.1:8766). Andere Geräte mit offenem Dashboard warteten bei jedem dieser
   Spiele 21 s vergeblich, nach dem Wetter vor schwarzem Bild. `spielePruefen` in `index.html` sieht jetzt jede Minute nach, ob die Spiele
