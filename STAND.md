@@ -10,6 +10,18 @@ Stand beschreiben, nicht den von vorgestern.
 **Windows-Sitzung (mit `ssh w1`): zuerst `UEBERGABE-WINDOWS.md` lesen** – was am 21.10. passiert ist
 und was am W1 zu tun ist.
 
+Neu 29. Dezember 2026: **Lautheit wird nachgeholt, gesperrte Videos werden übersprungen** (gilt ab dem Update um 8:30).
+- Eine gescheiterte Lautheits-Messung wurde als „0 dB“ gespeichert und galt für immer. „Fürstenfeld“ lief dadurch rund 7 dB leiser als die
+  anderen Songs (26.12. 17:38), „Kleine Melodie“ 7,4 dB zu laut, zwei Songs von Sonia Liebing 5,6 und 3,2 dB zu laut.
+- Der Supervisor speichert jetzt den Messwert mit (`lufs` in `~/.cache/citycafe/stille/<id>.json`). 0 dB ohne Messwert heißt „noch nicht
+  gemessen“: Er holt nur die Lautheit nach (Ton von der Platte, ohne YouTube), auch einmalig für alle alten 0-dB-Einträge. Log: „Lautheit
+  nachgemessen“, bei Fehlern „Messung gescheitert (Grund) - wird wiederholt“ (frühestens nach 10 min).
+- Meldet YouTube ein Video als privat oder gelöscht, steht es in `window.nlGesperrt`. Die TV-Seite nimmt es vorher aus der Schlange
+  (`ytmGesperrteRaus`), statt 30 s ohne Musik zu warten. Bot-Sperre, Drosselung und Netzfehler zählen nicht. Übersprungene Songs stehen im
+  Problem-Protokoll. Liegen Bild und Ton auf der Platte, spielt der Song weiter.
+- Das private Video `w8rmz73iY8g` (Nino de Angelo & Jenice) ist aus „Schlager“ und „Schlager 2024–2026“ gelöscht, im Repo **und** in den am Handy
+  bearbeiteten Listen (Firebase `yt/listen`). Bearbeitete Listen gehen dem Repo vor, eine Änderung nur in `yt_playlists.json` wirkt dort nicht.
+
 Neu 24. Dezember 2026: **Christbaum-Film** im Vollbild mit Ton (1:30, 1920 × 1080).
 - Datei nur auf dem W1: `~/raetsel-test/city-christbaum-2026-v2.mp4` (seit 25.12.: der Baum beleuchtet Boden, Wand und Kästchen). Code: `runChristbaumState` in `index.html`, spielt über `weihnachtsVideoStart`.
 - Zweimal pro Durchlauf **bis auf Widerruf** (Betreiber 25.12.2026): `CHRISTBAUM_EXTRA_INDEX` 8.9 vor den Musik-Slides und
@@ -389,7 +401,7 @@ Einträge mit `passt: true`), Radio-Mix zeigt 20 Titel + „10 weitere laden“,
 - **Supervisor-Fehler behoben:** Mix-Zwischenspeicher gab einen 16er-Zusatzmix als 40er-Hauptmix zurück (`mix_gemerkt` merkt jetzt
   die angefragte Anzahl).
 
-**Offen:** privates Video `w8rmz73iY8g` in einer Playlist (yt-dlp-Fehler alle paar Minuten); „Bild … Requested format is not
+**Offen:** „Bild … Requested format is not
 available“ bei einzelnen Videos (alt).
 
 ## 26.11.2026: Emoji Bilderrätsel als Slot, Übergänge ohne Aufblitzen (Windows-Sitzung)

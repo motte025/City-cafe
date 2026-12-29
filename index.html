@@ -9627,6 +9627,27 @@
                          titel: [davor.kuenstler, davor.songtitel].filter(Boolean).join(' - ') });
         }
 
+        // Gesperrte Videos (29.12.2026): der Supervisor meldet in window.nlGesperrt, was YouTube
+        // nicht mehr ausliefert (privat, geloescht). Schon vor ihrem Auftritt aus Schlange und Mix
+        // nehmen - sonst stand die Musik jedes Mal gut 30 s, bis der naechste Song kam.
+        function ytmIstGesperrt(e) {
+            return !!(e && e.videoId && Array.isArray(window.nlGesperrt) && window.nlGesperrt.includes(e.videoId));
+        }
+        function ytmGesperrteRaus() {
+            if (!Array.isArray(window.nlGesperrt) || !window.nlGesperrt.length) return;
+            ytm.eintraege.filter(ytmIstGesperrt).forEach(e => {
+                ytm = YTW.entfernen(ytm, e.id);
+                if (nlFernVerb) YT_REMOTE_NET.warteschlangeEntfernen(nlFernVerb, NL_FERN_RAUM, e.id).catch(() => {});
+                window.nlFehlerMelden('Musik', 'Video gesperrt, übersprungen: ' + (e.titel || e.videoId));
+            });
+            const mix = (ytm.radio && ytm.radio.titel) || [];
+            if (mix.some(ytmIstGesperrt)) {
+                ytm.radio = Object.assign({}, ytm.radio, { titel: mix.filter(t => !ytmIstGesperrt(t)) });
+                ytmRadioMelden();
+            }
+            if (ytmIstGesperrt(ytm.fix)) ytm.fix = null;
+        }
+
         // Musik vorbei: zurueck in die Rotation, alles wie vorher.
         function ytmBeenden() {
             ytmDartErlaubt = false;
@@ -10100,6 +10121,7 @@
             }
 
             if (ytmAktiv() && !ytmSpielPause) {
+                ytmGesperrteRaus();
                 const naechste = YTW.vorschau(ytm, 13, Date.now(), { radioMaxMin: YT_RADIO_MAX_MIN });
                 // Die naechsten 13 (bis 07.12.2026: 3) schon im Voraus messen lassen (Supervisor: Intro, Ende, Anhebung)
                 window.nlMusikAnalyse = naechste.map(t => t.videoId).filter(Boolean);
@@ -10127,9 +10149,10 @@
                 try { dartAbend = dartAbendAktiv() || dartAnheizerAktiv(); } catch (e) {}
                 if ((dartAbend && !ytmDartErlaubt) || (!nlAktiv && mediaStateIndex !== NL_SLOT_INDEX && !nlFern)) {
                     ytmBeenden();
-                } else if (nlAktiv && ytmEmbedFehlerTs > ytmLetzterStart && Date.now() - ytmLetzterStart > 30000
+                } else if (nlAktiv && ((ytmEmbedFehlerTs > ytmLetzterStart && Date.now() - ytmLetzterStart > 30000)
+                                       || (ytmIstGesperrt(ytm.jetzt) && Date.now() - ytmLetzterStart > 1000))
                            && !(window.nlMpvStand && ytm.jetzt && window.nlMpvStand.videoId === ytm.jetzt.videoId)) {
-                    // Embed darf nicht, und mpv spielt nach 30 s auch nicht: Song ueberspringen.
+                    // Embed darf nicht, und mpv spielt nach 30 s auch nicht (gesperrt: sofort): Song ueberspringen.
                     ytmWeiter();
                 } else if (!nlAktiv && Date.now() - ytmLetzterStart > 8000) {
                     // Slot nicht zu sehen, obwohl Musik laufen soll (z. B. YouTube-

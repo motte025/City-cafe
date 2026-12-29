@@ -1670,6 +1670,21 @@ def server_antwortet(url, frist=3.0):
     return ok
 
 
+# Gesperrte Videos (29.12.2026): privat gestellt, geloescht oder hier nicht freigegeben. Die TV-Seite nimmt
+# sie aus der Schlange (window.nlGesperrt) - vorher wartete sie bei jedem Durchlauf 30 s ohne Musik.
+# Nur eindeutige Meldungen: Bot-Sperre, Drosselung ("try again later") und Netzfehler zaehlen nicht.
+GESPERRT = {}              # videoId -> wann YouTube das zuletzt gemeldet hat
+GESPERRT_GILT = 6 * 3600   # danach zaehlt es erst wieder, wenn YouTube es erneut meldet
+GESPERRT_MELDUNG = re.compile(r"video is private|private video|video has been removed|video is no longer available"
+                              r"|not made this video available in your country|blocked it (in your country|on copyright)", re.I)
+
+
+def gesperrt_jetzt():
+    """videoIds fuer die TV-Seite. Liegen Bild und Ton auf der Platte, spielt der Song trotzdem."""
+    return [v for v, seit in list(GESPERRT.items())
+            if time.time() - seit < GESPERRT_GILT and not (bild_datei(v) and ton_datei(v))]
+
+
 def resolve(video_id, fmt=FORMAT, sortierung=None, vorab=False):
     """Wie _resolve_netz; Musik (sortierung gesetzt): liefert YouTube keine Adresse, aber Bild UND Ton
     liegen auf der Platte, von dort spielen (20.12.2026: YouTube-Bot-Sperre "Sign in to confirm
@@ -1729,6 +1744,7 @@ def _resolve_einmal(video_id, fmt=FORMAT, sortierung=None, vorab=False):
             except ValueError:
                 pass
         if urls:
+            GESPERRT.pop(video_id, None)
             if sortierung:
                 quali = next((l[6:] for l in zeilen if l.startswith("QUALI ")), "?")
                 log(f"Qualitaet {video_id}: {quali}")
@@ -1744,6 +1760,11 @@ def _resolve_einmal(video_id, fmt=FORMAT, sortierung=None, vorab=False):
             if time.time() >= YT_GEBREMST["bis"]:
                 log(f"YouTube bremst - {YT_BREMSE_PAUSE // 60} min kein Vormessen/Vorladen")
             YT_GEBREMST["bis"] = time.time() + YT_BREMSE_PAUSE
+            break
+        if GESPERRT_MELDUNG.search(out.stderr):
+            if video_id not in GESPERRT:
+                log(f"Video gesperrt ({video_id}) - die TV-Seite ueberspringt es")
+            GESPERRT[video_id] = time.time()
             break
     return None
 
@@ -3751,8 +3772,29 @@ def stille_von_platte(vid):
         return False
     if not d.get("abgleich") and alter > STILLE_OHNE_ABGLEICH_TAGE * 86400:
         return False
-    STILLE[vid] = {k: d.get(k) for k in ("anfang", "einsatz", "ende", "gain", "limiter", "abgleich")}
+    STILLE[vid] = {k: d.get(k) for k in ("anfang", "einsatz", "ende", "gain", "limiter", "abgleich", "lufs")}
     return True
+
+
+# Gescheiterte Lautheits-Messung (29.12.2026): sie wurde als "0 dB" gespeichert und galt fuer immer -
+# S.T.S. "Fuerstenfeld" lief dadurch seit 21.10. 7 dB zu leise, Christin Stark "Kleine Melodie" 7 dB zu laut.
+# Seither steht der Messwert selbst dabei ("lufs"). 0 dB ohne Messwert heisst: noch nicht gemessen
+# (auch alle alten Eintraege, einmalig) - dann wird nur die Lautheit nachgeholt, Intro und Ende bleiben.
+STILLE_SPERRE = threading.Lock()
+STILLE_MISST = set()       # videoIds, die gerade gemessen werden
+STILLE_VERSUCH = {}        # videoId -> Beginn des letzten Versuchs
+STILLE_NOCHMAL = 600       # Sekunden bis zum naechsten Versuch
+
+
+def laut_fehlt(vid):
+    e = STILLE.get(vid) or {}
+    return "gain" in e and e.get("lufs") is None and not e.get("gain") and not e.get("limiter")
+
+
+def messung_offen(vid):
+    """Schon einmal versucht, aber Pegel oder Lautheit fehlen - und jetzt wieder dran?"""
+    return (vid in STILLE and vid not in STILLE_MISST and ("gain" not in STILLE[vid] or laut_fehlt(vid))
+            and time.time() - STILLE_VERSUCH.get(vid, 0) >= STILLE_NOCHMAL)
 
 
 def stille_speichern(vid):
@@ -3768,8 +3810,43 @@ def stille_speichern(vid):
 
 
 def stille_messen(vid, audio_url, laenge):
-    if vid in STILLE or not audio_url or stille_von_platte(vid):
+    if not audio_url:
         return
+    with STILLE_SPERRE:
+        if vid in STILLE_MISST or ((vid in STILLE or stille_von_platte(vid)) and not messung_offen(vid)):
+            return
+        STILLE_MISST.add(vid)
+        STILLE_VERSUCH[vid] = time.time()
+    try:
+        if laut_fehlt(vid):
+            lautheit_nachholen(vid, audio_url)
+        else:
+            _stille_messen(vid, audio_url, laenge)
+    finally:
+        STILLE_MISST.discard(vid)
+
+
+def lautheit(vid, audio_url):
+    """anhebung() mit dem Ton von der Platte, sonst aus dem Netz -> (gain, limiter, lufs) oder None."""
+    for quelle in dict.fromkeys((ton_datei(vid) or audio_url, audio_url)):
+        laut = anhebung(quelle, vid)
+        if laut:
+            return laut
+    return None
+
+
+def lautheit_nachholen(vid, audio_url):
+    laut = lautheit(vid, audio_url)
+    if not laut:
+        return
+    gain, limiter, lufs = laut
+    STILLE[vid] = {**STILLE[vid], "gain": gain, "limiter": limiter, "lufs": lufs}
+    stille_speichern(vid)
+    log(f"Lautheit nachgemessen {vid}: {lufs:.1f} LUFS, {gain:+.1f} dB"
+        + (f", Limiter +{limiter:.1f} dB" if limiter else ""))
+
+
+def _stille_messen(vid, audio_url, laenge):
     STILLE[vid] = {"anfang": 0.0, "ende": None}
     laenge = float(laenge or 0)
     kopf = pegel_messen(["-t", "90", "-i", audio_url])
@@ -3852,16 +3929,18 @@ def stille_messen(vid, audio_url, laenge):
                 ende = s_ende
         elif s_ende - 10 > bis:
             ende = s_ende - 10
-    gain, limiter = anhebung(audio_url)
+    laut = lautheit(vid, audio_url)
+    gain, limiter, lufs = laut or (0.0, 0.0, None)
     STILLE[vid] = {"anfang": round(anfang, 2), "einsatz": round(einsatz, 2),
                    "ende": round(ende, 2) if ende else None, "gain": gain,
-                   "limiter": limiter, "abgleich": bool(abgl)}
+                   "limiter": limiter, "abgleich": bool(abgl), "lufs": lufs}
     stille_speichern(vid)
     log(f"Intro/Ausklang {vid}: normal {normal:.0f} dB, Start {anfang:.1f}s "
         + (f"(volle Musik ab {einsatz:.1f}s) " if einsatz - anfang >= 1 else "")
         + (f"(Studio-Abgleich, Guete {abgl['guete']:.2f}), " if abgl else f"(erlaubt {erlaubt:.0f}s), ") +
         f"Ende {('%.1fs' % ende) if ende else '-'} (Laenge {laenge:.0f}s)"
-        + (f", Lautheit {gain:+.1f} dB" if gain else "") + (f", Limiter +{limiter:.1f} dB" if limiter else ""))
+        + (f", Lautheit {gain:+.1f} dB" if gain else "") + (f", Limiter +{limiter:.1f} dB" if limiter else "")
+        + ("" if laut else ", Lautheit fehlt noch"))
 
 
 # Alle Songs auf dieselbe Hoerlautstaerke (Wunsch 16.10.2026): feste Verstaerkung je
@@ -3885,9 +3964,11 @@ ABSENKUNG_MAX_DB = 15.0    # ... bzw. absenken
 GAIN_RESERVE_DB = 1.0      # Abstand der lautesten Spitze zu 0 dBFS
 
 
-def anhebung(audio_url):
-    """-> (gain, limiter): dB, um die der Song ohne Limiter angehoben (+) oder abgesenkt (-)
-    wird, und wie viel der Limiter zusaetzlich anheben darf (0 bis LIMITER_MAX_DB)."""
+def anhebung(audio_url, vid=""):
+    """-> (gain, limiter, lufs): dB, um die der Song ohne Limiter angehoben (+) oder abgesenkt (-)
+    wird, wie viel der Limiter zusaetzlich anheben darf (0 bis LIMITER_MAX_DB) und die gemessene
+    Lautheit. None, wenn die Messung scheitert (Grund im Log)."""
+    aus = None
     try:
         aus = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", audio_url, "-vn",
                               "-af", "ebur128=peak=sample:framelog=verbose", "-f", "null", "-"],
@@ -3895,10 +3976,13 @@ def anhebung(audio_url):
         summe = aus.stderr[aus.stderr.rfind("Summary:"):]
         lufs = float(re.search(r"I:\s*(-?[\d.]+) LUFS", summe).group(1))
         spitze = float(re.search(r"Peak:\s*(-?[\d.]+) dBFS", summe).group(1))
-    except (OSError, subprocess.TimeoutExpired, AttributeError, ValueError):
-        return 0.0, 0.0
+    except (OSError, subprocess.TimeoutExpired, AttributeError, ValueError) as e:
+        zeilen = aus.stderr.strip().splitlines() if aus else []
+        grund = re.sub(r"https?://\S+", "<Adresse>", zeilen[-1])[-160:] if zeilen else type(e).__name__
+        log(f"Lautheit {vid}: Messung gescheitert ({grund}) - wird wiederholt")
+        return None
     if lufs < -60:             # (fast) stumm - nichts anheben
-        return 0.0, 0.0
+        return 0.0, 0.0, lufs
     wunsch = LAUT_ZIEL_LUFS - lufs
     limiter = 0.0
     if wunsch > 0:
@@ -3908,7 +3992,7 @@ def anhebung(audio_url):
             limiter = round(min(rest, LIMITER_MAX_DB), 1)
     else:
         gain = max(wunsch, -ABSENKUNG_MAX_DB)
-    return (round(gain, 1) if abs(gain) >= 0.5 else 0.0), limiter
+    return (round(gain, 1) if abs(gain) >= 0.5 else 0.0), limiter, lufs
 
 
 def gain_von(vid):
@@ -5076,10 +5160,14 @@ def main():
         # Titel kurz vor Schluss umgestellt, liegen die Werte so meist schon vor.
         if musik and not (analyse_arbeiter is not None and analyse_arbeiter.is_alive()):
             offen = [str(v) for v in (state.get("analyse") or [])[:ANALYSE_VORAUS]
-                     if re.fullmatch(r"[A-Za-z0-9_-]{11}", str(v)) and str(v) not in STILLE
+                     if re.fullmatch(r"[A-Za-z0-9_-]{11}", str(v))
+                     and (str(v) not in STILLE or messung_offen(str(v)))
                      and time.time() - failed.get(str(v), 0) >= RETRY_FAILED_AFTER]
             if offen:
                 def analyse_lauf(vid=offen[0]):
+                    if stille_von_platte(vid) and laut_fehlt(vid) and ton_datei(vid):
+                        stille_messen(vid, ton_datei(vid), None)   # nur die Lautheit fehlt: geht ohne YouTube
+                        return
                     urls = resolve(vid, "bestaudio", "abr", vorab=True)
                     if urls:
                         ton_laden(vid, urls[0])        # Ton schon Minuten vorher auf die Platte
@@ -5314,10 +5402,16 @@ def main():
             offen = [v for v in vormessen["liste"]
                      if (not os.path.exists(spur_datei(v)) or (takt_moeglich() and not os.path.exists(takt_datei(v))
                                                                 and time.time() - TAKT_FEHL.get(v, 0) >= 6 * 3600)
-                         or not stille_von_platte(v))
+                         or not stille_von_platte(v) or messung_offen(v))
                      and time.time() - vormessen["fehl"].get(v, 0) >= 6 * 3600]
             if offen:
                 def vormess_lauf(vid=offen[0], rest=len(offen), gesamt=len(vormessen["liste"])):
+                    if messung_offen(vid) and laut_fehlt(vid) and ton_datei(vid):
+                        stille_messen(vid, ton_datei(vid), None)   # nur die Lautheit fehlt: geht ohne YouTube
+                        if laut_fehlt(vid):
+                            vormessen["fehl"][vid] = time.time()   # in 6 h noch einmal
+                        vormessen["naechste"] = time.time() + pause
+                        return
                     urls = resolve(vid, "bestaudio", "abr", vorab=True)
                     if not urls:
                         vormessen["fehl"][vid] = time.time()
@@ -5333,11 +5427,11 @@ def main():
                         if not os.path.exists(spur_datei(vid)) or (takt_moeglich() and not os.path.exists(takt_datei(vid))):
                             spur_messen(vid, quelle, urls[2])
                             SPUREN.pop(vid, None)      # nur auf die Platte, nicht im Speicher sammeln
-                        if not stille_von_platte(vid):
+                        if not stille_von_platte(vid) or messung_offen(vid):
                             if "gain" not in (STILLE.get(vid) or {}):
                                 STILLE.pop(vid, None)  # halbe Messung (Platzhalter) verwerfen
                             stille_messen(vid, quelle, urls[2])
-                            if not stille_von_platte(vid):
+                            if not stille_von_platte(vid) or laut_fehlt(vid):
                                 vormessen["fehl"][vid] = time.time()   # in 6 h noch einmal
                     finally:
                         if ordner:
@@ -5949,6 +6043,7 @@ def main():
                          f"window.djExternLaeuft = {'true' if dj_laeuft else 'false'}; "
                          f"window.nlTonGain = {ton_gain}; window.nlStudioKurz = {dj_kurz}; "
                          f"window.nlMpvStand = {mpv_stand}; window.nlMpvStandZeit = Date.now(); "
+                         f"window.nlGesperrt = {json.dumps(gesperrt_jetzt())}; "
                          f"window.nlWarnung = {json.dumps(WARNUNG) if WARNUNG else 'null'}; 1")
             except (OSError, ValueError, ConnectionError):
                 pass
