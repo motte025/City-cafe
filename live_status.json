@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-30T10:17:45Z",
+  "checked_at": "2026-12-30T10:32:45Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "MIX MISSION TAG 8 - MAGIC.MADE.BY.R",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "juliaonair",
       "name": "JULIAONAIR",
       "title": "♥ RAVE FEST ♥ !socials !kofi ♥ (🇩🇪/🇬🇧) !ahead !ZuGutschein",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "MIX MISSION TAG 8 - SAUDADE",
       "game": "DJs"
     },
     {
