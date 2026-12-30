@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T16:57:45Z",
+  "checked_at": "2026-12-30T17:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -27,6 +27,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Heute Ruhig? Endspurt 2026 <3 !release !party !kalender",
       "game": "DJs"
     }
   ]
