@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-30T10:47:45Z",
+  "checked_at": "2026-12-30T11:07:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
-      "title": "MIX MISSION TAG 8 - MAGIC.MADE.BY.R",
+      "title": "MIX MISSION TAG 8 - Theologos",
       "game": "DJs"
     },
     {
@@ -20,6 +20,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "jenniferleedj",
+      "name": "JenniferLeeDj",
+      "title": "🔥CLOSING OUT 2026 WITH BANGERS ONLY  | TECH HOUSE  | VIBES ARE HERE!!!🔥!huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
       "game": "DJs"
     }
   ]
