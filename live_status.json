@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T11:22:46Z",
+  "checked_at": "2026-12-30T11:37:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,6 +17,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "jenniferleedj",
       "name": "JenniferLeeDj",
       "title": "🔥CLOSING OUT 2026 WITH BANGERS ONLY  | TECH HOUSE  | VIBES ARE HERE!!!🔥!huambo !socials @jenniferleedj | Gaming & IRL @jenniferleelive",
@@ -24,9 +31,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Brettwoch<3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     }
   ]
