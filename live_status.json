@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-30T18:57:45Z",
+  "checked_at": "2026-12-30T19:12:45Z",
   "live": [
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
-      "title": "MIX MISSION TAG 8 - CAROLINKA",
+      "title": "MIX MISSION TAG 8 - ARTIFEX",
       "game": "DJs"
     },
     {
@@ -24,13 +24,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "Wish A Song - End-Of-The-Year Marathon 8/13 - !wunschbox !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
@@ -41,6 +34,13 @@
       "channel": "bendybusdriver",
       "name": "BendyBusDriver",
       "title": "💫 🎄 Electric Emotions 5 Year Anniversary🎄 next: @Delta__DJ 💫 !charity !charity 2 ty @ParanoidAndroidz",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
