@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T17:22:45Z",
+  "checked_at": "2026-12-31T17:32:49Z",
   "live": [
     {
       "platform": "twitch",
@@ -38,6 +38,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "Die große Silvesterparty mit Ramona! - End-Of-The-Year Marathon 8/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
@@ -45,9 +52,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "djmikemorino",
-      "name": "DJMikeMorino",
-      "title": "Die große Silvesterparty mit Ramona! - End-Of-The-Year Marathon 8/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "🎉 🎆 SILVESTER 2026 - 80s I 90s I Charts I House I Dance I Party 🎆 !Emp !Medizen !Winter !Shakes !Holy !PlayT !Shop !Socials",
       "game": "DJs"
     }
   ]
