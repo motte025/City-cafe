@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T18:22:46Z",
+  "checked_at": "2026-12-31T18:32:46Z",
   "live": [
     {
       "platform": "twitch",
@@ -69,6 +69,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "l4uchm3ld3r",
+      "name": "L4uchm3ld3r",
+      "title": "Moinzeen! Just-Mixing! Come in and enjoy! @l4uchsw0rld Zweitkanal für gaming, just chatting etc.",
       "game": "DJs"
     }
   ]
