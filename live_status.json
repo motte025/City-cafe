@@ -1,13 +1,6 @@
 {
-  "checked_at": "2026-12-31T11:17:46Z",
+  "checked_at": "2026-12-31T11:32:45Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "juliaonair",
-      "name": "JULIAONAIR",
-      "title": "♥ LAST RAVE in 2026 ♥ !socials !kofi ♥ (🇩🇪/🇬🇧) !ahead !ZuGutschein",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
@@ -17,9 +10,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "bruebie",
-      "name": "Bruebie",
-      "title": "Jahresfinale 2026 | Musik | 14 Uhr  @Sintica Event | Neujahr ab 9 Uhr live! !Pchm !Socials  #Werbung",
+      "channel": "juliaonair",
+      "name": "JULIAONAIR",
+      "title": "♥ LAST RAVE in 2026 ♥ !socials !kofi ♥ (🇩🇪/🇬🇧) !ahead !ZuGutschein",
       "game": "DJs"
     },
     {
@@ -31,9 +24,23 @@
     },
     {
       "platform": "twitch",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "Jahresfinale 2026 | Musik | 14 Uhr  @Sintica Event | Neujahr ab 9 Uhr live! !Pchm !Socials  #Werbung",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "XXL SILVESTER PARTY 2026/2027 - All Music Genres",
       "game": "DJs"
     }
   ]
