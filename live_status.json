@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T19:57:45Z",
+  "checked_at": "2026-12-31T20:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,16 +24,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "HAPPY NEW YEAR !!!!!!!!",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "XXL SILVESTER PARTY 2026/2027 - All Music Genres",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "XXL SILVESTER PARTY 2026/2027 - All Music Genres",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "HAPPY NEW YEAR !!!!!!!!",
       "game": "DJs"
     },
     {
@@ -83,6 +83,13 @@
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "Die große Silvesterparty mit Ramona! - End-Of-The-Year Marathon 8/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
