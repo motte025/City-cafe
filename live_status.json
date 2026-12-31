@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T17:02:45Z",
+  "checked_at": "2026-12-31T17:12:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -41,6 +41,13 @@
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "Die große Silvesterparty mit Ramona! - End-Of-The-Year Marathon 8/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "ailenax",
+      "name": "Ailenax",
+      "title": "💥SILVESTER💥STREAM💥 | !train | !shop | !werbung",
       "game": "DJs"
     }
   ]
