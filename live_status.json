@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T19:02:45Z",
+  "checked_at": "2026-12-31T19:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -12,7 +12,7 @@
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
-      "title": "MIX MISSION l TAG 9 l SILVESTERSPECIAL l YAKAMI YUMI @yakamiyumi",
+      "title": "MIX MISSION l TAG 9 l SILVESTERSPECIAL l DEVN6 @devn6_official",
       "game": "DJs"
     },
     {
@@ -52,23 +52,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "dj_maaho",
-      "name": "DJ_Maaho",
-      "title": "✨ SILVESTER PARTY - Mixed into 2027 | !tip ✨",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmikemorino",
-      "name": "DJMikeMorino",
-      "title": "Die große Silvesterparty mit Ramona! - End-Of-The-Year Marathon 8/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "l4uchm3ld3r",
-      "name": "L4uchm3ld3r",
-      "title": "Moinzeen! Just-Mixing! Come in and enjoy! @l4uchsw0rld Zweitkanal für gaming, just chatting etc.",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "HAPPY NEW YEAR !!!!!!!!",
       "game": "DJs"
     },
     {
@@ -80,16 +66,30 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "dj_maaho",
+      "name": "DJ_Maaho",
+      "title": "✨ SILVESTER PARTY - Mixed into 2027 | !tip ✨",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "HAPPY NEW YEAR !!!!!!!!",
+      "channel": "l4uchm3ld3r",
+      "name": "L4uchm3ld3r",
+      "title": "Moinzeen! Just-Mixing! Come in and enjoy! @l4uchsw0rld Zweitkanal für gaming, just chatting etc.",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmikemorino",
+      "name": "DJMikeMorino",
+      "title": "Die große Silvesterparty mit Ramona! - End-Of-The-Year Marathon 8/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
