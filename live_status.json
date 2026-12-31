@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-31T03:12:45Z",
+  "checked_at": "2026-12-31T03:27:45Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "lionastone",
       "name": "LionaStone",
       "title": "SPACE LIONS NYE EVE TECHNO FT @chazz",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
