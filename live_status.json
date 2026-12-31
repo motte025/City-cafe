@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T09:07:45Z",
+  "checked_at": "2026-12-31T09:22:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -10,16 +10,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "bruebie",
+      "name": "Bruebie",
+      "title": "Jahresfinale 2026 | Musik | 14 Uhr Sintica Event | Neujahr ab 9 Uhr live! !Pchm !Socials  #Werbung",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "bruebie",
-      "name": "Bruebie",
-      "title": "Jahresfinale 2026 | Musik | 14 Uhr Sintica Event | Neujahr ab 9 Uhr live! !Pchm !Socials  #Werbung",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
