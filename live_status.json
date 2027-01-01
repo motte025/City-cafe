@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T17:02:45Z",
+  "checked_at": "2027-01-01T17:12:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -27,6 +27,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anastasia_rose_official",
+      "name": "Anastasia_Rose_Official",
+      "title": "Deine Silvesterparty 2.0... Mit Ani und Jenny <3 #2027",
       "game": "DJs"
     }
   ]
