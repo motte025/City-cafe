@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T01:07:46Z",
+  "checked_at": "2027-01-01T01:22:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "nyybeats",
+      "name": "NyyBeats",
+      "title": "🔥♡ RANIEST HAPPY NEW YEARS. LAST EVIL SMOL POP UP OF 2026!!! 🔥 !tip !yt !mods !mercy",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "deejayfamily",
       "name": "DEEJAYFAMILY",
       "title": "XXL SILVESTER PARTY 2026/2027 - All Music Genres",
@@ -31,23 +38,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "popp_ccorn",
-      "name": "popp_ccorn",
-      "title": "꧁Music is life...thats why our Hearts have beatz!!! Let´s gooo 18+ !StreamerPotion꧂",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "nyybeats",
-      "name": "NyyBeats",
-      "title": "🔥♡ RANIEST HAPPY NEW YEARS. LAST EVIL SMOL POP UP OF 2026!!! 🔥 !tip !yt !mods !mercy",
       "game": "DJs"
     }
   ]
