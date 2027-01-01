@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T20:32:45Z",
+  "checked_at": "2027-01-01T20:42:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -31,23 +31,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "Happy New Year - Retro Day - Best of 80s/70s/60s - Live aus Studio 1",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "djmikemorino",
       "name": "DJMikeMorino",
       "title": "80s /90s /2000s! - End-Of-The-Year Marathon 10/13 - !single !goal !dono !bilder !merch !bitalerts #ZusammenGehtMehr",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     },
     {
@@ -56,6 +42,13 @@
       "name": "Anjuna",
       "title": "Above & Beyond Group Therapy with the Best of 2026 - Part 2",
       "game": "Music"
+    },
+    {
+      "platform": "twitch",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
     },
     {
       "platform": "twitch",
