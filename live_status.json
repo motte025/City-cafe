@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T02:12:45Z",
+  "checked_at": "2027-01-01T02:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -34,6 +34,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "lionastone",
+      "name": "LionaStone",
+      "title": "DOPAMINE MACHINE: NYE 2027 LAUNCH SEQUENCE // SPACE LIONS RAVE",
       "game": "DJs"
     }
   ]
