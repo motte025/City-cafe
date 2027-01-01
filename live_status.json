@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T19:02:45Z",
+  "checked_at": "2027-01-01T19:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -49,6 +49,13 @@
       "name": "Anjuna",
       "title": "Above & Beyond Group Therapy with the Best of 2026 - Part 2",
       "game": "Music"
+    },
+    {
+      "platform": "twitch",
+      "channel": "miss_winter_dj",
+      "name": "Miss_Winter_dj",
+      "title": "Hands Up und Classics heute ***",
+      "game": "DJs"
     }
   ]
 }
