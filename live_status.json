@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T13:07:45Z",
+  "checked_at": "2027-01-01T13:22:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -10,16 +10,16 @@
     },
     {
       "platform": "twitch",
-      "channel": "musikinfection",
-      "name": "MusikInfection",
-      "title": "🧬 Mutation Sequence Active",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "Happy New Year - Retro Day - Best of 80s/70s/60s - Live aus Studio 1",
       "game": "DJs"
     },
     {
       "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "Happy New Year - Retro Day - Best of 80s/70s/60s - Live aus Studio 1",
+      "channel": "musikinfection",
+      "name": "MusikInfection",
+      "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
     }
   ]
