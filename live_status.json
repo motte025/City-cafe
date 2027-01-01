@@ -1,18 +1,18 @@
 {
-  "checked_at": "2027-01-01T15:22:45Z",
+  "checked_at": "2027-01-01T15:37:45Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "deejayfamily",
-      "name": "DEEJAYFAMILY",
-      "title": "Happy New Year - Retro Day - Best of 80s/70s/60s - Live aus Studio 1",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "sunshineliveradio",
       "name": "sunshineliveradio",
       "title": "MIX MISSION 2026 | TAG 10 | NATURE ONE",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "deejayfamily",
+      "name": "DEEJAYFAMILY",
+      "title": "Happy New Year - Retro Day - Best of 80s/70s/60s - Live aus Studio 1",
       "game": "DJs"
     },
     {
