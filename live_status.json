@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T08:12:45Z",
+  "checked_at": "2027-01-01T08:27:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,13 +17,6 @@
     },
     {
       "platform": "twitch",
-      "channel": "lionastone",
-      "name": "LionaStone",
-      "title": "DOPAMINE MACHINE: NYE 2027 LAUNCH SEQUENCE // SPACE LIONS RAVE",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
       "channel": "bruebie",
       "name": "Bruebie",
       "title": "Frohes Neues! HUI MUSIK ? !Pchm !Socials  #Werbung",
@@ -34,6 +27,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "lionastone",
+      "name": "LionaStone",
+      "title": "DOPAMINE MACHINE: NYE 2027 LAUNCH SEQUENCE // SPACE LIONS RAVE",
       "game": "DJs"
     }
   ]
