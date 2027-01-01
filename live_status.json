@@ -1,13 +1,6 @@
 {
-  "checked_at": "2027-01-01T10:42:45Z",
+  "checked_at": "2027-01-01T10:57:45Z",
   "live": [
-    {
-      "platform": "twitch",
-      "channel": "chazz",
-      "name": "CHAZZ",
-      "title": "🎆 HAPPY NEW YEAR!!! 🎇 Adios 2026 👋 FIRST AMERICAN NEW YEARS! | !bonus !tier3 !patreon !youtube !tip",
-      "game": "DJs"
-    },
     {
       "platform": "twitch",
       "channel": "bruebie",
@@ -20,6 +13,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "tschessy",
+      "name": "Tschessy",
+      "title": "Frohes Neues Jahr! | Techno, Mainstage und so | !LogitechG | !holy | #Werbung",
       "game": "DJs"
     }
   ]
