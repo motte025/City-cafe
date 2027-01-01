@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T16:07:46Z",
+  "checked_at": "2027-01-01T16:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "colaway",
+      "name": "Colaway",
+      "title": "LETS ROCK 2027 🔥 HARDSTYLE & HARD TECHNO | LAST RAVE OF 2026",
       "game": "DJs"
     }
   ]
