@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T02:42:45Z",
+  "checked_at": "2027-01-01T02:57:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -24,6 +24,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "chazz",
+      "name": "CHAZZ",
+      "title": "🎆 HAPPY NEW YEAR!!! 🎇 Adios 2026 👋 FIRST AMERICAN NEW YEARS! |  ! PP PUSHIN 202/300  | !bonus !tier3 !patreon !youtube",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "lionastone",
       "name": "LionaStone",
       "title": "DOPAMINE MACHINE: NYE 2027 LAUNCH SEQUENCE // SPACE LIONS RAVE",
@@ -34,13 +41,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "chazz",
-      "name": "CHAZZ",
-      "title": "🎆 HAPPY NEW YEAR!!! 🎇 Adios 2026 👋 FIRST AMERICAN NEW YEARS! |  ! PP PUSHIN 202/300  | !bonus !tier3 !patreon !youtube",
       "game": "DJs"
     }
   ]
