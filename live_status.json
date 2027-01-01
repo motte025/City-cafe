@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T20:42:45Z",
+  "checked_at": "2027-01-01T20:57:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -38,17 +38,17 @@
     },
     {
       "platform": "twitch",
-      "channel": "anjuna",
-      "name": "Anjuna",
-      "title": "Above & Beyond Group Therapy with the Best of 2026 - Part 2",
-      "game": "Music"
-    },
-    {
-      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
       "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "anjuna",
+      "name": "Anjuna",
+      "title": "Above & Beyond Group Therapy with the Best of 2026 - Part 2",
+      "game": "Music"
     },
     {
       "platform": "twitch",
