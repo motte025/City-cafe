@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T10:52:45Z",
+  "checked_at": "2027-01-02T11:07:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -20,6 +20,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "linaaarr",
+      "name": "Linaaarr",
+      "title": "Happy New Year ! 2027 !<3 - !dc !peepo !linktree !shop",
       "game": "DJs"
     }
   ]
