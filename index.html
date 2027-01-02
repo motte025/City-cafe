@@ -3968,6 +3968,7 @@
 
         // W1: Weihnachtsfilm und Feuerwerksplakat sind eine durchgehende MP4.
         // Einmal vor den festen Plakaten. Fehlende Datei oder Abbruch blockiert nie die Rotation.
+        const WEIHNACHTSFILM_AN = false; // Januar 2027: kein Dezemberfilm im laufenden Programm.
         let weihnachtsVideo = null;
         function weihnachtsVideoStopp() {
             const v = weihnachtsVideo;
@@ -3987,7 +3988,7 @@
         function weihnachtsVideoStart(weiter, datei = 'city-weihnachten-2026.mp4', mitTon = false) {
             const q = new URLSearchParams(location.search);
             if (NL_FERN_RAUM !== 'city-cafe' || q.get('kiosk') !== '1' || SPARSTUFE >= 3 ||
-                q.get('weihnacht') === '0' || rotationIsPaused) return weiter();
+                q.get('weihnacht') === '0' || rotationIsPaused || !WEIHNACHTSFILM_AN) return weiter();
             const buhne = document.getElementById('dashboard-scaler');
             if (!buhne) return weiter();
             const v = document.createElement('video');
@@ -4046,7 +4047,7 @@
          * Der Bad-Santa-Film vor den festen Plakaten bleibt. Fehlt die Datei, geht es sofort weiter.
          * Abschalten: CHRISTBAUM_AN = false oder ?christbaum=0.
          */
-        const CHRISTBAUM_AN = true;
+        const CHRISTBAUM_AN = false; // Betreiber 02.01.2027: Dezemberprogramm beendet.
         const CHRISTBAUM_ZWEIMAL = true;
         const CHRISTBAUM_EXTRA_INDEX = 8.9;    // nur bei CHRISTBAUM_ZWEIMAL
         const CHRISTBAUM_SLOT_INDEX = 9.95;    // jeden Durchlauf
@@ -17552,6 +17553,7 @@
         // ab 01.11.2026, hoechstens 2 min) schickt der Supervisor als window.nlRechtsShorts.
         // Stumm - der Ton gehoert der Musik. Ist die Karte verdeckt (Vollbild-Slots, Musik-
         // Widget), laufen nur Fotos, damit kein unsichtbares Video die Box belastet.
+        const RECHTS_SHORTS_SAISON_AN = false; // Alte Advent-/Dezember-Shorts beendet; Drive-Fotos bleiben.
         const RECHTS_SHORTS_ANTEIL = 0.75;
         const rechtsShorts = { player: null, bereit: false, aktuell: null, runde: [], start: 0, wache: null, fehler: 0 };
         // Lange Fotorunde, weil noch keine Liste da war (Seite startet vor dem Supervisor):
@@ -17564,6 +17566,7 @@
             }
         }, 10000);
         function rechtsShortsListe() {
+            if (!RECHTS_SHORTS_SAISON_AN) return [];
             const l = Array.isArray(window.nlRechtsShorts) ? window.nlRechtsShorts : [];
             // Krampus raus (Betreiber 07.12.2026): keine Shorts mit Krampus/Perchten/Teufel im Titel
             return l.filter(v => v && /^[A-Za-z0-9_-]{11}$/.test(v.videoId || '') && (Number(v.dauer) || 0) <= 120
@@ -17726,6 +17729,6 @@
     </script>
 <div id="dart-anheizer" aria-hidden="true"><div class="ah-scheibe"></div><div class="ah-inhalt" id="dart-anheizer-inhalt"></div></div>
 <!-- Weihnachts-Dashboard (20.11.-06.01. von selbst an, ?weihnacht=0 aus): Hintergruende, Deko, Lindi, 3D-Emojis, Laufband -->
-<script src="js/weihnacht.js?v=8-karaoke2027"></script>
+<script src="js/weihnacht.js?v=9-januar2027"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
 (function () {
   const q = new URLSearchParams(location.search).get('weihnacht');
   const jetzt = new Date(), m = jetzt.getMonth() + 1, t = jetzt.getDate();
-  const saison = (m === 11 && t >= 20) || m === 12 || (m === 1 && t <= 6);
+  const saison = (m === 11 && t >= 20) || m === 12; // Betreiber 02.01.2027: ab Januar keine Weihnachtsdeko.
   if (q === '0' || (!saison && q !== '1')) return;
 
   const B = (window.WEIHNACHT_BASIS || 'weihnacht/');

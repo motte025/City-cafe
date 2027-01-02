@@ -2220,3 +2220,10 @@ wieder live gerechnet.
   den YouTube-Player nachbauen (YouTube ist von dort nicht erreichbar). So
   geschehen am 09.10.2026 für QR-Schalter, Playlists 1–4 und Shorts; die
   Skripte liegen nicht im Repo. Das ersetzt nicht die Prüfung auf der Box.
+
+## 02.01.2027, 14:40 – Karaoke/Januar, Fernbedienung und W1
+- Erste Karaoke-Party 2027: Motiv 3 (Retro-Party) ersetzt das Silvesterplakat in der Gäste-/Chef-Fernbedienung, ohne Datum. Live-Commit da27f7cb2, beide Adressen und identische PNG-Bytes geprüft.
+- Motte: Motive 3/4/5 im MPV-Musikfenster, 15 Minuten Abstand, jeweils 15 Sekunden, Musikvideo/Ton laufen im Hintergrund durch. Claude Code entwickelte den separaten Dienst (kiosk/karaoke-poster-overlay.py, .test.py, .service, KARAOKE-PLAKATE.md in lokaler Arbeitskopie City-cafe-karaoke-live-2027). 17 Tests inkl. isoliertem mpv und echten FHD-Bildern am W1 bestanden. Systemdienst karaoke-poster.service installiert und aktiviert, MPV/Supervisor nicht neu gestartet (70313/912 vor und nach Install). Erste Anzeige #3 14:36:02–14:36:17, nächstes Motiv 4; Ton-/Position unverändert fortlaufend, visueller Foto-Nachweis noch offen. Keine Video-/Audio-Downloads. Separate Dateien unter /opt/citycafe/poster, kein Update/Neustart für laufenden MPV.
+- Live-Ticker Commit 4b94df673: elf neue Januar-Meldungen inkl. Karaoke; Ticker direkt am laufenden W1 aktualisiert, MPV gleicher Socket und time-pos 84.24→85.24, pause false, aid 1. Keine Dezember-Markt-/Adventmeldungen mehr.
+- Neu Chef-Link: nur tatsächlicher serverbestätigter Chef teilt Link mit ?chef=1 (öffnet PIN-Anmeldung, keine automatische Rechtevergabe, keine PIN/QR-Kennung im Link). Gast teilt unverändert kurze öffentliche Gäste-Adresse; frischer QR-Scan setzt kein Chef-Gerät. Bestehende Firebase-PIN-Prüfung/Regeln unverändert.
+- Dezemberprogramm beendet: Weihnachts-/Christbaumfilme, Weihnachtsdeko ab Januar und alte Advent-/Dezember-Shorts rechts deaktiviert; Drive-Fotos bleiben. Alte Karaoke-Xmas-Werbung deaktiviert, historische Assets erhalten. Keine Löschung.

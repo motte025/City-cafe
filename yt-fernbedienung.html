@@ -591,7 +591,7 @@
     var RAUM_FEST = EIGENE_ADRESSE || !!(new URLSearchParams(location.search).get('raum') || '').trim();
     var BLOCK = 25;                 // lange Listen in Bloecken von 25 nachladen
     var el = function (id) { return document.getElementById(id); };
-    var verb = null, istChef = false, uhrVersatz = 0;
+    var verb = null, istChef = false, chefTeilenBestaetigt = false, uhrVersatz = 0;
     var jetzt = null, schlange = [], radio = { titel: [] }, listen = {}, status = null;
     var playlists = [];
     // Repo-Playlists plus am Handy selbst erstellte (yt/listen/<nr>, eigen: true)
@@ -840,7 +840,12 @@
     })();
     // Teilen (20.12.2026): laufender Song + Link zu dieser Fernbedienung + wo man ist (Kartenlink).
     // Der Empfaenger sieht "Jetzt" und die Warteschlange, wuenschen kann er erst nach dem Scan im Lokal
-    // (Link ohne QR-Kennung, ohne chef=1). Handy-Teilen-Menue, sonst in die Zwischenablage.
+    // Nur ein vom Server bestaetigter Chef teilt den PIN-Anmeldelink. Niemals QR-Kennung oder PIN weitergeben.
+    function teilenFernbedienungsLink(chef, raum, origin, pfad) {
+        if (chef) return (raum === 'city-cafe' ? 'https://motte025.github.io/City-cafe/yt-fernbedienung.html' : origin + pfad)
+            + '?raum=' + encodeURIComponent(raum) + '&chef=1';
+        return raum === 'city-cafe' ? 'https://citycafe.pages.dev' : origin + pfad + '?raum=' + encodeURIComponent(raum);
+    }
     var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe, Fischlstraße 39, 9020 Klagenfurt');
     // ===== VERANSTALTUNGEN (Betreiber 20.12.2026): hier eintragen, dann zeigen der Jetzt-Reiter (Plakat zwischen
     // Player und Warteschlange) und die Teilen-Nachricht (Plakat als Bild, ohne eigenen Text) sie automatisch -
@@ -893,8 +898,8 @@
         var an = jetzt && jetzt.modus && jetzt.modus !== 'aus' && jetzt.videoId;
         var song = an ? [jetzt.kuenstler, jetzt.songtitel || jetzt.titel].filter(Boolean).join(' – ') : '';
         // City Cafe: kurze eigene Adresse (Cloudflare, 20.12.2026) - auch wenn die Seite noch ueber GitHub offen ist
-        var link = RAUM === 'city-cafe' ? 'https://citycafe.pages.dev'
-            : location.origin + location.pathname + '?raum=' + encodeURIComponent(RAUM);
+        var chefLink = istChef && chefTeilenBestaetigt;
+        var link = teilenFernbedienungsLink(chefLink, RAUM, location.origin, location.pathname);
         var V = veranstaltungJetzt();
         var text = (an ? '🎶 Läuft gerade im City Cafe Klagenfurt:\n' + song : '🍸 Ich bin im City Cafe Klagenfurt')
                  // Betreiber 20.12.2026: Fernbedienung und Karte deutlich getrennt, je mit eigener Zeile
@@ -1179,7 +1184,7 @@
     // angemeldet ist oder einmal mit ?chef=1 geoeffnet wurde (dort liegt die Chef-Anmeldung unter "Mehr").
     var chefGeraet = false;
     try {
-        if (new URLSearchParams(location.search).get('chef')) localStorage.setItem('ytChefGeraet', '1');
+        if (!frischGescannt && new URLSearchParams(location.search).get('chef') === '1') localStorage.setItem('ytChefGeraet', '1');
         chefGeraet = localStorage.getItem('ytChefGeraet') === '1' || localStorage.getItem('ytChef:' + RAUM) === '1';
     } catch (e) {}
     document.body.classList.toggle('chef-geraet', chefGeraet);
@@ -2231,6 +2236,7 @@
     // fuer niemanden lesbar). Klappt das Schreiben, ist das Geraet Chef.
     function chefSetzen(an) {
         istChef = !!an;
+        if (!istChef) chefTeilenBestaetigt = false;
         document.body.classList.toggle('ist-chef', istChef);
         try { localStorage.setItem('ytChef:' + RAUM, istChef ? '1' : ''); if (istChef) localStorage.setItem('ytChefGeraet', '1'); } catch (e) {}
         jetztZeigen();
@@ -2246,12 +2252,14 @@
             // gleicher PIN auch dort Chef, sonst lassen sich Listen nicht bearbeiten.
             if (RAUM !== 'city-cafe') YT_REMOTE_NET.chefAnmelden(verb, 'city-cafe', pin, (navigator.userAgent || '').slice(0, 40)).catch(function () {});
             el('pin').value = '';
+            chefTeilenBestaetigt = true;
             chefSetzen(true);
             melden('👑 Als Chef angemeldet', 'ok');
         }).catch(function () { melden('Falsche PIN', 'nein'); });
     });
     el('abmelden').addEventListener('click', function () {
         if (!verb) return;
+        chefTeilenBestaetigt = false;
         YT_REMOTE_NET.chefAbmelden(verb, RAUM).catch(function () {}).then(function () { chefSetzen(false); melden('Abgemeldet', ''); });
     });
 
@@ -2296,7 +2304,8 @@
         verb = v;
         el('jetzt-hinweis').textContent = '';
         try { if (localStorage.getItem('ytChef:' + RAUM) === '1') chefSetzen(true); } catch (e) {}
-        YT_REMOTE_NET.istChef(v, RAUM).then(function (ja) { if (ja !== istChef) chefSetzen(ja); gastAnmelden(); });
+        YT_REMOTE_NET.istChef(v, RAUM).then(function (ja) { chefTeilenBestaetigt = ja === true; if (ja !== istChef) chefSetzen(ja); gastAnmelden(); }).catch(function () { chefTeilenBestaetigt = false; });
+        v.db.ref('djremote/' + RAUM + '/chef/geraete/' + v.uid).on('value', function (snap) { chefTeilenBestaetigt = snap.exists(); }, function () { chefTeilenBestaetigt = false; });
         v.db.ref('.info/serverTimeOffset').on('value', function (s) { uhrVersatz = Number(s.val()) || 0; });
         boxenPruefen();
         YT_REMOTE_NET.aufJetztHoeren(v, RAUM, function (j) { jetzt = j; jetztZeigen(); });
