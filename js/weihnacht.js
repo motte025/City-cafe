@@ -373,7 +373,9 @@
       if (typeof dynamicPartyMessages === 'undefined') return;
       const termine = termineHeute();
       // Termine doppelt, damit sie in jeder Runde sicher und oefter vorkommen
-      const neu = [...TICKER, ...termine, ...termine];
+      const januar2027 = new Date().getFullYear() === 2027 && new Date().getMonth() === 0;
+      const januarTicker = ["🎤 Erste Karaoke-Party 2027 im City Café Klagenfurt – Termin folgt!","🎶 Deine Stimme. Deine Bühne. Lindi & Wurmi freuen sich auf euch!","☕ City Café Fischl – dein gemütlicher Treffpunkt","❄️ Draußen kalt, drinnen gute Stimmung!","🍹 Frische Cocktails & kühles Bier","🎵 Gute Musik, tolle Gäste, beste Stimmung","🎯 City Flyers & Dart-Liga – mitfiebern bei uns","🥂 Gemütlich zammsitzen, plaudern und feiern","⭐ Danke, dass ihr da seid!","📍 Mitten in Klagenfurt-Fischl – immer einen Besuch wert","🎤 Wer traut sich? Karaoke 2027 – Termin wird noch bekanntgegeben!"];
+      const neu = [...(januar2027 ? januarTicker : TICKER), ...termine, ...termine];
       const stand = neu.join('|');
       if (stand === laufbandStand) return;
       laufbandStand = stand;
