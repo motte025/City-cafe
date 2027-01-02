@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T20:02:45Z",
+  "checked_at": "2027-01-02T20:17:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -13,6 +13,13 @@
       "channel": "dirkneuenfels",
       "name": "DirkNeuenfels",
       "title": "🤩 PLAYT RELEASE PARTY 🤩 !PlayT 🤩 !Medizen !Winter !Shakes !Holy !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "ROUND 3",
       "game": "DJs"
     },
     {
@@ -48,13 +55,6 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
-      "game": "DJs"
-    },
-    {
-      "platform": "twitch",
-      "channel": "djmissshelton",
-      "name": "DJMissShelton",
-      "title": "ROUND 3",
       "game": "DJs"
     }
   ]
