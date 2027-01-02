@@ -1,6 +1,13 @@
 {
-  "checked_at": "2027-01-02T08:02:46Z",
+  "checked_at": "2027-01-02T08:07:45Z",
   "live": [
+    {
+      "platform": "twitch",
+      "channel": "sunshineliveradio",
+      "name": "sunshineliveradio",
+      "title": "Classics mit @ericssl",
+      "game": "DJs"
+    },
     {
       "platform": "twitch",
       "channel": "musikinfection",
@@ -10,9 +17,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "sunshineliveradio",
-      "name": "sunshineliveradio",
-      "title": "Classics mit @ericssl",
+      "channel": "juliaonair",
+      "name": "JULIAONAIR",
+      "title": "♥ NEW YEAR'S RAVE ♥ !socials !kofi ♥ (🇩🇪/🇬🇧) !ahead",
       "game": "DJs"
     }
   ]
