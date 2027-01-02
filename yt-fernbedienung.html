@@ -844,16 +844,16 @@
     var KARTE_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('City Cafe, Fischlstraße 39, 9020 Klagenfurt');
     // ===== VERANSTALTUNGEN (Betreiber 20.12.2026): hier eintragen, dann zeigen der Jetzt-Reiter (Plakat zwischen
     // Player und Warteschlange) und die Teilen-Nachricht (Plakat als Bild, ohne eigenen Text) sie automatisch -
-    // ab "ab" (leer = sofort) bis "bis". Plakat 16:9 nach werbung/ legen. Mehrere gleichzeitig: die erste laufende zaehlt.
+    // ab "ab" (leer = sofort) bis "bis" (leer = bis auf Widerruf). Plakat 16:9 nach werbung/ legen. Mehrere gleichzeitig: die erste laufende zaehlt.
     var VERANSTALTUNGEN = [
-        { bild: 'werbung/silvester-2026.jpg', zeichen: '🎆', titel: 'Silvester im City Cafe',
-          zeile: 'Do 31.12. ab 18:00 · 🎸 Livemusik',
-          ab: '', bis: '2027-01-01T06:00:00+01:00' }
+        { bild: 'werbung/karaoke-2027.png', zeichen: '🎤', titel: 'Erste Karaoke-Party 2027',
+          zeile: 'Termin folgt',
+          ab: '', bis: '' }
     ];
     function veranstaltungJetzt() {
         var t = Date.now();
         return VERANSTALTUNGEN.filter(function (v) {
-            return t < new Date(v.bis).getTime() && (!v.ab || t >= new Date(v.ab).getTime());
+            return (!v.bis || t < new Date(v.bis).getTime()) && (!v.ab || t >= new Date(v.ab).getTime());
         })[0] || null;
     }
     var VERANSTALTUNG = veranstaltungJetzt();
