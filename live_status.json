@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T17:32:45Z",
+  "checked_at": "2027-01-02T17:42:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -17,6 +17,13 @@
     },
     {
       "platform": "twitch",
+      "channel": "dirkneuenfels",
+      "name": "DirkNeuenfels",
+      "title": "🤩 PLAYT RELEASE PARTY 🤩 !PlayT 🤩 !Medizen !Winter !Shakes !Holy !Shop !Socials",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
@@ -24,9 +31,9 @@
     },
     {
       "platform": "twitch",
-      "channel": "dirkneuenfels",
-      "name": "DirkNeuenfels",
-      "title": "🤩 PLAYT RELEASE PARTY 🤩 !PlayT 🤩 !Medizen !Winter !Shakes !Holy !Shop !Socials",
+      "channel": "roice",
+      "name": "roice",
+      "title": "PJ DJ SKIN CARE ROUTINE LOL !bewbs | !plus !ALT !food !merch !pattymerch !wishlist",
       "game": "DJs"
     }
   ]
