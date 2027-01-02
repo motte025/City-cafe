@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T19:47:45Z",
+  "checked_at": "2027-01-02T20:02:45Z",
   "live": [
     {
       "platform": "twitch",
@@ -48,6 +48,13 @@
       "channel": "musikinfection",
       "name": "MusikInfection",
       "title": "🧬 Mutation Sequence Active",
+      "game": "DJs"
+    },
+    {
+      "platform": "twitch",
+      "channel": "djmissshelton",
+      "name": "DJMissShelton",
+      "title": "ROUND 3",
       "game": "DJs"
     }
   ]
