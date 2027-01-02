@@ -2227,3 +2227,8 @@ wieder live gerechnet.
 - Live-Ticker Commit 4b94df673: elf neue Januar-Meldungen inkl. Karaoke; Ticker direkt am laufenden W1 aktualisiert, MPV gleicher Socket und time-pos 84.24→85.24, pause false, aid 1. Keine Dezember-Markt-/Adventmeldungen mehr.
 - Neu Chef-Link: nur tatsächlicher serverbestätigter Chef teilt Link mit ?chef=1 (öffnet PIN-Anmeldung, keine automatische Rechtevergabe, keine PIN/QR-Kennung im Link). Gast teilt unverändert kurze öffentliche Gäste-Adresse; frischer QR-Scan setzt kein Chef-Gerät. Bestehende Firebase-PIN-Prüfung/Regeln unverändert.
 - Dezemberprogramm beendet: Weihnachts-/Christbaumfilme, Weihnachtsdeko ab Januar und alte Advent-/Dezember-Shorts rechts deaktiviert; Drive-Fotos bleiben. Alte Karaoke-Xmas-Werbung deaktiviert, historische Assets erhalten. Keine Löschung.
+
+## 02.01.2027, 14:52 – MPV-Abnahme abgeschlossen
+- Automatischer Wechsel ohne erzwungenen Start: Motiv 4 begann 14:51:03 und wurde 14:51:18 entfernt (15 s, nächstes Motiv 5). Echtes W1-Bild um 14:51:04 aufgenommen: sichtbare MPV-Fläche x40/y127, 1280 × 720, pixelgenauer Vergleich zum bestätigten Motiv 4 (mittlere absolute RGB-Abweichung 0). Der gespeicherte Bildnachweis mit kleinem Rand wurde Motte zugestellt.
+- Gleicher MPV-PID 87902 vor und nach der Aufnahme; time-pos 5.84 → 22.84 s innerhalb 17 s, pause=false, aid=1, kein Neustart/kein Eingriff in Musiksteuerung. Dienst bleibt aktiv, Rotationsindex 2 (= Motiv 5). Keine zusätzliche Einblendung erzwungen.
+- Chef-Teilen-Link und Dezember-Abschaltung Commit ed8484857; Live-Adressen HTTP 200 geprüft. W1 ohne Neustart: Shortsanzahl 0, Weihnachtsdeko verborgen, kein alter Film, neuer Ticker sichtbar. Drive-Fotos erhalten. MPV-Position beim Abschalten 10.56 → 11.56 s, pause=false.
